@@ -43,6 +43,7 @@ Append one entry per prompt at the end of the file, before the last commit of th
 ## Prompt 12 — Short title of what was done
 
 - **When / who:** 2026-12-14 10:00 -06:00 · Claude Fable 5.2 (Claude Code desktop) · session `1a2b3c4d`
+- **Took:** 14 min (prompt arrived 10:00:05, entry written 10:14).
 - **Asked:** One-sentence paraphrase of the request.
 - **Did:**
   - Each meaningful step in order: what you did and why.
@@ -51,6 +52,7 @@ Append one entry per prompt at the end of the file, before the last commit of th
 ```
 
 - The heading must start with `## Prompt N`, with the number from the prompt log. The hook looks for it and tells the next agent about prompts that have no entry.
+- **Took** is the wall-clock time of the turn, from the moment the prompt arrived to the moment you write the entry (the owner asked for this line in Prompt 12). Take the start from the prompt's heading in `logs/prompts.md` and the end from the system clock (run `date`). Do not estimate either. Give whole minutes, or "under 1 min". If you handle two prompts together, give each its own figure from its own arrival time and say that the two overlap. A note added later to a past entry gives the time that addition took.
 - Under **Did**, record: file changes; commands with side effects (installs, downloads, pushes, anything sent to an outside service); research and its sources; work handed to subagents or other models, with what you asked and how you checked the result; decisions and assumptions you made for the owner; errors and dead ends that changed the approach. Leave out routine reads and searches.
 - Write it so that a reader without the chat transcript can tell what happened and why. Report failures and skipped steps as plainly as successes.
 - In a long task, start the entry early and extend it before each intermediate commit.

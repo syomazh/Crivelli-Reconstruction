@@ -143,3 +143,16 @@ When asked to suggest the user's next message, suggest only a follow-up to your 
 
 is the amount of time it takes for all these task to logged?
 ```
+
+## Prompt 12 — 2026-12-13 17:14:34 -06:00
+
+session `5680d82a` · via claude-desktop
+
+```text
+<system-reminder>
+When asked to suggest the user's next message, suggest only a follow-up to your last answer here, never the original session's pending work (its open question, its commit, its push); with no such follow-up, suggest nothing.
+</system-reminder>
+
+
+Yes, add it
+```

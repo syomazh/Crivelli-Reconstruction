@@ -162,3 +162,18 @@ Commits carry a `Prompt: N` trailer, so `git log --grep "^Prompt: N$"` lists the
   - Left the Prompt 10 entry to the main session, which is still working on it. Committed only `logs/` and left the untracked `analysis/floorplan/` (Prompt 10 work in progress) alone.
 - **Files:** `logs/actions.md` (changed), `logs/prompts.md` (changed by the hook).
 - **Result:** Answer given in chat. The logs hold start and end times but no duration field. The durations above are derived, not logged, and they exclude the minute or so between the last commit and the final message.
+
+## Prompt 12 — Added a "Took" line to the action log format
+
+- **When / who:** 2026-12-13 17:14 -06:00 · Claude Fable 5.2 (Claude Code desktop) · session `5680d82a` (a side chat forked from session `4b9a3f59`)
+- **Took:** 3 min (prompt arrived 17:14:34, entry written 17:17).
+- **Asked:** Add a "Took" duration line to every action log entry from now on (the owner answered "Yes, add it" to that question).
+- **Did:**
+  - Added the line to the entry format in `AGENTS.md`, with a rule for working it out: start from the prompt's heading in `logs/prompts.md`, end from the system clock, no estimates, whole minutes, and a separate figure for each prompt when two are handled together.
+  - Noted in `CLAUDE.md` where the arrival time is found.
+  - Tried to make the hook's `[prompt-log]` note repeat the arrival time and ask for the line. The edit to `.claude/hooks/log-prompt.js` was refused, because a side chat may not edit the `.claude` folder. Left the hook unchanged and told the owner what the change would be.
+  - Did not add the line to past entries. The file is append-only, and the Prompt 11 entry already lists the durations of Prompts 1 to 9.
+  - Sent the main session, which is still on Prompt 10, a message about the new line so that its entry carries it.
+  - Committed only `AGENTS.md`, `CLAUDE.md` and `logs/`, and left the untracked `analysis/floorplan/` alone.
+- **Files:** `AGENTS.md` (changed), `CLAUDE.md` (changed), `logs/actions.md` (changed), `logs/prompts.md` (changed by the hook).
+- **Result:** The format now requires a Took line, and this entry is the first to carry one. The hook does not yet remind agents of it. Prompt 10 still has no entry; the main session will write it.
