@@ -1,0 +1,4 @@
+# Personal Claude Code overrides and agent worktrees stay local.
+.claude/settings.local.json
+.claude/worktrees/
+CLAUDE.local.md

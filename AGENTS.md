@@ -1,0 +1,92 @@
+# Agent instructions for Crivelli-Reconstruction
+
+These instructions are for every AI agent that works in this repository (Claude Code, Codex, Cursor and others). `CLAUDE.md` imports this file, so there is one set of rules.
+
+## Project
+
+Reconstruction work based on Carlo Crivelli's *The Annunciation, with Saint Emidius* (1486, National Gallery, London). The source image is in the repository root. The owner works on the project together with AI agents.
+
+The goals and the approach are not written down yet. Take them from the owner's prompts and do not guess. When the owner states them, add them to this section.
+
+## Standing rules
+
+The owner wants this repository to hold a complete record of the AI collaboration. At the end of every turn (one owner prompt plus your whole response to it) three things must be true:
+
+1. The prompt is in `logs/prompts.md`.
+2. What you did is in `logs/actions.md`.
+3. Everything is committed and pushed to GitHub.
+
+This applies to every turn, including one where you only answered a question.
+
+### 1. Prompt log: `logs/prompts.md`
+
+- In Claude Code this is automatic. A `UserPromptSubmit` hook (`.claude/settings.json` runs `.claude/hooks/log-prompt.js`) appends each prompt verbatim and adds a note to your context that starts with `[prompt-log]` and gives the prompt's number, for example "Prompt 12".
+- If you received no `[prompt-log]` note, or the note is a warning, log the prompt yourself before doing anything else. This is the normal case for tools without Claude Code hooks, and for a Claude Code session started in a subfolder. Write the prompt, exactly as given, to a temporary file outside the repository, then run:
+
+  ```
+  node .claude/hooks/log-prompt.js --manual --file <that file> --via "<your tool and model>"
+  ```
+
+  It prints the number it assigned.
+- Never edit, reorder or delete existing entries. The one exception is replacing a secret with `[REDACTED SECRET]` (see Privacy).
+
+### 2. Action log: `logs/actions.md`
+
+Append one entry per prompt at the end of the file, before the last commit of the turn. Use this format:
+
+```markdown
+## Prompt 12 — Short title of what was done
+
+- **When / who:** 2026-12-14 10:00 -06:00 · Claude Fable 5.2 (Claude Code desktop) · session `1a2b3c4d`
+- **Asked:** One-sentence paraphrase of the request.
+- **Did:**
+  - Each meaningful step in order: what you did and why.
+- **Files:** `path/one` (new), `path/two` (changed), `old/path` (deleted).
+- **Result:** What now exists or works, how you checked it, and anything unfinished, failed or assumed.
+```
+
+- The heading must start with `## Prompt N`, with the number from the prompt log. The hook looks for it and tells the next agent about prompts that have no entry.
+- Under **Did**, record: file changes; commands with side effects (installs, downloads, pushes, anything sent to an outside service); research and its sources; work handed to subagents or other models, with what you asked and how you checked the result; decisions and assumptions you made for the owner; errors and dead ends that changed the approach. Leave out routine reads and searches.
+- Write it so that a reader without the chat transcript can tell what happened and why. Report failures and skipped steps as plainly as successes.
+- In a long task, start the entry early and extend it before each intermediate commit.
+- If you handle two prompts together, give each its own heading. The second can say "Handled with Prompt N."
+- The file is append-only. Correct a past entry by adding a note, not by rewriting it.
+
+### 3. Commit and push
+
+- Commit and push at the end of every turn. In a long task, also commit and push after each meaningful step, such as a working feature, a finished document, or the point before a risky change. Do not leave work uncommitted between turns.
+- Work on `main` and push to `origin`, unless the owner asks for a branch or a pull request. If your session runs in its own worktree or branch, commit and push that branch and tell the owner.
+- Stage the files you changed plus `logs/`. If the working tree holds changes you did not make, leave them alone and tell the owner.
+- Commit message: a short imperative subject, an optional body, then the trailer line `Prompt: N` with the prompt number. Add the co-author trailer your tool normally adds.
+- If the push is rejected because the remote has new commits, run `git pull --rebase` and push again. Never force-push, never rewrite commits that are already pushed, and never skip git hooks.
+- If the push fails for another reason (offline, authentication), say so in your reply and in the action log, and push at the start of the next turn.
+
+## Privacy
+
+This repository is public on GitHub, and so are both logs.
+
+- Never write passwords, API keys, tokens or other secrets into any file here.
+- The hook masks common key formats in the prompt log, but it cannot catch everything. If a prompt contains a secret or private personal data, replace it with `[REDACTED SECRET]` in `logs/prompts.md` before you commit, and tell the owner.
+- Summarize command output and file contents in the action log. Do not paste them in bulk.
+
+## Delegation and subagents
+
+- When you hand work to another agent process that runs in this repository (a headless `claude -p` run, a worker script that runs another model, and similar), start the brief with the line `[DELEGATED by <you> for Prompt N]`. The hook then files the brief in the prompt log as a "Delegated brief" and does not count it as an owner prompt. Record the delegation in your action log entry, review the result yourself, and do the logging and committing yourself.
+- If you are the delegated worker or a subagent (your task came from another agent, not from the owner), do only that task. Do not edit `logs/`, commit or push. Report back to the agent that started you.
+
+## Repository layout
+
+| Path | What it is |
+| --- | --- |
+| `README.md` | Project readme for people. |
+| `The_Annunciation,_with_Saint_Emidius_-_Carlo_Crivelli_-_National_Gallery.jpg` | Source image of the painting (5.9 MB). |
+| `AGENTS.md`, `CLAUDE.md` | These instructions. `CLAUDE.md` imports `AGENTS.md` and adds Claude Code notes. |
+| `logs/prompts.md` | Prompt log, written by the hook. |
+| `logs/actions.md` | Action log, written by agents. |
+| `.claude/settings.json`, `.claude/hooks/log-prompt.js` | The prompt-logging hook. It needs Node.js. |
+| `.gitattributes` | Keeps the logs LF and merges parallel appends to them. |
+
+## Housekeeping
+
+- Ask the owner before committing a generated file larger than about 25 MB. GitHub rejects files over 100 MB, and this repository does not use Git LFS.
+- Keep this file current. When the owner gives a standing instruction ("always", "never", "from now on"), or the project gains build, run or test commands, add it here in the same commit.

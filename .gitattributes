@@ -1,0 +1,7 @@
+# The AI logs are append-only files that a hook writes with LF line endings.
+# Keep them, the instruction files and the hook LF on every platform.
+*.md        text eol=lf
+.claude/**  text eol=lf
+
+# When two branches both appended to a log, keep both sides instead of conflicting.
+logs/*.md   merge=union
