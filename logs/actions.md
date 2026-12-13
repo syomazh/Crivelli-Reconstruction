@@ -50,3 +50,13 @@ Commits carry a `Prompt: N` trailer, so `git log --grep "^Prompt: N$"` lists the
   - Removed an unused output file from `measure.py` after its last run. The committed numbers come from the run just before that one-line change.
 - **Files:** `analysis/perspective/README.md`, `measure.py`, `draw.py`, `measurements.json`, `lines.csv`, `perspective_diagram.jpg`, `vp_detail.jpg` (all new); `AGENTS.md`, `README.md` (changed).
 - **Result:** One central vanishing point at (791, 2291) px, known to about ±5 px, with the horizon through it. 95 receding lines measured: 67 pass within 0.35°, 19 within 0.8°, 9 miss by up to 1.9°. The loggia (ceiling beams and parapet) is the loosest element. The pavement is one grid of equal tiles at least 18 rows deep. If the tiles are square the viewing distance is 2241 px and the right distance point lies 36 px outside the image. Checked by reading the diagrams against the painting and by comparing three independent estimates of the vanishing point. Not done: an independent check of the viewing distance, analysis of figures and loose objects, and any review by a second agent or person.
+
+## Prompt 4 — Left the viewing-distance check for later
+
+- **When / who:** 2026-12-13 15:30 -06:00 · Claude Fable 5.2 (Claude Code desktop) · session `4b9a3f59`
+- **Asked:** The owner answered "Not now" to the offer to check the viewing distance against the loggia ceiling coffers.
+- **Did:**
+  - Did not start the check. No analysis files were changed.
+  - Wrote this entry, then committed and pushed the logs.
+- **Files:** `logs/actions.md` (changed), `logs/prompts.md` (changed by the hook).
+- **Result:** The perspective analysis stands as pushed for Prompt 3. The viewing distance (2241 px, if the tiles are square) still has no second, independent check.
