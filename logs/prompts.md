@@ -91,3 +91,21 @@ session `4b9a3f59` · via claude-desktop
 ```text
 can u find the converging point of the diagnols  in maria's room's ceiling pattern . update write up
 ```
+
+## Prompt 9 — 2026-12-13 16:25:23 -06:00
+
+session `c47a0763` · via claude-desktop
+
+```text
+<system-reminder>
+## The user forked this session from another session
+
+The user forked this session at this point to ask something on the side; continue from here on whatever they ask. While the app shows this session as a side chat beside that one, it draws no task cards here and no Run button on code blocks; where `start_session`'s result says so, ask or propose in a line instead. Nothing you say here is reported automatically to `local_c971cb8c-70ac-40cd-b354-4c3a5dc562d6`, the original session this conversation was forked from. You can message it with `SendMessage` (`to`: that session id) if you need something only it knows, or when the user asks you to pass something on. You share your working folders with other sessions, which may be editing too: commit only files you changed, and only if the user asks; never stash, reset or switch branches. Link a session whenever you mention one, so the user can open it with a click: [its title](#local_<id>), using the `local_…` id a tool result, note or this prompt gave you, never one you made up.
+</system-reminder>
+<system-reminder>
+When asked to suggest the user's next message, suggest only a follow-up to your last answer here, never the original session's pending work (its open question, its commit, its push); with no such follow-up, suggest nothing.
+</system-reminder>
+
+
+did u writte up how u calcultaed viewer distance up througlhy expalntion
+```
