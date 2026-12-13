@@ -209,15 +209,82 @@ Beyond the figures the eight transversal joints lie at y = 2783.0, 2757.3, 2735.
 | Eye height above the floor | 4.20 ± 0.04 | the height of the horizon over row 0, in tile widths |
 | Eye sideways | on joint 2, within 0.03 tile | V is 6 px right of joint 2 at the front edge |
 
-### How it follows from the measurements
+### How it was calculated, step by step
 
-A point of the floor at depth z in front of the eye is drawn h·d / z below the horizon, where h is the eye height and d the distance of the eye from the picture. For rows of equal tiles, 1 / (y − horizon) therefore grows by the same step from each row to the next: 1 / (y of row k − horizon) = a + b·k. The ratio a / b is the depth of row 0 from the eye, counted in tiles. It needs no scale and no assumption about the shape of a tile.
+The calculation is section 5 of `check_floor.py`. Its numbers are in the `viewer` block of `floor_check.json`. The section drawing at the top of the figure above shows the geometry of steps 2 and 3.
 
-- **Rows.** Rows 0 to 8 with the horizon at y = 2291 give a / b = 5.95. The fit leaves 1.8 px rms. Leaving out any one row gives 5.94 to 5.99. Moving the horizon by 8 px either way gives 6.01 and 5.89. Rows that find their own horizon give 5.93 ± 0.09.
-- **Diagonals.** The distance of a distance point from V, divided by the width of a tile on row 0 (381.2 px), is the same quantity. The right family gives 5.88, the left 6.00, their mean 5.94, and the diagonals over two or more tiles 5.96.
-- **Tile widths alone.** The tiles of rows 0 to 4 are 381, 326, 286, 254 and 228 px wide. That rate of shrinking gives 5.98 ± 0.03, and it uses neither the horizon nor V.
-- **Eye height.** The horizon is 1599 px above row 0, and a tile is 381.2 px wide there: 4.20 tiles.
-- **In pixels.** If the tiles are square, the eye is 2269 px from the picture, 0.757 of its width. Someone who looks at the real painting from the constructed point stands three quarters of its width away, with the eye 54 % of the way down and 26 % of the way in from the left edge.
+**Step 1. What is taken from the painting.** Two things, both in pixels:
+
+- the horizon, y = 2291, which is the level of the vanishing point V;
+- the height at which each transversal joint of the pavement crosses the vertical line through V. Row 0 is the front edge of the tiles, and rows 1 to 8 follow into depth. These are the nine rows that can be seen and fitted.
+
+**Step 2. The rule that ties depth to height in the picture.** Look at the scene from the side. The eye is at height h above the floor. The picture is a vertical plane at distance d in front of the eye. Take a point of the floor at depth z in front of the eye. The sight line from the eye to that point drops by h over the length z. When it passes through the picture, after the length d, it has dropped by h·d / z (similar triangles). The horizon is at eye level, so the point is drawn that far below the horizon:
+
+```
+y − horizon = h·d / z
+```
+
+The farther away the point, the closer to the horizon it is drawn. Turned upside down:
+
+```
+1 / (y − horizon) = z / (h·d)
+```
+
+The left side can be read from the picture. The right side is the depth z times a constant. So 1 / (y − horizon) works as a ruler for depth: equal steps in depth give equal steps in this number.
+
+**Step 3. Apply the rule to the rows.** If every tile is equally deep (depth t), row k lies at depth z₀ + k·t, where z₀ is the depth of row 0. Put that into the rule:
+
+```
+1 / (y of row k − horizon) = z₀/(h·d) + k · t/(h·d) = a + b·k
+```
+
+Here a is the value for row 0 and b is the step from one row to the next. Divide one by the other:
+
+```
+a / b = z₀ / t
+```
+
+That is the depth of row 0 in front of the eye, counted in tiles. The unknown eye height h and the unknown distance d cancel. No scale is needed, and nothing is assumed about the shape of a tile.
+
+**Step 4. The numbers.**
+
+| Row k | y (px) | y − 2291 | 10⁶ / (y − 2291) | Step from the row before |
+| --- | --- | --- | --- | --- |
+| 0 | 3890.0 | 1599.0 | 625.4 | |
+| 1 | 3655.0 | 1364.0 | 733.1 | 107.7 |
+| 2 | 3486.0 | 1195.0 | 836.8 | 103.7 |
+| 3 | 3352.6 | 1061.6 | 942.0 | 105.2 |
+| 4 | 3246.7 | 955.7 | 1046.4 | 104.4 |
+| 5 | 3162.1 | 871.1 | 1148.0 | 101.6 |
+| 6 | 3087.2 | 796.2 | 1256.0 | 108.0 |
+| 7 | 3024.1 | 733.1 | 1364.1 | 108.1 |
+| 8 | 2971.0 | 680.0 | 1470.6 | 106.5 |
+
+- The steps are equal within about 2 % (mean 105.6, spread 2.2). That is the evidence that the tiles are equally deep and that the rule of step 2 holds for this pavement.
+- By hand: 625.4 / 105.6 = 5.92 tiles.
+- The script does better than that. It fits a and b to all nine rows at once by least squares, with the misfit counted in pixels so that every row weighs the same. It finds a = 626.2 × 10⁻⁶ and b = 105.19 × 10⁻⁶, so **a / b = 5.95 tiles**. The fitted rows miss the measured ones by 1.8 px rms, and by 3.4 px at most.
+
+**Step 5. How sure the number is.**
+
+- Leaving out any one row gives 5.94 to 5.99.
+- Each of rows 1 to 8 taken alone with row 0 gives 5.80, 5.92, 5.93, 5.94, 5.98, 5.95, 5.93 and 5.92.
+- Moving the horizon by 8 px gives 6.01 (horizon higher) and 5.89 (lower). This is the largest term, and ± 8 px is more than the uncertainty of V.
+- Rows that are left to find their own horizon put it at y = 2294 ± 11 and give 5.93 ± 0.09.
+
+From these I quote 5.95 ± 0.08.
+
+**Step 6. The same quantity by two other routes.**
+
+- *Tile diagonals.* The diagonal of a tile runs one tile width w sideways for each tile depth t into depth. Lines in that direction meet the horizon at a distance D = d·w / t from V. A tile on row 0 is drawn W₀ = d·w / z₀ wide. So D / W₀ = z₀ / t, the same quantity as a / b. The right-going diagonals meet the horizon at x = 3033.7, which is 2242.6 px from V, and 2242.6 / 381.2 = 5.88. The left-going ones meet it at x = −1496.5, which is 2287.6 px from V, and 2287.6 / 381.2 = 6.00. The mean is 5.94. The diagonals over two or more tiles give 5.96.
+- *Tile widths alone.* A tile on row k is drawn d·w / (z₀ + k·t) wide, so 1 / width also grows by equal steps, and the value for row 0 divided by the step is again z₀ / t. The tiles of rows 0 to 4 are 381.1, 326.0, 286.1, 253.6 and 228.4 px wide. 10⁶ / width is 2624, 3067, 3495, 3943 and 4378, with steps of 444, 428, 448 and 435. That gives 5.98 ± 0.03. This route uses neither the horizon nor V.
+
+The three routes give 5.95, 5.94 and 5.98. They share some measurements (the diagonals use the corners, whose heights are the row heights), so they are not three independent proofs. The tile-width route is the one that is independent of the horizon.
+
+**Step 7. Eye height.** On row 0 the horizon is h·d / z₀ above the joint, and a tile is w·d / z₀ wide. Their ratio is h / w, the eye height in tile widths. The horizon is 1599 px above the front edge and a tile is 381.2 px wide there: 1599 / 381.2 = **4.2 tiles** (4.19 to 4.20; the row fit and the corner fit put the front edge half a pixel apart). With the horizon moved by 8 px it is 4.17 to 4.22.
+
+**Step 8. Sideways.** The eye is straight in front of V. V is at x = 791.1. Joint 0 meets the front edge at x = 27.1, and (791.1 − 27.1) / 381.2 = **2.00 tiles**. That is on joint 2 (x = 784.7), 6 px to its right.
+
+**Step 9. In pixels.** This step needs square tiles (t = w). Then the distance of the eye from the picture is d = D = 5.95 × 381.2 = 2269 px, which is 0.757 of the picture's width. Someone who looks at the real painting from the constructed point stands three quarters of its width away, with the eye 54 % of the way down and 26 % of the way in from the left edge. If the tiles are deeper than they are wide, d is larger in the same proportion. The counts in tiles of steps 4 to 8 do not change.
 
 ### What lies in front of the tiles, and where the picture plane is
 
@@ -227,7 +294,11 @@ The perspective fixes the eye relative to the pavement, not relative to the pict
 - Below it is a plain light band, 77 px deep, down to a sharp edge at y = 3967 to 3974. It is a level surface flush with the pavement. The bases of both pilasters stand on it, the lower side edges of their plinths run across it towards V, and the apple and the gourd lie across the seam with unbroken shadows.
 - Below that edge is a vertical face seen square on, with the inscription panels and the shields. The end of the gourd hangs about 25 px past the edge and throws a shadow on this face.
 
-I put the picture plane at that front face. It is the nearest thing in the scene, it is frontal, and the gourd is painted as if it came out past it. With that choice a tile lying in the picture plane is 399 px wide, the painting is 7.5 tiles wide and 10.6 tiles high, and the eye is 5.67 tiles in front of it. With the picture plane at row 0 the figure is 5.95.
+I put the picture plane at that front face. It is the nearest thing in the scene, it is frontal, and the gourd is painted as if it came out past it.
+
+**Step 10. From the first joint to the picture plane.** The depth of the ledge is read on the same ruler as the rows (step 2). Its front edge is drawn at y = 3967 on the line through V, so 10⁶ / (3967 − 2291) = 596.7. On the scale of step 4, where row 0 is at 626.2 and one tile is 105.19, that is row (596.7 − 626.2) / 105.19 = −0.28. The edge lies 0.28 tile in front of row 0, and the eye is 5.95 − 0.28 = **5.67 tiles** from it.
+
+With that choice a tile lying in the picture plane is 399 px wide (the 381.2 px of row 0, enlarged by 1676 / 1599, the two heights below the horizon). The painting is then 7.5 tiles wide and 10.6 tiles high, and 2269 / 399 gives the same distance, 5.7 tiles. With the picture plane at row 0 the figure is 5.95.
 
 ### A check with the standing man
 
