@@ -28,3 +28,22 @@ session `4b9a3f59` · via claude-desktop
 ```text
 ok this task should not take this long
 ```
+
+## Prompt 3 — 2026-12-13 14:48:49 -06:00
+
+session `4b9a3f59` · via claude-desktop
+
+```text
+
+
+<pasted_content id="95d9">
+analysis (all of it) should be based solely on the info from image, no looking at other sources, analysis from anywhere or any prior work or anaylis.
+
+**I.** From the painting: analyse elements of linear perspective. Determine main elements, grid of construction, check vanishing points of parallel lines, mark them, mark horizon level.
+
+Create a diagram on top of the painting that shows this information accurately; label points and lines if necessary. Explain in a short summary how you did this.
+
+- Check other elements of construction for consistency. Make summary of consistent and inconsistent elements.
+- If you have had to make choices not well-defined by the picture in construction, announce them: why, what you made.
+</pasted_content id="95d9">
+```

@@ -8,6 +8,11 @@ Reconstruction work based on Carlo Crivelli's *The Annunciation, with Saint Emid
 
 The goals and the approach are not written down yet. Take them from the owner's prompts and do not guess. When the owner states them, add them to this section.
 
+What the owner has stated so far:
+
+- **Image only (Prompt 3).** All analysis of the painting must be based solely on the image in this repository. Do not consult other sources, published analyses or earlier work on the painting, and do not bring in outside knowledge of it. Say so when a conclusion needs an assumption that the image cannot settle.
+- **Task I, linear perspective (Prompt 3).** Find the main elements, the grid of construction, the vanishing points and the horizon; draw them on the painting; report consistent and inconsistent elements and every choice the picture does not settle. The work is in `analysis/perspective/`.
+
 ## Standing rules
 
 The owner wants this repository to hold a complete record of the AI collaboration. At the end of every turn (one owner prompt plus your whole response to it) three things must be true:
@@ -85,6 +90,11 @@ This repository is public on GitHub, and so are both logs.
 | `logs/actions.md` | Action log, written by agents. |
 | `.claude/settings.json`, `.claude/hooks/log-prompt.js` | The prompt-logging hook. It needs Node.js. |
 | `.gitattributes` | Keeps the logs LF and merges parallel appends to them. |
+| `analysis/perspective/` | Task I, linear perspective: `README.md` (findings), `measure.py` and `draw.py` (scripts), `measurements.json` and `lines.csv` (measured numbers), `perspective_diagram.jpg` and `vp_detail.jpg` (diagrams). |
+
+## Commands
+
+- `python analysis/perspective/measure.py` measures the perspective from the image (about 2.5 minutes). `python analysis/perspective/draw.py` redraws the diagrams from its output. Both need Python 3 with numpy, scipy and Pillow.
 
 ## Housekeeping
 

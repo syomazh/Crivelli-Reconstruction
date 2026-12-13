@@ -1,5 +1,9 @@
 # Crivelli-Reconstruction
 
+## Analysis
+
+- [Linear perspective](analysis/perspective/README.md): vanishing point, horizon, pavement grid and consistency check, measured from the image alone.
+
 ## AI collaboration log
 
 This project is developed together with AI agents, and the collaboration is recorded in this repository:

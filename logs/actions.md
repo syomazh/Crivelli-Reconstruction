@@ -31,3 +31,22 @@ Commits carry a `Prompt: N` trailer, so `git log --grep "^Prompt: N$"` lists the
   - Wrote this entry, then committed and pushed everything from Prompts 1 and 2 to `main`.
 - **Files:** `logs/actions.md` (changed).
 - **Result:** The setup is on GitHub. This prompt was logged by the hook automatically, which confirms that the hook is live in the desktop session. The setup was not independently reviewed, because the review was cut short.
+
+## Prompt 3 — Measured the linear perspective from the image and drew the diagram
+
+- **When / who:** 2026-12-13 14:48 to 15:25 -06:00 · Claude Fable 5.2 (Claude Code desktop) · session `4b9a3f59`
+- **Asked:** Task I: from the image alone, analyse the linear perspective (main elements, grid of construction, vanishing points, horizon), draw it on the painting with labels, explain the method briefly, summarise consistent and inconsistent elements, and announce any choices the picture does not settle. No outside sources or prior analyses.
+- **Did:**
+  - Used only the image in the repository root. No web search, no documents, no outside knowledge of the painting.
+  - Worked alone with Python scripts (numpy, scipy, Pillow). No vision library is installed and none was downloaded. Nothing was delegated to another model or subagent, and nothing was sent to an outside service.
+  - Explored in a scratch folder first: rendered gridded crops to read the picture, extracted straight-edge pixels, and found the vanishing point by voting.
+  - First attempt at line detection (connected runs of same-direction pixels) gave too few long lines, so I switched to growing each line along itself and fitting it freely. Pavement joints did not show up as edges, so I added a detector for thin dark lines.
+  - Wrote `analysis/perspective/measure.py`: edge and joint pixels, voting, free line fits, assignment of lines to ten building elements, least-squares vanishing point overall and per element, tilt of frontal lines, pavement rows and tile width, distance points for square tiles.
+  - Searched separately for long edges pointing 3° to 14° away from the vanishing point, to catch orthogonals that disagree badly. Found only the lectern top and one bed or pillow edge, neither a building orthogonal.
+  - Wrote `analysis/perspective/draw.py` and produced the labelled diagram and an 8x enlargement around the vanishing point. Looked at both and fixed two drawing faults (fitted lines running past the front edge of the pavement, an overlapping label).
+  - Wrote `analysis/perspective/README.md`: result, elements, method, consistent and inconsistent elements, seven announced choices, and what was not done.
+  - Added to `AGENTS.md` the owner's image-only rule, a description of Task I, the new folder and the run commands. Linked the analysis from `README.md`.
+  - Decisions made for the owner: horizon drawn parallel to the image rows; element names and boundaries set by eye; four kinds of non-orthogonal edge excluded; tiles assumed square for the distance points only; far pavement joints numbered as rows 12 to 18. All are listed in the write-up.
+  - Removed an unused output file from `measure.py` after its last run. The committed numbers come from the run just before that one-line change.
+- **Files:** `analysis/perspective/README.md`, `measure.py`, `draw.py`, `measurements.json`, `lines.csv`, `perspective_diagram.jpg`, `vp_detail.jpg` (all new); `AGENTS.md`, `README.md` (changed).
+- **Result:** One central vanishing point at (791, 2291) px, known to about ±5 px, with the horizon through it. 95 receding lines measured: 67 pass within 0.35°, 19 within 0.8°, 9 miss by up to 1.9°. The loggia (ceiling beams and parapet) is the loosest element. The pavement is one grid of equal tiles at least 18 rows deep. If the tiles are square the viewing distance is 2241 px and the right distance point lies 36 px outside the image. Checked by reading the diagrams against the painting and by comparing three independent estimates of the vanishing point. Not done: an independent check of the viewing distance, analysis of figures and loose objects, and any review by a second agent or person.
