@@ -125,3 +125,21 @@ If you have had to make choices from ambiguity, tell about them.
 Make summary of your analysis and observations, including: ambiguity, consistency, inconsistency.
 </pasted_content id="95d9">
 ```
+
+## Prompt 11 — 2026-12-13 17:10:55 -06:00
+
+session `5680d82a` · via claude-desktop
+
+```text
+<system-reminder>
+## The user forked this session from another session
+
+The user forked this session at this point to ask something on the side; continue from here on whatever they ask. While the app shows this session as a side chat beside that one, it draws no task cards here and no Run button on code blocks; where `start_session`'s result says so, ask or propose in a line instead. Nothing you say here is reported automatically to `local_c971cb8c-70ac-40cd-b354-4c3a5dc562d6`, the original session this conversation was forked from. You can message it with `SendMessage` (`to`: that session id) if you need something only it knows, or when the user asks you to pass something on. You share your working folders with other sessions, which may be editing too: commit only files you changed, and only if the user asks; never stash, reset or switch branches. Link a session whenever you mention one, so the user can open it with a click: [its title](#local_<id>), using the `local_…` id a tool result, note or this prompt gave you, never one you made up.
+</system-reminder>
+<system-reminder>
+When asked to suggest the user's next message, suggest only a follow-up to your last answer here, never the original session's pending work (its open question, its commit, its push); with no such follow-up, suggest nothing.
+</system-reminder>
+
+
+is the amount of time it takes for all these task to logged?
+```

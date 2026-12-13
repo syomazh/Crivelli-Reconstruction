@@ -149,3 +149,16 @@ Commits carry a `Prompt: N` trailer, so `git log --grep "^Prompt: N$"` lists the
 - **When / who:** 2026-12-13 16:50 -06:00 · Claude Fable 5.2 (Claude Code desktop) · session `4b9a3f59`
 - **Did:** The subagent that measured the ceiling blind (started under Prompt 8, see above) reported while Prompt 10 was being worked on. I compared its numbers with mine line by line, replaced the "not in yet" sentence in the ceiling section of `analysis/perspective/README.md` with a comparison table and its findings, and added its report (local paths removed) to `analysis/perspective/blind_viewer_and_ceiling.json`.
 - **Result:** The six visible or nearly visible crossings agree within 1 to 3 px. The two-cell diagonal meets the horizon at 2454 (mine) and 2455 (blind); the left-going ones at −898 to −1022. The blind report puts the meeting points at 2460 ± 40 and −960 ± 80, about 1700 px either side of where the slanting lines cross the horizon. It also found that the mouldings continue straight above the curtain rod, and that the nearer and the farther cell give right-hand points about 150 px apart, so the ceiling grid is not perfectly regular. The conclusion of Prompt 8 is unchanged.
+
+## Prompt 11 — Answered whether the time each task takes is logged
+
+- **When / who:** 2026-12-13 17:11 to 17:15 -06:00 · Claude Fable 5.2 (Claude Code desktop) · session `5680d82a` (a side chat forked from session `4b9a3f59`)
+- **Asked:** Whether the logs record how long each task takes.
+- **Did:**
+  - Read the headings of `logs/prompts.md`, the "When / who" lines of this file and the commit times in `git log`.
+  - Found that no duration is recorded as such. The prompt log gives the second each prompt arrived (written by the hook from the system clock). The commit times give the end of each turn. The "When / who" line here is typed by the agent and is approximate: for Prompts 5, 6 and 8 it is 5 to 10 minutes later than the commit that closed the work.
+  - Worked out the durations from prompt time to closing commit: Prompt 1 about 26 min, Prompt 2 under 1 min, Prompt 3 about 34 min, Prompt 4 under 1 min, Prompt 5 about 28 min, Prompt 6 about 26 min (handled together with 5), Prompt 7 about 19 min, Prompt 8 about 17 min (handled together with 7) plus a later note at 16:37, Prompt 9 about 3 min. Prompt 10 was still running after 43 min.
+  - Did not change the log format or the hook. Offered the owner a duration field.
+  - Left the Prompt 10 entry to the main session, which is still working on it. Committed only `logs/` and left the untracked `analysis/floorplan/` (Prompt 10 work in progress) alone.
+- **Files:** `logs/actions.md` (changed), `logs/prompts.md` (changed by the hook).
+- **Result:** Answer given in chat. The logs hold start and end times but no duration field. The durations above are derived, not logged, and they exclude the minute or so between the last commit and the final message.
