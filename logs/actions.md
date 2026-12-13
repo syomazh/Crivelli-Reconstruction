@@ -177,3 +177,9 @@ Commits carry a `Prompt: N` trailer, so `git log --grep "^Prompt: N$"` lists the
   - Committed only `AGENTS.md`, `CLAUDE.md` and `logs/`, and left the untracked `analysis/floorplan/` alone.
 - **Files:** `AGENTS.md` (changed), `CLAUDE.md` (changed), `logs/actions.md` (changed), `logs/prompts.md` (changed by the hook).
 - **Result:** The format now requires a Took line, and this entry is the first to carry one. The hook does not yet remind agents of it. Prompt 10 still has no entry; the main session will write it.
+
+## Prompt 12 — Note added later: the Took figure corrected
+
+- **When / who:** 2026-12-13 17:17 -06:00 · Claude Fable 5.2 (Claude Code desktop) · session `5680d82a`
+- **Took:** under 1 min.
+- **Did:** The Took line above was typed a little ahead of the clock. The clock read 17:16:22 when the entry was committed, so the turn had taken 2 min, not 3. Read the clock first in future entries.
