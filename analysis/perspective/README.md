@@ -379,7 +379,30 @@ What it means: the cells of the ceiling and the tiles of the floor cannot both b
 
 ### Checked independently
 
-A second agent is measuring the ceiling blind, from the image alone. Its result is not in yet and will be added here.
+A second agent measured the ceiling blind. It had the image and the level of the horizon, but not V, none of my numbers and none of my scripts. It tracked the rows of pearls with its own code and checked them on its own overlays. Its report is in `blind_viewer_and_ceiling.json`.
+
+| | Mine | Blind |
+| --- | --- | --- |
+| Crossing (a,1) | 1893.9, 1814.9 | 1893.2, 1815.5 |
+| Crossing (b,1) | 2163.3, 1816.3 | 2163.3, 1816.7 |
+| Crossing (b,2) | 1977.8, 1879.2 | 1978.8, 1879.3 |
+| Crossing (c,2), under the curtain | 2207.3, 1878.9 | 2205.6, 1879.8 |
+| Crossing (b,3) | 1831.9, 1928.7 | 1830.9, 1929.4 |
+| Crossing (c,3) | 2028.5, 1929.3 | 2028.4, 1929.9 |
+| Mouldings a, b, c on the horizon | 772, 764, 745 | 753, 765, 751 |
+| All slanting lines, meeting point | (776, 2284) ± (40, 13) | (794, 2280) ± (40, 13) |
+| Right-going diagonal over two cells | 2454 ± 12 | 2455 |
+| Right-going diagonals over one cell | 2515 and 2395 | 2531 and 2383 |
+| Left-going diagonal (c,2) to (b,3) | −898 | −898 |
+| Left-going diagonals with a hidden corner | −1000 | −1022, −1001, −988 |
+| Depth steps of the level mouldings, ratio | 1.03 | 1.05 |
+
+- The crossings agree within 1 to 3 px, and the two crisp gold rings within 1 px.
+- The blind report gives the right-hand meeting point as 2460 ± 40 and the left-hand one as −960 ± 80. From x = 764, where the slanting lines cross the horizon, that is about 1700 px to the right and 1720 px to the left. My figures are 1660 to 1790 px.
+- It adds two things I had not seen. The same mouldings continue above the curtain rod, outside the piece I measured, and stay straight there: moulding b can be followed over 570 px and then crosses the horizon at 772. And the two cells do not give the same right-hand point: the nearer cell points about 150 px further right than the farther one, which is more than the reading error. So the ceiling grid is itself not perfectly regular.
+- Its own ± for the meeting point of the three mouldings alone is wider than mine, (75, 25) px, because the point slides along the lines.
+
+The conclusion stands: the ceiling's diagonals meet the horizon 1700 ± 60 px from V, not 2270.
 
 ## Choices the picture does not settle
 

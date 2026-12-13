@@ -109,3 +109,19 @@ When asked to suggest the user's next message, suggest only a follow-up to your 
 
 did u writte up how u calcultaed viewer distance up througlhy expalntion
 ```
+
+## Prompt 10 — 2026-12-13 16:30:09 -06:00
+
+session `4b9a3f59` · via claude-desktop
+
+```text
+
+
+<pasted_content id="95d9">
+**II.** Based on geometry that follows from the painting, create a floor plan of the scene in the painting (top view) with true measurements of distances between objects, buildings. Mark position of buildings, lengths, elements, people, light source in the sky. Take a square of floor as unit.
+
+If you have had to make choices from ambiguity, tell about them.
+
+Make summary of your analysis and observations, including: ambiguity, consistency, inconsistency.
+</pasted_content id="95d9">
+```
