@@ -60,3 +60,39 @@ Commits carry a `Prompt: N` trailer, so `git log --grep "^Prompt: N$"` lists the
   - Wrote this entry, then committed and pushed the logs.
 - **Files:** `logs/actions.md` (changed), `logs/prompts.md` (changed by the hook).
 - **Result:** The perspective analysis stands as pushed for Prompt 3. The viewing distance (2241 px, if the tiles are square) still has no second, independent check.
+
+## Prompt 5 — Tested the tile diagonals against the distance points
+
+- **When / who:** 2026-12-13 15:32 to 16:05 -06:00 · Claude Fable 5.2 (Claude Code desktop) · session `4b9a3f59`
+- **Asked:** Check that the diagonals of the floor tiles converge on D2.
+- **Did:**
+  - Prompt 6 arrived while this was in progress. The two were handled in one turn and one commit; the shared measurement work is recorded here.
+  - Used only the image. No web search, no documents, no outside knowledge of the painting. Nothing was sent to an outside service.
+  - Noted first that D2 in the Prompt 3 diagram was computed from a model, and that its diagonals passed through model corners. A real test needs corners measured on the painting.
+  - Read two rough points on every visible pavement joint from enlarged, gridded crops, then wrote `analysis/perspective/check_floor.py`. It fits each joint to the dark-line pixels along the rough line, finds 17 tile corners as crossings of fitted joints, and draws diagonals through corners only. No diagonal uses V, the horizon or a grid model.
+  - First run failed on a faint joint because a rough reading was a few pixels off. Changed the fit to start from the densest line parallel to the rough one. Made the dark-line threshold of `ridge_pixels` in `measure.py` an argument while testing this; the default is unchanged.
+  - Checked the fits by overlaying them on enlarged crops of the painting.
+  - Delegated a second and a third measurement to two subagents of this session, run in parallel through the Workflow tool and blind to my work. They were told not to open `analysis/` or `logs/`, were given the horizon level only (not V's x, not D2), and returned joints, corners and diagonals. One wrote its own script; the other read positions by eye from crops. Checked them by comparing corners with mine: they differ by 0.5 px and 1.1 px (rms). Saved their reports, with local paths removed, as `blind_measurements.json`.
+  - Found a mistake in the Prompt 3 work while reading the far pavement: see Prompt 6.
+  - Decisions made for the owner: a corner is taken as good to 1 px for the stated ranges; three corners that rest on a continued joint were kept; the foot of the house wall counts as grid line 4; D2 is now drawn where the measured diagonals meet the horizon. All are listed in the write-up.
+- **Files:** `analysis/perspective/check_floor.py`, `floor_check.json`, `floor_check.jpg`, `blind_measurements.json` (new); `analysis/perspective/README.md`, `draw.py`, `measure.py`, `measurements.json`, `perspective_diagram.jpg` (changed).
+- **Result:** The right-going diagonals of the near pavement do converge, and they meet the horizon at x = 3034 ± 4 (3040 to 3043 by the median of the longer diagonals in all three measurements). D2 had been drawn at 3032. That close match was partly luck, because the old D2 came from a model that included misread joints. The left-going diagonals meet at x = −1496 to −1512, which is 46 to 62 px outside D1 as first drawn. The two sides differ because the pavement rows are not level; on a line through V that slopes like the rows, both distances are about 2265 px. The strip of pavement beyond the figures gives a distance about 10 % shorter and does not continue the near grid exactly. Not done: no check of the viewing distance outside the pavement.
+
+## Prompt 6 — Tested the central floor joints against V, redrew the rows, wrote it up
+
+- **When / who:** 2026-12-13 15:35 to 16:05 -06:00 · Claude Fable 5.2 (Claude Code desktop) · session `4b9a3f59`
+- **Asked:** Check that the three central green floor lines truly converge on V; explain why the horizontal cyan lines of the floor were not continued; write everything up.
+- **Did:**
+  - Handled with Prompt 5, using the same script and the same two blind measurements.
+  - Fitted the three central joints, the other floor joints and the foot of the house wall, each with an uncertainty from refitting resampled stretches of the joint. Compared where each crosses the horizon with V, and found the point where the three meet.
+  - Fitted the pieces of joints −2, −1 and 2 that show again beyond the figures, to test whether a joint stays straight over its whole length.
+  - Looked for the reason the rows stopped in the first diagram. Rows 5 to 11 were drawn as faint thin lines because no joint had been found behind the figures, and each row stopped at the outermost measured joint.
+  - Found a mistake of mine from Prompt 3. The far pavement shows every transversal joint (eight of them), not every second one, and the line I had listed at y = 2819 as "row 12" is the edge of the angel's wing. Rows 5 to 8 are in fact visible left of the angel and were missed.
+  - Measured rows 0 to 8 and the eight far joints, and tested them against a grid of equal tiles with four or with five hidden rows.
+  - Removed the old pavement analysis from `measure.py` and its block from `measurements.json`, since it held the misreading. Re-ran `measure.py` (2.5 minutes) into a scratch folder and confirmed that everything else in `measurements.json` and all of `lines.csv` is unchanged.
+  - Rewrote the pavement part of `draw.py`: every row is drawn across to the house wall, solid where it is seen and dashed where a figure hides it; rows 9 to 12 are dashed; diagonals run through measured corners. Added a third sheet, `floor_check.jpg`, with enlargements around V, D1 and D2. Looked at both sheets and fixed clipped labels and overlapping captions.
+  - Rewrote `analysis/perspective/README.md`: new section "Pavement test", corrected grid, distance points and lists of consistent and inconsistent elements, a list of what changed from the first version, and two more announced choices.
+  - Updated `AGENTS.md` (new files, three commands in order).
+  - Decisions made for the owner: V is left at (791, 2291); the far joints are not given row numbers; the horizon is still drawn level.
+- **Files:** as listed under Prompt 5, plus `AGENTS.md` (changed).
+- **Result:** The three central joints pass V at 1.9 to 4.7 px (0.07° to 0.20°) and meet at (794.2, 2286.3) ± (1.4, 7.6), which is 3 px right of V and 5 px above it. The middle joint, seen again 900 px further up, crosses the horizon 0.4 px from V over its whole length. The joints left of centre aim 7 to 9 px left of V. The two blind measurements put the meeting point of all floor joints at (791.3, 2282.7) and (793.3, 2283.3). Rows 0 to 8 fit equal tiles with the horizon at V to 1.8 px. Withdrawn from the Prompt 3 write-up: the pavement as one grid 18 rows deep, the far joints as rows 12 to 18, the viewing distance of 2241 px, and the statement that the rows put the horizon 22 px above V. Checked by the overlays, by the two blind measurements, and by running the three scripts from the repository root. Not done: the write-up itself was not reviewed by a second agent or person, and the wall measurements still have no independent check.

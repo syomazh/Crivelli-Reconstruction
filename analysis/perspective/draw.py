@@ -1,11 +1,13 @@
-"""Draw the perspective diagrams from the output of measure.py.
+"""Draw the perspective diagrams from the output of measure.py and check_floor.py.
 
   perspective_diagram.jpg  the whole painting with the vanishing point, horizon, measured
-                           receding lines, rebuilt pavement grid and distance point
+                           receding lines, pavement joints and tile diagonals
   vp_detail.jpg            8x enlargement around the vanishing point: where every measured
                            line actually passes
+  floor_check.jpg          the pavement test: joints against V, tile diagonals against the
+                           distance points, with enlargements of the three meeting places
 
-Usage: python draw.py [folder with measurements.json and lines.csv]
+Usage: python draw.py [folder with measurements.json, lines.csv and floor_check.json]
 """
 import csv
 import json
@@ -20,6 +22,8 @@ IMAGE = ROOT / "The_Annunciation,_with_Saint_Emidius_-_Carlo_Crivelli_-_National
 
 GREEN, ORANGE, RED = (0, 135, 60), (235, 130, 0), (215, 20, 30)
 BLUE, CYAN, MAGENTA, INK = (20, 60, 210), (0, 150, 190), (190, 0, 170), (25, 25, 25)
+VIOLET, GREY = (105, 60, 205), (120, 120, 120)
+FAR_EDGE_Y = 2626   # the pavement ends at a step here (read from the image)
 TIGHT, LOOSE = 0.35, 0.8   # degrees: green below TIGHT, orange up to LOOSE, red above
 
 # Where the letter of each element is written (image coordinates).
@@ -64,10 +68,56 @@ def load(folder):
     for r in rows:
         for k in ("x1", "y1", "x2", "y2", "extent_px", "miss_px", "deviation_deg"):
             r[k] = float(r[k])
-    return m, rows
+    return m, rows, json.loads((folder / "floor_check.json").read_text())
 
 
-def main_diagram(folder, m, rows):
+class Floor:
+    """The pavement as measured by check_floor.py, in a form that is easy to draw."""
+
+    def __init__(self, fc, vp):
+        self.fc, self.vx, self.vy = fc, vp[0], vp[1]
+        self.col = {o["col"]: (np.array(o["c"]), np.array(o["u"])) for o in fc["far_pieces_of_orthogonal_joints"]}
+        self.col.update({o["col"]: (np.array(o["c"]), np.array(o["u"])) for o in fc["orthogonal_joints"]})
+        self.corner = {(c["col"], c["row"]): np.array([c["x"], c["y"]]) for c in fc["corners"]}
+        # mean slope of a row from one side of the pavement to the other
+        self.slope = float(np.mean([(self.corner[(4, r)][1] - self.corner[(0, r)][1]) /
+                                    (self.corner[(4, r)][0] - self.corner[(0, r)][0]) for r in (0, 1)]))
+        self.tile = fc["grid"]["mean_tile_width"]
+        self.d2 = fc["right_diagonals"]["x_at_horizon_weighted_mean_of_full_diagonals"]
+        self.d1 = fc["left_diagonals"]["x_at_horizon_weighted_mean_of_full_diagonals"]
+
+    def joint_x(self, col, y):
+        c, u = self.col[col]
+        return c[0] + u[0] / u[1] * (y - c[1])
+
+    def seen_joints(self):
+        """(column, y from, y to) of every stretch of an orthogonal joint that is visible in the painting."""
+        both = self.fc["orthogonal_joints"] + self.fc["far_pieces_of_orthogonal_joints"]
+        return [(o["col"], o["visible_y"][0], o["visible_y"][1]) for o in both]
+
+    def rows(self):
+        """Every row as (label, visible pieces, dashed pieces). A piece is ((x1, y1), (x2, y2))."""
+        out = []
+        measured = [(f"row {r['row']}", r["pieces"]) for r in self.fc["rows"]]
+        measured += [("far", pcs) for pcs in self.fc["far_rows"]["pieces"]]
+        for label, pcs in measured:
+            pcs = sorted(pcs)
+            seen = [((p[0], p[2]), (p[1], p[3])) for p in pcs]
+            hidden = [(a[1], b[0]) for a, b in zip(seen, seen[1:])]
+            x_end, y_end = seen[-1][1]
+            xw = self.joint_x(4, y_end)
+            xw = self.joint_x(4, y_end + self.slope * (xw - x_end))
+            if xw - x_end > 20:   # on to the foot of the house wall
+                hidden.append(((x_end, y_end), (xw, y_end + self.slope * (xw - x_end))))
+            out.append((label, seen, hidden))
+        for k in (9, 10, 11, 12):   # rows wholly behind the figures: the near grid continued
+            y = self.fc["row_model"]["predicted_y_of_rows_9_to_23"][str(k)]
+            xa, xb = self.joint_x(-1, y), self.joint_x(4, y)
+            out.append((f"row {k}", [], [((xa, y + self.slope * (xa - self.vx)), (xb, y + self.slope * (xb - self.vx)))]))
+        return out
+
+
+def main_diagram(folder, m, rows, fc):
     left, right, top, bottom = 130, 330, 110, 800
     src = Image.open(IMAGE).convert("RGB")
     w, h = src.size
@@ -79,34 +129,36 @@ def main_diagram(folder, m, rows):
     P = lambda x, y: (x + left, y + top)
     f_big, f_med, f_small, f_letter = font(52, True), font(40), font(34), font(50, True)
 
-    # --- pavement grid rebuilt from the measured joints (equal tiles)
-    pv = m["pavement"]
-    a, b, y0, tile = pv["row_model_a"], pv["row_model_b"], pv["front_edge_y"], pv["tile_width_at_front_edge_px"]
-    xs = pv["orthogonal_joint_x_at_front_edge"]
-    xs = [xs[0] - tile] + xs
-    row_y = lambda k: vy + 1.0 / (a + b * k)
-    x_at = lambda x_front, y: vx + (x_front - vx) * (y - vy) / (y0 - vy)
-    last = max(pv["row_number"])
-    for k in range(last + 1):
-        y = row_y(k)
-        measured = k in pv["row_number"]
-        d.line([P(x_at(xs[0], y), y), P(x_at(xs[-1], y), y)], fill=CYAN + ((255,) if measured else (150,)),
-               width=5 if measured else 2)
-        if measured and k <= 4:
-            tag(d, P(x_at(xs[-1], y) + 26, y), f"row {k}", f_small, CYAN, pad=4)
-    tag(d, P(x_at(xs[0], row_y(15)) - 250, row_y(15)), f"rows 12-{last}", f_small, CYAN, pad=4)
-    for x in xs:
-        d.line([P(x, y0), P(x_at(x, row_y(last)), row_y(last))], fill=CYAN + (255,), width=3)
-    # --- tile diagonals to the distance points (square tiles assumed)
-    dist = pv["viewing_distance_px_if_square_tiles"]
-    for sign, x_start in ((1, xs[0]), (1, xs[1]), (-1, xs[-1]), (-1, xs[-2])):
-        target = (vx + sign * dist, vy)
-        end = target
-        if sign < 0:  # D1 is far outside the sheet: stop at the left margin
-            t = (-left + 12 - x_start) / (target[0] - x_start)
-            end = (-left + 12, y0 + t * (target[1] - y0))
-        dashed(d, P(x_start, y0), P(*end), MAGENTA + (255,), 3)
-    d2 = P(vx + dist, vy)
+    # --- pavement joints: solid where they are seen in the painting, dashed where figures hide them
+    fl = Floor(fc, (vx, vy))
+    y0 = fc["grid"]["front_edge_y_at_vp_x"]
+    for label, seen, hidden in fl.rows():
+        for p, q in hidden:
+            dashed(d, P(*p), P(*q), CYAN + (255,), 3, 18, 12)
+        for p, q in seen:
+            d.line([P(*p), P(*q)], fill=CYAN + (255,), width=5)
+        if label in ("row 0", "row 1", "row 2", "row 3", "row 4"):
+            y = seen[-1][1][1]
+            tag(d, P(fl.joint_x(4, y) + 26, y), label, f_small, CYAN, pad=4)
+        elif label in ("row 5", "row 6", "row 7", "row 8"):
+            tag(d, P(seen[0][0][0] - 14, seen[0][0][1]), label, f_small, CYAN, anchor="rm", pad=4)
+    tag(d, P(-118, 2886), "rows 9-12 hidden", f_small, CYAN, pad=4)
+    tag(d, P(-118, 2712), "far rows, all seen", f_small, CYAN, pad=4)
+    for c in (-2, -1, 0, 1, 2, 3, 4):
+        y_low = fl.corner[(c, 0)][1] if (c, 0) in fl.corner else max(yb for cc, ya, yb in fl.seen_joints() if cc == c)
+        dashed(d, P(fl.joint_x(c, y_low), y_low), P(fl.joint_x(c, FAR_EDGE_Y), FAR_EDGE_Y), CYAN + (255,), 3, 18, 12)
+    for c, ya, yb in fl.seen_joints():
+        d.line([P(fl.joint_x(c, ya), ya), P(fl.joint_x(c, yb), yb)], fill=CYAN + (255,), width=5)
+    # --- tile diagonals through measured corners, continued to the horizon
+    for fam, sign in (("right_diagonals", 1), ("left_diagonals", -1)):
+        for ch in fc[fam]["full_diagonals"]:
+            if ch["tiles"] < 2:
+                continue
+            start, end = np.array(ch["p"]), np.array([ch["x_at_horizon"], vy])
+            if sign < 0:  # D1 is far outside the sheet: stop at the left margin
+                end = start + (end - start) * (-left + 12 - start[0]) / (end[0] - start[0])
+            dashed(d, P(*start), P(*end), MAGENTA + (255,), 3)
+    d2 = P(fl.d2, vy)
     d.ellipse([d2[0] - 16, d2[1] - 16, d2[0] + 16, d2[1] + 16], fill=MAGENTA + (255,), outline=(255, 255, 255, 255), width=4)
     tag(d, (d2[0] + 20, d2[1] - 70), "D2", f_letter, MAGENTA, anchor="lm", pad=4)
     tag(d, (left - 118, top + vy + 330), "to D1", f_small, MAGENTA, anchor="lm", pad=4)
@@ -164,8 +216,8 @@ def main_diagram(folder, m, rows):
         (GREEN, f"thick = edge measured on the painting, thin = its extension. Green: passes V within {TIGHT} deg"),
         (ORANGE, f"orange: passes V within {LOOSE} deg"),
         (RED, f"red: misses V by more than {LOOSE} deg"),
-        (CYAN, f"pavement grid rebuilt from measured joints (thick rows = measured). Tile = {tile:.0f} px at the front edge"),
-        (MAGENTA, f"tile diagonals to distance points D1, D2 (only if tiles are square): V-D = {dist:.0f} px"),
+        (CYAN, f"pavement joints: solid = seen in the painting, dashed = continued behind the figures. Tile = {fl.tile:.0f} px at the front"),
+        (MAGENTA, f"diagonals through measured tile corners: they meet the horizon at D2 (x = {fl.d2:.0f}) and D1 (x = {fl.d1:.0f}, off the sheet)"),
     ]
     for i, (col, text) in enumerate(items):
         yy = y + 70 + i * 52
@@ -230,11 +282,147 @@ def detail(folder, m, rows, half=90, zoom=8):
     print("vp_detail.jpg", img.size)
 
 
+def floor_figure(folder, m, fc):
+    """The pavement test on one sheet: an overview and enlargements of V, D1 and D2."""
+    vx, vy = m["vp"]
+    fl = Floor(fc, (vx, vy))
+    src = Image.open(IMAGE).convert("RGB")
+    w, h = src.size
+    X0, X1, Y0, Y1, sc, top = -1660, 3260, 2170, 3960, 0.5, 150
+    W, H = round((X1 - X0) * sc), round((Y1 - Y0) * sc)
+    zoom_top, zoom_h = top + H + 130, 440
+    canvas = Image.new("RGB", (W, zoom_top + zoom_h + 150), (255, 255, 255))
+    part = Image.blend(src, Image.new("RGB", src.size, (255, 255, 255)), 0.5).crop((0, Y0, w, Y1))
+    canvas.paste(part.resize((round(w * sc), H), Image.LANCZOS), (round(-X0 * sc), top))
+    d = ImageDraw.Draw(canvas, "RGBA")
+    P = lambda x, y: ((x - X0) * sc, top + (y - Y0) * sc)
+    f_title, f_med, f_small = font(44, True), font(30), font(25)
+    families = (("right_diagonals", MAGENTA, "D2"), ("left_diagonals", VIOLET, "D1"))
+
+    # --- overview
+    d.line([P(X0, vy), P(X1, vy)], fill=BLUE + (255,), width=3)
+    for label, seen, hidden in fl.rows():
+        for p, q in seen:
+            d.line([P(*p), P(*q)], fill=CYAN + (255,), width=2)
+    for o in fc["orthogonal_joints"]:      # each fitted joint, continued to the horizon
+        ya, yb = o["visible_y"]
+        d.line([P(fl.joint_x(o["col"], ya), ya), P(o["x_at_horizon"], vy)], fill=GREEN + (130,), width=1)
+        d.line([P(fl.joint_x(o["col"], ya), ya), P(fl.joint_x(o["col"], yb), yb)], fill=GREEN + (255,), width=4)
+    for o in fc["far_pieces_of_orthogonal_joints"]:
+        ya, yb = o["visible_y"]
+        c, u = np.array(o["c"]), np.array(o["u"])
+        xa, xb = c[0] + u[0] / u[1] * (ya - c[1]), c[0] + u[0] / u[1] * (yb - c[1])
+        d.line([P(xa, ya), P(xb, yb)], fill=GREEN + (255,), width=4)
+    for fam, colr, name in families:
+        for ch in fc[fam]["full_diagonals"]:
+            d.line([P(*ch["p"]), P(ch["x_at_horizon"], vy)], fill=colr + (230,), width=2)
+            q = P(ch["x_at_horizon"], vy)
+            d.line([(q[0], q[1] - 12), (q[0], q[1] + 12)], fill=colr + (255,), width=3)
+        best, sd = fc[fam]["x_at_horizon_weighted_mean_of_full_diagonals"], fc[fam]["sd"]
+        edge, anchor = ((W - 14, "rm") if name == "D2" else (14, "lm"))
+        tag(d, (edge, P(0, vy - 70)[1]), f"{name}:  x = {best:.0f} +/- {sd:.0f}", f_med, colr, anchor=anchor, pad=5)
+    for (c, r), pt in fl.corner.items():
+        q = P(*pt)
+        d.ellipse([q[0] - 5, q[1] - 5, q[0] + 5, q[1] + 5], fill=INK + (255,), outline=(255, 255, 255, 255))
+    q = P(vx, vy)
+    d.ellipse([q[0] - 9, q[1] - 9, q[0] + 9, q[1] + 9], outline=BLUE + (255,), width=4)
+    tag(d, P(vx, vy - 70), f"V ({vx:.0f}, {vy:.0f})", f_med, BLUE, anchor="mm", pad=5)
+    tag(d, P(-900, vy + 44), "horizon through V", f_small, BLUE, pad=4)
+    d.rectangle([P(0, Y0), P(w, Y1)], outline=INK + (120,), width=1)
+    d.text((20, 18), "Pavement test: do the joints meet at V, and the tile diagonals at the distance points?", font=f_title, fill=INK)
+    d.text((20, 78), "Black dots = tile corners measured on the painting. Green = orthogonal joints (thick where seen), "
+           "magenta and violet = diagonals drawn through the measured corners and continued to the horizon.", font=f_small, fill=INK)
+
+    # --- three enlargements on the horizon
+    pw = (W - 4 * 30) // 3
+    c3 = fc["central_three"]
+    panels = [("left_diagonals", (-1600, -1400), 4), (None, (vx - 50, vx + 50), 8), ("right_diagonals", (2940, 3140), 4)]
+    for i, (fam, (xa, xb), z) in enumerate(panels):
+        px0 = 30 + i * (pw + 30)
+        box = [px0, zoom_top, px0 + pw, zoom_top + zoom_h]
+        half = zoom_h / 2 / z
+        Z = lambda x, y, px0=px0, xa=xa, z=z: (px0 + (x - xa) * pw / (xb - xa), zoom_top + zoom_h / 2 + (y - vy) * z)
+        if fam is None:   # the painting itself around V
+            x_lo, y_lo = int(xa), int(vy - half)
+            piece = src.crop((x_lo, y_lo, int(xb) + 1, int(vy + half) + 1))
+            piece = Image.blend(piece, Image.new("RGB", piece.size, (255, 255, 255)), 0.6)
+            piece = piece.resize((round(piece.size[0] * pw / (xb - xa)), round(piece.size[1] * z)), Image.BICUBIC)
+            canvas.paste(piece.crop((0, 0, pw, zoom_h)), (round(Z(x_lo, y_lo)[0]), round(Z(x_lo, y_lo)[1])))
+        layer = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+        ld = ImageDraw.Draw(layer)
+        ld.line([Z(xa, vy), Z(xb, vy)], fill=BLUE + (255,), width=3)
+        bars = []
+        if fam is None:
+            names = {-1: "joint -1", 0: "joint 0", 1: "joint 1", 2: "joint 2", 3: "joint 3", 4: "wall foot"}
+            for o in fc["orthogonal_joints"]:
+                c, u = np.array(o["c"]), np.array(o["u"])
+                x_of = lambda y: c[0] + u[0] / u[1] * (y - c[1])
+                colr = GREEN if o["col"] in (1, 2, 3) else CYAN
+                ld.line([Z(x_of(vy - half), vy - half), Z(x_of(vy + half), vy + half)], fill=colr + (255,), width=3)
+                bars.append((names[o["col"]], o["x_at_horizon"], o["x_at_horizon_sd"], colr))
+            for o in fc["far_pieces_of_orthogonal_joints"]:
+                bars.append((f"joint {o['col']}, far piece", o["x_at_horizon"], o["x_at_horizon_sd"], GREY))
+            bars.sort(key=lambda t: t[1])
+            q = Z(vx, vy)
+            ld.ellipse([q[0] - 5 * z, q[1] - 5 * z, q[0] + 5 * z, q[1] + 5 * z], outline=BLUE + (255,), width=4)
+            q = Z(*c3["common_point"])
+            ld.line([(q[0] - c3["sd"][0] * z, q[1]), (q[0] + c3["sd"][0] * z, q[1])], fill=INK + (255,), width=4)
+            ld.line([(q[0], q[1] - c3["sd"][1] * z), (q[0], q[1] + c3["sd"][1] * z)], fill=INK + (255,), width=4)
+            title = (f"Around V, enlarged {z}x. Green: joints 1, 2, 3; cyan: joints -1, 0 and the wall foot.",
+                     "Blue circle: 5 px around V. Black cross: where joints 1, 2, 3 meet, +/- 1 sd.")
+        else:
+            colr = MAGENTA if fam == "right_diagonals" else VIOLET
+            for ch in fc[fam]["full_diagonals"]:
+                p, u = np.array(ch["p"]), np.array(ch["u"])
+                x_of = lambda y: p[0] + u[0] / u[1] * (y - p[1])
+                ld.line([Z(x_of(vy - half), vy - half), Z(x_of(vy + half), vy + half)], fill=colr + (255,), width=3)
+                bars.append((f"{ch['tiles']} tile" + ("s" if ch["tiles"] > 1 else ""), ch["x_at_horizon"], ch["x_at_horizon_sd"], colr))
+            best, sd = fc[fam]["x_at_horizon_weighted_mean_of_full_diagonals"], fc[fam]["sd"]
+            q = Z(best, vy)
+            ld.rectangle([q[0] - sd * z * pw / ((xb - xa) * z), zoom_top, q[0] + sd * z * pw / ((xb - xa) * z), zoom_top + zoom_h],
+                         fill=colr + (45,))
+            ld.line([(q[0], zoom_top), (q[0], zoom_top + zoom_h)], fill=colr + (255,), width=2)
+            name = "D2" if fam == "right_diagonals" else "D1"
+            title = (f"Around {name}, enlarged {z}x. Every diagonal through measured corners.",
+                     f"Band: mean crossing, x = {best:.0f} +/- {sd:.0f}, which is {abs(best - vx):.0f} px from V.")
+        # crossing of each line with the horizon, +/- one standard deviation, on its own level
+        text_x, anchor = (px0 + 12, "lm") if fam == "left_diagonals" else (px0 + pw - 12, "rm")
+        for n, (text, x, sd, colr) in enumerate(bars):
+            yy = zoom_top + 20 + n * 22 if fam is None else zoom_top + 26 + n * 30
+            a_, b_ = Z(x - sd, vy)[0], Z(x + sd, vy)[0]
+            ld.line([(a_, yy), (b_, yy)], fill=colr + (255,), width=5)
+            ld.ellipse([Z(x, vy)[0] - 6, yy - 6, Z(x, vy)[0] + 6, yy + 6], fill=colr + (255,), outline=(255, 255, 255, 255))
+            tag(ld, (text_x, yy), f"{text}: {x:.0f} +/- {max(sd, 1):.0f}", font(19), INK, anchor=anchor, pad=2, back=(255, 255, 255, 215))
+        mask = Image.new("L", canvas.size, 0)
+        ImageDraw.Draw(mask).rectangle(box, fill=255)
+        canvas.paste(Image.alpha_composite(canvas.convert("RGBA"), layer).convert("RGB"), (0, 0), mask)
+        d = ImageDraw.Draw(canvas, "RGBA")
+        d.rectangle(box, outline=INK + (255,), width=2)
+        d.text((px0, zoom_top - 62), title[0], font=font(21), fill=INK)
+        d.text((px0, zoom_top - 34), title[1], font=font(21), fill=INK)
+        # scale bar
+        bar = 10 if fam is None else 20
+        x_end = px0 + pw - 16
+        d.line([(x_end - bar * pw / (xb - xa), box[3] - 18), (x_end, box[3] - 18)], fill=INK + (255,), width=5)
+        d.text((x_end - bar * pw / (xb - xa) - 8, box[3] - 18), f"{bar} px", font=font(19), fill=INK, anchor="rm")
+    yb = zoom_top + zoom_h + 22
+    d.text((30, yb), "Bars at the top of each panel: where each line crosses the horizon, with one standard deviation "
+           "(joints: refitted from resampled stretches; diagonals: corners moved by 1 px). Grey = far pieces of joints.", font=f_small, fill=INK)
+    d.text((30, yb + 36), f"The rows of the pavement slope {fc['row_slope_deg']:+.2f} deg (they rise to the right), so the right diagonals "
+           "cross the level horizon a little nearer to V and the left ones a little farther.", font=f_small, fill=INK)
+    d.text((30, yb + 72), f"On a horizon through V that slopes like the rows, the two distances are "
+           f"{fc['right_diagonals']['distance_from_vp_along_horizon_tilted_like_rows']:.0f} px (right) and "
+           f"{fc['left_diagonals']['distance_from_vp_along_horizon_tilted_like_rows']:.0f} px (left).", font=f_small, fill=INK)
+    canvas.save(folder / "floor_check.jpg", quality=88)
+    print("floor_check.jpg", canvas.size)
+
+
 def main():
     folder = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).parent
-    m, rows = load(folder)
-    main_diagram(folder, m, rows)
+    m, rows, fc = load(folder)
+    main_diagram(folder, m, rows, fc)
     detail(folder, m, rows)
+    floor_figure(folder, m, fc)
 
 
 if __name__ == "__main__":

@@ -16,8 +16,9 @@ Steps
   5. Vanishing point: weighted least-squares intersection of the lines with outlier
      rejection, for all elements together and for each element alone.
   6. Frontal lines: tilt of long horizontals and verticals.
-  7. Pavement: rows of joints, row spacing against the horizon, tile width, and the
-     distance points that follow if the tiles are square.
+
+The pavement (rows, tile corners, diagonals, distance points) is measured separately by
+check_floor.py, which reads the vanishing point found here.
 
 Writes measurements.json and lines.csv next to this file (or into the folder given).
 
@@ -31,7 +32,6 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 from scipy import ndimage as ndi
-from scipy.optimize import least_squares
 
 ROOT = Path(__file__).resolve().parents[2]
 IMAGE = ROOT / "The_Annunciation,_with_Saint_Emidius_-_Carlo_Crivelli_-_National_Gallery.jpg"
@@ -84,7 +84,7 @@ def edge_pixels(grey, sigma=1.5):
     return {"x": xs.astype(float), "y": ys.astype(float), "tx": -gy[ys, xs] / m, "ty": gx[ys, xs] / m}
 
 
-def ridge_pixels(grey, sigma=2.0):
+def ridge_pixels(grey, sigma=2.0, min_strength=6.0):
     hxx = ndi.gaussian_filter(grey, sigma, order=(0, 2))
     hyy = ndi.gaussian_filter(grey, sigma, order=(2, 0))
     hxy = ndi.gaussian_filter(grey, sigma, order=(1, 1))
@@ -92,7 +92,7 @@ def ridge_pixels(grey, sigma=2.0):
     l1 = half_tr + d                               # large and positive across a dark line
     th = 0.5 * np.arctan2(2 * hxy, hxx - hyy)      # direction across the line
     strength = l1 * sigma ** 2
-    mask = thin(strength, th) & (strength > 6.0) & (l1 > 3 * np.abs(half_tr - d))
+    mask = thin(strength, th) & (strength > min_strength) & (l1 > 3 * np.abs(half_tr - d))
     ys, xs = np.nonzero(mask)
     return {"x": xs.astype(float), "y": ys.astype(float), "tx": -np.sin(th[ys, xs]), "ty": np.cos(th[ys, xs])}
 
@@ -339,67 +339,6 @@ def frontal_summary(shape, edges, ridges):
     return out, hor, ver, pav
 
 
-def pavement_analysis(pav, lines, groups, v):
-    """Rows of the pavement, their recession, tile width and the distance that square tiles imply."""
-    # --- transversal joints: height of each at the x of the vanishing point
-    tilt = tilt_deg(pav, False)
-    long_tilt = weighted_median(tilt[pav[:, 8] >= 400], pav[pav[:, 8] >= 400, 8])
-    rows = []
-    for l, t in zip(pav, tilt):
-        if l[4] > wall_foot_x(l[5]) or abs(t) > 1.5:
-            continue  # on the wall, or not a joint
-        use_t = t if l[8] >= 400 else long_tilt
-        rows.append([l[5] + np.tan(np.radians(use_t)) * (v[0] - l[4]), l[8]])
-    rows.sort(key=lambda r: -r[0])
-    merged = []
-    for r in rows:  # pieces of one joint on both sides of the figures
-        if merged and abs(merged[-1][0] - r[0]) < 12:
-            m = merged[-1]
-            m[0] = (m[0] * m[1] + r[0] * r[1]) / (m[1] + r[1])
-            m[1] += r[1]
-        else:
-            merged.append(list(r))
-    y = np.array([m[0] for m in merged])
-    # --- row numbers: front edge = 0; equal tiles give equal steps of 1/(y - horizon)
-    inv = 1.0 / (y - v[1])
-    step = inv[1] - inv[0]
-    k = np.round((inv - inv[0]) / step).astype(int)
-
-    fit = least_squares(lambda p: p[0] + 1.0 / (p[1] + p[2] * k) - y, [v[1], inv[0], step], x_scale=[1, 1e-4, 1e-5])
-    yh, a, b = fit.x
-    cov = np.linalg.inv(fit.jac.T @ fit.jac) * (fit.fun ** 2).sum() / max(len(y) - 3, 1)
-    # the same with the horizon fixed at the vanishing point
-    fit2 = least_squares(lambda p: v[1] + 1.0 / (p[0] + p[1] * k) - y, [inv[0], step], x_scale=[1e-4, 1e-5])
-    a2, b2 = fit2.x
-
-    # --- orthogonal joints (and the wall foot): x where each meets the front edge of the pavement
-    y0 = y[0]
-    pick = [(g == "pavement") or (g == "street_wall" and l[8] > 800 and l[5] > 3200) for g, l in zip(groups, lines)]
-    orth = lines[pick]
-    x0 = np.sort(orth[:, 4] + orth[:, 6] / orth[:, 7] * (y0 - orth[:, 5]))
-    x0 = x0[np.concatenate([[True], np.diff(x0) > 40])]
-    gaps = np.diff(x0)
-    n_tiles = np.round(gaps / np.median(gaps))
-    width = float(gaps.sum() / n_tiles.sum())
-    # --- viewing distance if the tiles are square:
-    #     width/(y0 - yh) = side/eye height   and   b = side/(distance * eye height)
-    return {
-        "row_y_at_vp_x": [round(float(t), 1) for t in y],
-        "row_number": [int(t) for t in k],
-        "row_fit_residual_px_horizon_fixed": [round(float(t), 1) for t in fit2.fun],
-        "joint_tilt_deg_long_joints": round(long_tilt, 3),
-        "horizon_y_from_rows_alone": round(float(yh), 1),
-        "horizon_y_from_rows_sd": round(float(np.sqrt(cov[0, 0])), 1),
-        "orthogonal_joint_x_at_front_edge": [round(float(t), 1) for t in x0],
-        "front_edge_y": round(float(y0), 1),
-        "tile_width_at_front_edge_px": round(width, 1),
-        "tiles_between_measured_joints": [int(t) for t in n_tiles],
-        "viewing_distance_px_if_square_tiles": round(float(width / (y0 - v[1]) / b2)),
-        "viewing_distance_px_if_square_tiles_horizon_from_rows": round(float(width / (y0 - yh) / b)),
-        "row_model_a": float(a2), "row_model_b": float(b2),
-    }
-
-
 def main():
     out = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).parent
     out.mkdir(parents=True, exist_ok=True)
@@ -459,9 +398,6 @@ def main():
     frontal, hor, ver, pav = frontal_summary(shape, edges, ridges)
     for kname, val in frontal.items():
         print(f"  {kname}: {val}")
-    pavement = pavement_analysis(pav, lines, groups, v)
-    for kname, val in pavement.items():
-        print(f"  {kname}: {val}")
 
     with open(out / "lines.csv", "w", newline="") as f:
         wr = csv.writer(f)
@@ -475,7 +411,7 @@ def main():
               "vp": [round(float(v[0]), 1), round(float(v[1]), 1)],
               "vp_formal_sd": [round(float(sd[0]), 1), round(float(sd[1]), 1)],
               "n_lines_found": int(len(lines)), "n_lines_assigned": int(usable.sum()), "n_lines_kept": int(use.sum()),
-              "elements": table, "frontal": frontal, "pavement": pavement}
+              "elements": table, "frontal": frontal}
     (out / "measurements.json").write_text(json.dumps(result, indent=2))
 
 

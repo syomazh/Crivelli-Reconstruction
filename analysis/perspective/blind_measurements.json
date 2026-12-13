@@ -1,0 +1,1123 @@
+{
+ "own_script": {
+  "method": "Own Python script (numpy/scipy/Pillow), pixels only; nothing in \"analysis\", \"logs\" or other scratchpad files was read. Files: <scratch>\\blind_algo\\jl.py (tracing library), <scratch>\\blind_algo\\main.py (measurement), <scratch>\\blind_algo\\extra.py (straightness and row-numbering checks), <scratch>\\blind_algo\\run.txt (full printout), <scratch>\\blind_algo\\result.json, <scratch>\\blind_algo\\corners_0.jpg and corners_1.jpg (7x crops of every corner with the fitted lines, checked by eye).\n1) Joint tracing: red channel (joints are dark in all channels, the red marble veining is bright in red, so veins are suppressed). Along each approximate segment (endpoints read from the grid viewer) a brightness profile is taken perpendicular to the joint every 1 px (bilinear, 0.25 px sampling, 3-px averaging along the joint). The dark minimum is accepted only if it is at least 18 grey levels below the darker of the two flanks and its half-depth width is under 7 px; its position is the half-depth-weighted centroid (sub-pixel). Two passes (window +-7 px, then +-5 px around the first fit). Outliers further than max(3.5 robust sigma, 1.5 px) are rejected; the threshold is deliberately loose so that the real wobble of the painted joint is kept, not trimmed away.\n2) Orthogonals: one total-least-squares line per joint through ALL its visible parts (near pavement plus, for c-1, c2, c3, the part visible in the far strip of pavement behind the figures, y 2627-2760). Each part was also fitted alone (given in the notes). x_at_front_edge = crossing with the local front-edge fit; for c-1 and c-2, which are off the picture at the front, with the global front-edge fit y = 3893.5 - 0.00406 x.\n3) Common point = unweighted least squares of perpendicular distances to the 7 joint lines.\n4) Corners = crossing of a LOCAL fit of the transversal (only its visible stretch within about 200 px of the corner, +-4 px around the crossing excluded) with a LOCAL fit of the orthogonal (points within +-150 px in y; where under 60 px is visible the direction is borrowed from the all-parts line).\n5) Diagonals: straight line through each pair of corners, x at y = 2291. Near corners (rows 0-5) are never paired with far-strip corners (no such pair lies on a common diagonal inside the picture anyway).\nColumns c-1 and c-2 exist: the pavement continues to the left behind the brick wall, so two further orthogonals are visible (c-1 near the wall at y 3147-3233 and in the far strip; c-2 only in the far strip). c0 is the joint that meets the front edge at x = 27, c4 is the wall foot.",
+  "orthogonal_joints": [
+   {
+    "col": -2,
+    "x_at_front_edge": -729.5,
+    "x_at_y2291": 785.5,
+    "fitted_from_y": 2714.1,
+    "fitted_to_y": 2651,
+    "note": "Visible only in the far strip, 63 px long (88 points, rms 0.21 px). Front-edge value is far off the picture (front edge extended). Rough error at y=2291: +-4 px."
+   },
+   {
+    "col": -1,
+    "x_at_front_edge": -347.4,
+    "x_at_y2291": 786.7,
+    "fitted_from_y": 3232.7,
+    "fitted_to_y": 2636.4,
+    "note": "Two parts: beside the brick wall y 3233-3147 (alone: 780.8 at y=2291) and far strip y 2760-2636 (alone: 782.8). The far part lies about 3 px to the right of the near part's extension. Off the picture at the front edge. Rough error +-3 px."
+   },
+   {
+    "col": 0,
+    "x_at_front_edge": 27.5,
+    "x_at_y2291": 781.4,
+    "fitted_from_y": 3881.5,
+    "fitted_to_y": 3235.9,
+    "note": "Main part y 3882-3569 (alone: 783.5 at y=2291) plus two short pieces seen between draperies at y 3385-3370 and 3248-3236, both within 1 px of the main part's extension. Passes 5.5 px from the common point, the largest miss of the seven. Rough error +-3 px."
+   },
+   {
+    "col": 1,
+    "x_at_front_edge": 402.5,
+    "x_at_y2291": 792.8,
+    "fitted_from_y": 3885.1,
+    "fitted_to_y": 3667.7,
+    "note": "Only 218 px visible, extrapolated about 1380 px, so sensitive: the top 35 px bend about 1 px to the right; without them the fit gives 785.9. Lower half alone 784, upper half alone 810. Rough error +-7 px."
+   },
+   {
+    "col": 2,
+    "x_at_front_edge": 785,
+    "x_at_y2291": 790.7,
+    "fitted_from_y": 3885,
+    "fitted_to_y": 2629,
+    "note": "Near part y 3885-3643 (alone: 794.6) and far-strip part y 2747-2629 (alone: 793.8). The far part lies 5.6 px to the left of the near part's extension, so the joint is not one perfectly straight line; the all-parts fit (baseline 1256 px) gives 790.7. Rough error +-2 px."
+   },
+   {
+    "col": 3,
+    "x_at_front_edge": 1166.6,
+    "x_at_y2291": 794.1,
+    "fitted_from_y": 3797.1,
+    "fitted_to_y": 2627.4,
+    "note": "Near part y 3797-3479 (alone: 795.4; rms 0.14 px, the straightest joint) plus a 15-px piece in the far strip at y 2642-2627. Its lowest 90 px and the front-edge corner are hidden by the cucumber, so the front-edge x is extrapolated. Rough error +-2 px."
+   },
+   {
+    "col": 4,
+    "x_at_front_edge": 1551.7,
+    "x_at_y2291": 794.8,
+    "fitted_from_y": 3879.6,
+    "fitted_to_y": 3140.7,
+    "note": "Foot of the house wall (dark line between pink pavement and the grey strip), 739 px visible, rms 0.40 px. The lowest 40 px bend about 1 px to the left. Halves alone give 793 and 800. Rough error +-3 px."
+   }
+  ],
+  "orthogonals_common_point": {
+   "x": 791.3,
+   "y": 2282.7,
+   "uncertainty_px": 5,
+   "note": "Least squares over the 7 joint lines (all visible parts). Formal sd (1.4, 2.9) px; leave-one-joint-out range x 790.7-792.1, y 2281.6-2284.4. Realistic uncertainty about +-2 px in x and +-5 px in y, judged from the variants: near parts only, 6 joints: (792.1, 2278.2); near parts only, c0..c4: (792.4, 2280.5); every part longer than 60 px as its own line, 9 lines: (792.5, 2279.5). Perpendicular miss of each all-parts line from the point: c-2 -1.4, c-1 -1.0, c0 +5.5, c1 -3.4, c2 +0.6, c3 -0.8, c4 +0.4 px. So the best common point lies about 8 px ABOVE y = 2291; at y = 2291 the seven lines are spread over x 781.4-794.8. The three central joints alone (c1, c2, c3): near parts only meet at (794.3, 2285.5) to within 0.3 px; with all visible parts (792.5, 2288.3) to within 1.8 px, formal sd (1.3, 6.9)."
+  },
+  "corners": [
+   {
+    "col": 0,
+    "row": 0,
+    "x": 26.7,
+    "y": 3894.1,
+    "note": "At the frame edge of the picture; joints end 7-14 px short of the corner (short extrapolation)."
+   },
+   {
+    "col": 1,
+    "row": 0,
+    "x": 402.9,
+    "y": 3891.9,
+    "note": ""
+   },
+   {
+    "col": 2,
+    "row": 0,
+    "x": 785,
+    "y": 3889.5,
+    "note": ""
+   },
+   {
+    "col": 3,
+    "row": 0,
+    "x": 1166.7,
+    "y": 3888.2,
+    "note": "EXTRAPOLATED, hidden under the cucumber: the orthogonal ends 93 px above, the front edge is seen 39 px to the side. Not used in the diagonals or their statistics."
+   },
+   {
+    "col": 4,
+    "row": 0,
+    "x": 1550.6,
+    "y": 3889.8,
+    "note": "Wall foot meets front edge; wall foot bends about 1 px here."
+   },
+   {
+    "col": 0,
+    "row": 1,
+    "x": 137,
+    "y": 3661.4,
+    "note": ""
+   },
+   {
+    "col": 1,
+    "row": 1,
+    "x": 460.1,
+    "y": 3657.6,
+    "note": "Drapery hem touches the corner; transversal seen only to the left, orthogonal only below."
+   },
+   {
+    "col": 2,
+    "row": 1,
+    "x": 786.4,
+    "y": 3656,
+    "note": ""
+   },
+   {
+    "col": 3,
+    "row": 1,
+    "x": 1112.3,
+    "y": 3655.1,
+    "note": ""
+   },
+   {
+    "col": 4,
+    "row": 1,
+    "x": 1441.3,
+    "y": 3656.1,
+    "note": ""
+   },
+   {
+    "col": 3,
+    "row": 2,
+    "x": 1072.5,
+    "y": 3484,
+    "note": "Transversal seen only to the right, orthogonal only below."
+   },
+   {
+    "col": 4,
+    "row": 2,
+    "x": 1359.4,
+    "y": 3483,
+    "note": ""
+   },
+   {
+    "col": 0,
+    "row": 3,
+    "x": 280.4,
+    "y": 3355.4,
+    "note": "About 10-15 px under the green drapery: transversal seen to the left, orthogonal below (short extrapolation)."
+   },
+   {
+    "col": 4,
+    "row": 3,
+    "x": 1295.7,
+    "y": 3349.2,
+    "note": ""
+   },
+   {
+    "col": -1,
+    "row": 4,
+    "x": 106.9,
+    "y": 3253,
+    "note": "About 15 px behind the edge of the brick wall: transversal seen to the right, orthogonal above (short extrapolation)."
+   },
+   {
+    "col": 0,
+    "row": 4,
+    "x": 330.7,
+    "y": 3248.8,
+    "note": "Orthogonal visible for only about 13 px above the corner; direction taken from the whole c0 line."
+   },
+   {
+    "col": 4,
+    "row": 4,
+    "x": 1245,
+    "y": 3242.3,
+    "note": ""
+   },
+   {
+    "col": -1,
+    "row": 5,
+    "x": 167.4,
+    "y": 3166.6,
+    "note": ""
+   },
+   {
+    "col": 4,
+    "row": 5,
+    "x": 1205,
+    "y": 3157.7,
+    "note": "Transversal visible for only about 13 px; its direction borrowed from row 4."
+   },
+   {
+    "col": -1,
+    "row": 14,
+    "x": 455.9,
+    "y": 2759.7,
+    "note": "Far strip, at the edge of the wing. Row number inferred, not counted (see caveats)."
+   },
+   {
+    "col": -1,
+    "row": 15,
+    "x": 471.9,
+    "y": 2736.7,
+    "note": "Far strip; row number inferred."
+   },
+   {
+    "col": 2,
+    "row": 15,
+    "x": 788.7,
+    "y": 2735.7,
+    "note": "Far strip; row number inferred."
+   },
+   {
+    "col": -2,
+    "row": 16,
+    "x": 383.2,
+    "y": 2717.3,
+    "note": "Far strip; transversal seen only to the right; row number inferred."
+   },
+   {
+    "col": -1,
+    "row": 16,
+    "x": 486.2,
+    "y": 2716.3,
+    "note": "Far strip; row number inferred."
+   },
+   {
+    "col": 2,
+    "row": 16,
+    "x": 788.9,
+    "y": 2714.6,
+    "note": "Far strip; row number inferred."
+   },
+   {
+    "col": -2,
+    "row": 17,
+    "x": 402.2,
+    "y": 2697.3,
+    "note": "Far strip; row number inferred."
+   },
+   {
+    "col": -1,
+    "row": 17,
+    "x": 499.7,
+    "y": 2696.9,
+    "note": "Far strip; row number inferred."
+   },
+   {
+    "col": 2,
+    "row": 17,
+    "x": 789.1,
+    "y": 2695.2,
+    "note": "Far strip; row number inferred."
+   },
+   {
+    "col": -2,
+    "row": 18,
+    "x": 420.1,
+    "y": 2678.3,
+    "note": "Far strip; row number inferred."
+   },
+   {
+    "col": -1,
+    "row": 18,
+    "x": 513.3,
+    "y": 2677.4,
+    "note": "Far strip; row number inferred."
+   },
+   {
+    "col": 2,
+    "row": 18,
+    "x": 789.4,
+    "y": 2676.5,
+    "note": "Far strip; row number inferred."
+   },
+   {
+    "col": -2,
+    "row": 19,
+    "x": 436.6,
+    "y": 2660.8,
+    "note": "Far strip; row number inferred."
+   },
+   {
+    "col": -1,
+    "row": 19,
+    "x": 525.2,
+    "y": 2660.3,
+    "note": "Far strip; row number inferred."
+   },
+   {
+    "col": 2,
+    "row": 19,
+    "x": 789.5,
+    "y": 2659.6,
+    "note": "Far strip; row number inferred."
+   },
+   {
+    "col": 2,
+    "row": 20,
+    "x": 789.8,
+    "y": 2642.2,
+    "note": "Far strip; row number inferred."
+   },
+   {
+    "col": 3,
+    "row": 20,
+    "x": 875.7,
+    "y": 2641.8,
+    "note": "Far strip; orthogonal visible for only about 15 px above the corner; row number inferred."
+   }
+  ],
+  "diagonals": [
+   {
+    "direction": "right",
+    "from_col": 0,
+    "from_row": 0,
+    "to_col": 1,
+    "to_row": 1,
+    "x_at_y2291": 2964.2
+   },
+   {
+    "direction": "right",
+    "from_col": 0,
+    "from_row": 0,
+    "to_col": 4,
+    "to_row": 4,
+    "x_at_y2291": 3023.1
+   },
+   {
+    "direction": "right",
+    "from_col": 1,
+    "from_row": 0,
+    "to_col": 2,
+    "to_row": 1,
+    "x_at_y2291": 3004.4
+   },
+   {
+    "direction": "right",
+    "from_col": 1,
+    "from_row": 0,
+    "to_col": 3,
+    "to_row": 2,
+    "x_at_y2291": 3030.9
+   },
+   {
+    "direction": "right",
+    "from_col": 1,
+    "from_row": 0,
+    "to_col": 4,
+    "to_row": 3,
+    "x_at_y2291": 3036.4
+   },
+   {
+    "direction": "right",
+    "from_col": 2,
+    "from_row": 0,
+    "to_col": 3,
+    "to_row": 1,
+    "x_at_y2291": 3016.9
+   },
+   {
+    "direction": "right",
+    "from_col": 2,
+    "from_row": 0,
+    "to_col": 4,
+    "to_row": 2,
+    "x_at_y2291": 3043.4
+   },
+   {
+    "direction": "right",
+    "from_col": 0,
+    "from_row": 1,
+    "to_col": 4,
+    "to_row": 5,
+    "x_at_y2291": 3042.8
+   },
+   {
+    "direction": "right",
+    "from_col": 1,
+    "from_row": 1,
+    "to_col": 4,
+    "to_row": 4,
+    "x_at_y2291": 3043
+   },
+   {
+    "direction": "right",
+    "from_col": 2,
+    "from_row": 1,
+    "to_col": 3,
+    "to_row": 2,
+    "x_at_y2291": 3058.1
+   },
+   {
+    "direction": "right",
+    "from_col": 2,
+    "from_row": 1,
+    "to_col": 4,
+    "to_row": 3,
+    "x_at_y2291": 3052.7
+   },
+   {
+    "direction": "right",
+    "from_col": 3,
+    "from_row": 1,
+    "to_col": 4,
+    "to_row": 2,
+    "x_at_y2291": 3070.3
+   },
+   {
+    "direction": "right",
+    "from_col": 3,
+    "from_row": 2,
+    "to_col": 4,
+    "to_row": 3,
+    "x_at_y2291": 3047.4
+   },
+   {
+    "direction": "left",
+    "from_col": 1,
+    "from_row": 0,
+    "to_col": 0,
+    "to_row": 1,
+    "x_at_y2291": -1442.9
+   },
+   {
+    "direction": "left",
+    "from_col": 2,
+    "from_row": 0,
+    "to_col": 1,
+    "to_row": 1,
+    "x_at_y2291": -1454.5
+   },
+   {
+    "direction": "left",
+    "from_col": 4,
+    "from_row": 0,
+    "to_col": 3,
+    "to_row": 1,
+    "x_at_y2291": -1435.7
+   },
+   {
+    "direction": "left",
+    "from_col": 4,
+    "from_row": 0,
+    "to_col": 0,
+    "to_row": 4,
+    "x_at_y2291": -1492.2
+   },
+   {
+    "direction": "left",
+    "from_col": 4,
+    "from_row": 0,
+    "to_col": -1,
+    "to_row": 5,
+    "x_at_y2291": -1507.2
+   },
+   {
+    "direction": "left",
+    "from_col": 2,
+    "from_row": 1,
+    "to_col": 0,
+    "to_row": 3,
+    "x_at_y2291": -1511.2
+   },
+   {
+    "direction": "left",
+    "from_col": 2,
+    "from_row": 1,
+    "to_col": -1,
+    "to_row": 4,
+    "x_at_y2291": -1515.3
+   },
+   {
+    "direction": "left",
+    "from_col": 3,
+    "from_row": 1,
+    "to_col": 0,
+    "to_row": 4,
+    "x_at_y2291": -1511.7
+   },
+   {
+    "direction": "left",
+    "from_col": 3,
+    "from_row": 1,
+    "to_col": -1,
+    "to_row": 5,
+    "x_at_y2291": -1526.1
+   },
+   {
+    "direction": "left",
+    "from_col": 4,
+    "from_row": 1,
+    "to_col": 3,
+    "to_row": 2,
+    "x_at_y2291": -1484.5
+   },
+   {
+    "direction": "left",
+    "from_col": 0,
+    "from_row": 3,
+    "to_col": -1,
+    "to_row": 4,
+    "x_at_y2291": -1523.7
+   },
+   {
+    "direction": "left",
+    "from_col": 0,
+    "from_row": 4,
+    "to_col": -1,
+    "to_row": 5,
+    "x_at_y2291": -1571.6
+   },
+   {
+    "direction": "right",
+    "from_col": -1,
+    "from_row": 14,
+    "to_col": 2,
+    "to_row": 17,
+    "x_at_y2291": 2878.8
+   },
+   {
+    "direction": "right",
+    "from_col": -1,
+    "from_row": 15,
+    "to_col": 2,
+    "to_row": 18,
+    "x_at_y2291": 2821.8
+   },
+   {
+    "direction": "right",
+    "from_col": -2,
+    "from_row": 16,
+    "to_col": -1,
+    "to_row": 17,
+    "x_at_y2291": 2816
+   },
+   {
+    "direction": "right",
+    "from_col": -2,
+    "from_row": 16,
+    "to_col": 2,
+    "to_row": 20,
+    "x_at_y2291": 2691.7
+   },
+   {
+    "direction": "right",
+    "from_col": -1,
+    "from_row": 16,
+    "to_col": 2,
+    "to_row": 19,
+    "x_at_y2291": 2761.9
+   },
+   {
+    "direction": "right",
+    "from_col": -1,
+    "from_row": 16,
+    "to_col": 3,
+    "to_row": 20,
+    "x_at_y2291": 2709.3
+   },
+   {
+    "direction": "right",
+    "from_col": -2,
+    "from_row": 17,
+    "to_col": -1,
+    "to_row": 18,
+    "x_at_y2291": 2678.2
+   },
+   {
+    "direction": "right",
+    "from_col": -1,
+    "from_row": 17,
+    "to_col": 2,
+    "to_row": 20,
+    "x_at_y2291": 2653.4
+   },
+   {
+    "direction": "right",
+    "from_col": -2,
+    "from_row": 18,
+    "to_col": -1,
+    "to_row": 19,
+    "x_at_y2291": 2678.1
+   },
+   {
+    "direction": "right",
+    "from_col": 2,
+    "from_row": 19,
+    "to_col": 3,
+    "to_row": 20,
+    "x_at_y2291": 2571.5
+   },
+   {
+    "direction": "left",
+    "from_col": -1,
+    "from_row": 15,
+    "to_col": -2,
+    "to_row": 16,
+    "x_at_y2291": -1567
+   },
+   {
+    "direction": "left",
+    "from_col": 2,
+    "from_row": 15,
+    "to_col": -1,
+    "to_row": 18,
+    "x_at_y2291": -1312.7
+   },
+   {
+    "direction": "left",
+    "from_col": 2,
+    "from_row": 15,
+    "to_col": -2,
+    "to_row": 19,
+    "x_at_y2291": -1300
+   },
+   {
+    "direction": "left",
+    "from_col": -1,
+    "from_row": 16,
+    "to_col": -2,
+    "to_row": 17,
+    "x_at_y2291": -1387.5
+   },
+   {
+    "direction": "left",
+    "from_col": 2,
+    "from_row": 16,
+    "to_col": -1,
+    "to_row": 19,
+    "x_at_y2291": -1267.4
+   },
+   {
+    "direction": "left",
+    "from_col": -1,
+    "from_row": 17,
+    "to_col": -2,
+    "to_row": 18,
+    "x_at_y2291": -1239.4
+   },
+   {
+    "direction": "left",
+    "from_col": -1,
+    "from_row": 18,
+    "to_col": -2,
+    "to_row": 19,
+    "x_at_y2291": -1263.1
+   }
+  ],
+  "right_diagonals": {
+   "n": 13,
+   "median_x": 3042.8,
+   "min_x": 2964.2,
+   "max_x": 3070.3
+  },
+  "left_diagonals": {
+   "n": 12,
+   "median_x": -1509.2,
+   "min_x": -1571.6,
+   "max_x": -1435.7
+  },
+  "caveats": "SCOPE OF THE STATISTICS. The right_diagonals / left_diagonals statistics cover the NEAR pavement only (rows 0-5, the 13 right and 12 left diagonals listed first). The diagonals list also holds 10 right and 7 left diagonals from the far strip (rows 14-20); they are kept out of the statistics because they form a clearly different population and their row numbers are inferred, not counted. Far strip alone: right n=10 median 2700.5 (2571.5 to 2878.8); left n=7 median -1300.0 (-1567.0 to -1239.4). All 42 pooled: right n=23 median 3004.4 (2571.5 to 3070.3); left n=19 median -1484.5 (-1571.6 to -1239.4). Near pavement, baselines over 600 px only: right n=6 median 3039.6 (3023.1 to 3043.4); left n=5 median -1511.7 (-1526.1 to -1492.2).\n\nFAR STRIP DISAGREES WITH THE NEAR PAVEMENT. Far-strip diagonals reach y=2291 about 200-340 px closer to the centre than near ones. The far transversals are spaced about 12% wider (17-23 px) than the near rows would predict. This is larger than the measurement noise of the long far diagonals (roughly 25-50 px), so it looks like a property of the painting, not of the measurement.\n\nTREND INSIDE THE NEAR PAVEMENT. Diagonals of the first tile row come out closer in (right 2964, 3004, 3017; left -1436, -1443, -1455) than those further back (right 3047 to 3070; left -1485 to -1572). Right and left are not symmetric about the orthogonals' point x=791: +2251 on the right, -2300 on the left.\n\nCOMMON POINT OF THE DIAGONALS WITHOUT USING y=2291 (least squares over the pair lines, weighted by baseline squared; sd from jittering every corner by 1 px). Near pavement: right (3042, 2286) +- (27, 16); left (-1388, 2352) +- (31, 17). Unweighted: right (3082, 2262); left (-1358, 2370). The diagonals of one family are nearly parallel inside the picture, so these points are weakly fixed along the diagonal direction; the left family meeting about 60 px lower than the right is only about a 2-3 sigma effect. All 42 pooled: right (3149, 2225), left (-1551, 2264), a mixture of two inconsistent zones and not meaningful. Far strip alone is unconstrained (sd over 600 px).\n\nEXTRAPOLATED CORNER (3,0), under the cucumber, would add: right (3,0)->(4,1) 3056.9; left (3,0)->(2,1) -1449.2, (3,0)->(0,3) -1490.1, (3,0)->(-1,4) -1498.2. Near medians would become 3042.9 (n=14) and -1498.2 (n=15).\n\nHIDDEN CORNERS. Not locatable: (0,2), (1,2), (2,2), (3,3), (1,3), (2,3), (1,4), (0,5) and everything in rows 6-13 (behind the two figures and the brick wall). Short extrapolations of 7-25 px: (0,0) at the frame edge, (0,3) under drapery, (-1,4) behind the wall edge. (0,4), (4,5) and far (3,20) rest on a joint visible for only 13-15 px.\n\nJOINTS ARE NOT PERFECTLY STRAIGHT. Residuals about a straight line are 0.1-0.4 px rms but systematic: the top 35 px of c1 bend about 1 px, the bottom 40 px of the wall foot and of c0 bend 0.6-1.1 px, and the far parts of c2 and c-1 lie 5.6 px and 3 px off the extension of their near parts. Fitting halves of a near part separately moves x at y=2291 by 5-25 px (c1: 784 vs 810; c2: 783 vs 802; c0: 780 vs 791; c4: 793 vs 800; c3: 791 vs 795). The short central joints c1 and c2 are therefore individually uncertain by about +-7 and +-4 px at y=2291 from their near parts alone.\n\nTRANSVERSALS ARE NOT LEVEL AND ARE SLIGHTLY BOWED. Local slopes range from -0.020 to +0.008. The left end of a row is 4-11 px lower than the right: front edge y = 3894.1, 3891.9, 3889.5, 3888.2, 3889.8 at c0..c4 (rms 0.94 px about one straight line); row 1 y = 3661.4, 3657.6, 3656.0, 3655.1, 3656.1; row 3: 3355.4 at c0, 3349.2 at c4; row 4: 3253.0 at c-1, 3242.3 at c4; row 5: 3166.6 at c-1, 3157.7 at c4. A tilted horizon would follow from this, which makes x read at the fixed level y=2291 slightly asymmetric between left and right.\n\nCORNER ERROR. Repeatability of the algorithm is about 0.2-0.3 px. Honest error of a corner as the crossing of two hand-painted 3-px-wide joints: about 0.5-1 px for clearly visible corners; 1-2 px for (0,0), (1,1), (0,3), (-1,4), (0,4), (4,5); 2-3 px for the extrapolated (3,0); about 0.5 px for far-strip corners. A 1 px corner error moves a diagonal's x at y=2291 by 6-33 px in the near pavement (6-11 px for baselines over 600 px, 16-33 px for one-tile diagonals) and by 36-55 px (long) or 140-180 px (one-tile) in the far strip.\n\nFAR ROW NUMBERS ARE INFERRED. Rows 6-13 are hidden, so far rows were numbered by fitting y_n = h + D/(1 + k n) jointly to rows 0-5 on the wall foot and to rows 0-1 plus the six far rows on c2: first far row = row 14 gives rms 1.7 px, against 3.1 px for 13 and 3.3 px for 15. Only relative far row numbers enter the diagonals. Side observation: the spacing of rows 0-5 alone implies a horizon near y = 2319 +- 6 (formal), the joint fit with the far rows y = 2273, while the orthogonals meet at y = 2283, so the transversal spacing is not exactly projective."
+ },
+ "by_eye": {
+  "method": "Blind, by eye only. I read positions off enlarged gridded crops made with the helper view.py (survey crops at scale 2-5, then 60 fine crops, mostly 160 x 100 px at 10x and 60-80 px at 20-25x, grid step 10 or 5 px). On each joint I read the centre of the dark line where it crosses grid lines, typically every 5-10 px along the whole visible length (13 to 73 readings per orthogonal, 10-21 per transversal). No edge or line detection code was written; Python was used only for arithmetic: least-squares straight line x = a + b*y per orthogonal joint; the common point = least-squares point minimising the summed squared perpendicular distances to the 7 extended lines; corners = intersection of a local fit of the orthogonal (readings within 100 px of the corner; where less than 60 px of joint is visible there, the whole-joint slope passed through the local readings) with a local fit of the transversal (readings within 170 px); diagonals = straight line through two corners, evaluated at y = 2291. Joints c1 and c0 were read twice at different zooms, and five corners were re-read at 20x; repeat readings agreed to 0.3-0.8 px. Nothing in the repository folders analysis or logs, and nothing else in the scratchpad, was opened. My files are all in <scratch>\\blind_eye (readings and arithmetic: calc.py, calc2.py, calc3.py; numbers: result2.json; crops: *.jpg). Nothing was written to the repository and nothing was committed.",
+  "orthogonal_joints": [
+   {
+    "col": -2,
+    "x_at_front_edge": -731.4,
+    "x_at_y2291": 788.4,
+    "fitted_from_y": 2650,
+    "fitted_to_y": 2711,
+    "note": "Visible only in the far pavement left of the angel's head (x 384-449). 13 readings, rms 0.15 px, slope dx/dy -0.948. Only 61 px long, so the value at y=2291 is good to about +/-6 px. Front-edge value is a pure extrapolation far outside the picture."
+   },
+   {
+    "col": -1,
+    "x_at_front_edge": -346.1,
+    "x_at_y2291": 786.8,
+    "fitted_from_y": 2636,
+    "fitted_to_y": 3230,
+    "note": "Two visible stretches: far pavement y 2636-2765 (x 543-452) and left of the angel y 3146-3230 (x 183-122), where it runs into the left brick wall. 32 readings, rms 0.25 px, slope -0.7066. Each stretch alone gives 787.0 (far) and 789.3 (near) at y=2291. Front-edge value is an extrapolation outside the picture."
+   },
+   {
+    "col": 0,
+    "x_at_front_edge": 27.8,
+    "x_at_y2291": 781.5,
+    "fitted_from_y": 3232,
+    "fitted_to_y": 3888,
+    "note": "Main stretch y 3564-3888, plus a 13 px stub at y 3371-3384 (x 268-273) and 19 px at y 3232-3250 (x 331-340). 55 readings, rms 0.48 px, slope -0.4700. The main stretch alone gives slope -0.469 and 779.9 at y=2291; the upper stubs sit about 1.5 px right of its extension. Passes about 7 px left of the common point; read twice, so I think this is real."
+   },
+   {
+    "col": 1,
+    "x_at_front_edge": 402.9,
+    "x_at_y2291": 800.9,
+    "fitted_from_y": 3660,
+    "fitted_to_y": 3890,
+    "note": "Visible only between the front edge and row 1 (230 px), then under the angel's drapery. 47 readings from two independent passes (slopes -0.250 and -0.246), rms 0.58 px, slope -0.2486. Extrapolated 1370 px to y=2291, so that value is good to about +/-5 px. Passes about 9 px right of the common point, roughly 2 sigma."
+   },
+   {
+    "col": 2,
+    "x_at_front_edge": 785.7,
+    "x_at_y2291": 791.1,
+    "fitted_from_y": 2632,
+    "fitted_to_y": 3885,
+    "note": "Central, nearly vertical joint. Visible y 3638-3885 (x 785.7-786.9) and again in the far pavement y 2628-2745 (x 790.6-789.0). 19 readings, rms 0.33 px, slope -0.0034. Front stretch alone gives 793.8 at y=2291, far stretch alone 795.6."
+   },
+   {
+    "col": 3,
+    "x_at_front_edge": 1167.6,
+    "x_at_y2291": 794.3,
+    "fitted_from_y": 2627,
+    "fitted_to_y": 3805,
+    "note": "Visible y 3470-3805 (bishop's shoe to the cucumber), plus a 15 px stub in the far pavement at y 2627-2642 (x 872-877) which lies within 0.6 px of the front stretch's extension. 38 readings, rms 0.22 px, slope +0.2337. Front stretch alone gives 794.4 at y=2291. The front-edge crossing is hidden by the cucumber."
+   },
+   {
+    "col": 4,
+    "x_at_front_edge": 1552,
+    "x_at_y2291": 796.9,
+    "fitted_from_y": 3134,
+    "fitted_to_y": 3889,
+    "note": "Foot of the house wall, taken as the thin dark line where the pink pavement meets the grey plinth strip (not the plinth/brick line above it). 73 readings, rms 0.57 px, max residual 1.8 px, slope +0.4722. Slightly bowed: upper part (y<3600) slope 0.4746, giving 794.4 at y=2291; lower part slope 0.4657. The junction with the front edge read directly is x = 1550.5, 1.5 px left of the whole-line fit."
+   }
+  ],
+  "orthogonals_common_point": {
+   "x": 793.3,
+   "y": 2283.3,
+   "uncertainty_px": 6,
+   "note": "Unweighted least squares over all 7 lines. Rough uncertainty +/-3 px in x and +/-6 px in y (leave-one-line-out range x 791.5-794.3, y 2281.8-2285.5; resampling the lines gives sd 2.6 and 4.3). Five lines pass within 2.2 px of it (c-2 -1.8, c-1 +0.8, c2 +2.2, c3 +0.8, c4 0.0, perpendicular distances); c0 passes 7.4 px to its left and c1 9.2 px to its right. The three long, well-determined lines c-1, c2, c3 alone give (791.9, 2283.4). The three central joints c1, c2, c3 alone give (795.2, 2304.8); pairwise c2xc3 = (791.1, 2277.5), c1xc2 = (790.9, 2330.9), c1xc3 = (797.5, 2304.6). The spread in y there comes almost entirely from c1, whose visible length is only 230 px. At the level y=2291 the seven lines cross at x = 788.4, 786.8, 781.5, 800.9, 791.1, 794.3, 796.9 (c-2 to c4)."
+  },
+  "corners": [
+   {
+    "col": 0,
+    "row": 0,
+    "x": 27.5,
+    "y": 3894.3,
+    "note": "At the very edge of the paint (frame at x about 30): c0 runs into the frame about 5 px above the front edge; extrapolated about 6 px."
+   },
+   {
+    "col": 1,
+    "row": 0,
+    "x": 403.7,
+    "y": 3891.7,
+    "note": "visible"
+   },
+   {
+    "col": 2,
+    "row": 0,
+    "x": 785.8,
+    "y": 3889.4,
+    "note": "visible"
+   },
+   {
+    "col": 3,
+    "row": 0,
+    "x": 1167.4,
+    "y": 3888.5,
+    "note": "HIDDEN by the cucumber: c3 extrapolated 84 px beyond its last visible point (y=3805); front-edge y interpolated across the cucumber (x 1020-1210)."
+   },
+   {
+    "col": 4,
+    "row": 0,
+    "x": 1550.5,
+    "y": 3890.1,
+    "note": "visible; wall foot meets the front edge at the pilaster base"
+   },
+   {
+    "col": 0,
+    "row": 1,
+    "x": 137.3,
+    "y": 3661.7,
+    "note": "visible"
+   },
+   {
+    "col": 1,
+    "row": 1,
+    "x": 461.8,
+    "y": 3657.5,
+    "note": "visible to within about 3 px (drapery hem touches the corner)"
+   },
+   {
+    "col": 2,
+    "row": 1,
+    "x": 786.8,
+    "y": 3656.1,
+    "note": "visible"
+   },
+   {
+    "col": 3,
+    "row": 1,
+    "x": 1113,
+    "y": 3655.1,
+    "note": "visible"
+   },
+   {
+    "col": 4,
+    "row": 1,
+    "x": 1442.1,
+    "y": 3656.7,
+    "note": "visible"
+   },
+   {
+    "col": 3,
+    "row": 2,
+    "x": 1073.2,
+    "y": 3484.3,
+    "note": "visible; c3 emerges from under the bishop's shoe 14 px above the corner"
+   },
+   {
+    "col": 4,
+    "row": 2,
+    "x": 1360.5,
+    "y": 3483.6,
+    "note": "visible"
+   },
+   {
+    "col": 0,
+    "row": 3,
+    "x": 280.6,
+    "y": 3355.5,
+    "note": "Corner itself hidden about 11 px under the hem of the angel's green mantle. Row joint visible up to x=268; c0 visible only as a 13 px stub 15-28 px below the corner, so its direction is taken from the whole joint."
+   },
+   {
+    "col": 4,
+    "row": 3,
+    "x": 1296.8,
+    "y": 3349.3,
+    "note": "visible"
+   },
+   {
+    "col": 0,
+    "row": 4,
+    "x": 331.2,
+    "y": 3249,
+    "note": "visible (between lobes of the grey scarf); c0 visible for 19 px above the corner"
+   },
+   {
+    "col": 4,
+    "row": 4,
+    "x": 1245.9,
+    "y": 3242.2,
+    "note": "visible"
+   },
+   {
+    "col": -1,
+    "row": 4,
+    "x": 106.7,
+    "y": 3252.9,
+    "note": "HIDDEN behind the edge of the left brick wall (x about 118): row joint extrapolated 13 px, c=-1 extrapolated about 25 px along its length."
+   },
+   {
+    "col": -1,
+    "row": 5,
+    "x": 168,
+    "y": 3166.8,
+    "note": "visible"
+   },
+   {
+    "col": 4,
+    "row": 5,
+    "x": 1206.1,
+    "y": 3158,
+    "note": "visible; the row joint here is only a 13 px stub between the bishop's cope and the wall foot"
+   }
+  ],
+  "diagonals": [
+   {
+    "direction": "right",
+    "from_col": 0,
+    "from_row": 0,
+    "to_col": 1,
+    "to_row": 1,
+    "x_at_y2291": 2968.2
+   },
+   {
+    "direction": "right",
+    "from_col": 0,
+    "from_row": 0,
+    "to_col": 4,
+    "to_row": 4,
+    "x_at_y2291": 3023.1
+   },
+   {
+    "direction": "right",
+    "from_col": 1,
+    "from_row": 0,
+    "to_col": 2,
+    "to_row": 1,
+    "x_at_y2291": 3006.2
+   },
+   {
+    "direction": "right",
+    "from_col": 1,
+    "from_row": 0,
+    "to_col": 3,
+    "to_row": 2,
+    "x_at_y2291": 3034.5
+   },
+   {
+    "direction": "right",
+    "from_col": 1,
+    "from_row": 0,
+    "to_col": 4,
+    "to_row": 3,
+    "x_at_y2291": 3039.2
+   },
+   {
+    "direction": "right",
+    "from_col": 2,
+    "from_row": 0,
+    "to_col": 3,
+    "to_row": 1,
+    "x_at_y2291": 3018.5
+   },
+   {
+    "direction": "right",
+    "from_col": 2,
+    "from_row": 0,
+    "to_col": 4,
+    "to_row": 2,
+    "x_at_y2291": 3049.8
+   },
+   {
+    "direction": "right",
+    "from_col": 3,
+    "from_row": 0,
+    "to_col": 4,
+    "to_row": 1,
+    "x_at_y2291": 3059.8
+   },
+   {
+    "direction": "right",
+    "from_col": 0,
+    "from_row": 1,
+    "to_col": 4,
+    "to_row": 5,
+    "x_at_y2291": 3046.1
+   },
+   {
+    "direction": "right",
+    "from_col": 1,
+    "from_row": 1,
+    "to_col": 4,
+    "to_row": 4,
+    "x_at_y2291": 3041.7
+   },
+   {
+    "direction": "right",
+    "from_col": 2,
+    "from_row": 1,
+    "to_col": 3,
+    "to_row": 2,
+    "x_at_y2291": 3063.5
+   },
+   {
+    "direction": "right",
+    "from_col": 2,
+    "from_row": 1,
+    "to_col": 4,
+    "to_row": 3,
+    "x_at_y2291": 3055.9
+   },
+   {
+    "direction": "right",
+    "from_col": 3,
+    "from_row": 1,
+    "to_col": 4,
+    "to_row": 2,
+    "x_at_y2291": 3081.6
+   },
+   {
+    "direction": "right",
+    "from_col": 3,
+    "from_row": 2,
+    "to_col": 4,
+    "to_row": 3,
+    "x_at_y2291": 3048.5
+   },
+   {
+    "direction": "left",
+    "from_col": 1,
+    "from_row": 0,
+    "to_col": 0,
+    "to_row": 1,
+    "x_at_y2291": -1450
+   },
+   {
+    "direction": "left",
+    "from_col": 2,
+    "from_row": 0,
+    "to_col": 1,
+    "to_row": 1,
+    "x_at_y2291": -1448.3
+   },
+   {
+    "direction": "left",
+    "from_col": 3,
+    "from_row": 0,
+    "to_col": 2,
+    "to_row": 1,
+    "x_at_y2291": -1449.1
+   },
+   {
+    "direction": "left",
+    "from_col": 3,
+    "from_row": 0,
+    "to_col": 0,
+    "to_row": 3,
+    "x_at_y2291": -1490.3
+   },
+   {
+    "direction": "left",
+    "from_col": 3,
+    "from_row": 0,
+    "to_col": -1,
+    "to_row": 4,
+    "x_at_y2291": -1498.6
+   },
+   {
+    "direction": "left",
+    "from_col": 4,
+    "from_row": 0,
+    "to_col": 3,
+    "to_row": 1,
+    "x_at_y2291": -1426.6
+   },
+   {
+    "direction": "left",
+    "from_col": 4,
+    "from_row": 0,
+    "to_col": 0,
+    "to_row": 4,
+    "x_at_y2291": -1490.7
+   },
+   {
+    "direction": "left",
+    "from_col": 4,
+    "from_row": 0,
+    "to_col": -1,
+    "to_row": 5,
+    "x_at_y2291": -1505.9
+   },
+   {
+    "direction": "left",
+    "from_col": 2,
+    "from_row": 1,
+    "to_col": 0,
+    "to_row": 3,
+    "x_at_y2291": -1511.5
+   },
+   {
+    "direction": "left",
+    "from_col": 2,
+    "from_row": 1,
+    "to_col": -1,
+    "to_row": 4,
+    "x_at_y2291": -1515.8
+   },
+   {
+    "direction": "left",
+    "from_col": 3,
+    "from_row": 1,
+    "to_col": 0,
+    "to_row": 4,
+    "x_at_y2291": -1512.9
+   },
+   {
+    "direction": "left",
+    "from_col": 3,
+    "from_row": 1,
+    "to_col": -1,
+    "to_row": 5,
+    "x_at_y2291": -1526.8
+   },
+   {
+    "direction": "left",
+    "from_col": 4,
+    "from_row": 1,
+    "to_col": 3,
+    "to_row": 2,
+    "x_at_y2291": -1480.8
+   },
+   {
+    "direction": "left",
+    "from_col": 0,
+    "from_row": 3,
+    "to_col": -1,
+    "to_row": 4,
+    "x_at_y2291": -1524.7
+   },
+   {
+    "direction": "left",
+    "from_col": 0,
+    "from_row": 4,
+    "to_col": -1,
+    "to_row": 5,
+    "x_at_y2291": -1570.8
+   }
+  ],
+  "right_diagonals": {
+   "n": 14,
+   "median_x": 3043.9,
+   "min_x": 2968.2,
+   "max_x": 3081.6
+  },
+  "left_diagonals": {
+   "n": 15,
+   "median_x": -1498.6,
+   "min_x": -1570.8,
+   "max_x": -1426.6
+  },
+  "caveats": "1. Hidden corners. Two listed corners are not visible at all and are extrapolations: (3,0) under the cucumber and (-1,4) behind the left brick wall. They enter 1 right and 5 left diagonals. Without them: right n=13, median 3041.7, range 2968.2 to 3081.6; left n=10, median -1498.3, range -1570.8 to -1426.6. Corner (0,3) is about 11 px under the mantle hem, (0,0) is at the edge of the paint, and (1,1) is touched by the drapery hem. Everything between c0 and c4 on rows 2-5 is covered by the two figures, as are (0,2), (1,2), (2,2), (0,5) and (3,3). Rows 6, 7 and 8 (y about 3091, 3027, 2973) show only as short stretches left of the angel with no orthogonal crossing them.\n\n2. Far pavement not used for corners. Behind the figures (y 2628-2765) joints c-2, c-1, c2 and c3 cross eight transversals (at x=790: y 2627.4, 2642.4, 2659.4, 2676.6, 2695.2, 2714.6, 2736.0, 2757.2). I used these stretches for the line fits, but took no corners there because the row numbers cannot be counted: rows from about 9 upward are hidden by the wing and figures. Extending the front rows' spacing law gave non-integer row numbers (about 13.4 to 22.4, steps growing from 1.0 to 1.3), so any assignment would be a guess.\n\n3. Transversals are not level and not quite straight. Every one is lower at the left, mostly in the left third of the pavement:\n- front edge: 3894.4 (x 40-150), 3891.5 (x 440), 3889.3 (x 790), 3888.4 (x 1290), 3890.0 (x 1540)\n- row 1: 3662.1 (x 90), 3658.0 (x 430), 3656.0 (x 790), 3654.9 (x 1165), 3656.6 (x 1435)\n- row 2: 3491.0 (x 70), 3484.3 (x 1080), 3483.3 (x 1320)\n- row 3: 3357.8 (x 80), 3355.6 (x 260), 3351.2 (x 1180), 3349.7 (x 1275)\n- row 4: 3252.3 (x 125), 3249.3 (x 330), 3242.4 (x 1230)\n- row 5: 3167.5 (x 130), 3165.2 (x 240), 3158.0 (x 1200)\nThat is 6-10 px across the width (about 0.3-0.4 degrees). I used y = 2291 as a level line as instructed and made no tilt correction; a tilted horizon would shift the two diagonal medians in opposite directions.\n\n4. Orthogonals are straight to about 0.2-0.6 px rms, with two exceptions: the wall foot is slightly bowed (max residual 1.8 px, and its lower and upper halves extrapolate to 806 and 794 at y=2291), and c0's upper stubs sit about 1.5 px off the extension of its main stretch. c1 (230 px visible) and c-2 (61 px) are short, so their values at y=2291 are good only to about +/-5 and +/-6 px.\n\n5. Wall foot. I took the dark line where the pink pavement meets the grey plinth strip. The plinth/brick boundary above it is a different receding line and was not measured.\n\n6. Pattern in the diagonals. One-tile diagonals that start on the front edge give nearer points than the rest: right 2968, 3006, 3019 (and 3060 from the hidden corner); left -1450, -1448, -1427 (and -1449 from the hidden corner). Diagonals spanning two or more tiles give right 3023 to 3056 (n=7, median 3041.7) and left -1490 to -1527 (n=8, median -1508.7). This fits row 1 lying about 3 px higher than the spacing of rows 1-5 would predict, or the left-hand droop in item 3. Measured from the common-point x of 793, the medians lie 2251 px to the right and 2292 px to the left; for two-or-more-tile diagonals, 2248 and 2302.\n\n7. Reading error. Joints are 2-3 px wide in the JPEG and I judged their centre lines by eye. My estimate of corner position error is about +/-1 px in x and y for visible corners, and +/-1.5 to 2 px for (0,0), (0,3), (3,0) and (-1,4). A 1 px corner error moves a diagonal's x at y=2291 by 6-9 px for three-or-more-tile diagonals, 8-11 px for two-tile ones, and 14-33 px for one-tile ones; (0,4)->(-1,5) and (0,3)->(-1,4) are the weakest. So the scatter within each family (sd 28 right, 38 left) is about what reading error alone would produce, apart from the pattern in item 6."
+ }
+}

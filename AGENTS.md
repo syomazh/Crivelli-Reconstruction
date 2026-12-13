@@ -90,11 +90,11 @@ This repository is public on GitHub, and so are both logs.
 | `logs/actions.md` | Action log, written by agents. |
 | `.claude/settings.json`, `.claude/hooks/log-prompt.js` | The prompt-logging hook. It needs Node.js. |
 | `.gitattributes` | Keeps the logs LF and merges parallel appends to them. |
-| `analysis/perspective/` | Task I, linear perspective: `README.md` (findings), `measure.py` and `draw.py` (scripts), `measurements.json` and `lines.csv` (measured numbers), `perspective_diagram.jpg` and `vp_detail.jpg` (diagrams). |
+| `analysis/perspective/` | Task I, linear perspective: `README.md` (findings), `measure.py`, `check_floor.py` and `draw.py` (scripts), `measurements.json`, `lines.csv` and `floor_check.json` (measured numbers), `blind_measurements.json` (two independent blind measurements of the pavement, by subagents), `perspective_diagram.jpg`, `vp_detail.jpg` and `floor_check.jpg` (diagrams). |
 
 ## Commands
 
-- `python analysis/perspective/measure.py` measures the perspective from the image (about 2.5 minutes). `python analysis/perspective/draw.py` redraws the diagrams from its output. Both need Python 3 with numpy, scipy and Pillow.
+- `python analysis/perspective/measure.py` measures the perspective from the image (about 2.5 minutes). `python analysis/perspective/check_floor.py` measures the pavement joints, tile corners and diagonals (about 10 seconds; it reads the vanishing point from `measurements.json`). `python analysis/perspective/draw.py` redraws the three diagrams from the output of both. Run them in that order. All need Python 3 with numpy, scipy and Pillow.
 
 ## Housekeeping
 
