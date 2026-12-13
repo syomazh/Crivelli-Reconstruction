@@ -94,7 +94,7 @@ This repository is public on GitHub, and so are both logs.
 | `.claude/settings.json`, `.claude/hooks/log-prompt.js` | The prompt-logging hook. It needs Node.js. |
 | `.gitattributes` | Keeps the logs LF and merges parallel appends to them. |
 | `analysis/perspective/` | Task I, linear perspective: `README.md` (findings), `measure.py`, `check_floor.py`, `check_ceiling.py` and `draw.py` (scripts), `measurements.json`, `lines.csv`, `floor_check.json` and `ceiling_check.json` (measured numbers), `blind_measurements.json` and `blind_viewer_and_ceiling.json` (independent blind checks by subagents), `perspective_diagram.jpg`, `vp_detail.jpg`, `floor_check.jpg`, `viewer_position.jpg` and `ceiling_check.jpg` (diagrams). |
-| `analysis/floorplan/` | Task II, floor plan (draft, unfinished): `plan.py` (script), `survey.json` (readings: points on the painting and the surface each lies on), `plan_data.json` (computed positions, people, distances, light), `floor_plan.jpg` (the plan), `survey_overlay.jpg` (the plan projected back onto the painting). No README yet. |
+| `analysis/floorplan/` | Task II, floor plan (draft until its independent check is folded in): `README.md` (findings), `plan.py` (script), `survey.json` (readings: points on the painting and the surface each lies on), `plan_data.json` (computed positions, people, distances, light), `floor_plan.jpg` (the plan), `survey_overlay.jpg` (the plan projected back onto the painting), `survey_reports/` (the six zone reports of the survey subagents). |
 
 ## Commands
 

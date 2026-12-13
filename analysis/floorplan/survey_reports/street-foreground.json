@@ -1,0 +1,1932 @@
+{
+ "zone": "The near street, x 0 to 1560, y 2600 to 3990 (pavement, two kneeling figures, fruits, left brick/stone boundary, foot of the house wall, far strip of pavement up to the step)",
+ "reading": "A paved street runs straight into depth. Right side: the house wall at X=+2.0 from the house's front corner (Zr 0.0, exactly on row 0) to its far corner at Zr 11.2; it carries a plain plinth, a projecting window sill with an iron grille and a potted plant (Zr 0.9-3.0, 0.39 tile out, top at H 2.30) and further in a tall white-grey-white vertical band (Zr 6.7-9.2). Left side: a brick wall at X=-2.84, which is the street face of an outside stair that climbs into depth behind that plane (stepped grey step-ends and white risers above the brick). The wall enters the picture at Zr 2.5 (the picture's left edge cuts the pavement at X=-2.0 on row 0 and reaches the wall plane at Zr 2.5), is pierced by an opening (a passage under the stair) from Zr 3.6 to 5.2 in which the pavement continues leftward at least to X=-3.3 (the X=-3 joint is seen inside it), goes on to Zr 7.15 and stops; behind its end a grey-green stone wall stands set back at X=-3.0 and runs to Zr 9.3. Beyond Zr 9.3 on the left and Zr 11.2 on the right there are no walls: the far strip of the same pavement is seen out to X=-5.0 on the left and X=+2.7 on the right and ends at a step (foot y 2627). Street width wall to wall: 4.84 tiles (Zr 2.5-7.1), about 5.0 (Zr 8-9.3), open beyond. In the street, in order of depth: a gourd lying obliquely across the node X=+1/row 0 with its near end overhanging the front edge of the ledge (Zr -0.5 to +0.1); an apple on the row-0 line at X=1.53; the angel, genuflecting in profile to the right (body centre about X=-0.6, Zr 1.45; near knee down at X=-0.85, Zr 1.3; far foot forward at X 0.4-0.68, Zr 1.55-1.65; train of the mantle spread from X=-2.44 to +0.77 and forward to Zr 0.69; wings spreading left to the picture's edge); directly behind the angel's forward leg the bishop, kneeling, torso turned to the viewer, head turned left and up to the angel (alb hem lying on the row-2 joint, Zr 1.95-2.03, X 0.42-0.88; shoe at X 0.98-1.20, Zr 2.1-2.15; body centre about X=0.55, Zr 2.2); on his left arm the town model (X 0.2-1.75, about Zr 2.0-2.5, H 1.2-2.0), which nearly reaches the house wall. Behind them rows 3-9 of the pavement are empty and in shade; pavement joints 10-12 are hidden by the figures. On the far strip a standing man in brown (feet at X -4.6 to -3.75, two tile rows before the step) gives a scale check: his eyes are on the horizon and he is 4.5 tiles tall with cap. Cast shadows of apple, gourd and figures fall to the right and into depth (about 45 degrees in plan).",
+ "surfaces": [
+  {
+   "id": "left_wall",
+   "kind": "receding_wall",
+   "value": -2.84,
+   "uncertainty": 0.03,
+   "description": "Brick wall bounding the street on the left; street-side face of an outside stair that rises into depth behind this plane. Seen from the picture's left edge (Zr 2.5) to its end at Zr 7.15, with an opening between Zr 3.6 and 5.2.",
+   "how_found": "Foot on the pavement (rule 1): (32,3410) X=-2.842; (72,3356) X=-2.829; (117,3289) X=-2.830; beyond the opening (213,3141) X=-2.850; (227,3124.5) X=-2.836; (239.5,3105.5) X=-2.838; (300,3018) X=-2.830. Second route: depth of each vertical edge from its x on this plane (rule 2) against the depth of its foot (rule 1): x=117 gives 3.61 vs 3.57; x=213 gives 5.19 vs 5.23; x=300 gives 7.17 vs 7.12. Brick courses slope to V; horizontal at the horizon."
+  },
+  {
+   "id": "left_stone_wall",
+   "kind": "receding_wall",
+   "value": -3,
+   "uncertainty": 0.08,
+   "description": "Grey-green ashlar wall seen between x 300 and 346, set back 0.16 tile behind the brick wall plane; visible from Zr 7.9 (where the brick wall's end edge stops hiding it) to its far edge at Zr 9.34.",
+   "how_found": "Single route: a dark line bounding a darker triangular face right of the brick wall's end, read as its foot: (304,2973.5) X=-2.990; (310,2966) X=-2.986; (320,2950) X=-2.995; (331,2932) X=-3.008. Far edge x=346 on this plane gives Ze=15.29, Zr 9.34. The line coincides with the X=-3 pavement joint, see ambiguities."
+  },
+  {
+   "id": "opening_near_jamb",
+   "kind": "frontal_plane",
+   "value": 3.59,
+   "uncertainty": 0.05,
+   "description": "End of the near stretch of the brick wall (vertical edge at x 117); near side of the opening. Its end face looks away from the viewer and is not seen.",
+   "how_found": "Foot of the edge (117,3289) on pavement gives Zr 3.57; x=117 on left_wall gives 3.61; interpolation between the local joints of rows 3 (y 3357) and 4 (y 3252) gives 3.62."
+  },
+  {
+   "id": "opening_far_jamb",
+   "kind": "frontal_plane",
+   "value": 5.2,
+   "uncertainty": 0.06,
+   "description": "Frontal brick face (horizontal courses, lit) seen through the opening between x 113 and 213: the far side of the passage, running left from the wall plane at least 0.5 tile.",
+   "how_found": "Its foot is level: (213,3141) gives Zr 5.23, (113,3146) gives 5.17 (rule 1); its right edge x=213 on left_wall gives 5.19 (rule 2). Local interpolation between row 5 (y 3166) and row 6 (y 3092) gives 5.28."
+  },
+  {
+   "id": "left_wall_end",
+   "kind": "frontal_plane",
+   "value": 7.15,
+   "uncertainty": 0.05,
+   "description": "Far end of the brick wall (vertical edge at x 300).",
+   "how_found": "Foot (300,3018) gives Zr 7.12; x=300 on left_wall gives 7.17."
+  },
+  {
+   "id": "house_front",
+   "kind": "frontal_plane",
+   "value": 0,
+   "uncertainty": 0.04,
+   "description": "Front corner of the house's street wall, i.e. the plane of the house front; coincides with pavement row 0.",
+   "how_found": "The foot line of house_street_wall ends at the vertical corner (1549.5,3888): rule 1 gives X=1.990, Zr=0.000; x=1550 on X0=2 gives Zr 0.03. The strip right of the corner (x 1550-1580) has level horizontal joints, so it is frontal."
+  },
+  {
+   "id": "house_far_end",
+   "kind": "frontal_plane",
+   "value": 11.18,
+   "uncertainty": 0.15,
+   "description": "Far corner of the house's street wall (vertical edge at x 1056, seen from y 2640 to 2795); beyond it far pavement is seen to the right of X=2.",
+   "how_found": "Single route: x=1056 on house_street_wall (rule 2): Ze = 2269*2/(1056-791.1) = 17.13, Zr 11.18. The foot of the corner (expected at y 2846) is hidden by the bishop's cope."
+  },
+  {
+   "id": "sill_top",
+   "kind": "floor",
+   "value": 2.3,
+   "uncertainty": 0.03,
+   "description": "Top of the stone window sill projecting from the house wall.",
+   "how_found": "Where the sill top meets the wall: (1454,2919) H=2.295; (1440,2905) H=2.298; (1398,2862) H=2.308 (rule 2 on X0=2)."
+  },
+  {
+   "id": "sill_near_end",
+   "kind": "frontal_plane",
+   "value": 0.89,
+   "uncertainty": 0.04,
+   "description": "Near end face of the window sill.",
+   "how_found": "Its inner corner (1454,2919) on house_street_wall gives Zr 0.893. Outer corner (1323.6,2919) in this plane gives X=1.606; independent check: far outer corner (1201,2772) on sill_top gives X=1.611, Zr 2.96, the same projection of 0.39 tile."
+  },
+  {
+   "id": "grille_face",
+   "kind": "receding_wall",
+   "value": 1.71,
+   "uncertainty": 0.06,
+   "description": "Outer face of the iron window grille, standing on the sill 0.29 tile out from the wall.",
+   "how_found": "Feet of the nearer vertical bars on sill_top: (1327,2884) X=1.708; (1290,2843) X=1.708; (1264,2814) X=1.709. The two farthest bars do not fit an even spacing in this plane, so the cage probably turns back to the wall there."
+  },
+  {
+   "id": "angel_plane",
+   "kind": "frontal_plane",
+   "value": 1.45,
+   "uncertainty": 0.2,
+   "description": "Assumed frontal plane through the angel's body (median plane of a figure seen in profile); used for head, wings, hands, lily.",
+   "how_found": "Chosen midway between the two floor contacts: near knee under the alb (525,3595) Zr 1.34 and far forward shoe, sole (952,3558) Zr 1.55 to toe (993,3541) Zr 1.65. Not a measured surface."
+  },
+  {
+   "id": "bishop_plane",
+   "kind": "frontal_plane",
+   "value": 2.2,
+   "uncertainty": 0.25,
+   "description": "Assumed frontal plane through the bishop's body centre.",
+   "how_found": "His visible floor contacts: alb hem (910-1041, 3482-3494) Zr 1.95-2.03; shoe sole (1095,3472) Zr 2.10, toe (1127,3464) Zr 2.15. Body centre put 0.1-0.2 tile behind these. Not a measured surface."
+  },
+  {
+   "id": "model_plane",
+   "kind": "frontal_plane",
+   "value": 2.15,
+   "uncertainty": 0.3,
+   "description": "Assumed frontal plane of the front edge of the town model.",
+   "how_found": "Bracketed only by overlaps: it is behind the angel's left hand and forward knee (Zr about 1.6) and in front of the bishop's torso (Zr about 2.2); must have Zr < 3.3 for its right end (x 1281) to stay in front of the house wall."
+  },
+  {
+   "id": "apple_plane",
+   "kind": "frontal_plane",
+   "value": -0.11,
+   "uncertainty": 0.04,
+   "description": "Frontal plane through the centre of the apple.",
+   "how_found": "Sphere resting on H=0: silhouette centre (1384.2,3855.8) is at H=r, width 123.7 px = 2r*2269/Ze; solving gives Ze 5.846, r 0.16. Check: contact point then projects to y 3917, silhouette bottom read 3914."
+  },
+  {
+   "id": "gourd_axis_level",
+   "kind": "floor",
+   "value": 0.115,
+   "uncertainty": 0.02,
+   "description": "Level of the gourd's axis (its radius above the pavement/ledge).",
+   "how_found": "Width across the gourd 89 px at about 388 px per tile = 0.23 tile diameter."
+  },
+  {
+   "id": "far_step_foot",
+   "kind": "frontal_plane",
+   "value": 22.3,
+   "uncertainty": 1.3,
+   "description": "Foot of the step that ends the far strip of pavement (y 2626-2628 across x 350-1056).",
+   "how_found": "Rule 1 on pavement: y 2627 gives Zr 22.34 (camera value). By counting joints it is the 21st row line if the first far joint is row 13 (my choice), or the 22nd if that joint is row 14. See ambiguities."
+  }
+ ],
+ "elements": [
+  {
+   "name": "Pavement, near field (rows 0 to 9)",
+   "category": "architecture",
+   "description": "Square tiles, alternately plain and red-veined (checkerboard). Orthogonals X=-2..+1 as given; a further joint X=-3 is seen inside the left opening and X=-3 again at the stone wall. Transverse joints are not quite level: their left ends lie 5-9 px lower than their right ends. Visible stretches: row 2 left of x 132 and right of x 1016; row 3 x 72-165 and 1160-1296; row 4 x 118-330 and 1180-1246; row 5 x 113-375 and 1185-1205; row 6 x 250-365; row 7 x 291-357; row 8 x 304-358 and 1097-1113; row 9 only x 1081-1094 beside the house wall. Rows 10, 11, 12 are nowhere visible.",
+   "points": [
+    {
+     "label": "X=-2 joint meets row 0 at the picture's left edge",
+     "x": 30,
+     "y": 3893,
+     "on": "pavement",
+     "seen": true,
+     "X": -1.99,
+     "Zr": -0.02,
+     "H": 0
+    },
+    {
+     "label": "row 1 joint, far left",
+     "x": 40,
+     "y": 3662,
+     "on": "pavement",
+     "seen": true,
+     "X": -2.3,
+     "Zr": 0.98,
+     "H": 0,
+     "note": "nominal y 3655; 7 px low"
+    },
+    {
+     "label": "row 1 joint at house wall",
+     "x": 1441,
+     "y": 3653,
+     "on": "pavement",
+     "seen": true,
+     "X": 2,
+     "Zr": 1.03,
+     "H": 0
+    },
+    {
+     "label": "row 3 joint at left wall foot",
+     "x": 72,
+     "y": 3356,
+     "on": "pavement",
+     "seen": true,
+     "X": -2.83,
+     "Zr": 2.97,
+     "H": 0
+    },
+    {
+     "label": "row 3 joint at house wall",
+     "x": 1296,
+     "y": 3348,
+     "on": "pavement",
+     "seen": true,
+     "X": 2,
+     "Zr": 3.04,
+     "H": 0
+    },
+    {
+     "label": "row 5 joint inside left opening",
+     "x": 180,
+     "y": 3166.5,
+     "on": "pavement",
+     "seen": true,
+     "X": -2.93,
+     "Zr": 4.91,
+     "H": 0
+    },
+    {
+     "label": "row 5 joint at house wall",
+     "x": 1205,
+     "y": 3157,
+     "on": "pavement",
+     "seen": true,
+     "X": 2,
+     "Zr": 5.03,
+     "H": 0
+    },
+    {
+     "label": "X=-3 joint seen inside the opening",
+     "x": 143,
+     "y": 3200,
+     "on": "pavement",
+     "seen": true,
+     "X": -2.99,
+     "Zr": 4.51,
+     "H": 0
+    },
+    {
+     "label": "row 8 joint, left end",
+     "x": 304,
+     "y": 2973.5,
+     "on": "pavement",
+     "seen": true,
+     "X": -2.99,
+     "Zr": 7.98,
+     "H": 0
+    },
+    {
+     "label": "row 8 joint at house wall",
+     "x": 1113,
+     "y": 2971,
+     "on": "pavement",
+     "seen": true,
+     "X": 1.98,
+     "Zr": 8.03,
+     "H": 0
+    },
+    {
+     "label": "row 9 joint at house wall (only visible stretch)",
+     "x": 1093,
+     "y": 2922,
+     "on": "pavement",
+     "seen": true,
+     "X": 2,
+     "Zr": 9.11,
+     "H": 0,
+     "note": "camera predicts y 2926.8"
+    }
+   ],
+   "size_note": "Visible width on row 0: X -2.0 (picture edge) to +2.0 (house wall) = 4 tiles. Wall to wall 4.84 tiles from Zr 2.5 to 7.1.",
+   "confidence": "high"
+  },
+  {
+   "name": "Ledge (plain band in front of row 0)",
+   "category": "architecture",
+   "description": "Stone band at pavement level from row 0 to the front edge, across the whole width; the house's corner pilaster base stands on its right end, the gourd overhangs its front edge.",
+   "points": [
+    {
+     "label": "front edge at picture's left edge",
+     "x": 29.5,
+     "y": 3973,
+     "on": "ledge",
+     "seen": true,
+     "X": -1.9,
+     "Zr": -0.3,
+     "H": 0
+    },
+    {
+     "label": "front edge, centre",
+     "x": 800,
+     "y": 3969,
+     "on": "ledge",
+     "seen": true,
+     "X": 0.02,
+     "Zr": -0.29,
+     "H": 0
+    },
+    {
+     "label": "front edge, right",
+     "x": 1500,
+     "y": 3968,
+     "on": "ledge",
+     "seen": true,
+     "X": 1.77,
+     "Zr": -0.28,
+     "H": 0
+    }
+   ],
+   "size_note": "0.28-0.30 tile deep.",
+   "confidence": "high"
+  },
+  {
+   "name": "Left wall, near stretch (brick, under the stair)",
+   "category": "building",
+   "description": "Brick wall with courses running to V, facing the street; enters at the picture's left edge and ends at a vertical edge x 117. Above it, in the same plane, stepped grey step-ends of the stair.",
+   "points": [
+    {
+     "label": "foot at picture's left edge",
+     "x": 32,
+     "y": 3410,
+     "on": "pavement",
+     "seen": true,
+     "X": -2.84,
+     "Zr": 2.54,
+     "H": 0
+    },
+    {
+     "label": "foot at row 3",
+     "x": 72,
+     "y": 3356,
+     "on": "pavement",
+     "seen": true,
+     "X": -2.83,
+     "Zr": 2.97,
+     "H": 0
+    },
+    {
+     "label": "foot of end edge",
+     "x": 117,
+     "y": 3289,
+     "on": "pavement",
+     "seen": true,
+     "X": -2.83,
+     "Zr": 3.57,
+     "H": 0
+    },
+    {
+     "label": "end edge where the opening's head meets it",
+     "x": 117,
+     "y": 2775,
+     "on": "left_wall",
+     "seen": true,
+     "X": -2.84,
+     "Zr": 3.61,
+     "H": 2.15,
+     "note": "partly under feathers, +-10 px"
+    }
+   ],
+   "size_note": "Visible length 1.05 tiles (Zr 2.54 to 3.59). Whether it continues toward the viewer outside the picture is not shown.",
+   "confidence": "high"
+  },
+  {
+   "name": "Opening (passage) in the left wall, under the stair",
+   "category": "architecture",
+   "description": "Gap in the wall plane between the near wall's end and the next brick stretch. Through it one sees shaded pavement with the joints of rows 4 and 5 and the X=-3 orthogonal, and the lit frontal brick face of its far side.",
+   "points": [
+    {
+     "label": "near jamb foot",
+     "x": 117,
+     "y": 3289,
+     "on": "pavement",
+     "seen": true,
+     "X": -2.83,
+     "Zr": 3.57,
+     "H": 0
+    },
+    {
+     "label": "far jamb foot at the wall plane",
+     "x": 213,
+     "y": 3141,
+     "on": "pavement",
+     "seen": true,
+     "X": -2.85,
+     "Zr": 5.23,
+     "H": 0
+    },
+    {
+     "label": "far jamb face foot, leftmost visible point",
+     "x": 113,
+     "y": 3146,
+     "on": "pavement",
+     "seen": true,
+     "X": -3.32,
+     "Zr": 5.17,
+     "H": 0,
+     "note": "face continues left, hidden by the near jamb"
+    },
+    {
+     "label": "X=-3 joint at the far jamb",
+     "x": 176,
+     "y": 3148,
+     "on": "pavement",
+     "seen": true,
+     "X": -3.01,
+     "Zr": 5.14,
+     "H": 0
+    },
+    {
+     "label": "head of opening at near jamb",
+     "x": 117,
+     "y": 2775,
+     "on": "left_wall",
+     "seen": true,
+     "X": -2.84,
+     "Zr": 3.61,
+     "H": 2.15,
+     "note": "low confidence"
+    }
+   ],
+   "size_note": "1.65 tiles wide (Zr 3.59 to 5.2), about 2.15 tiles high at the near jamb, at least 0.5 tile deep to the left; its back is not seen.",
+   "confidence": "medium"
+  },
+  {
+   "name": "Left wall, stretch beyond the opening (brick)",
+   "category": "building",
+   "description": "Same plane as the near stretch; sloping courses; ends at a vertical edge x 300.",
+   "points": [
+    {
+     "label": "foot at the opening",
+     "x": 213,
+     "y": 3141,
+     "on": "pavement",
+     "seen": true,
+     "X": -2.85,
+     "Zr": 5.23,
+     "H": 0
+    },
+    {
+     "label": "foot mid",
+     "x": 239.5,
+     "y": 3105.5,
+     "on": "pavement",
+     "seen": true,
+     "X": -2.84,
+     "Zr": 5.72,
+     "H": 0
+    },
+    {
+     "label": "foot of far end edge",
+     "x": 300,
+     "y": 3018,
+     "on": "pavement",
+     "seen": true,
+     "X": -2.83,
+     "Zr": 7.12,
+     "H": 0
+    }
+   ],
+   "size_note": "1.95 tiles long (Zr 5.2 to 7.15).",
+   "confidence": "high"
+  },
+  {
+   "name": "Left stone wall (set back)",
+   "category": "building",
+   "description": "Grey-green ashlar wall with steeply sloping courses, seen between x 300 and 346 above the wing (y < 2700) and as a dark triangle at its foot (y 2928-2973). Beyond its far edge the far pavement and the step are seen.",
+   "points": [
+    {
+     "label": "foot, nearest visible",
+     "x": 304,
+     "y": 2973.5,
+     "on": "pavement",
+     "seen": true,
+     "X": -2.99,
+     "Zr": 7.98,
+     "H": 0
+    },
+    {
+     "label": "foot",
+     "x": 320,
+     "y": 2950,
+     "on": "pavement",
+     "seen": true,
+     "X": -3,
+     "Zr": 8.47,
+     "H": 0
+    },
+    {
+     "label": "foot, last visible before the wing",
+     "x": 331,
+     "y": 2932,
+     "on": "pavement",
+     "seen": true,
+     "X": -3.01,
+     "Zr": 8.88,
+     "H": 0
+    },
+    {
+     "label": "far vertical edge",
+     "x": 346,
+     "y": 2700,
+     "on": "left_stone_wall",
+     "seen": true,
+     "X": -3,
+     "Zr": 9.34,
+     "H": 1.43
+    },
+    {
+     "label": "foot of far edge (behind the wing)",
+     "x": 346,
+     "y": 2912.7,
+     "on": "pavement",
+     "seen": false,
+     "X": -3,
+     "Zr": 9.34,
+     "H": 0
+    }
+   ],
+   "size_note": "Visible from Zr 7.9 to 9.34; it may begin anywhere between 7.15 and 7.9 (hidden behind the brick wall's end).",
+   "confidence": "medium"
+  },
+  {
+   "name": "Outside stair on the left wall (lowest visible steps)",
+   "category": "architecture",
+   "description": "Grey stones in the wall plane are the ends of steps; white bands to their left are the risers, seen frontally. The stair lies behind the wall plane (X < -2.84) and climbs away from the viewer; it passes over the opening. Only its lowest visible steps fall in this zone.",
+   "points": [
+    {
+     "label": "step-end stone at picture edge, far top corner",
+     "x": 47,
+     "y": 2790,
+     "on": "left_wall",
+     "seen": true,
+     "X": -2.84,
+     "Zr": 2.71,
+     "H": 2.29
+    },
+    {
+     "label": "same stone, far bottom corner",
+     "x": 47,
+     "y": 2885,
+     "on": "left_wall",
+     "seen": true,
+     "X": -2.84,
+     "Zr": 2.71,
+     "H": 1.92
+    },
+    {
+     "label": "next stone, far top corner",
+     "x": 75,
+     "y": 2655,
+     "on": "left_wall",
+     "seen": true,
+     "X": -2.84,
+     "Zr": 3.05,
+     "H": 2.75
+    },
+    {
+     "label": "next stone, far bottom corner",
+     "x": 75,
+     "y": 2760,
+     "on": "left_wall",
+     "seen": true,
+     "X": -2.84,
+     "Zr": 3.05,
+     "H": 2.33
+    },
+    {
+     "label": "third stone, far bottom corner",
+     "x": 108,
+     "y": 2640,
+     "on": "left_wall",
+     "seen": true,
+     "X": -2.84,
+     "Zr": 3.48,
+     "H": 2.74
+    }
+   ],
+   "size_note": "Each step about 0.4 tile high and 0.44 tile deep (far edges of successive stones at Zr 2.71, 3.05, 3.48, then 3.94, 4.39, 4.81, 5.29 above this zone). Extrapolated down, the first step would be near Zr 0.6, outside the picture.",
+   "confidence": "low"
+  },
+  {
+   "name": "House street wall: foot and plinth",
+   "category": "building",
+   "description": "Ashlar wall facing the street, foot exactly on X=+2 from the front corner to the far corner; a plain grey plinth band along the foot. The bishop's cope and the town model hide the foot between about Zr 5.2 and 7.9.",
+   "points": [
+    {
+     "label": "front corner foot",
+     "x": 1549.5,
+     "y": 3888,
+     "on": "pavement",
+     "seen": true,
+     "X": 1.99,
+     "Zr": 0,
+     "H": 0
+    },
+    {
+     "label": "foot at row 1",
+     "x": 1441,
+     "y": 3653,
+     "on": "pavement",
+     "seen": true,
+     "X": 2,
+     "Zr": 1.03,
+     "H": 0
+    },
+    {
+     "label": "foot at row 4",
+     "x": 1246,
+     "y": 3240,
+     "on": "pavement",
+     "seen": true,
+     "X": 2.01,
+     "Zr": 4.07,
+     "H": 0
+    },
+    {
+     "label": "foot at row 8",
+     "x": 1113,
+     "y": 2971,
+     "on": "pavement",
+     "seen": true,
+     "X": 1.98,
+     "Zr": 8.03,
+     "H": 0
+    },
+    {
+     "label": "foot at row 9",
+     "x": 1093,
+     "y": 2922,
+     "on": "pavement",
+     "seen": true,
+     "X": 2,
+     "Zr": 9.11,
+     "H": 0
+    },
+    {
+     "label": "top of plinth (lowest course line)",
+     "x": 1500,
+     "y": 3662,
+     "on": "house_street_wall",
+     "seen": true,
+     "X": 2,
+     "Zr": 0.45,
+     "H": 0.32,
+     "note": "at x 1300 the same line reads H 0.42; plinth 0.3-0.45 tile high"
+    }
+   ],
+   "size_note": "11.2 tiles long (Zr 0.0 to 11.18).",
+   "confidence": "high"
+  },
+  {
+   "name": "House far corner",
+   "category": "building",
+   "description": "Vertical edge at x 1056 where the house's street wall ends; left of it the far pavement and the step run on behind it, so there is open ground to the right beyond the house.",
+   "points": [
+    {
+     "label": "corner edge, lowest visible point",
+     "x": 1056,
+     "y": 2795,
+     "on": "house_street_wall",
+     "seen": true,
+     "X": 2,
+     "Zr": 11.18,
+     "H": 0.39
+    },
+    {
+     "label": "corner foot (behind the bishop's cope)",
+     "x": 1056,
+     "y": 2846,
+     "on": "pavement",
+     "seen": false,
+     "X": 2,
+     "Zr": 11.18,
+     "H": 0
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "name": "Tall vertical band on the house wall (door or recess)",
+   "category": "architecture",
+   "description": "White strip, grey strip, white strip, running from the foot far up the wall. The grey strip has a level bottom edge, so it is read as the far reveal (frontal) of a recess or doorway seen very obliquely, the white strips as its stone frame.",
+   "points": [
+    {
+     "label": "near edge of near white strip",
+     "x": 1150,
+     "y": 2800,
+     "on": "house_street_wall",
+     "seen": true,
+     "X": 2,
+     "Zr": 6.69,
+     "H": 1.35
+    },
+    {
+     "label": "near edge of grey strip",
+     "x": 1128,
+     "y": 2800,
+     "on": "house_street_wall",
+     "seen": true,
+     "X": 2,
+     "Zr": 7.52,
+     "H": 1.17
+    },
+    {
+     "label": "far edge of grey strip",
+     "x": 1105,
+     "y": 2800,
+     "on": "house_street_wall",
+     "seen": true,
+     "X": 2,
+     "Zr": 8.5,
+     "H": 0.95
+    },
+    {
+     "label": "far edge of far white strip",
+     "x": 1090,
+     "y": 2800,
+     "on": "house_street_wall",
+     "seen": true,
+     "X": 2,
+     "Zr": 9.23,
+     "H": 0.78
+    },
+    {
+     "label": "bottom edge of grey strip",
+     "x": 1118,
+     "y": 2940,
+     "on": "house_street_wall",
+     "seen": true,
+     "X": 2.08,
+     "Zr": 8.5,
+     "H": 0.06,
+     "note": "computed in the frontal plane Zr 8.5"
+    }
+   ],
+   "size_note": "Recess about 1.0 tile wide (Zr 7.5-8.5), frame strips 0.7-0.8 tile each; reveal at least 0.15 tile deep.",
+   "confidence": "low"
+  },
+  {
+   "name": "Window sill and projecting iron grille",
+   "category": "architecture",
+   "description": "Stone sill on a wooden console, projecting into the street from the house wall; a cage of iron bars stands on it. The window's near architrave lies in the wall plane from Zr 1.04 to 1.52, where the opening begins. The window itself rises above this zone.",
+   "points": [
+    {
+     "label": "sill near end, inner corner at wall",
+     "x": 1454,
+     "y": 2919,
+     "on": "house_street_wall",
+     "seen": true,
+     "X": 2,
+     "Zr": 0.89,
+     "H": 2.3
+    },
+    {
+     "label": "sill near end, outer corner",
+     "x": 1323.6,
+     "y": 2919,
+     "on": "sill_near_end",
+     "seen": true,
+     "X": 1.61,
+     "Zr": 0.89,
+     "H": 2.3
+    },
+    {
+     "label": "sill far outer corner",
+     "x": 1201,
+     "y": 2772,
+     "on": "sill_top",
+     "seen": true,
+     "X": 1.61,
+     "Zr": 2.96,
+     "H": 2.3
+    },
+    {
+     "label": "near architrave, near edge on sill",
+     "x": 1440,
+     "y": 2905,
+     "on": "house_street_wall",
+     "seen": true,
+     "X": 2,
+     "Zr": 1.04,
+     "H": 2.3
+    },
+    {
+     "label": "near architrave, far edge = start of opening",
+     "x": 1398,
+     "y": 2862,
+     "on": "house_street_wall",
+     "seen": true,
+     "X": 2,
+     "Zr": 1.52,
+     "H": 2.31
+    },
+    {
+     "label": "nearest grille bar foot",
+     "x": 1327,
+     "y": 2884,
+     "on": "sill_top",
+     "seen": true,
+     "X": 1.71,
+     "Zr": 1.28,
+     "H": 2.3
+    },
+    {
+     "label": "third grille bar foot",
+     "x": 1264,
+     "y": 2814,
+     "on": "sill_top",
+     "seen": true,
+     "X": 1.71,
+     "Zr": 2.25,
+     "H": 2.3
+    },
+    {
+     "label": "console, lowest point",
+     "x": 1420,
+     "y": 3025,
+     "on": "house_street_wall",
+     "seen": true,
+     "X": 2,
+     "Zr": 1.26,
+     "H": 1.86
+    }
+   ],
+   "size_note": "Sill 2.07 tiles long (Zr 0.89-2.96), projects 0.39 tile (X 1.61-2.0), top at H 2.30, about 0.1 tile thick with its moulding.",
+   "confidence": "high"
+  },
+  {
+   "name": "Potted plant on the window sill",
+   "category": "plant",
+   "description": "Small bushy tree in a banded ceramic pot standing on the sill inside the grille, at the wall line.",
+   "points": [
+    {
+     "label": "pot foot centre",
+     "x": 1366,
+     "y": 2850,
+     "on": "sill_top",
+     "seen": true,
+     "X": 1.94,
+     "Zr": 1.72,
+     "H": 2.3
+    },
+    {
+     "label": "pot rim",
+     "x": 1366,
+     "y": 2649,
+     "on": "sill_top",
+     "seen": true,
+     "X": 1.94,
+     "Zr": 1.72,
+     "H": 2.98,
+     "note": "height by vertical above the foot"
+    },
+    {
+     "label": "top of foliage",
+     "x": 1350,
+     "y": 2422,
+     "on": "sill_top",
+     "seen": true,
+     "X": 1.94,
+     "Zr": 1.72,
+     "H": 3.75,
+     "note": "above this zone; vertical above the foot"
+    }
+   ],
+   "size_note": "Pot 0.21 tile across, 0.68 high; plant top 1.45 above the sill.",
+   "confidence": "medium"
+  },
+  {
+   "name": "Angel (winged figure, genuflecting)",
+   "category": "person",
+   "description": "In profile facing right (+X, toward the house wall and its window); head in profile to the right, looking at the bishop. Near (right) leg kneels: thigh vertical under the white alb. Far (left) leg forward: thigh level under the red mantle, shin vertical, grey shoe on the pavement. Right hand raised, left hand with a lily on the forward knee. Red mantle with green lining and gold hem trails far to the left over the hidden rear foot and pools in front. Tiles touched by cloth or foot (cell = X range x Zr range): [-3,-2]x[1,2], [-2,-1]x[1,2], a sliver of [-2,-1]x[0,1], [-1,0]x[0,1] (front tip), [-1,0]x[1,2], [0,1]x[1,2]; hidden part probably reaches into [-3..-1]x[2,3].",
+   "points": [
+    {
+     "label": "train, left tip",
+     "x": 82,
+     "y": 3510,
+     "on": "pavement",
+     "seen": true,
+     "X": -2.44,
+     "Zr": 1.85,
+     "H": 0
+    },
+    {
+     "label": "hem crosses X=-2 joint",
+     "x": 183,
+     "y": 3563,
+     "on": "pavement",
+     "seen": true,
+     "X": -2,
+     "Zr": 1.52,
+     "H": 0
+    },
+    {
+     "label": "hem, green fold",
+     "x": 260,
+     "y": 3593,
+     "on": "pavement",
+     "seen": true,
+     "X": -1.71,
+     "Zr": 1.35,
+     "H": 0
+    },
+    {
+     "label": "hem",
+     "x": 340,
+     "y": 3640,
+     "on": "pavement",
+     "seen": true,
+     "X": -1.4,
+     "Zr": 1.1,
+     "H": 0
+    },
+    {
+     "label": "hem crosses row 1 joint",
+     "x": 440,
+     "y": 3658,
+     "on": "pavement",
+     "seen": true,
+     "X": -1.08,
+     "Zr": 1,
+     "H": 0
+    },
+    {
+     "label": "hem",
+     "x": 572,
+     "y": 3684,
+     "on": "pavement",
+     "seen": true,
+     "X": -0.66,
+     "Zr": 0.87,
+     "H": 0
+    },
+    {
+     "label": "front tip of mantle (nearest point of the figure)",
+     "x": 671,
+     "y": 3723,
+     "on": "pavement",
+     "seen": true,
+     "X": -0.35,
+     "Zr": 0.69,
+     "H": 0
+    },
+    {
+     "label": "brocade flap tip, on row 1 joint",
+     "x": 681,
+     "y": 3645,
+     "on": "pavement",
+     "seen": true,
+     "X": -0.34,
+     "Zr": 1.07,
+     "H": 0
+    },
+    {
+     "label": "pink lining, lowest; X=0 joint disappears here",
+     "x": 780,
+     "y": 3638,
+     "on": "pavement",
+     "seen": true,
+     "X": -0.04,
+     "Zr": 1.11,
+     "H": 0
+    },
+    {
+     "label": "mantle fold on floor, right",
+     "x": 1013,
+     "y": 3628,
+     "on": "pavement",
+     "seen": true,
+     "X": 0.7,
+     "Zr": 1.16,
+     "H": 0
+    },
+    {
+     "label": "mantle, right tip",
+     "x": 1030,
+     "y": 3595,
+     "on": "pavement",
+     "seen": true,
+     "X": 0.77,
+     "Zr": 1.34,
+     "H": 0
+    },
+    {
+     "label": "forward shoe, sole lowest point",
+     "x": 952,
+     "y": 3558,
+     "on": "pavement",
+     "seen": true,
+     "X": 0.53,
+     "Zr": 1.55,
+     "H": 0
+    },
+    {
+     "label": "forward shoe, toe",
+     "x": 993,
+     "y": 3541,
+     "on": "pavement",
+     "seen": true,
+     "X": 0.68,
+     "Zr": 1.65,
+     "H": 0
+    },
+    {
+     "label": "forward shoe, left end where it leaves the mantle",
+     "x": 910,
+     "y": 3550,
+     "on": "pavement",
+     "seen": true,
+     "X": 0.4,
+     "Zr": 1.6,
+     "H": 0
+    },
+    {
+     "label": "kneeling knee (bottom of white alb)",
+     "x": 525,
+     "y": 3595,
+     "on": "pavement",
+     "seen": true,
+     "X": -0.86,
+     "Zr": 1.34,
+     "H": 0,
+     "note": "knee itself under cloth, +-0.15"
+    },
+    {
+     "label": "rear foot, under the red hump (estimate)",
+     "x": 213,
+     "y": 3533,
+     "on": "pavement",
+     "seen": false,
+     "X": -1.95,
+     "Zr": 1.7,
+     "H": 0
+    },
+    {
+     "label": "top of red hump over the rear foot",
+     "x": 187,
+     "y": 3358,
+     "on": "angel_plane",
+     "seen": true,
+     "X": -1.97,
+     "Zr": 1.45,
+     "H": 0.71,
+     "note": "if the hump is at Zr 1.9 its top is at H 0.5"
+    },
+    {
+     "label": "body centre on the floor (estimate)",
+     "x": 607,
+     "y": 3575,
+     "on": "pavement",
+     "seen": false,
+     "X": -0.6,
+     "Zr": 1.45,
+     "H": 0
+    },
+    {
+     "label": "pelvis",
+     "x": 600,
+     "y": 3180,
+     "on": "angel_plane",
+     "seen": true,
+     "X": -0.62,
+     "Zr": 1.45,
+     "H": 1.29
+    },
+    {
+     "label": "forward knee, top",
+     "x": 1010,
+     "y": 3170,
+     "on": "angel_plane",
+     "seen": true,
+     "X": 0.71,
+     "Zr": 1.45,
+     "H": 1.32,
+     "note": "knee is in the far leg, about Zr 1.6: then X 0.73, H 1.27"
+    },
+    {
+     "label": "crown of head (hair)",
+     "x": 648,
+     "y": 2571,
+     "on": "angel_plane",
+     "seen": true,
+     "X": -0.47,
+     "Zr": 1.45,
+     "H": 3.28
+    },
+    {
+     "label": "eye",
+     "x": 705,
+     "y": 2670,
+     "on": "angel_plane",
+     "seen": true,
+     "X": -0.28,
+     "Zr": 1.45,
+     "H": 2.95
+    },
+    {
+     "label": "chin",
+     "x": 716,
+     "y": 2750,
+     "on": "angel_plane",
+     "seen": true,
+     "X": -0.25,
+     "Zr": 1.45,
+     "H": 2.69
+    },
+    {
+     "label": "tip of feather ornament on the diadem",
+     "x": 678,
+     "y": 2522,
+     "on": "angel_plane",
+     "seen": true,
+     "X": -0.37,
+     "Zr": 1.45,
+     "H": 3.44
+    },
+    {
+     "label": "halo disc, upper end",
+     "x": 651,
+     "y": 2539,
+     "on": "angel_plane",
+     "seen": true,
+     "X": -0.46,
+     "Zr": 1.45,
+     "H": 3.38
+    },
+    {
+     "label": "halo disc, lower end",
+     "x": 531,
+     "y": 2632,
+     "on": "angel_plane",
+     "seen": true,
+     "X": -0.85,
+     "Zr": 1.45,
+     "H": 3.08
+    },
+    {
+     "label": "raised right hand",
+     "x": 660,
+     "y": 2880,
+     "on": "angel_plane",
+     "seen": true,
+     "X": -0.43,
+     "Zr": 1.45,
+     "H": 2.27
+    },
+    {
+     "label": "ribbon tassel flying behind",
+     "x": 225,
+     "y": 3190,
+     "on": "angel_plane",
+     "seen": true,
+     "X": -1.85,
+     "Zr": 1.45,
+     "H": 1.26
+    }
+   ],
+   "size_note": "Limbs: rear foot X about -2.0, kneeling knee -0.86, pelvis -0.6, head -0.47 to -0.15, forward knee +0.7 to +0.8, forward toe +0.68: 2.8 tiles long. Cloth on the floor X -2.44 to +0.77 (3.2 tiles), Zr 0.69 to about 2.2 (back edge hidden). Body depth about Zr 1.1 to 1.9. Kneeling: crown 3.28, eye 2.95. Head crown to chin 0.58 tile. Standing height estimated 4.5 tiles (4.3 to 4.8): crown to hip 1.99 + thigh about 1.25 + shin 1.28; thighs are drawn long against the shins.",
+   "confidence": "medium"
+  },
+  {
+   "name": "Angel: wings",
+   "category": "person",
+   "description": "Wings rooted at the back of the shoulder and spread to the left: a mass of red, green and gold coverts, a fan of long gold feathers pointing up-left (probably the far wing) and shorter ones pointing down-left. The long feathers run off the picture's left edge. They pass in front of the left wall and its opening. Coordinates assume the body's frontal plane; if the upper fan is the far wing (Zr about 2.0) its tips are at X -2.44 to -2.67.",
+   "points": [
+    {
+     "label": "wing root at the shoulder",
+     "x": 520,
+     "y": 2815,
+     "on": "angel_plane",
+     "seen": true,
+     "X": -0.88,
+     "Zr": 1.45,
+     "H": 2.48
+    },
+    {
+     "label": "highest feather tip",
+     "x": 96,
+     "y": 2566,
+     "on": "angel_plane",
+     "seen": true,
+     "X": -2.27,
+     "Zr": 1.45,
+     "H": 3.29
+    },
+    {
+     "label": "feather cut by picture edge, upper",
+     "x": 30,
+     "y": 2630,
+     "on": "angel_plane",
+     "seen": true,
+     "X": -2.48,
+     "Zr": 1.45,
+     "H": 3.08
+    },
+    {
+     "label": "feather cut by picture edge, lower",
+     "x": 30,
+     "y": 2714,
+     "on": "angel_plane",
+     "seen": true,
+     "X": -2.48,
+     "Zr": 1.45,
+     "H": 2.81
+    },
+    {
+     "label": "lowest feather tips",
+     "x": 352,
+     "y": 2940,
+     "on": "angel_plane",
+     "seen": true,
+     "X": -1.43,
+     "Zr": 1.45,
+     "H": 2.07
+    }
+   ],
+   "size_note": "Reach from the root at least 1.6 tiles to the left (cut by the frame), spread in height 2.07 to 3.3. Tips come within about 0.2-0.4 tile of the left wall plane (-2.84), if that wall continues that far forward.",
+   "confidence": "low"
+  },
+  {
+   "name": "Lily held by the angel",
+   "category": "plant",
+   "description": "Stem with white flowers held in the angel's left hand, which rests on the forward knee; between the two figures.",
+   "points": [
+    {
+     "label": "top bud",
+     "x": 765,
+     "y": 2755,
+     "on": "angel_plane",
+     "seen": true,
+     "X": -0.09,
+     "Zr": 1.45,
+     "H": 2.68
+    },
+    {
+     "label": "lower end of stem",
+     "x": 797,
+     "y": 3212,
+     "on": "angel_plane",
+     "seen": true,
+     "X": 0.02,
+     "Zr": 1.45,
+     "H": 1.19
+    }
+   ],
+   "size_note": "About 1.5 tiles long, nearly upright at X about 0.",
+   "confidence": "low"
+  },
+  {
+   "name": "Bishop (mitred, kneeling, holding the town model)",
+   "category": "person",
+   "description": "Kneels directly behind the angel's forward leg. Chest toward the viewer (jewelled clasp seen frontally), turned somewhat left; head turned to his right and tilted up to the angel; right hand raised; left arm carries the model, with the cope hanging from that arm to a hem about 0.35-0.4 tile above the floor. His white alb lies on the pavement along the row-2 joint; one shoe points right from under it. Knees are hidden behind the angel's mantle. Tiles: alb hem in [0,1] on the line Zr 2 (dipping 0.05 into row band 1-2); shoe in [1,2]x[2,3]; body over [0,1]x[2,3].",
+   "points": [
+    {
+     "label": "alb hem, leftmost visible (emerges from behind the angel)",
+     "x": 910,
+     "y": 3482,
+     "on": "pavement",
+     "seen": true,
+     "X": 0.42,
+     "Zr": 2.03,
+     "H": 0
+    },
+    {
+     "label": "alb hem, lowest lobe",
+     "x": 966,
+     "y": 3494,
+     "on": "pavement",
+     "seen": true,
+     "X": 0.61,
+     "Zr": 1.95,
+     "H": 0
+    },
+    {
+     "label": "alb hem, lowest lobe",
+     "x": 997,
+     "y": 3494,
+     "on": "pavement",
+     "seen": true,
+     "X": 0.72,
+     "Zr": 1.95,
+     "H": 0
+    },
+    {
+     "label": "alb hem, right",
+     "x": 1041,
+     "y": 3483,
+     "on": "pavement",
+     "seen": true,
+     "X": 0.88,
+     "Zr": 2.02,
+     "H": 0
+    },
+    {
+     "label": "shoe, left end at the X=+1 joint",
+     "x": 1067,
+     "y": 3466,
+     "on": "pavement",
+     "seen": true,
+     "X": 0.98,
+     "Zr": 2.14,
+     "H": 0
+    },
+    {
+     "label": "shoe, sole lowest point",
+     "x": 1095,
+     "y": 3472,
+     "on": "pavement",
+     "seen": true,
+     "X": 1.08,
+     "Zr": 2.1,
+     "H": 0
+    },
+    {
+     "label": "shoe, toe",
+     "x": 1127,
+     "y": 3464,
+     "on": "pavement",
+     "seen": true,
+     "X": 1.2,
+     "Zr": 2.15,
+     "H": 0
+    },
+    {
+     "label": "knees (hidden; estimate)",
+     "x": 820,
+     "y": 3494,
+     "on": "pavement",
+     "seen": false,
+     "X": 0.1,
+     "Zr": 1.95,
+     "H": 0
+    },
+    {
+     "label": "body centre on the floor (estimate)",
+     "x": 944,
+     "y": 3457,
+     "on": "pavement",
+     "seen": false,
+     "X": 0.55,
+     "Zr": 2.2,
+     "H": 0
+    },
+    {
+     "label": "mitre, front peak",
+     "x": 1054,
+     "y": 2551,
+     "on": "bishop_plane",
+     "seen": true,
+     "X": 0.95,
+     "Zr": 2.2,
+     "H": 3.26
+    },
+    {
+     "label": "hairline under the mitre",
+     "x": 900,
+     "y": 2649,
+     "on": "bishop_plane",
+     "seen": true,
+     "X": 0.39,
+     "Zr": 2.2,
+     "H": 2.9
+    },
+    {
+     "label": "eye (image left)",
+     "x": 885,
+     "y": 2681.5,
+     "on": "bishop_plane",
+     "seen": true,
+     "X": 0.34,
+     "Zr": 2.2,
+     "H": 2.79
+    },
+    {
+     "label": "eye (image right)",
+     "x": 915,
+     "y": 2696,
+     "on": "bishop_plane",
+     "seen": true,
+     "X": 0.45,
+     "Zr": 2.2,
+     "H": 2.74
+    },
+    {
+     "label": "chin",
+     "x": 910,
+     "y": 2761,
+     "on": "bishop_plane",
+     "seen": true,
+     "X": 0.43,
+     "Zr": 2.2,
+     "H": 2.5
+    },
+    {
+     "label": "head centre",
+     "x": 945,
+     "y": 2700,
+     "on": "bishop_plane",
+     "seen": true,
+     "X": 0.55,
+     "Zr": 2.2,
+     "H": 2.72
+    },
+    {
+     "label": "shoulder, image left",
+     "x": 850,
+     "y": 2800,
+     "on": "bishop_plane",
+     "seen": true,
+     "X": 0.21,
+     "Zr": 2.2,
+     "H": 2.36
+    },
+    {
+     "label": "shoulder, image right",
+     "x": 1060,
+     "y": 2800,
+     "on": "bishop_plane",
+     "seen": true,
+     "X": 0.97,
+     "Zr": 2.2,
+     "H": 2.36
+    },
+    {
+     "label": "cope hem, right end",
+     "x": 1160,
+     "y": 3345,
+     "on": "bishop_plane",
+     "seen": true,
+     "X": 1.33,
+     "Zr": 2.2,
+     "H": 0.4
+    }
+   ],
+   "size_note": "Seen on the floor from X 0.42 to 1.20 (hidden part runs left to about 0.0); with the cope to X 1.33. Depth about Zr 1.95 to 2.6. Kneeling: mitre top 3.26, top of skull about 3.05, eyes 2.76. Standing height cannot be measured (legs hidden); by proportion 4.1 to 4.5 tiles, plus 0.3 for the mitre. Body centre is 1.15 tiles right of and 0.75 tile behind the angel's.",
+   "confidence": "medium"
+  },
+  {
+   "name": "Town model held by the bishop",
+   "category": "object",
+   "description": "Model of a walled town with towers on an oblong base planted with trees, a hill at its right end; carried on the bishop's left arm at lap height, seen from above. In the image it is behind the angel's left hand, above the angel's forward knee, in front of the bishop's waist; its right end overlaps the house wall without touching it.",
+   "points": [
+    {
+     "label": "left end of base",
+     "x": 851,
+     "y": 3095,
+     "on": "model_plane",
+     "seen": true,
+     "X": 0.21,
+     "Zr": 2.15,
+     "H": 1.32
+    },
+    {
+     "label": "right end of base",
+     "x": 1281,
+     "y": 3075,
+     "on": "model_plane",
+     "seen": true,
+     "X": 1.75,
+     "Zr": 2.15,
+     "H": 1.39
+    },
+    {
+     "label": "underside of base, front",
+     "x": 1060,
+     "y": 3120,
+     "on": "model_plane",
+     "seen": true,
+     "X": 0.96,
+     "Zr": 2.15,
+     "H": 1.23
+    },
+    {
+     "label": "top of tallest tower",
+     "x": 1046,
+     "y": 2912,
+     "on": "model_plane",
+     "seen": true,
+     "X": 0.91,
+     "Zr": 2.15,
+     "H": 1.97
+    },
+    {
+     "label": "turret on the hill, right",
+     "x": 1223,
+     "y": 2954,
+     "on": "model_plane",
+     "seen": true,
+     "X": 1.54,
+     "Zr": 2.15,
+     "H": 1.82
+    }
+   ],
+   "size_note": "1.54 tiles long, 0.74 tile high (base to tallest tower), depth not measurable, about 0.4-0.6. Centre about X 0.98, Zr 2.25. For Zr 2.0 to 2.3 the right end is at X 1.72 to 1.78, i.e. 0.2-0.3 tile from the house wall.",
+   "confidence": "low"
+  },
+  {
+   "name": "Gourd (long green fruit)",
+   "category": "object",
+   "description": "Warty yellow-green gourd or cucumber lying on the ledge and the first tile, pointing into depth and to the right at about 50 degrees to the picture plane. It covers the node where the X=+1 joint meets row 0. Its near end sticks out over the front edge of the ledge and throws a shadow on the vertical face below.",
+   "points": [
+    {
+     "label": "near tip (on the axis)",
+     "x": 1027,
+     "y": 3987,
+     "on": "gourd_axis_level",
+     "seen": true,
+     "X": 0.57,
+     "Zr": -0.5,
+     "H": 0.115
+    },
+    {
+     "label": "far tip (on the axis)",
+     "x": 1200,
+     "y": 3812,
+     "on": "gourd_axis_level",
+     "seen": true,
+     "X": 1.1,
+     "Zr": 0.13,
+     "H": 0.115
+    },
+    {
+     "label": "lower contour at the far end, on the floor",
+     "x": 1210,
+     "y": 3850,
+     "on": "pavement",
+     "seen": true,
+     "X": 1.13,
+     "Zr": 0.15,
+     "H": 0
+    }
+   ],
+   "size_note": "0.82 tile long, 0.23 tile thick. Centre X 0.83, Zr -0.19. Overhangs the ledge edge (Zr -0.29) by about 0.2 tile.",
+   "confidence": "medium"
+  },
+  {
+   "name": "Apple",
+   "category": "object",
+   "description": "Apple with stem sitting on the row-0 line, half on the first tile and half on the ledge, 0.3 tile left of the house wall and just in front of the house's front corner.",
+   "points": [
+    {
+     "label": "contact with the floor",
+     "x": 1384,
+     "y": 3914,
+     "on": "pavement",
+     "seen": true,
+     "X": 1.53,
+     "Zr": -0.1,
+     "H": 0
+    },
+    {
+     "label": "left side",
+     "x": 1322.3,
+     "y": 3856,
+     "on": "apple_plane",
+     "seen": true,
+     "X": 1.37,
+     "Zr": -0.11,
+     "H": 0.16
+    },
+    {
+     "label": "right side",
+     "x": 1446,
+     "y": 3856,
+     "on": "apple_plane",
+     "seen": true,
+     "X": 1.69,
+     "Zr": -0.11,
+     "H": 0.16
+    },
+    {
+     "label": "top of stem",
+     "x": 1393.8,
+     "y": 3783,
+     "on": "apple_plane",
+     "seen": true,
+     "X": 1.55,
+     "Zr": -0.11,
+     "H": 0.35
+    }
+   ],
+   "size_note": "0.32 tile across, 0.35 high with the stem.",
+   "confidence": "high"
+  },
+  {
+   "name": "Far strip of pavement and the step that ends it",
+   "category": "architecture",
+   "description": "Beyond the figures the same pavement reappears in three gaps (x 347-560, x 740-870 between the heads, x 1040-1056 beside the mitre). Its orthogonals fall exactly on the near grid: X=-5, -4, -3, 0, +1. Eight transverse joints, then the foot of a grey riser. The joints are spaced 26.5, 21.5, 20.4, 19.6, 19, 17, 17, 16 px: wider than the camera gives for single tiles, by an amount that grows with depth. Depths below are camera values; counted rows in the notes (my choice: first joint = row 13).",
+   "points": [
+    {
+     "label": "1st far joint",
+     "x": 791,
+     "y": 2784,
+     "on": "pavement",
+     "seen": true,
+     "X": 0,
+     "Zr": 13.33,
+     "H": 0,
+     "note": "counted row 13"
+    },
+    {
+     "label": "2nd far joint",
+     "x": 791,
+     "y": 2757.5,
+     "on": "pavement",
+     "seen": true,
+     "X": 0,
+     "Zr": 14.43,
+     "H": 0,
+     "note": "row 14"
+    },
+    {
+     "label": "3rd far joint",
+     "x": 791,
+     "y": 2736,
+     "on": "pavement",
+     "seen": true,
+     "X": 0,
+     "Zr": 15.41,
+     "H": 0,
+     "note": "row 15"
+    },
+    {
+     "label": "4th far joint",
+     "x": 791,
+     "y": 2715.6,
+     "on": "pavement",
+     "seen": true,
+     "X": 0,
+     "Zr": 16.44,
+     "H": 0,
+     "note": "row 16"
+    },
+    {
+     "label": "5th far joint",
+     "x": 791,
+     "y": 2696,
+     "on": "pavement",
+     "seen": true,
+     "X": 0,
+     "Zr": 17.52,
+     "H": 0,
+     "note": "row 17"
+    },
+    {
+     "label": "6th far joint",
+     "x": 791,
+     "y": 2677,
+     "on": "pavement",
+     "seen": true,
+     "X": 0,
+     "Zr": 18.68,
+     "H": 0,
+     "note": "row 18"
+    },
+    {
+     "label": "7th far joint",
+     "x": 791,
+     "y": 2660,
+     "on": "pavement",
+     "seen": true,
+     "X": 0,
+     "Zr": 19.81,
+     "H": 0,
+     "note": "row 19"
+    },
+    {
+     "label": "8th far joint",
+     "x": 791,
+     "y": 2643,
+     "on": "pavement",
+     "seen": true,
+     "X": 0,
+     "Zr": 21.06,
+     "H": 0,
+     "note": "row 20"
+    },
+    {
+     "label": "foot of the step",
+     "x": 791,
+     "y": 2627,
+     "on": "pavement",
+     "seen": true,
+     "X": 0,
+     "Zr": 22.34,
+     "H": 0,
+     "note": "row 21 by count"
+    },
+    {
+     "label": "X=-5 joint",
+     "x": 348.5,
+     "y": 2661,
+     "on": "pavement",
+     "seen": true,
+     "X": -5.01,
+     "Zr": 19.74,
+     "H": 0
+    },
+    {
+     "label": "X=-4 joint",
+     "x": 438.5,
+     "y": 2660.3,
+     "on": "pavement",
+     "seen": true,
+     "X": -4,
+     "Zr": 19.79,
+     "H": 0
+    },
+    {
+     "label": "X=-3 joint",
+     "x": 454.6,
+     "y": 2760,
+     "on": "pavement",
+     "seen": true,
+     "X": -3.01,
+     "Zr": 14.32,
+     "H": 0
+    },
+    {
+     "label": "X=+1 joint",
+     "x": 875,
+     "y": 2635,
+     "on": "pavement",
+     "seen": true,
+     "X": 1.02,
+     "Zr": 21.68,
+     "H": 0
+    },
+    {
+     "label": "pavement seen up to the stone wall's edge",
+     "x": 347,
+     "y": 2660,
+     "on": "pavement",
+     "seen": true,
+     "X": -5.04,
+     "Zr": 19.81,
+     "H": 0,
+     "note": "limit is occlusion, not a wall"
+    },
+    {
+     "label": "pavement seen up to the house corner edge",
+     "x": 1055,
+     "y": 2696,
+     "on": "pavement",
+     "seen": true,
+     "X": 2.73,
+     "Zr": 17.52,
+     "H": 0,
+     "note": "limit is occlusion"
+    },
+    {
+     "label": "step foot, left end seen",
+     "x": 360,
+     "y": 2628,
+     "on": "pavement",
+     "seen": true,
+     "X": -5.36,
+     "Zr": 22.26,
+     "H": 0
+    },
+    {
+     "label": "step foot, right end seen",
+     "x": 1050,
+     "y": 2626,
+     "on": "pavement",
+     "seen": true,
+     "X": 3.24,
+     "Zr": 22.43,
+     "H": 0
+    }
+   ],
+   "size_note": "Seen width at least X -5.0 to +2.7 (step: -5.4 to +3.2). The grey riser of the step is 47 px high at the left (y 2580-2628), i.e. about 0.59 tile if the camera depth is right.",
+   "confidence": "medium"
+  },
+  {
+   "name": "Standing man in brown on the far strip",
+   "category": "person",
+   "description": "Man in a long brown gown and red cap, in profile facing right, standing on the far pavement two tile rows before the step, astride the X=-4 joint. Only his feet are in this zone. He is a check of scale: his eye lies on the horizon.",
+   "points": [
+    {
+     "label": "left shoe",
+     "x": 395,
+     "y": 2655,
+     "on": "pavement",
+     "seen": true,
+     "X": -4.56,
+     "Zr": 20.17,
+     "H": 0,
+     "note": "between 7th and 8th far joints"
+    },
+    {
+     "label": "right shoe",
+     "x": 470,
+     "y": 2649,
+     "on": "pavement",
+     "seen": true,
+     "X": -3.76,
+     "Zr": 20.6,
+     "H": 0
+    },
+    {
+     "label": "eye",
+     "x": 453,
+     "y": 2295,
+     "on": "pavement",
+     "seen": true,
+     "X": -3.93,
+     "Zr": 20.4,
+     "H": 4.14,
+     "note": "vertical above the feet; height = 4.19*(2652-y)/(2652-2291), independent of depth"
+    },
+    {
+     "label": "top of cap",
+     "x": 429,
+     "y": 2258,
+     "on": "pavement",
+     "seen": true,
+     "X": -4.21,
+     "Zr": 20.4,
+     "H": 4.57,
+     "note": "vertical above the feet"
+    }
+   ],
+   "size_note": "4.57 tiles tall with cap (about 4.4 without); eye height 4.14 = the viewer's 4.19.",
+   "confidence": "medium"
+  },
+  {
+   "name": "Cast shadows on the pavement",
+   "category": "light",
+   "description": "Soft shadows fall to the right and into depth. Apple: shadow centre displaced (+0.27, +0.21) from the contact point; the stem's shadow tip lies (+0.40, +0.47) from the stem top, which is 0.35 high. Gourd: shadow band along its right side. Figures: a dark patch right of them whose near edge runs from the angel's mantle tip to the house wall at about 45 degrees and climbs only 0.3-0.5 tile up the wall's plinth. The pavement from about row 3 to row 9 is darker than the front rows and than the far strip.",
+   "points": [
+    {
+     "label": "apple shadow, centre",
+     "x": 1465,
+     "y": 3860,
+     "on": "pavement",
+     "seen": true,
+     "X": 1.8,
+     "Zr": 0.11,
+     "H": 0
+    },
+    {
+     "label": "apple stem's shadow, tip",
+     "x": 1490.8,
+     "y": 3794,
+     "on": "pavement",
+     "seen": true,
+     "X": 1.95,
+     "Zr": 0.37,
+     "H": 0
+    },
+    {
+     "label": "figures' shadow, near edge start",
+     "x": 1110,
+     "y": 3600,
+     "on": "pavement",
+     "seen": true,
+     "X": 1.02,
+     "Zr": 1.31,
+     "H": 0
+    },
+    {
+     "label": "figures' shadow, near edge",
+     "x": 1200,
+     "y": 3530,
+     "on": "pavement",
+     "seen": true,
+     "X": 1.38,
+     "Zr": 1.72,
+     "H": 0
+    },
+    {
+     "label": "figures' shadow edge reaches the house wall",
+     "x": 1340,
+     "y": 3432,
+     "on": "pavement",
+     "seen": true,
+     "X": 2.02,
+     "Zr": 2.38,
+     "H": 0
+    }
+   ],
+   "size_note": "Implied local light: travelling toward +X and +Zr at 38-50 degrees from the X axis in plan, 25-30 degrees above the floor, i.e. from the front left, behind the viewer's left shoulder.",
+   "confidence": "low"
+  },
+  {
+   "name": "House front corner and pilaster base (lower right edge of zone)",
+   "category": "architecture",
+   "description": "At x 1550 the street wall meets the house front. Right of the corner a narrow frontal brick strip and a moulded grey pilaster base on a plinth block that stands on the ledge; the block's left side lies in the plane X=2.",
+   "points": [
+    {
+     "label": "corner foot",
+     "x": 1549.5,
+     "y": 3888,
+     "on": "pavement",
+     "seen": true,
+     "X": 1.99,
+     "Zr": 0,
+     "H": 0
+    },
+    {
+     "label": "plinth block, front-left bottom corner",
+     "x": 1568,
+     "y": 3925,
+     "on": "ledge",
+     "seen": true,
+     "X": 1.99,
+     "Zr": -0.14,
+     "H": 0
+    }
+   ],
+   "size_note": "Plinth block projects 0.135 tile in front of the house front plane, about half way across the ledge.",
+   "confidence": "medium"
+  }
+ ],
+ "ambiguities": [
+  "Far strip, count of rows. Rows 10-12 are hidden by the figures. The first far joint (y 2784) has camera depth 13.33, between rows 13 and 14. I chose row 13 (three hidden joints; then joints 13-20 and the step foot on row 21) because the gap from row 9 (seen at Zr 9.1) is then four intervals of about 1.05 tiles, and the misfit grows smoothly (+0.3 at the first joint to +1.3 at the step). The alternative, row 14 (four hidden joints, step on row 22), fits the camera depths slightly better on average (rms 0.4 tile against 0.75) but needs five intervals of 0.85 tile behind the figures. Camera depth of the step foot: 22.3. So the step is 21 to 22.4 tiles behind row 0.",
+  "Stone wall on the left. The line I read as its foot (X=-3.0) coincides with the X=-3 pavement joint. I took the dark triangle left of it (mean colour 84,61,40 against 124,98,60 for the floor) as the wall's shaded base, and the row-8 joint stops at that line. If the triangle is shaded floor instead, the wall's foot is hidden and the wall stands further left than X=-3.2. Either way it is set back behind the brick wall plane (-2.84).",
+  "Angel's depth. No part of the body touches the floor in plain sight: the kneeling knee is under the alb (its bottom gives Zr 1.34), the forward foot shows only the front of the shoe (Zr 1.55-1.65). I put the body's median plane at Zr 1.45; all heights of the angel scale with (Zr+5.95), so +-0.2 tile in depth is +-0.03 in head height and +-0.07 in X of the wing tips.",
+  "Angel's rear foot is hidden under the red hump of the mantle; placed at X -1.95, Zr 1.7 from the hump's position and a plausible shin length. The back edge of the cloth on the floor is hidden (somewhere between Zr 1.9 and 2.9; I use about 2.2).",
+  "Wings. Their depth is not fixed by anything; I put them in the body's frontal plane. The upper fan of long feathers may be the far wing, about 0.5 tile deeper. The feathers are cut by the picture's left edge, so the true tips are outside the picture.",
+  "Bishop's pose. Knees and far side are hidden. From the level alb hem along the row-2 joint and the shoe pointing right I read the lower legs as lying nearly parallel to the picture plane, knees to the left at about X 0.0-0.2, with the torso twisted toward the viewer. Body centre put at Zr 2.2. If he kneels facing the viewer more squarely, the centre could be up to 0.3 tile deeper.",
+  "Town model. Its depth is bracketed only by overlaps (behind the angel's hand and knee, in front of the bishop's waist): Zr 2.0 to 2.5. Its front-to-back size cannot be separated from the hill modelled at its right end.",
+  "Left wall in front of Zr 2.5 is outside the picture. Whether it continues toward the viewer, and where the stair starts, is not shown; extrapolating the steps (0.4 high, 0.44 deep) puts the first step near Zr 0.6. The lit floor right beside the wall at Zr 2.6 would suit a wall that begins about there, but the shadows are not reliable enough to decide.",
+  "The opening in the left wall: only its near edge, its far frontal face and 0.5 tile of floor are seen. Its depth to the left, its back and the exact form of its head (lintel or arch, hidden by the feathers) are open; height 2.15 is a +-0.2 reading.",
+  "The white-grey-white band on the house wall (Zr 6.7-9.2) may be a doorway, a niche or a flat strip with a recessed panel; I read a recess because the grey strip's bottom edge is level, but a one-tile-wide door would be very narrow.",
+  "Units. Nothing in the zone gives a metric size; a standing man is about 4.4-4.6 tiles and the horizon is at standing eye height, which would make a tile roughly 0.37 m. That needs the assumption of normal human size."
+ ],
+ "inconsistencies": [
+  "Transverse joints are tilted: left ends lower than right ends. Row 0: y 3894 at x 40, 3888 at x 1500. Row 1: 3662 at x 40, 3655 at x 1200. Row 2: 3490 at x 40, 3483 at x 1300. Row 3: 3357 at x 120, 3349.5 at x 1260. Row 4: 3252 at x 160, 3242.5 at x 1220. Row 5: 3166.5 at x 180, 3158 at x 1200. That is 0.2 to 0.5 degrees. Effect on depths in the near field is under 0.05 tile; I checked the left-wall depths by interpolating between the local joints (3.62, 5.28, 7.17 against 3.57, 5.19, 7.12 from the level camera).",
+  "Far strip against the near grid. Orthogonals agree exactly (X = -5.01, -4.00, -3.01, +1.02). Transverse joints do not: camera depths 13.33, 14.43, 15.41, 16.44, 17.52, 18.68, 19.81, 21.06 and step 22.34, i.e. intervals of 1.10, 0.98, 1.03, 1.08, 1.16, 1.13, 1.25, 1.29 tiles. With the horizon kept at y 2291 the far joints fit a grid whose eye height is 3.75 tiles instead of 4.19 (tiles 11.6 per cent too deep), rms 2 px. The far tiles are therefore drawn as oblongs, 1 wide by about 1.1 deep.",
+  "Row 9, the only joint seen between the figures and the far strip, lies at y 2922 beside the house wall; the camera gives 2926.8 (Zr 9.11 instead of 9.0). About 3 px of that is the tilt.",
+  "The bishop's face is as large in the image as the angel's (hairline to chin 112 px against 110 px) although his floor contacts put him about 0.75 tile deeper; at Zr 2.2 that makes his face 0.40 tile against the angel's 0.36, about 12 per cent larger.",
+  "The angel's thighs are long against the shins (forward thigh about 1.25-1.35 tiles, shin 1.28; a natural ratio would give about 1.05), so the standing height depends on which limb is trusted: 4.3 from the shin, 4.5 from the sum of parts, more from the thigh.",
+  "Cast shadows are not constructed. The apple gives a light 25-30 degrees above the floor from the front left; with that light the kneeling figures (heads at 3 tiles, 0.8-1.5 tiles from the wall) should throw a shadow about 2.5 tiles up the house wall, but the shadow climbs only 0.3-0.5 tile up the plinth. Azimuth from the apple's body shadow is 38 degrees, from its stem 50 degrees, from the figures' shadow edge 47 degrees.",
+  "The stone wall at the left is lit olive-grey above the wing (y < 2700) but the face I read as its base is much darker than even the shaded pavement beside it; this is either shadow from the wing or a sign that the reading of that triangle is wrong (see ambiguities)."
+ ],
+ "not_placed": [
+  "Angel's wing tips beyond the picture's left edge: cut by the frame; within the assumed plane they lie at X < -2.48 (Zr 1.45) or X < -2.67 (Zr 2.0).",
+  "Angel's rear (kneeling) foot and the back edge of the mantle on the floor: under cloth; foot between X -2.2 and -1.8, Zr 1.5 to 2.0.",
+  "Bishop's knees, far leg and back: hidden behind the angel's mantle and his own body; knees between X -0.2 and +0.4, Zr 1.8 to 2.1; back of the figure up to about Zr 2.7.",
+  "Bishop's left hand and forearm under the model: not visible.",
+  "Left wall and stair in front of Zr 2.5 (outside the picture), the stair's own width to the left of X -2.84, and everything inside the opening beyond X -3.3: not visible.",
+  "Start of the stone wall between Zr 7.15 and 7.9: hidden behind the end of the brick wall.",
+  "Foot of the stone wall's far end (expected y 2913) and what stands to the left of X -5 on the far strip: hidden by the wing and by the stone wall.",
+  "Pavement joints of rows 10, 11, 12 (expected y 2887, 2852, 2821) and the house wall's foot between Zr 9.2 and 11.2 including the far corner's foot: hidden by the bishop.",
+  "End face of the house at the far corner (Zr 11.2) and the ground to the right of X 2 behind it: only the far pavement and step passing behind the corner edge are seen, out to X 2.7 (pavement) and 3.2 (step).",
+  "Angel's fluttering ribbon, raised hand and lily: positions given only by assuming the body's frontal plane; nothing ties them to a floor or wall."
+ ]
+}

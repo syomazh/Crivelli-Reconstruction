@@ -559,7 +559,7 @@ def sun(panel, fnt, s, at, length, full):
     panel.arrow((at[0] + math.cos(a) * 0.35, at[1] + math.sin(a) * 0.35), (at[0] + math.cos(a) * length, at[1] + math.sin(a) * length), ORANGE, width=5, head=20)
     if full:
         panel.text(at[0] - 0.3, at[1] - 0.45,
-                   "DAYLIGHT (sun, far away): from the front left.\nIn plan it travels {}-{} deg off the picture plane,\nfalling at about {}-{} deg to the ground\n(from the cast shadows, dashed grey arrows)".format(
+                   "DAYLIGHT (sun, far away): from the front left.\nIn plan it travels {}-{} deg off the picture plane,\nfalling at about {}-{} deg to the ground\n(from five cast shadows; dashed grey arrows)".format(
                        L["azimuth_range"][0], L["azimuth_range"][1], L["elevation_range"][0], L["elevation_range"][1]),
                    fnt, fill=(170, 80, 0), anchor="la", back=None)
 
@@ -776,10 +776,10 @@ def main():
         d.text((x3 + far.w + 16, yf + 14 + i * 27), t, font=font(20), fill=INK)
     sh, r, hole = shadows(s), s["ring"], pt(ray, "hole in the wall")
     light = ["LIGHT", "",
-             "Daylight. Shadow edges on the sill,", "under the apple and beside the kneeling",
-             "figures run {:.0f}, {:.0f} and {:.0f} degrees off".format(sh["shadow_sill"], sh["shadow_apple"], sh["shadow_figures"]),
-             "the picture plane, to the right and into", "depth; the light falls at about {}-{}".format(*s["light"]["elevation_range"]),
-             "degrees. The sun is behind the viewer's", "left shoulder.", "",
+             "Daylight. Five cast shadows (sill, ledge,", "apple, kneeling figures, loggia pole) run",
+             "{} to {} degrees off the picture plane,".format(*s["light"]["azimuth_range"]),
+             "to the right and into depth; the light", "falls at about {} to {} degrees. The sun".format(*s["light"]["elevation_range"]),
+             "is behind the viewer's left shoulder.", "The shadows do not agree on one sun.", "",
              "Golden ray. One straight line in the", "picture: ring of cloud, hole in the wall",
              "(X {:.1f}, Zr {:.1f}, H {:.1f}), dove, the".format(hole["X"], hole["Zr"], hole["H"]), "Virgin's brow. If it is straight in space",
              "it comes down at {:.0f} degrees and the ring".format(r["ray_descent_deg"]),

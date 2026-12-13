@@ -214,3 +214,17 @@ Commits carry a `Prompt: N` trailer, so `git log --grep "^Prompt: N$"` lists the
   - Committed the draft as it stood and pushed, as the standing rules ask for work in progress.
 - **Files:** `logs/actions.md` (changed), `logs/prompts.md` (changed by the hook), `AGENTS.md` (changed), `analysis/floorplan/` (five files committed as they stood).
 - **Result:** The repository matches the working tree. The floor plan is an unverified draft without a write-up, waiting for the owner's word to continue.
+
+## Prompt 14 — Floor plan continued: summary written, independent check run
+
+- **When / who:** 2026-12-13 17:28 -06:00 onward · Claude Fable 5.2 (Claude Code desktop) · session `4b9a3f59`
+- **Took:** in progress at 17:35 (prompt arrived 17:28:39); the final figure is in the last lines of this entry.
+- **Asked:** "Continue": go on with the floor plan (Task II, Prompt 10) from where the owner had stopped it.
+- **Did:**
+  - Cleaned the overlay. Ten outlines that run outside the picture or join assumed corners (pavement, house body, room floor, bed, carpet, left building, stair block and others) are no longer projected onto the painting, because they drew stray lines across it. Looked at the new overlay: the remaining outlines lie on the painted wall feet, steps, sill and piers.
+  - Settled the daylight without the lost seventh survey report. The light block of `survey.json` now lists five cast shadows taken from the six reports that did come back: jamb on the sill 31 degrees, plinth on the ledge 35, apple's stem 48, kneeling figures 47, bracket of the loggia pole 27 (plan direction from the picture plane toward depth), and an elevation of 23 to 33 degrees. The plan's text was changed to match.
+  - Saved the six survey reports in `analysis/floorplan/survey_reports/`, with the paths of this computer replaced by `<scratch>` and `<repo>`.
+  - Started a second workflow (`verify-floor-plan`, run `wf_20477f62-62b`) with four independent checkers. Each brief began with the delegation marker and repeated the image-only rule and the read-only rule. Two re-measure the plan blind (near zone; far zone and light) and only then open the plan's data. One sweeps the whole painting for people and things the plan leaves out. One reviews the script, the data and the drawing.
+  - Wrote `analysis/floorplan/README.md` while the checkers ran: result, method, tables of buildings, people and things, the light, 17 choices made from ambiguity, and the summary of consistent, inconsistent and ambiguous elements.
+  - Checked the README's figures against `plan_data.json` and against the sentences of the survey reports they come from, and corrected six small slips (the child's position, a platform band, the plinths, the pier spacing, the wall foot's spread, the wording on the wall thickness).
+  - Intermediate commit made at this point, before the checkers reported.

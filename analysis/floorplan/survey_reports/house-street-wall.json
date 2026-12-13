@@ -1,0 +1,1455 @@
+{
+ "zone": "Street side of the house on the right: x 950-1620, y 0-3900 (receding wall house_street_wall, X0 = +2.0), from the pavement to the roof cornice",
+ "reading": "WHAT THE WALL IS. One flat wall, plane X = 2.00, running from the front corner of the house at Zr = 0.0 to a free far corner at Zr = 11.15 (+-0.2): length 11.15 tiles. Nothing abuts the far end; behind it the street continues to a 3-riser stair and the right pier of the far arch (other zone). Total height of the house 16.9 tiles (+0.6/-0.4).\n\nVERTICAL DIVISION (H in tiles, lean-corrected, see below): plinth course 0-0.40; ashlar wall with light joints, about 18 courses of 0.29, up to 5.70; entablature 5.70-7.15 (bed moulding 5.70-5.83, pale relief frieze 5.83-6.00, leaf moulding and fillets 6.00-6.17 (-6.31), main orange relief frieze 6.31-6.87, egg-and-dart and fascia 6.87-7.09, big brown cornice 7.09-7.15 projecting 0.69); top of lower storey = 7.15. Upper storey: dado/parapet band 7.15-8.17 with a coping projecting 0.32; cream brick wall 8.17-14.70; roof cornice 14.70-16.86 projecting about 0.93.\n\nOPENINGS, LOWER STOREY. Window W1: stone frame Zr 1.00-2.97, H 2.32-5.55; opening Zr 1.46-2.44 (0.98 wide), H 2.32-5.24 (2.92 high). Sill slab top H 2.31, Zr 0.87-2.95, projecting 0.39-0.40 (outer edge X = 1.61), orange bracket below down to H about 1.97. Iron cage: outer plane X = 1.71 (0.29 from the wall), 5 vertical bars with feet at Zr 1.24, 1.79, 2.24, 2.54, 2.74, tops bent back to the wall at H 5.43, 10 horizontal bars about 0.31 apart from H 2.62 to 5.44. Pot (tall jar) on the sill inside the cage at X about 1.97, Zr 1.78, diameter 0.21, height 0.69 (rim H 3.00); plant to H 3.80. Doorway D: frame Zr 6.33-8.86, top H 5.55; opening Zr 7.14-8.2 (about 1.05 wide), head H 5.22-5.29, threshold step 0.12-0.14 high.\n\nRAY HOLE. Small arched gold-lined hole in the main frieze, centre (1355,1578): on the frieze plane X = 1.90 it is at Zr 1.52, H 6.54 (on the wall plane X = 2.0: Zr 1.90, H 6.65). Outer gold surround spans Zr 1.14-1.92 and H 6.43-6.79; dark opening Zr 1.36-1.72, H 6.45-6.71. The golden ray is a straight band 13 px wide; its centre line fitted numerically is y = 880 + 1.449 (x - 875.5) from (875,880) to the hole (rms under 1 px between y 880 and 1500). Its direction in depth cannot be found inside this zone: every 3D position of the ray satisfies H = 4.19 + 0.676 Ze - 1.456 X (plane through the eye and the image line, uncorrected camera).\n\nUPPER STOREY. No overhang: the upper wall face is in the same plane X = 2.0 (far vertical edge coincides with the lower one within 2 px; street edge of the loggia corner pillar gives X 1.96-1.97). At the front end a loggia: corner pillar (shaft 0.40 wide on the front, side face at least 0.30 deep), a second pier with its front face at Zr 1.13, capital tops at H about 10.0 (+-0.15); the picture's top edge cuts the front of the house at H about 10.2. Brick wall from Zr about 1.5-2.0 to 11.15 with two arched windows in shallow recesses: U1 opening Zr 3.38-4.25, head H 11.57, recess Zr 2.8-5.1, top 12.66; U2 opening Zr 7.39-8.26, head H 11.81, recess Zr 6.5-9.5, top 12.88. Three gold winged cherub heads under the roof cornice at Zr 4.8, 6.2, 8.7, H about 13.5.\n\nTHE POLE. What looks like leaning poles is one straight pole: it aims at the vanishing point, so it is horizontal and parallel to the wall, 0.31 tile out from it (X = 1.69) at H = 10.0, from Zr 1.6 to 11.1 (9.5 tiles long), carried by three iron brackets (horizontal bar with a ring, diagonal strut below) fixed to the wall at Zr 2.55, 5.9 and 9.7. It does not lean.\n\nCONSISTENCY CHECKS THAT PASSED. (1) One plane: the wall foot traced numerically at 20 rows between Zr 0 and 4.7 gives X0 = 1.991-2.001; seen again beside the door at Zr 8.7 and 9.8 it gives 1.99-2.00. (2) Level lines at many depths: lower edge of the bed moulding traced from Zr 0.5 to 8.9 gives H 5.69-5.70 throughout; window frame top and door frame top both 5.55; junction of the brick wall with the roof cornice 14.70-14.78 at four depths; parapet coping 8.16-8.17 at Zr -0.3, 1.3 and 10.9; the three pole brackets 9.97-10.03. (3) Far corner: lower-storey edge and upper-storey edge give Zr 11.14 and 11.14-11.17. (4) Cornice projection 0.69 from the front mitre corner, 0.72 from the far-end silhouette.\n\nLEAN OF VERTICALS (affects all heights). Every long vertical edge in the image, in this zone and elsewhere, leans about 6.6 px per 1000 px (bottom to the right, 0.38 degrees), and the long pavement rows slope 3-4.5 px per 1000 the same way: the image is rotated about 0.2-0.4 degrees anticlockwise relative to the given camera. I therefore dropped each point along the leaning vertical to the foot line of its plane before computing depth and height. All numbers above are these corrected values. Without the correction the numbers differ by under 0.05 near the pavement, but grow upwards: +0.15 in Zr and +0.02 in H at the window head, +0.4 Zr and +0.3 H at the upper windows, +0.9 Zr and +0.5 H at the roof (uncorrected top of house 17.4, far corner 12.0 instead of 11.15 when read at the top). The corrected values make the top and the bottom of the far corner agree, the uncorrected ones do not.",
+ "surfaces": [
+  {
+   "id": "pavement",
+   "kind": "floor",
+   "value": 0,
+   "uncertainty": 0.02,
+   "description": "Street pavement, H = 0 (given).",
+   "how_found": "Given. Used for the wall foot; rows 8 and 9 (y about 2972 and 2921) seen beside the door."
+  },
+  {
+   "id": "house_street_wall",
+   "kind": "receding_wall",
+   "value": 2,
+   "uncertainty": 0.01,
+   "description": "Street face of the house, lower and upper storey: one plane X = 2.00 from Zr 0.0 to 11.15.",
+   "how_found": "Given as X0 = 2.0 and checked: dark foot line traced numerically at 20 rows y 3185-3850 gives X0 1.991-2.001; foot seen again at (1100,2940) and (1080,2895) gives 1.99-2.00; level mouldings keep constant H along the depth."
+  },
+  {
+   "id": "house_front",
+   "kind": "frontal_plane",
+   "value": 0,
+   "uncertainty": 0.05,
+   "description": "Front face of the house (plane of the front corner).",
+   "how_found": "Foot of the front corner at (1548.5,3888) on the pavement gives Zr = 0.00."
+  },
+  {
+   "id": "house_far_end",
+   "kind": "frontal_plane",
+   "value": 11.15,
+   "uncertainty": 0.2,
+   "description": "Far end of the street wall: a free vertical corner; the end face itself is turned away and not seen.",
+   "how_found": "Far vertical edge x = 1054 at y 2450 (lower storey) and x = 1043-1046 at y 920-1280 (upper storey), dropped along the lean to the wall foot line: Zr 11.14 and 11.14-11.17. Uncorrected: 11.3 (low reading) to 12.0 (high reading)."
+  },
+  {
+   "id": "wall_top_lower",
+   "kind": "floor",
+   "value": 5.7,
+   "uncertainty": 0.03,
+   "description": "Level of the top of the ashlar wall = lower edge of the bed moulding of the entablature.",
+   "how_found": "Edge traced numerically at x 1090-1480 (Zr 0.5-8.9): H 5.69-5.70 corrected (5.72-5.73 uncorrected); the line passes through V."
+  },
+  {
+   "id": "lower_storey_top",
+   "kind": "floor",
+   "value": 7.15,
+   "uncertainty": 0.08,
+   "description": "Top of the big brown cornice = top of the lower storey / floor level of the loggia.",
+   "how_found": "Front-left mitre corner of the cornice at (1337,1017): projection 0.69, H 7.15 (uncorrected 0.75, 7.11). Far end of the same edge at (958,1895) gives H 7.19."
+  },
+  {
+   "id": "cornice_edge",
+   "kind": "receding_wall",
+   "value": 1.31,
+   "uncertainty": 0.05,
+   "description": "Vertical plane of the outer edge of the big cornice of the lower storey (0.69 out from the wall).",
+   "how_found": "Mitre corner (1337,1017)-(1337,1040), assuming equal projection on the front and on the side; far-end silhouette gives 0.72-0.73."
+  },
+  {
+   "id": "frieze_plane",
+   "kind": "receding_wall",
+   "value": 1.87,
+   "uncertainty": 0.04,
+   "description": "Face of the main orange relief frieze (0.13 out from the wall); the ray hole is cut in it. I used 1.90 for the hole.",
+   "how_found": "Mitre corner of the frieze at x = 1502, y 1245-1462: projection 0.13-0.14 (uncorrected 0.20)."
+  },
+  {
+   "id": "sill_top",
+   "kind": "floor",
+   "value": 2.31,
+   "uncertainty": 0.03,
+   "description": "Top of the window sill slab of W1.",
+   "how_found": "Junction of sill and wall at (1440,2900) and (1398,2862) on the wall plane: H 2.32-2.33."
+  },
+  {
+   "id": "sill_edge",
+   "kind": "receding_wall",
+   "value": 1.61,
+   "uncertainty": 0.02,
+   "description": "Outer edge of the sill (0.39 out from the wall).",
+   "how_found": "Outer top edge of the sill read on sill_top at (1322,2916), (1232,2812), (1200,2770): X 1.61, 1.61, 1.62; the edge aims at V."
+  },
+  {
+   "id": "grille_plane",
+   "kind": "receding_wall",
+   "value": 1.71,
+   "uncertainty": 0.02,
+   "description": "Outer plane of the iron cage in front of W1 (0.29 out from the wall).",
+   "how_found": "Feet of the five vertical bars on sill_top: X 1.71, 1.71, 1.72, 1.72, 1.71."
+  },
+  {
+   "id": "parapet_coping",
+   "kind": "receding_wall",
+   "value": 1.68,
+   "uncertainty": 0.04,
+   "description": "Outer edge of the coping of the upper-storey dado/parapet band (0.32 out), top at H 8.17.",
+   "how_found": "Mitre corner (1447,688): projection 0.32, H 8.17; the same edge at (1300,1047) and at its far end (1010,1757) gives H 8.17 and 8.16."
+  },
+  {
+   "id": "pole_line",
+   "kind": "receding_wall",
+   "value": 1.69,
+   "uncertainty": 0.04,
+   "description": "Vertical plane of the long horizontal pole (0.31 out from the wall), at H 10.0.",
+   "how_found": "Each of the three bracket bars is horizontal in the image (frontal); ring to wall distance 82, 62 and 45 px at Ze 8.5, 11.8, 15.6 = 0.31, 0.32, 0.31 tile."
+  },
+  {
+   "id": "upper_wall_top",
+   "kind": "floor",
+   "value": 14.7,
+   "uncertainty": 0.3,
+   "description": "Top of the brick wall of the upper storey, where the roof cornice starts.",
+   "how_found": "Junction line read at (1185,100), (1132,400), (1077,700), (1043.5,897): H 14.77, 14.74, 14.78, 14.70 corrected (15.2-15.3 uncorrected)."
+  },
+  {
+   "id": "roof_cornice_edge",
+   "kind": "receding_wall",
+   "value": 1.075,
+   "uncertainty": 0.1,
+   "description": "Outer face of the roof cornice (about 0.93 out from the wall).",
+   "how_found": "Far end of the cornice read as a section cut flush in the plane house_far_end: outer vertical end at x = 919.5, y 610-758."
+  },
+  {
+   "id": "house_top",
+   "kind": "floor",
+   "value": 16.86,
+   "uncertainty": 0.5,
+   "description": "Top edge of the roof cornice = highest visible point of the house.",
+   "how_found": "Top of the outer fascia at the far end (919.5,610) in the frontal plane Zr 11.15. The outer top edge traced at y 30-600 passes within 9 px of V and gives 16.7-16.9. Uncorrected for lean 17.4; if the far end is a mitred return instead of a flush cut, 17.5."
+  }
+ ],
+ "elements": [
+  {
+   "name": "House, street wall as a whole",
+   "category": "building",
+   "description": "Flat wall in the plane X = 2.0 from the front corner (Zr 0) to a free far corner (Zr 11.15). Two storeys. The far end face is not visible, so the extent of the house to the right (X greater than 2) cannot be found from this side. The foot is hidden between Zr about 5 and 8.1 and at the far corner by the kneeling bishop's cope.",
+   "points": [
+    {
+     "label": "foot at front corner",
+     "x": 1548.5,
+     "y": 3888,
+     "on": "pavement",
+     "seen": true,
+     "X": 2,
+     "Zr": 0,
+     "H": 0
+    },
+    {
+     "label": "foot",
+     "x": 1368,
+     "y": 3500,
+     "on": "pavement",
+     "seen": true,
+     "X": 2,
+     "Zr": 1.91,
+     "H": 0
+    },
+    {
+     "label": "foot",
+     "x": 1218,
+     "y": 3185,
+     "on": "pavement",
+     "seen": true,
+     "X": 2,
+     "Zr": 4.68,
+     "H": 0
+    },
+    {
+     "label": "foot beside the door",
+     "x": 1100,
+     "y": 2940,
+     "on": "pavement",
+     "seen": true,
+     "X": 1.99,
+     "Zr": 8.7,
+     "H": 0
+    },
+    {
+     "label": "foot beyond the door",
+     "x": 1080,
+     "y": 2895,
+     "on": "pavement",
+     "seen": true,
+     "X": 2,
+     "Zr": 9.79,
+     "H": 0
+    },
+    {
+     "label": "foot of far corner",
+     "x": 1056.4,
+     "y": 2846.9,
+     "on": "pavement",
+     "seen": false,
+     "X": 2,
+     "Zr": 11.15,
+     "H": 0,
+     "note": "hidden behind the bishop; projected from the far edge"
+    },
+    {
+     "label": "far corner edge, lower storey",
+     "x": 1054,
+     "y": 2450,
+     "on": "house_street_wall",
+     "seen": true,
+     "X": 2,
+     "Zr": 11.14,
+     "H": 2.99,
+     "note": "uncorrected Zr 11.31"
+    },
+    {
+     "label": "far corner edge, upper storey",
+     "x": 1045,
+     "y": 1100,
+     "on": "house_street_wall",
+     "seen": true,
+     "X": 2,
+     "Zr": 11.14,
+     "H": 13.16,
+     "note": "uncorrected Zr 11.9, H 13.6"
+    },
+    {
+     "label": "front corner edge",
+     "x": 1541,
+     "y": 2800,
+     "on": "house_street_wall",
+     "seen": true,
+     "X": 2,
+     "Zr": 0.04,
+     "H": 2.85
+    },
+    {
+     "label": "front corner edge, high",
+     "x": 1537,
+     "y": 1950,
+     "on": "house_street_wall",
+     "seen": true,
+     "X": 2,
+     "Zr": 0.03,
+     "H": 5.09
+    },
+    {
+     "label": "top of house at far end",
+     "x": 919.5,
+     "y": 610,
+     "on": "house_far_end",
+     "seen": true,
+     "X": 1.08,
+     "Zr": 11.15,
+     "H": 16.86,
+     "note": "top of outer fascia of roof cornice"
+    }
+   ],
+   "size_note": "Length 11.15 tiles (+-0.2). Height 16.9 (+0.6/-0.4): lower storey 7.15 (wall 5.70 + entablature 1.45), upper storey wall to 14.70, roof cornice 2.16.",
+   "confidence": "high"
+  },
+  {
+   "name": "Plinth and ashlar courses of the lower wall",
+   "category": "architecture",
+   "description": "Bottom course of large blocks 0.40 high, then regular ashlar with light joints. On the orange corner strip of the front the bed joints are at y 3733, 3625, 3515, 3400, 3287, 3175, 3066, 2952 (mean step 111.6 px = 0.293 tile), i.e. H 0.41, 0.69, 0.98, 1.28, 1.58, 1.87, 2.16, 2.46. About 18 such courses reach the wall top at 5.70. The side-wall joints run to V.",
+   "points": [
+    {
+     "label": "plinth top at front corner",
+     "x": 1548,
+     "y": 3733,
+     "on": "house_street_wall",
+     "seen": true,
+     "X": 2,
+     "Zr": 0.03,
+     "H": 0.38,
+     "note": "0.41 if read in the frontal plane Zr 0"
+    },
+    {
+     "label": "plinth top",
+     "x": 1402,
+     "y": 3450,
+     "on": "house_street_wall",
+     "seen": true,
+     "X": 2,
+     "Zr": 1.47,
+     "H": 0.4
+    },
+    {
+     "label": "plinth top",
+     "x": 1352,
+     "y": 3350,
+     "on": "house_street_wall",
+     "seen": true,
+     "X": 2,
+     "Zr": 2.13,
+     "H": 0.42
+    }
+   ],
+   "size_note": "Plinth 0.40 (+-0.03); courses 0.29 each.",
+   "confidence": "high"
+  },
+  {
+   "name": "Window W1 (stone frame and opening)",
+   "category": "architecture",
+   "description": "Large rectangular window with a flat stone frame. The grey far reveal is visible, so the wall is at least 0.25 thick (lower bound only). The interior is dark.",
+   "points": [
+    {
+     "label": "frame near edge, top",
+     "x": 1432,
+     "y": 1848,
+     "on": "house_street_wall",
+     "seen": true,
+     "X": 2,
+     "Zr": 1,
+     "H": 5.55,
+     "note": "uncorrected Zr 1.13, H 5.57"
+    },
+    {
+     "label": "frame near edge, bottom",
+     "x": 1440,
+     "y": 2900,
+     "on": "house_street_wall",
+     "seen": true,
+     "X": 2,
+     "Zr": 0.99,
+     "H": 2.33
+    },
+    {
+     "label": "opening near jamb at head",
+     "x": 1393,
+     "y": 1970,
+     "on": "house_street_wall",
+     "seen": true,
+     "X": 2,
+     "Zr": 1.46,
+     "H": 5.24
+    },
+    {
+     "label": "opening near jamb at sill",
+     "x": 1398,
+     "y": 2862,
+     "on": "house_street_wall",
+     "seen": true,
+     "X": 2,
+     "Zr": 1.47,
+     "H": 2.32
+    },
+    {
+     "label": "opening far jamb",
+     "x": 1325,
+     "y": 2400,
+     "on": "house_street_wall",
+     "seen": true,
+     "X": 2,
+     "Zr": 2.44,
+     "H": 3.79,
+     "note": "x +-6 px, +-0.1 in Zr"
+    },
+    {
+     "label": "frame far edge",
+     "x": 1293,
+     "y": 2400,
+     "on": "house_street_wall",
+     "seen": true,
+     "X": 2,
+     "Zr": 2.98,
+     "H": 3.76,
+     "note": "x +-4 px"
+    },
+    {
+     "label": "frame far top corner",
+     "x": 1290.4,
+     "y": 1945.2,
+     "on": "house_street_wall",
+     "seen": true,
+     "X": 2,
+     "Zr": 2.97,
+     "H": 5.55,
+     "note": "x read; y from the frame-top line"
+    }
+   ],
+   "size_note": "Frame 1.97 wide (Zr 1.00-2.97) by 3.23 high (H 2.32-5.55). Opening 0.98 wide (Zr 1.46-2.44) by 2.92 high (H 2.32-5.24). Frame strips 0.46 near, 0.53 far, 0.31 on top.",
+   "confidence": "high"
+  },
+  {
+   "name": "Sill of W1 with bracket",
+   "category": "architecture",
+   "description": "Projecting stone sill slab (fascia and cyma) on an orange bracket block. It reaches 0.13 beyond the frame on the near side and ends level with the frame on the far side.",
+   "points": [
+    {
+     "label": "near outer top corner",
+     "x": 1322,
+     "y": 2916,
+     "on": "sill_top",
+     "seen": true,
+     "X": 1.61,
+     "Zr": 0.87,
+     "H": 2.31
+    },
+    {
+     "label": "near end at the wall",
+     "x": 1453,
+     "y": 2916,
+     "on": "sill_top",
+     "seen": true,
+     "X": 2.01,
+     "Zr": 0.87,
+     "H": 2.31
+    },
+    {
+     "label": "outer edge, middle",
+     "x": 1232,
+     "y": 2812,
+     "on": "sill_top",
+     "seen": true,
+     "X": 1.61,
+     "Zr": 2.24,
+     "H": 2.31
+    },
+    {
+     "label": "far outer corner",
+     "x": 1200,
+     "y": 2770,
+     "on": "sill_top",
+     "seen": true,
+     "X": 1.62,
+     "Zr": 2.95,
+     "H": 2.31
+    },
+    {
+     "label": "bottom of bracket, near face",
+     "x": 1344,
+     "y": 3022,
+     "on": "frontal plane Zr 0.87",
+     "seen": true,
+     "X": 1.66,
+     "Zr": 0.87,
+     "H": 1.99
+    }
+   ],
+   "size_note": "2.08 long (Zr 0.87-2.95), projects 0.39-0.40, slab 0.11 thick (H 2.20-2.31), bracket down to H about 1.97.",
+   "confidence": "high"
+  },
+  {
+   "name": "Iron grille (cage) of W1",
+   "category": "object",
+   "description": "Box cage of round iron bars standing on the sill and bent back into the wall at the top: 5 vertical bars on the outer plane, 10 horizontal bars, return bars at both ends running to the wall.",
+   "points": [
+    {
+     "label": "bar 1 foot (near)",
+     "x": 1325,
+     "y": 2884,
+     "on": "sill_top",
+     "seen": true,
+     "X": 1.71,
+     "Zr": 1.24,
+     "H": 2.31
+    },
+    {
+     "label": "bar 2 foot",
+     "x": 1289,
+     "y": 2842,
+     "on": "sill_top",
+     "seen": true,
+     "X": 1.71,
+     "Zr": 1.79,
+     "H": 2.31
+    },
+    {
+     "label": "bar 3 foot",
+     "x": 1264.5,
+     "y": 2812,
+     "on": "sill_top",
+     "seen": true,
+     "X": 1.72,
+     "Zr": 2.24,
+     "H": 2.31
+    },
+    {
+     "label": "bar 4 foot",
+     "x": 1246,
+     "y": 2793,
+     "on": "sill_top",
+     "seen": true,
+     "X": 1.72,
+     "Zr": 2.54,
+     "H": 2.31
+    },
+    {
+     "label": "bar 5 foot (far)",
+     "x": 1234.5,
+     "y": 2782,
+     "on": "sill_top",
+     "seen": true,
+     "X": 1.71,
+     "Zr": 2.74,
+     "H": 2.31
+    },
+    {
+     "label": "bar 1 top",
+     "x": 1321,
+     "y": 1897,
+     "on": "grille_plane",
+     "seen": true,
+     "X": 1.71,
+     "Zr": 1.22,
+     "H": 5.43
+    },
+    {
+     "label": "bar 3 top",
+     "x": 1264,
+     "y": 1943,
+     "on": "grille_plane",
+     "seen": true,
+     "X": 1.71,
+     "Zr": 2.08,
+     "H": 5.42
+    },
+    {
+     "label": "near return bar meets wall (top level)",
+     "x": 1418,
+     "y": 1898,
+     "on": "frontal plane Zr 1.24",
+     "seen": true,
+     "X": 1.99,
+     "Zr": 1.24,
+     "H": 5.44
+    }
+   ],
+   "size_note": "Projects 0.29 from the wall; Zr 1.24-2.74 (1.50 long); H 2.31-5.44 (3.13 high). Horizontal bars at y 1898, 2002, 2098, 2203, 2297, 2395, 2487, 2587, 2683, 2783 on the near return = H 5.44 down to 2.62, about 0.31 apart.",
+   "confidence": "high"
+  },
+  {
+   "name": "Pot on the sill",
+   "category": "object",
+   "description": "Tall cylindrical jar with a yellow band standing on the sill inside the cage, partly behind the near jamb, so it stands in the window opening at about the wall plane.",
+   "points": [
+    {
+     "label": "base centre",
+     "x": 1367,
+     "y": 2843,
+     "on": "sill_top",
+     "seen": true,
+     "X": 1.98,
+     "Zr": 1.78,
+     "H": 2.31
+    },
+    {
+     "label": "rim",
+     "x": 1367,
+     "y": 2650,
+     "on": "frontal plane Zr 1.78",
+     "seen": true,
+     "X": 1.98,
+     "Zr": 1.78,
+     "H": 3
+    }
+   ],
+   "size_note": "Diameter 0.21-0.24, height 0.69.",
+   "confidence": "medium"
+  },
+  {
+   "name": "Plant in the pot",
+   "category": "plant",
+   "description": "Small bushy plant; thin trunk, dense crown, some sprigs reach left through the cage to x about 1250.",
+   "points": [
+    {
+     "label": "top of crown",
+     "x": 1352,
+     "y": 2415,
+     "on": "frontal plane Zr 1.78",
+     "seen": true,
+     "X": 1.93,
+     "Zr": 1.78,
+     "H": 3.8
+    }
+   ],
+   "size_note": "Top at H 3.80 (0.80 above the rim); dense crown 0.3-0.5 wide.",
+   "confidence": "medium"
+  },
+  {
+   "name": "Doorway D",
+   "category": "architecture",
+   "description": "Tall narrow doorway with a flat stone frame like the window's, a grey far reveal and a low threshold step; interior dark grey. Seen very obliquely, so widths are uncertain (+-0.15).",
+   "points": [
+    {
+     "label": "frame near edge, top",
+     "x": 1154,
+     "y": 2040,
+     "on": "house_street_wall",
+     "seen": true,
+     "X": 2,
+     "Zr": 6.32,
+     "H": 5.55,
+     "note": "uncorrected Zr 6.55"
+    },
+    {
+     "label": "frame near edge, low",
+     "x": 1159,
+     "y": 2900,
+     "on": "house_street_wall",
+     "seen": true,
+     "X": 2,
+     "Zr": 6.35,
+     "H": 0.89
+    },
+    {
+     "label": "opening near jamb, low",
+     "x": 1137,
+     "y": 2900,
+     "on": "house_street_wall",
+     "seen": true,
+     "X": 2,
+     "Zr": 7.14,
+     "H": 0.68
+    },
+    {
+     "label": "opening near jamb at head",
+     "x": 1131.6,
+     "y": 2100.4,
+     "on": "house_street_wall",
+     "seen": true,
+     "X": 2,
+     "Zr": 7.14,
+     "H": 5.29,
+     "note": "x read 1131.5; y recomputed from the measured head height"
+    },
+    {
+     "label": "opening far jamb at head",
+     "x": 1106.2,
+     "y": 2125.9,
+     "on": "house_street_wall",
+     "seen": true,
+     "X": 2,
+     "Zr": 8.2,
+     "H": 5.22,
+     "note": "x read 1107; y recomputed from the measured head height"
+    },
+    {
+     "label": "far jamb at threshold top",
+     "x": 1110,
+     "y": 2940,
+     "on": "house_street_wall",
+     "seen": true,
+     "X": 2,
+     "Zr": 8.27,
+     "H": 0.12
+    },
+    {
+     "label": "frame far edge, low",
+     "x": 1097,
+     "y": 2910,
+     "on": "house_street_wall",
+     "seen": true,
+     "X": 2,
+     "Zr": 8.87,
+     "H": 0.14
+    },
+    {
+     "label": "frame far top corner",
+     "x": 1091.8,
+     "y": 2082.7,
+     "on": "house_street_wall",
+     "seen": true,
+     "X": 2,
+     "Zr": 8.86,
+     "H": 5.55,
+     "note": "x read 1092; y from the frame-top line"
+    }
+   ],
+   "size_note": "Frame Zr 6.33-8.86 (2.53 wide), top H 5.55. Opening Zr 7.14-8.2 (1.05-1.13 wide), about 5.1 high above a threshold of 0.12-0.14.",
+   "confidence": "medium"
+  },
+  {
+   "name": "Entablature of the lower storey",
+   "category": "architecture",
+   "description": "Stack of mouldings running the whole length of the wall into depth and returning round the front corner. Heights and projections come from the front-left mitre corner of each member, assuming equal projection on the front and the side. The lowest member (bed moulding) stops in a cut section 0.3-0.45 short of the front corner. The brown band under the top edge is mostly the soffit of the big cornice seen from below.",
+   "points": [
+    {
+     "label": "wall top / bed moulding lower edge, near",
+     "x": 1480,
+     "y": 1764,
+     "on": "house_street_wall",
+     "seen": true,
+     "X": 2,
+     "Zr": 0.51,
+     "H": 5.69
+    },
+    {
+     "label": "wall top / bed moulding lower edge, far",
+     "x": 1090,
+     "y": 2061,
+     "on": "house_street_wall",
+     "seen": true,
+     "X": 2,
+     "Zr": 8.94,
+     "H": 5.7,
+     "note": "edge traced numerically; y recomputed from the traced height"
+    },
+    {
+     "label": "lower frieze bottom corner",
+     "x": 1500,
+     "y": 1650,
+     "on": "mitre corner",
+     "seen": true,
+     "X": 1.85,
+     "Zr": -0.15,
+     "H": 5.83
+    },
+    {
+     "label": "lower frieze top corner",
+     "x": 1500,
+     "y": 1585,
+     "on": "mitre corner",
+     "seen": true,
+     "X": 1.85,
+     "Zr": -0.15,
+     "H": 6
+    },
+    {
+     "label": "leaf moulding crowning fillet",
+     "x": 1450,
+     "y": 1493,
+     "on": "mitre corner",
+     "seen": true,
+     "X": 1.67,
+     "Zr": -0.33,
+     "H": 6.17
+    },
+    {
+     "label": "main frieze bottom corner",
+     "x": 1502,
+     "y": 1462,
+     "on": "frieze_plane",
+     "seen": true,
+     "X": 1.86,
+     "Zr": -0.14,
+     "H": 6.32
+    },
+    {
+     "label": "main frieze top corner",
+     "x": 1502,
+     "y": 1245,
+     "on": "frieze_plane",
+     "seen": true,
+     "X": 1.87,
+     "Zr": -0.13,
+     "H": 6.87
+    },
+    {
+     "label": "fascia top corner",
+     "x": 1458,
+     "y": 1131,
+     "on": "mitre corner",
+     "seen": true,
+     "X": 1.71,
+     "Zr": -0.29,
+     "H": 7.09
+    },
+    {
+     "label": "big cornice, lower edge corner",
+     "x": 1337,
+     "y": 1040,
+     "on": "cornice_edge",
+     "seen": true,
+     "X": 1.31,
+     "Zr": -0.69,
+     "H": 7.09
+    },
+    {
+     "label": "big cornice, top edge corner",
+     "x": 1337,
+     "y": 1017,
+     "on": "cornice_edge",
+     "seen": true,
+     "X": 1.31,
+     "Zr": -0.69,
+     "H": 7.15,
+     "note": "uncorrected projection 0.75, H 7.11"
+    },
+    {
+     "label": "big cornice, far end",
+     "x": 958,
+     "y": 1895,
+     "on": "cornice_edge",
+     "seen": true,
+     "X": 1.31,
+     "Zr": 11.21,
+     "H": 7.19
+    }
+   ],
+   "size_note": "Total 1.45 high (5.70-7.15). Bed moulding 5.70-5.83; pale relief frieze 5.83-6.00 (out 0.15); leaf moulding and fillets 6.00-6.17 (out 0.32); main orange frieze 6.31-6.87 (out 0.13); egg-and-dart and fascia 6.87-7.09 (out 0.22-0.29); big cornice 7.09-7.15, out 0.69 (+-0.05).",
+   "confidence": "medium"
+  },
+  {
+   "name": "Hole of the ray",
+   "category": "architecture",
+   "description": "Small arched opening with a gold surround, cut in the main orange frieze; the golden ray enters it from the upper left. Drawn as an upright arch with vertical sides in the image and a base following the receding moulding.",
+   "points": [
+    {
+     "label": "centre of opening",
+     "x": 1355,
+     "y": 1578,
+     "on": "frieze_plane (X 1.90)",
+     "seen": true,
+     "X": 1.9,
+     "Zr": 1.52,
+     "H": 6.54,
+     "note": "on the wall plane X 2.0 instead: Zr 1.90, H 6.65; uncorrected Zr 1.69, H 6.59"
+    },
+    {
+     "label": "outer surround, top",
+     "x": 1352,
+     "y": 1505,
+     "on": "frieze_plane (X 1.90)",
+     "seen": true,
+     "X": 1.9,
+     "Zr": 1.55,
+     "H": 6.79
+    },
+    {
+     "label": "outer surround, far side",
+     "x": 1326,
+     "y": 1600,
+     "on": "frieze_plane (X 1.90)",
+     "seen": true,
+     "X": 1.9,
+     "Zr": 1.92,
+     "H": 6.59
+    },
+    {
+     "label": "outer surround, near side",
+     "x": 1385,
+     "y": 1565,
+     "on": "frieze_plane (X 1.90)",
+     "seen": true,
+     "X": 1.9,
+     "Zr": 1.14,
+     "H": 6.46
+    },
+    {
+     "label": "dark opening, far side",
+     "x": 1340,
+     "y": 1590,
+     "on": "frieze_plane (X 1.90)",
+     "seen": true,
+     "X": 1.9,
+     "Zr": 1.72,
+     "H": 6.56
+    },
+    {
+     "label": "dark opening, near side",
+     "x": 1367,
+     "y": 1570,
+     "on": "frieze_plane (X 1.90)",
+     "seen": true,
+     "X": 1.9,
+     "Zr": 1.36,
+     "H": 6.51
+    },
+    {
+     "label": "dark opening, top",
+     "x": 1351,
+     "y": 1532,
+     "on": "frieze_plane (X 1.90)",
+     "seen": true,
+     "X": 1.9,
+     "Zr": 1.57,
+     "H": 6.71
+    },
+    {
+     "label": "base, far end",
+     "x": 1328,
+     "y": 1640,
+     "on": "frieze_plane (X 1.90)",
+     "seen": true,
+     "X": 1.9,
+     "Zr": 1.9,
+     "H": 6.44
+    }
+   ],
+   "size_note": "Read on the frieze plane: gold surround 0.78 long in depth by 0.36 high; dark opening 0.36 long by 0.26 high. Read as an upright frontal shape: 59 x 135 px = 0.19 x 0.44 tile. Centre H 6.54 (+-0.1), Zr 1.5 (frieze plane) to 1.9 (wall plane).",
+   "confidence": "medium"
+  },
+  {
+   "name": "Golden ray (part inside the zone)",
+   "category": "light",
+   "description": "Straight gold band 13 px wide coming down from the upper left, crossing in front of the upper wall, the parapet coping and the cornice, and ending in the hole. Centre line fitted numerically: y = 880 + 1.449 (x - 875.5). Only its end at the hole has a known 3D position. All its points satisfy H = 4.19 + 0.676 Ze - 1.456 X (Ze = Zr + 5.953). The three upper points below are filled in ONLY under the assumption that the ray lies in the frontal plane of the hole; they are placeholders, not measurements.",
+   "points": [
+    {
+     "label": "ray enters the hole",
+     "x": 1355,
+     "y": 1578,
+     "on": "frieze_plane (X 1.90)",
+     "seen": true,
+     "X": 1.9,
+     "Zr": 1.52,
+     "H": 6.54
+    },
+    {
+     "label": "ray centre",
+     "x": 1234.5,
+     "y": 1400,
+     "on": "none (assumed frontal plane Zr 1.52)",
+     "seen": true,
+     "X": 1.46,
+     "Zr": 1.52,
+     "H": 7.12,
+     "note": "depth unknown"
+    },
+    {
+     "label": "ray centre",
+     "x": 1097,
+     "y": 1200,
+     "on": "none (assumed frontal plane Zr 1.52)",
+     "seen": true,
+     "X": 1.01,
+     "Zr": 1.52,
+     "H": 7.78,
+     "note": "depth unknown"
+    },
+    {
+     "label": "ray centre at zone edge",
+     "x": 950,
+     "y": 988,
+     "on": "none (assumed frontal plane Zr 1.52)",
+     "seen": true,
+     "X": 0.52,
+     "Zr": 1.52,
+     "H": 8.48,
+     "note": "depth unknown"
+    }
+   ],
+   "size_note": "Band 13 px wide. Image slope 1.449 (55 degrees from horizontal). Extended upward it leaves the image top at x about 268.",
+   "confidence": "medium"
+  },
+  {
+   "name": "Dado / parapet band of the upper storey with coping",
+   "category": "architecture",
+   "description": "Band between the big cornice (7.15) and a projecting coping at 8.17 that runs the whole length of the street side; near the front it carries an orange relief (putto). The coping hides the upper wall below H about 8.9 from the viewer.",
+   "points": [
+    {
+     "label": "coping top corner at the front",
+     "x": 1447,
+     "y": 688,
+     "on": "parapet_coping",
+     "seen": true,
+     "X": 1.68,
+     "Zr": -0.32,
+     "H": 8.17
+    },
+    {
+     "label": "coping top edge",
+     "x": 1300,
+     "y": 1047,
+     "on": "parapet_coping",
+     "seen": true,
+     "X": 1.68,
+     "Zr": 1.3,
+     "H": 8.17
+    },
+    {
+     "label": "coping far end",
+     "x": 1010,
+     "y": 1757,
+     "on": "parapet_coping",
+     "seen": true,
+     "X": 1.68,
+     "Zr": 10.9,
+     "H": 8.16
+    }
+   ],
+   "size_note": "1.02 high (7.15-8.17); coping projects 0.32 (+-0.04).",
+   "confidence": "medium"
+  },
+  {
+   "name": "Loggia corner pillar (street edge)",
+   "category": "architecture",
+   "description": "Square pillar at the front corner of the upper storey, orange frame with a marble panel, carrying a capital. Its street-side face is seen as a narrow strip. Most of it belongs to the front zone.",
+   "points": [
+    {
+     "label": "shaft, street edge",
+     "x": 1513,
+     "y": 300,
+     "on": "house_front",
+     "seen": true,
+     "X": 1.96,
+     "Zr": 0,
+     "H": 9.41,
+     "note": "assumes the pillar front is flush with Zr 0"
+    },
+    {
+     "label": "abacus top-left corner",
+     "x": 1470,
+     "y": 57.5,
+     "on": "house_front",
+     "seen": true,
+     "X": 1.85,
+     "Zr": 0,
+     "H": 10.05,
+     "note": "if the abacus projects forward as a mitre: X 1.78, Zr -0.22, H 9.83"
+    }
+   ],
+   "size_note": "Shaft 0.40 wide on the front (x 1513-1667), side face at least 0.30 deep (x 1478-1513). Capital top H 9.8-10.05.",
+   "confidence": "medium"
+  },
+  {
+   "name": "Second pier of the loggia (street side)",
+   "category": "architecture",
+   "description": "Pier about 1.1 tiles behind the corner pillar on the street side, with its own capital; between the two is a side opening of the loggia about 0.8 wide. Above the capital a grey stone reveal and a white lit strip that curves at the top like the spring of an arch (cut by the picture's top edge).",
+   "points": [
+    {
+     "label": "shaft left edge (front face)",
+     "x": 1392,
+     "y": 550,
+     "on": "receding plane X 1.94",
+     "seen": true,
+     "X": 1.94,
+     "Zr": 1.13,
+     "H": 9.63
+    },
+    {
+     "label": "side face, far edge",
+     "x": 1378,
+     "y": 550,
+     "on": "receding plane X 1.94",
+     "seen": true,
+     "X": 1.94,
+     "Zr": 1.3,
+     "H": 9.75
+    },
+    {
+     "label": "abacus top corner",
+     "x": 1358,
+     "y": 403,
+     "on": "receding plane X 1.78",
+     "seen": true,
+     "X": 1.78,
+     "Zr": 0.91,
+     "H": 9.9,
+     "note": "uncorrected H 10.12"
+    },
+    {
+     "label": "white strip above, back edge",
+     "x": 1338,
+     "y": 200,
+     "on": "house_street_wall",
+     "seen": true,
+     "X": 2,
+     "Zr": 2.03,
+     "H": 11.55
+    }
+   ],
+   "size_note": "Front face at Zr 1.13 (+-0.15); capital top H 9.9-10.2.",
+   "confidence": "low"
+  },
+  {
+   "name": "Upper window U1",
+   "category": "architecture",
+   "description": "Narrow arched-recess window in the brick wall: a shallow recess (about 0.08 deep, brown far reveal and soffit visible) containing a narrower opening. Its lower part is hidden by the coping (nothing below H 8.9 is visible).",
+   "points": [
+    {
+     "label": "recess, near top corner",
+     "x": 1287,
+     "y": 95,
+     "on": "house_street_wall",
+     "seen": true,
+     "X": 2,
+     "Zr": 2.82,
+     "H": 12.68,
+     "note": "uncorrected Zr 3.2, H 13.05"
+    },
+    {
+     "label": "recess, far top corner",
+     "x": 1184,
+     "y": 557,
+     "on": "house_street_wall",
+     "seen": true,
+     "X": 2,
+     "Zr": 5.11,
+     "H": 12.65
+    },
+    {
+     "label": "opening near jamb at head",
+     "x": 1259,
+     "y": 497,
+     "on": "house_street_wall",
+     "seen": true,
+     "X": 2,
+     "Zr": 3.38,
+     "H": 11.57
+    },
+    {
+     "label": "opening far jamb",
+     "x": 1219,
+     "y": 640,
+     "on": "house_street_wall",
+     "seen": true,
+     "X": 2,
+     "Zr": 4.25,
+     "H": 11.61
+    }
+   ],
+   "size_note": "Recess Zr 2.8-5.1 (2.3 wide), top H 12.66. Opening Zr 3.38-4.25 (0.87 wide), head H 11.57; bottom not seen (below 8.9).",
+   "confidence": "medium"
+  },
+  {
+   "name": "Upper window U2",
+   "category": "architecture",
+   "description": "Second window of the same kind further along the wall; its opening is above doorway D.",
+   "points": [
+    {
+     "label": "recess, near top corner",
+     "x": 1139,
+     "y": 712,
+     "on": "house_street_wall",
+     "seen": true,
+     "X": 2,
+     "Zr": 6.54,
+     "H": 12.88
+    },
+    {
+     "label": "recess, far top corner",
+     "x": 1072,
+     "y": 1015,
+     "on": "house_street_wall",
+     "seen": true,
+     "X": 2,
+     "Zr": 9.52,
+     "H": 12.89
+    },
+    {
+     "label": "opening near jamb at head",
+     "x": 1118,
+     "y": 995,
+     "on": "house_street_wall",
+     "seen": true,
+     "X": 2,
+     "Zr": 7.39,
+     "H": 11.81
+    },
+    {
+     "label": "opening far jamb",
+     "x": 1098,
+     "y": 1100,
+     "on": "house_street_wall",
+     "seen": true,
+     "X": 2,
+     "Zr": 8.26,
+     "H": 11.65
+    }
+   ],
+   "size_note": "Recess Zr 6.5-9.5 (3.0 wide), top H 12.88. Opening Zr 7.39-8.26 (0.87 wide), head H 11.81; bottom not seen.",
+   "confidence": "medium"
+  },
+  {
+   "name": "Gold winged cherub heads under the roof cornice",
+   "category": "architecture",
+   "description": "Three small gold winged heads fixed on the brick wall below the roof cornice (the ornaments noted as bosses). Nearer ones, if any, would be above the picture's top edge.",
+   "points": [
+    {
+     "label": "head 1",
+     "x": 1195,
+     "y": 290,
+     "on": "house_street_wall",
+     "seen": true,
+     "X": 2,
+     "Zr": 4.78,
+     "H": 13.65
+    },
+    {
+     "label": "head 2",
+     "x": 1147,
+     "y": 585,
+     "on": "house_street_wall",
+     "seen": true,
+     "X": 2,
+     "Zr": 6.24,
+     "H": 13.35
+    },
+    {
+     "label": "head 3",
+     "x": 1087,
+     "y": 835,
+     "on": "house_street_wall",
+     "seen": true,
+     "X": 2,
+     "Zr": 8.7,
+     "H": 13.59
+    }
+   ],
+   "size_note": "H about 13.5 (+-0.2); spacing 1.5 and 2.5 tiles.",
+   "confidence": "medium"
+  },
+  {
+   "name": "Long pole on three iron brackets",
+   "category": "object",
+   "description": "One straight cane-coloured pole, horizontal and parallel to the wall, 0.31 tile out from it at H 10.0, tied with rings to three iron brackets. Each bracket is a horizontal bar sticking out from the wall toward the street, with a diagonal strut from the bar down to the wall. The pole's image aims at V (slopes from V of all points -3.44 to -3.61), which is why it is horizontal; it does not lean.",
+   "points": [
+    {
+     "label": "pole near end",
+     "x": 1283,
+     "y": 573,
+     "on": "pole_line",
+     "seen": true,
+     "X": 1.69,
+     "Zr": 1.59,
+     "H": 9.9
+    },
+    {
+     "label": "bracket 1 at the wall",
+     "x": 1307,
+     "y": 737,
+     "on": "house_street_wall",
+     "seen": true,
+     "X": 2,
+     "Zr": 2.55,
+     "H": 10.02
+    },
+    {
+     "label": "ring 1",
+     "x": 1225,
+     "y": 748,
+     "on": "pole_line",
+     "seen": true,
+     "X": 1.69,
+     "Zr": 2.59,
+     "H": 10
+    },
+    {
+     "label": "bracket 2 at the wall",
+     "x": 1162,
+     "y": 1170,
+     "on": "house_street_wall",
+     "seen": true,
+     "X": 2,
+     "Zr": 5.88,
+     "H": 10.03
+    },
+    {
+     "label": "ring 2",
+     "x": 1100,
+     "y": 1180,
+     "on": "pole_line",
+     "seen": true,
+     "X": 1.69,
+     "Zr": 6.05,
+     "H": 10.07
+    },
+    {
+     "label": "bracket 3 at the wall",
+     "x": 1072,
+     "y": 1451,
+     "on": "house_street_wall",
+     "seen": true,
+     "X": 2,
+     "Zr": 9.67,
+     "H": 9.97
+    },
+    {
+     "label": "ring 3",
+     "x": 1027,
+     "y": 1462,
+     "on": "pole_line",
+     "seen": true,
+     "X": 1.69,
+     "Zr": 9.77,
+     "H": 9.93
+    },
+    {
+     "label": "pole far end",
+     "x": 1009,
+     "y": 1528,
+     "on": "pole_line",
+     "seen": true,
+     "X": 1.69,
+     "Zr": 11.07,
+     "H": 9.91
+    }
+   ],
+   "size_note": "Length 9.5 tiles (Zr 1.6-11.1), ends level with the far corner. Brackets at Zr 2.55, 5.9, 9.7 (3.3 and 3.8 apart); bars reach about 0.5 from the wall; uncorrected H 10.2.",
+   "confidence": "high"
+  },
+  {
+   "name": "Frontal pole on the loggia front (left end only)",
+   "category": "object",
+   "description": "A second pole, horizontal and parallel to the picture plane, runs along the front of the loggia (a birdcage hangs from it in the front zone); its left end sticks out past the house corner toward the street. Its depth is not fixed by anything in my zone.",
+   "points": [
+    {
+     "label": "left end",
+     "x": 1305,
+     "y": 228,
+     "on": "house_front (assumed Zr -0.1)",
+     "seen": true,
+     "X": 1.39,
+     "Zr": -0.1,
+     "H": 9.51,
+     "note": "depth assumed"
+    }
+   ],
+   "size_note": "Sticks out about 0.6 beyond the corner; H about 9.5.",
+   "confidence": "low"
+  },
+  {
+   "name": "Roof cornice",
+   "category": "architecture",
+   "description": "Large stepped cornice crowning the brick wall, visible from Zr about 5.4 (nearer it is above the picture's top edge) to the far corner, where its members end in one vertical section. Profile from the wall outward: small fascia, soffit, tall vertical fascia, ogee soffit, outer fascia.",
+   "points": [
+    {
+     "label": "brick wall top at far end",
+     "x": 1043.5,
+     "y": 897,
+     "on": "house_far_end",
+     "seen": true,
+     "X": 2,
+     "Zr": 11.15,
+     "H": 14.7
+    },
+    {
+     "label": "wall/cornice junction",
+     "x": 1132,
+     "y": 400,
+     "on": "house_street_wall",
+     "seen": true,
+     "X": 2,
+     "Zr": 6.71,
+     "H": 14.74
+    },
+    {
+     "label": "first soffit, outer end",
+     "x": 1010,
+     "y": 865,
+     "on": "house_far_end",
+     "seen": true,
+     "X": 1.75,
+     "Zr": 11.15,
+     "H": 14.94
+    },
+    {
+     "label": "vertical fascia top",
+     "x": 1010,
+     "y": 762,
+     "on": "house_far_end",
+     "seen": true,
+     "X": 1.75,
+     "Zr": 11.15,
+     "H": 15.71
+    },
+    {
+     "label": "ogee outer end",
+     "x": 920,
+     "y": 758,
+     "on": "house_far_end",
+     "seen": true,
+     "X": 1.08,
+     "Zr": 11.15,
+     "H": 15.74
+    },
+    {
+     "label": "outer fascia top (top of house)",
+     "x": 919.5,
+     "y": 610,
+     "on": "house_far_end",
+     "seen": true,
+     "X": 1.08,
+     "Zr": 11.15,
+     "H": 16.86
+    },
+    {
+     "label": "outer top edge, nearer",
+     "x": 944,
+     "y": 300,
+     "on": "roof_cornice_edge",
+     "seen": true,
+     "X": 1.07,
+     "Zr": 8.36,
+     "H": 16.75
+    }
+   ],
+   "size_note": "2.16 high (14.70-16.86), projects about 0.93 (+-0.1). If the far end is a mitred return: projection 0.87, top 17.5.",
+   "confidence": "medium"
+  },
+  {
+   "name": "Apple and gourd on the front ledge (bottom of the zone)",
+   "category": "object",
+   "description": "An apple and a long gourd lie on the foreground ledge below the house corner; the gourd overhangs the ledge's front edge. Largely another zone; rough placement only.",
+   "points": [
+    {
+     "label": "apple, contact with ledge",
+     "x": 1389,
+     "y": 3905,
+     "on": "ledge",
+     "seen": true,
+     "X": 1.55,
+     "Zr": -0.06,
+     "H": 0
+    },
+    {
+     "label": "gourd, far end on the ground",
+     "x": 1180,
+     "y": 3830,
+     "on": "pavement",
+     "seen": true,
+     "X": 1.06,
+     "Zr": 0.22,
+     "H": 0
+    },
+    {
+     "label": "gourd, near end",
+     "x": 1050,
+     "y": 3990,
+     "on": "ledge",
+     "seen": true,
+     "X": 0.64,
+     "Zr": -0.36,
+     "H": 0,
+     "note": "hangs over the front edge; value is a floor reading, rough"
+    }
+   ],
+   "size_note": "Apple about 0.3 tile across.",
+   "confidence": "low"
+  }
+ ],
+ "ambiguities": [
+  "Lean of verticals. All long verticals lean 6.6 px per 1000 px (0.38 degrees) and the pavement rows slope 3-4.5 px per 1000 the same way, while the given camera assumes upright verticals. I chose to drop every point along the leaning vertical to the foot of its plane. Without this, heights at the roof are +0.5 and depths up to +0.9; near the pavement the difference is under 0.05. Both sets are in the notes; the plan-maker should use one convention for all zones.",
+  "Projections of the mouldings (entablature 0.13-0.69, parapet coping 0.32, roof cornice 0.93) rest on the assumption that each member projects equally on the front and on the street side, so that its front-left corner is a 45-degree mitre.",
+  "Top of the house. 16.86 assumes the roof cornice is cut flush at the far corner (members end in one vertical section there). If it returns round the corner as a mitre the top is about 17.5. Uncorrected for lean it is 17.4. The top above the front of the house is outside the picture (the frame cuts the front plane at H about 10.2), so the height is measured at the far end only.",
+  "Plane of the ray hole. On the frieze face (X 1.87-1.90) its centre is at Zr 1.5, over the near jamb of window W1; on the wall face (X 2.0) it is at Zr 1.9, over the window's axis (1.95). The gold surround may be a moulded frame or the lit inside of the hole through the thickness of the wall; the image does not settle it.",
+  "Direction of the ray in depth is not determined in this zone. Only its image line and its end point at the hole are known; the plane it lies in is given. The source has to come from the sky zone.",
+  "Wall thickness: only a lower bound of about 0.25 tile from the visible far reveal of the window; nothing of the interior behind W1 or D is visible.",
+  "Doorway D may be a door or a tall narrow passage; it is seen so obliquely (2 to 3 px per 0.1 tile) that its width (1.05-1.13) and frame widths are uncertain by about 0.15.",
+  "The single horizontal pole: I read the apparent leaning of the cane as perspective, because the three rings are equally far from the wall (0.31) and at one height (10.0) and the whole image of the pole aims at V. If the three brackets were of different lengths this would not hold.",
+  "Loggia at the front end: the depth of the corner pillar, the exact position of the second pier (Zr 1.13 +-0.15) and whether an arch spans between them are only partly visible; the picture's top edge cuts them.",
+  "Where the brick wall of the upper storey begins behind the loggia (Zr about 1.5 to 2.0) is hidden by the second pier.",
+  "Pot: stands at about the wall plane, partly behind the near jamb; X could be 1.87 to 2.05.",
+  "The extent of the house to the right of the wall plane (its depth in X) cannot be found from the street side."
+ ],
+ "inconsistencies": [
+  "Verticals lean 0.38 degrees while long horizontals slope only 0.17-0.26 degrees: the image is slightly rotated and slightly sheared relative to an upright camera.",
+  "Upper windows are not level: U2's opening head (11.81) and recess top (12.88) are 0.23 higher than U1's (11.57, 12.66); the line through the two recess tops misses V by about 31 px. The recess widths also differ (2.3 and 3.0) although the openings are equal (0.87).",
+  "Grille: the spacing of the five vertical bars shrinks with depth more than perspective allows: 0.55, 0.45, 0.30, 0.20 tile when read on the sill. The bars were spaced by eye.",
+  "The ray hole is drawn as an upright narrow arch (59 x 135 px), not foreshortened with the wall: read on the receding frieze it is 0.78 long by 0.36 high, twice as long as high.",
+  "Doorway D is implausibly slender (about 1.05 wide by 5.1 high) and its frame strips (0.82 near, about 0.65 far) are wider than the window's (0.46 and 0.53) although both frames have the same top (5.55). Its head is 5.29 at the near jamb and 5.22 at the far jamb (the window's is 5.24).",
+  "Openings of the two storeys are not aligned: U2 (centre Zr 7.8) is above the door (7.7), but U1 (3.8) is not above window W1 (1.95).",
+  "Far ends of the entablature members at the far corner give projections of 0.03-0.4, not the 0.13-0.69 measured at the front corner; there the house's entablature runs visually into the entablature of the far arch pier, which nearly lines up with it in the image, so the reading is confused.",
+  "The sill extends 0.13 beyond the window frame on the near side but ends level with it on the far side; the cage sits 0.37 from the sill's near end and 0.21 from its far end.",
+  "The bed moulding of the entablature stops 0.3-0.45 short of the front corner in a cut section instead of returning round it like the members above."
+ ],
+ "not_placed": [
+  "Right pier of the far arch and the 3-riser stair across the street behind the house corner (another zone). Rough only: the stair treads are at y about 2452-2465, 2493-2512, 2550-2575; the pier (marble panel x 978-1015, dark front strip x 1037-1052, base y 2390-2455) stands on the stair platform roughly 13 tiles behind the house's far corner and about 1.2 tiles to the right of the wall plane (X about 3.3 if Ze is about 30).",
+  "Kneeling bishop in front of the wall (another zone): his cope hides the wall foot from Zr about 5 to 8.1 and at the far corner; its hem comes to about X 1.5 at Zr about 3 (rough reading (1180,3345)).",
+  "The front of the house and the loggia (corner strip, pilaster, carpet, peacock, birdcage): front zone. Everything of the front above H about 10.2 is outside the picture.",
+  "The roof cornice nearer than Zr about 5.4 and any cherub heads nearer than Zr 4.8: above the picture's top edge.",
+  "Sills and lower parts of the upper windows U1 and U2: hidden behind the parapet coping (wall invisible below H about 8.9).",
+  "Interior behind window W1 and doorway D: dark, nothing readable.",
+  "The source of the ray and the ray's path beyond x = 950 (sky zone); its continuation inside the house after the hole.",
+  "The end wall of the house at Zr 11.15 and the house's extent to the right: turned away from the viewer."
+ ]
+}

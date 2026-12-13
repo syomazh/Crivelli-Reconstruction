@@ -211,15 +211,22 @@
  "light": {
   "azimuth_deg": 35,
   "azimuth_range": [
-   31,
-   50
+   27,
+   48
   ],
-  "elevation_deg": 28,
+  "elevation_deg": 27,
   "elevation_range": [
-   25,
+   23,
    33
   ],
-  "how": "Shadow edges on the sill (31 deg), under the apple (about 35 to 50) and beside the kneeling figures (about 45): the light travels to the right and into depth. Elevation from the apple's shadow length."
+  "readings": {
+   "shadow of the jamb on the sill": 31,
+   "shadow of the plinth on the ledge": 35,
+   "shadow of the apple's stem": 48,
+   "edge of the kneeling figures' shadow": 47,
+   "shadow of the pole's bracket on a loggia pier": 27
+  },
+  "how": "Plan direction of five cast shadows, in degrees from the picture plane toward depth: the light travels to the right and into depth. Elevation from the apple's stem (0.35 high, shadow 0.62 long: 29 degrees) and from the loggia pole (0.2 in front of the piers, shadow 0.19 lower and 0.4 to the right: 23 degrees)."
  },
  "dimensions": [
   {
@@ -412,6 +419,7 @@
    "note": "Outline of the pavement that is seen or implied. Beyond the two far corners it is bounded by the sight lines past them; the cross space goes on to both sides, unseen.",
    "draw": {
     "type": "floor",
+    "no_overlay": 1,
     "panels": [
      "all",
      "near"
@@ -568,6 +576,7 @@
    "note": "Only the street wall (X = 2, Zr 0 to 11.2) and the front wall (Zr 0, seen to X 5.75) are seen. How far the house goes to the right is not shown.",
    "draw": {
     "type": "mass",
+    "no_overlay": 1,
     "panels": [
      "all",
      "near"
@@ -703,6 +712,7 @@
    "note": "Depth 6.95 (inner face of the front wall to the back wall). Left wall assumed 0.45 thick like the front wall; the right wall is beyond X 10.3.",
    "draw": {
     "type": "floor",
+    "no_overlay": 1,
     "panels": [
      "all",
      "near"
@@ -1200,6 +1210,7 @@
    "note": "Side panel faces the viewer at Zr 0.50; seen back to Zr 0.98, the far end is hidden behind the jamb.",
    "draw": {
     "type": "mass",
+    "no_overlay": 1,
     "panels": [
      "near"
     ],
@@ -1265,6 +1276,7 @@
    "note": "2.65 deep (Zr 0.45 to 3.1). Its right edge is beyond X 7.0; only the wedge seen through the doorway is drawn.",
    "draw": {
     "type": "raised",
+    "no_overlay": 1,
     "panels": [
      "near"
     ],
@@ -1328,6 +1340,7 @@
    "note": "Front at Zr 3.63, top 2.69 above the floor, about 3.7 deep, head to the right. Both ends are hidden: the left end is left of X 4.4, the head end right of X 8.6.",
    "draw": {
     "type": "mass",
+    "no_overlay": 1,
     "panels": [
      "near"
     ],
@@ -1573,6 +1586,7 @@
    "note": "Only its street front is seen. Extent to the left unknown.",
    "draw": {
     "type": "mass",
+    "no_overlay": 1,
     "panels": [
      "all",
      "near"
@@ -1718,6 +1732,7 @@
    "note": "Outside stair climbing into depth behind a brick face at X = -2.84; landing at its head.",
    "draw": {
     "type": "mass",
+    "no_overlay": 1,
     "panels": [
      "all",
      "near"
@@ -1873,6 +1888,7 @@
    "note": "1.64 wide (Zr 3.58 to 5.21), about 2.1 high, at least 0.5 deep. The pavement runs into it. Passage or recess: not shown.",
    "draw": {
     "type": "floor",
+    "no_overlay": 1,
     "panels": [
      "near"
     ],
@@ -4273,6 +4289,7 @@
    ],
    "draw": {
     "type": "raised",
+    "no_overlay": 1,
     "panels": [
      "upper"
     ],

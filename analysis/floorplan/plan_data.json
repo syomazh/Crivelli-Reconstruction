@@ -257,15 +257,22 @@
   "daylight": {
    "azimuth_deg": 35,
    "azimuth_range": [
-    31,
-    50
+    27,
+    48
    ],
-   "elevation_deg": 28,
+   "elevation_deg": 27,
    "elevation_range": [
-    25,
+    23,
     33
    ],
-   "how": "Shadow edges on the sill (31 deg), under the apple (about 35 to 50) and beside the kneeling figures (about 45): the light travels to the right and into depth. Elevation from the apple's shadow length."
+   "readings": {
+    "shadow of the jamb on the sill": 31,
+    "shadow of the plinth on the ledge": 35,
+    "shadow of the apple's stem": 48,
+    "edge of the kneeling figures' shadow": 47,
+    "shadow of the pole's bracket on a loggia pier": 27
+   },
+   "how": "Plan direction of five cast shadows, in degrees from the picture plane toward depth: the light travels to the right and into depth. Elevation from the apple's stem (0.35 high, shadow 0.62 long: 29 degrees) and from the loggia pole (0.2 in front of the piers, shadow 0.19 lower and 0.4 to the right: 23 degrees)."
   },
   "shadow_directions_deg": {
    "shadow_sill": 31.3,

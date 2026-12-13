@@ -1,0 +1,1565 @@
+{
+ "zone": "Left side of the picture (x 0-620, y 0-3500) plus sky and buildings at upper left / upper centre (x 0-1000, y 0-1300)",
+ "reading": "Depth order, near to far. (1) The left limit of the street is NOT the big stone building but a brick fore-building in front of it: a stair block whose street face is a receding plane at X = -2.84 (foot seen on the pavement at five points). It enters the picture at Zr 2.5 (frame) and ends at Zr 7.15. Behind this face a flight of white stone steps climbs INTO DEPTH (parallel to the street, away from the viewer); the grey ends of the step blocks show flush in the brick face. Seven-eight steps are seen (tread levels 1.9, 2.3, 2.7, 3.1, 3.5, 3.9, 4.25, 4.6), rise about 0.37, going about 0.46; the flight lands at Zr 5.14 on a landing 4.99 tiles above the pavement. Extrapolated downward at the same pitch the first riser stands at about Zr -0.3, i.e. at the picture plane, outside the frame on the left (not seen). (2) Under the upper part of the flight the brick face has a low arched opening (Zr 3.58 to 5.21, soffit about 2.1-2.2 high, crown hidden by the angel's wing); the street pavement with its own joints (rows 4 and 5, orthogonal X = -3) runs into it; its far side is a lit frontal brick face at Zr 5.21, directly under the head of the stairs. Beyond the opening the brick face continues (with a slit window at Zr 5.4-6.6, H 2.9-3.55) to its far end at Zr 7.15. (3) The landing (Zr 5.14-7.15) carries along the street side a solid parapet 2.7 high (top at H 7.7) that ends toward the viewer in a pier with a cap, flush above the top riser. A small child stands at the very edge of the top step left of the pier and leans round it; directly beside/behind him the first monk, hands on the pier cap; then the man in red and black leaning on the parapet, and a second monk behind both. All their feet are hidden (the landing is 0.8 above eye level). (4) Behind the landing, and visible again as a 47 px wide strip of ashlar between the far end of the stair block and its own far corner (x 298-346, from the cornice down to the wing), stands the tall stone front of the left building: a receding plane set back from the brick face. Its foot is hidden everywhere (wing of the angel), so its X0 is bounded, not measured: -3.9 to -4.6, taken as -4.2. Between the far end of the stair block (Zr 7.15) and this front there is open pavement (dark floor with the X = -3 joint seen at Zr 8-8.9). The front runs to a far corner at Zr about 15.5; it has a ground storey of ashlar, a first cornice at H about 11.5-11.8, a second storey with two red pilaster-like members, a main cornice at H about 16.5-16.9, and above that, set back to Zr about 11.8, an attic/dovecote (white frontal face with one square pigeon hole, grey receding face with holes seen edge-on, a vertical wooden board with pegs at its far end). Three poles stick out level and square to the wall over the street (H about 20.4, 20.3 and 23.7), carrying seven birds; one more sits in the pigeon hole and one flies. (5) Beyond the far corner the pavement continues to the left (seen to X -5.3): an open cross space. On it stands the man in a brown gown and red cap (X -4.2, Zr about 20.7), in front of the far steps (foot at Zr 22.3). (6) Above/behind the top of the arch building rises a plain brick tower-like house (frontal face with stone quoins, receding right face); its foot is hidden behind the arch building, so it is not placed. (7) In the sky, almost exactly over the eye's axis (14 px left of the vertical through V), a ring of cloud with two golden rings of cherub heads; from its centre a straight golden ray runs down to the right into a hole in the frieze of the right-hand house. (8) At the upper right of the zone the main cornice of the right-hand house recedes to its far end, and the far corner of the house's street wall stands at x 1040 (Zr 12.3).",
+ "surfaces": [
+  {
+   "id": "left_street_wall",
+   "kind": "receding_wall",
+   "value": -2.84,
+   "uncertainty": 0.02,
+   "description": "Brick street face of the stair block on the left; also the plane of the step ends, of the outer face of the parapet pier and of the parapet. This is the left wall of the street from the frame (Zr 2.5) to Zr 7.15.",
+   "how_found": "Rule 1 on its foot where it meets the pavement: (40,3400) -> X -2.838, Zr 2.62; (70,3356) -> X -2.837, Zr 2.97; (116,3288) near jamb of arch -> X -2.837, Zr 3.58; (212,3142) far jamb -> X -2.851, Zr 5.22; (300,3015) far end of wall -> X -2.842, Zr 7.18. Five readings agree to 0.014. Independent check: the pavement's own orthogonal joint X = -3 is seen 0.16 tile to the left of this foot line, inside the arch ((113,3240) -> X -2.994; (180,3143) -> X -3.005) and beyond the wall's far end ((303,2972) -> -3.003; (329,2938) -> -2.993)."
+  },
+  {
+   "id": "landing",
+   "kind": "floor",
+   "value": 4.99,
+   "uncertainty": 0.04,
+   "description": "Landing at the head of the stairs, on which the child, two monks and the man in red stand. Above eye level (4.19), so its surface is never seen; only its front edge (top of the last riser, y 2128).",
+   "how_found": "Rule 2 in left_street_wall: top of last riser at its end (210,2128): Ze = 2269*2.84/(791.1-210) = 11.089, H = 4.19 + (2291-2128)*11.089/2269 = 4.987. Pier corner (208,2128) -> 4.984. Base line of parapet at its far end (298,2151) -> 4.996. Second route: riser plane taken at the depth of the arch's far reveal below it (foot y 3142.5 on pavement, Ze 11.165) -> H = 4.19 + 163*11.165/2269 = 4.99. Third check: chain of risers from the lowest visible step, each tread top equal to the next riser foot within 0.03 (3.11/3.14, 3.52/3.53, 3.90/3.90, 4.25/4.26, 4.62/4.64)."
+  },
+  {
+   "id": "landing_front",
+   "kind": "frontal_plane",
+   "value": 5.14,
+   "uncertainty": 0.06,
+   "description": "Frontal plane of the top riser of the flight and of the front face of the parapet's end pier (the pier foot coincides with the riser top at y 2128; a set-back of the pier would be invisible from below, but its corner x fixes it within 0.05).",
+   "how_found": "x of the vertical corner in left_street_wall: step corner x 210 -> Zr 5.136; pier corner x 208 -> Zr 5.098. Second route: the arch's far reveal directly below has its foot on the pavement at y 3142.5 -> Zr 5.212. Routes differ by 0.08-0.11."
+  },
+  {
+   "id": "arch_far_reveal",
+   "kind": "frontal_plane",
+   "value": 5.21,
+   "uncertainty": 0.03,
+   "description": "Lit frontal brick face seen through the arched opening under the stairs: the far side of the opening (wall under the front of the landing). Runs from the far jamb (X -2.85) to the left at least to X -3.32 (hidden further by the near jamb).",
+   "how_found": "Rule 1: its foot is a level line at y 3142-3143 from x 116 to x 212 on the pavement: Ze = 9507/851.5 = 11.165, Zr 5.21. Its right end (212,3142) lies on the foot line of left_street_wall (X -2.851)."
+  },
+  {
+   "id": "arch_near_jamb",
+   "kind": "frontal_plane",
+   "value": 5,
+   "uncertainty": 0.03,
+   "description": "PLACEHOLDER ROW REPLACED BELOW - see arch_near_jamb_plane",
+   "how_found": "see arch_near_jamb_plane"
+  },
+  {
+   "id": "arch_near_jamb_plane",
+   "kind": "frontal_plane",
+   "value": 3.58,
+   "uncertainty": 0.03,
+   "description": "Near jamb of the arched opening (its reveal faces away and is not seen; only the vertical edge x 114-116, y about 2850 to 3288). Use this id, not the placeholder row 'arch_near_jamb'.",
+   "how_found": "Foot of the edge on the pavement (116,3288): Ze = 9507/997 = 9.536, Zr 3.58, X -2.837."
+  },
+  {
+   "id": "block_far_end",
+   "kind": "frontal_plane",
+   "value": 7.15,
+   "uncertainty": 0.05,
+   "description": "Far end of the brick stair block, of the landing and of the parapet (the end face looks away from the viewer and is not seen; only its vertical edge x 298-300 from y 1721 to 3015).",
+   "how_found": "Two routes: foot of the edge on the pavement (300,3015) -> Zr 7.178; x 298 of the same edge at parapet height in left_street_wall -> Zr 7.115. No landing edge or soffit is seen in the strip x 298-346 at y 2130-2200, so the landing does not continue beyond this plane."
+  },
+  {
+   "id": "left_facade",
+   "kind": "receding_wall",
+   "value": -4.2,
+   "uncertainty": 0.35,
+   "description": "Tall stone front of the left building (ashlar ground storey behind the people, two cornices, red pilaster-like members, attic with pigeon holes). Enters the picture at the frame at Zr about 6.5 and ends at a far corner x 346.5. NOT tied by a foot: bounded only.",
+   "how_found": "Foot hidden by the angel's wing everywhere. Bounds: (a) ashlar is still seen at (340,2697), so the foot there is lower: |X0| <= 4.19*(791.1-340)/(2697-2291) = 4.65; (b) floor, not wall, is seen at (305,2930): |X0| > 3.19; (c) the people stand between the parapet's inner face (X -3.07) and this wall, and the first monk's back reaches the frame at X about -3.86 at his depth: X0 <= -3.9. Range -3.9 to -4.6. Chosen -4.2: middle of the range, and the value at which the underside of this building's main cornice (H 16.67 at (409,970)) comes level with that of the right-hand house (16.57) - an assumption of equal cornice heights, not a measurement. Everything on this wall scales: Ze = 2269*|X0|/(791.1-x), H = 4.19 + (2291-y)*|X0|/(791.1-x)."
+  },
+  {
+   "id": "facade_far_end",
+   "kind": "frontal_plane",
+   "value": 15.5,
+   "uncertainty": 1.8,
+   "description": "Far corner of the left building (vertical edge x 345-347 from y 430 down to y 2697 where the wing hides it; both cornices end here with their profiles).",
+   "how_found": "x 346.5 on left_facade: Ze = 2269*4.2/444.6 = 21.43, Zr 15.48. With X0 -3.9: 13.95; with X0 -4.6: 17.5. The foot of the corner would fall at y 2735 (hidden by the wing)."
+  },
+  {
+   "id": "attic_front",
+   "kind": "frontal_plane",
+   "value": 11.8,
+   "uncertainty": 1.5,
+   "description": "White frontal face of the attic/dovecote on top of the left building (with one square pigeon hole seen un-foreshortened, 45 x 45 px). The attic is set back: the storeys below run on toward the viewer in front of it.",
+   "how_found": "Its right vertical corner x 255 (y 40-470) taken on left_facade: Ze = 2269*4.2/536.1 = 17.78, Zr 11.82. Read as frontal because the pigeon hole is square, while the holes on the adjoining grey face (x 255-345) are compressed to about 1/5 of their height, as a receding wall at that x requires ((791-300)/2269 = 0.22)."
+  },
+  {
+   "id": "bridge_front_assumed",
+   "kind": "frontal_plane",
+   "value": 22.3,
+   "uncertainty": 4,
+   "description": "ASSUMPTION ONLY, for illustration: front of the arch building that spans the street at the back (its top parapet, y 1303, carries two men, a carpet, a cage and a potted plant; the tower rises behind it). Its foot is outside my zone.",
+   "how_found": "Not found. Value = rule-1 depth of the foot of the far steps (y 2627: Ze 28.3). The real front is at or behind this. The surveyor of the centre must supply it; all items referred to this plane are given so that they can be rescaled: X = (x-791.1)*Ze/2269, H = 4.19 + (2291-y)*Ze/2269."
+  }
+ ],
+ "elements": [
+  {
+   "name": "Brick stair block: its street face (left wall of the street)",
+   "category": "building",
+   "description": "Receding brick wall along the left edge, X = -2.84. Carries in its plane the grey ends of the step blocks, an arched opening, a slit window, and on top the parapet. From the frame (Zr 2.5) to its far end at Zr 7.15. Presumably begins where the stairs begin (about Zr -0.3), outside the picture.",
+   "points": [
+    {
+     "label": "foot near the frame",
+     "x": 40,
+     "y": 3400,
+     "on": "pavement",
+     "seen": true,
+     "X": -2.84,
+     "Zr": 2.62,
+     "H": 0
+    },
+    {
+     "label": "foot where pavement row 3 meets it",
+     "x": 70,
+     "y": 3356,
+     "on": "pavement",
+     "seen": true,
+     "X": -2.84,
+     "Zr": 2.97,
+     "H": 0
+    },
+    {
+     "label": "foot at near jamb of arch",
+     "x": 116,
+     "y": 3288,
+     "on": "pavement",
+     "seen": true,
+     "X": -2.84,
+     "Zr": 3.58,
+     "H": 0
+    },
+    {
+     "label": "foot at far jamb of arch",
+     "x": 212,
+     "y": 3142,
+     "on": "pavement",
+     "seen": true,
+     "X": -2.85,
+     "Zr": 5.22,
+     "H": 0
+    },
+    {
+     "label": "foot at far end of wall",
+     "x": 300,
+     "y": 3015,
+     "on": "pavement",
+     "seen": true,
+     "X": -2.84,
+     "Zr": 7.18,
+     "H": 0
+    },
+    {
+     "label": "far end at landing level (base of parapet)",
+     "x": 298,
+     "y": 2151,
+     "on": "left_street_wall",
+     "seen": true,
+     "X": -2.84,
+     "Zr": 7.12,
+     "H": 5
+    },
+    {
+     "label": "wall at the frame, mid height",
+     "x": 30,
+     "y": 2900,
+     "on": "left_street_wall",
+     "seen": true,
+     "X": -2.84,
+     "Zr": 2.51,
+     "H": 1.92
+    }
+   ],
+   "size_note": "Seen length 4.65 tiles (Zr 2.5 to 7.15); brick up to the landing level 4.99; with parapet 7.7. Street width between this face and house_street_wall (X +2.0): 4.84 tiles.",
+   "confidence": "high"
+  },
+  {
+   "name": "Arched opening under the stairs",
+   "category": "architecture",
+   "description": "Low opening in the brick face, under the upper part of the flight. Brick arch ring 0.27 thick; the visible near haunch is a tight curve (radius about 0.1 inside, 0.36 outside) running into a nearly flat top; crown hidden by the wing. The pavement continues into it with its own joints (rows 4 and 5 and the orthogonal X = -3); the floor left of X = -3 is painted dark. Far side: lit frontal brick face at Zr 5.21. Whether it is a through passage or a niche is not shown.",
+   "points": [
+    {
+     "label": "near jamb foot",
+     "x": 116,
+     "y": 3288,
+     "on": "pavement",
+     "seen": true,
+     "X": -2.84,
+     "Zr": 3.58,
+     "H": 0
+    },
+    {
+     "label": "far jamb foot",
+     "x": 212,
+     "y": 3142,
+     "on": "pavement",
+     "seen": true,
+     "X": -2.85,
+     "Zr": 5.22,
+     "H": 0
+    },
+    {
+     "label": "springing at near jamb",
+     "x": 113,
+     "y": 2797,
+     "on": "left_street_wall",
+     "seen": true,
+     "X": -2.84,
+     "Zr": 3.55,
+     "H": 2.07,
+     "note": "reading +/-15 px, H +/-0.07"
+    },
+    {
+     "label": "outer line of arch ring, last point before the wing",
+     "x": 125,
+     "y": 2706,
+     "on": "left_street_wall",
+     "seen": true,
+     "X": -2.84,
+     "Zr": 3.72,
+     "H": 2.42
+    },
+    {
+     "label": "far reveal, leftmost visible foot",
+     "x": 116,
+     "y": 3142,
+     "on": "arch_far_reveal",
+     "seen": true,
+     "X": -3.32,
+     "Zr": 5.21,
+     "H": 0
+    },
+    {
+     "label": "pavement joint X=-3 inside, near",
+     "x": 113,
+     "y": 3240,
+     "on": "pavement",
+     "seen": true,
+     "X": -2.99,
+     "Zr": 4.07,
+     "H": 0
+    },
+    {
+     "label": "pavement joint X=-3 inside, at the reveal",
+     "x": 180,
+     "y": 3143,
+     "on": "pavement",
+     "seen": true,
+     "X": -3,
+     "Zr": 5.21,
+     "H": 0
+    }
+   ],
+   "size_note": "Width 1.64 tiles (Zr 3.58-5.21). Soffit about 2.1-2.2, top of ring about 2.4 (regular brickwork is seen at H >= 2.43 above mid-span, so it is not a semicircle). Depth to the left at least 0.48.",
+   "confidence": "medium"
+  },
+  {
+   "name": "Flight of steps",
+   "category": "architecture",
+   "description": "Straight flight climbing into depth (away from the viewer), parallel to the street, immediately behind the brick face; white risers face the viewer and run left to the frame; grey block ends show in the wall plane. Lands at Zr 5.14 on the landing (H 4.99). Lower steps and the start are outside the frame.",
+   "points": [
+    {
+     "label": "block X (lowest seen): rear top",
+     "x": 48,
+     "y": 2783,
+     "on": "left_street_wall",
+     "seen": true,
+     "X": -2.84,
+     "Zr": 2.72,
+     "H": 2.31
+    },
+    {
+     "label": "block X: rear bottom",
+     "x": 48,
+     "y": 2886,
+     "on": "left_street_wall",
+     "seen": true,
+     "X": -2.84,
+     "Zr": 2.72,
+     "H": 1.92
+    },
+    {
+     "label": "block Y: rear top",
+     "x": 78,
+     "y": 2655,
+     "on": "left_street_wall",
+     "seen": true,
+     "X": -2.84,
+     "Zr": 3.08,
+     "H": 2.74
+    },
+    {
+     "label": "step A: front top corner",
+     "x": 51,
+     "y": 2572,
+     "on": "left_street_wall",
+     "seen": true,
+     "X": -2.84,
+     "Zr": 2.75,
+     "H": 3.11
+    },
+    {
+     "label": "step B: riser foot",
+     "x": 91,
+     "y": 2550,
+     "on": "left_street_wall",
+     "seen": true,
+     "X": -2.84,
+     "Zr": 3.25,
+     "H": 3.14
+    },
+    {
+     "label": "step B: riser top",
+     "x": 91,
+     "y": 2456,
+     "on": "left_street_wall",
+     "seen": true,
+     "X": -2.84,
+     "Zr": 3.25,
+     "H": 3.52
+    },
+    {
+     "label": "step C: riser foot",
+     "x": 126,
+     "y": 2445,
+     "on": "left_street_wall",
+     "seen": true,
+     "X": -2.84,
+     "Zr": 3.74,
+     "H": 3.53
+    },
+    {
+     "label": "step C: riser top",
+     "x": 126,
+     "y": 2360,
+     "on": "left_street_wall",
+     "seen": true,
+     "X": -2.84,
+     "Zr": 3.74,
+     "H": 3.9
+    },
+    {
+     "label": "step D: riser foot",
+     "x": 156,
+     "y": 2357,
+     "on": "left_street_wall",
+     "seen": true,
+     "X": -2.84,
+     "Zr": 4.19,
+     "H": 3.9
+    },
+    {
+     "label": "step D: riser top",
+     "x": 156,
+     "y": 2278,
+     "on": "left_street_wall",
+     "seen": true,
+     "X": -2.84,
+     "Zr": 4.19,
+     "H": 4.25
+    },
+    {
+     "label": "step E: riser foot",
+     "x": 183,
+     "y": 2276,
+     "on": "left_street_wall",
+     "seen": true,
+     "X": -2.84,
+     "Zr": 4.64,
+     "H": 4.26
+    },
+    {
+     "label": "step E: riser top",
+     "x": 183,
+     "y": 2200,
+     "on": "left_street_wall",
+     "seen": true,
+     "X": -2.84,
+     "Zr": 4.64,
+     "H": 4.62
+    },
+    {
+     "label": "step F (last): riser foot",
+     "x": 210,
+     "y": 2200,
+     "on": "left_street_wall",
+     "seen": true,
+     "X": -2.84,
+     "Zr": 5.14,
+     "H": 4.64
+    },
+    {
+     "label": "step F: riser top = landing edge",
+     "x": 210,
+     "y": 2128,
+     "on": "left_street_wall",
+     "seen": true,
+     "X": -2.84,
+     "Zr": 5.14,
+     "H": 4.99
+    },
+    {
+     "label": "top riser at the frame (left extent seen)",
+     "x": 28,
+     "y": 2128,
+     "on": "landing_front",
+     "seen": true,
+     "X": -3.73,
+     "Zr": 5.14,
+     "H": 4.99
+    },
+    {
+     "label": "first riser, extrapolated",
+     "x": -349,
+     "y": 3973,
+     "on": "pavement",
+     "seen": false,
+     "X": -2.84,
+     "Zr": -0.3,
+     "H": 0,
+     "note": "13 risers of about 0.38 from 0 to 4.99, 12 goings of about 0.45; +/-0.6 in Zr; outside the picture"
+    }
+   ],
+   "size_note": "Rise 0.35-0.43 (mean 0.37), going 0.45-0.50 (mean 0.46), pitch about 39 degrees. Visible width at least 0.89 (to the frame); full width if it reaches the stone front: about 1.36. 13 risers in all if uniform.",
+   "confidence": "high"
+  },
+  {
+   "name": "Landing at the head of the stairs",
+   "category": "architecture",
+   "description": "Level platform 4.99 above the pavement on top of the brick block, between the parapet (street side) and the stone front of the building. Surface not seen (above eye level).",
+   "points": [
+    {
+     "label": "front right corner",
+     "x": 210,
+     "y": 2128,
+     "on": "left_street_wall",
+     "seen": true,
+     "X": -2.84,
+     "Zr": 5.14,
+     "H": 4.99
+    },
+    {
+     "label": "far right corner",
+     "x": 298,
+     "y": 2151,
+     "on": "left_street_wall",
+     "seen": true,
+     "X": -2.84,
+     "Zr": 7.12,
+     "H": 5
+    },
+    {
+     "label": "front edge at the frame",
+     "x": 28,
+     "y": 2128,
+     "on": "landing_front",
+     "seen": true,
+     "X": -3.73,
+     "Zr": 5.14,
+     "H": 4.99
+    },
+    {
+     "label": "far left corner at the stone front",
+     "x": 64,
+     "y": 2152,
+     "on": "left_facade",
+     "seen": false,
+     "X": -4.2,
+     "Zr": 7.15,
+     "H": 4.99,
+     "note": "computed from the chosen X0 of the facade"
+    }
+   ],
+   "size_note": "2.0 deep (Zr 5.14-7.15); width from street face to stone front 1.36 +/-0.35, clear width inside the parapet about 1.13.",
+   "confidence": "medium"
+  },
+  {
+   "name": "Parapet of the landing with end pier",
+   "category": "architecture",
+   "description": "Solid stone parapet along the street side of the landing, outer face flush with the brick wall, with a green-gold marble panel in a grey frame (Zr about 5.7-6.5) and a moulded coping. Toward the viewer it ends in a pier with a cap, standing on the top riser.",
+   "points": [
+    {
+     "label": "pier front face, foot left",
+     "x": 162,
+     "y": 2128,
+     "on": "landing_front",
+     "seen": true,
+     "X": -3.07,
+     "Zr": 5.14,
+     "H": 4.99
+    },
+    {
+     "label": "pier front face, foot right",
+     "x": 208,
+     "y": 2128,
+     "on": "landing_front",
+     "seen": true,
+     "X": -2.85,
+     "Zr": 5.14,
+     "H": 4.99
+    },
+    {
+     "label": "pier body top (under cap)",
+     "x": 208,
+     "y": 1612,
+     "on": "left_street_wall",
+     "seen": true,
+     "X": -2.84,
+     "Zr": 5.1,
+     "H": 7.5
+    },
+    {
+     "label": "cap top, left end",
+     "x": 160,
+     "y": 1572,
+     "on": "landing_front",
+     "seen": true,
+     "X": -3.08,
+     "Zr": 5.14,
+     "H": 7.7
+    },
+    {
+     "label": "cap top, right end",
+     "x": 229,
+     "y": 1572,
+     "on": "landing_front",
+     "seen": true,
+     "X": -2.74,
+     "Zr": 5.14,
+     "H": 7.7
+    },
+    {
+     "label": "far end of parapet body, top",
+     "x": 298,
+     "y": 1721,
+     "on": "left_street_wall",
+     "seen": true,
+     "X": -2.84,
+     "Zr": 7.12,
+     "H": 7.47
+    },
+    {
+     "label": "far end of coping (profile tip)",
+     "x": 337,
+     "y": 1705,
+     "on": "line X=-2.757 (outer edge of coping)",
+     "seen": true,
+     "X": -2.76,
+     "Zr": 7.82,
+     "H": 7.75,
+     "note": "overshoots the end of the parapet body by 0.65 - see inconsistencies"
+    }
+   ],
+   "size_note": "Height above landing 2.5 (body) / 2.7 (cap). Thickness 0.22 (pier face 46 px). Length 2.0.",
+   "confidence": "high"
+  },
+  {
+   "name": "Slit window in the brick wall under the landing",
+   "category": "architecture",
+   "description": "Small window with grey stone frame and bars, in the brick street face.",
+   "points": [
+    {
+     "label": "frame top near",
+     "x": 225,
+     "y": 2420,
+     "on": "left_street_wall",
+     "seen": true,
+     "X": -2.84,
+     "Zr": 5.43,
+     "H": 3.54
+    },
+    {
+     "label": "frame bottom near",
+     "x": 225,
+     "y": 2548,
+     "on": "left_street_wall",
+     "seen": true,
+     "X": -2.84,
+     "Zr": 5.43,
+     "H": 2.9
+    },
+    {
+     "label": "frame top far",
+     "x": 277,
+     "y": 2405,
+     "on": "left_street_wall",
+     "seen": true,
+     "X": -2.84,
+     "Zr": 6.58,
+     "H": 3.56
+    },
+    {
+     "label": "frame bottom far",
+     "x": 277,
+     "y": 2520,
+     "on": "left_street_wall",
+     "seen": true,
+     "X": -2.84,
+     "Zr": 6.58,
+     "H": 2.93
+    }
+   ],
+   "size_note": "Frame 1.15 long, 0.64 high.",
+   "confidence": "high"
+  },
+  {
+   "name": "Child looking round the pier",
+   "category": "person",
+   "description": "Small child in white cap, red sleeves, scaled jerkin, green hose, yellow shoes. Stands on the landing at the very edge of the top step, left of the pier; body in profile to the RIGHT (+X), head turned toward the viewer/street, left hand on the pier's front corner. Head and hand lie in front of the pier's front plane (cast shadow on it), so he leans forward over the edge.",
+   "points": [
+    {
+     "label": "soles (centre of both shoes)",
+     "x": 122,
+     "y": 2126,
+     "on": "landing",
+     "seen": true,
+     "X": -3.33,
+     "Zr": 5.35,
+     "H": 4.99,
+     "note": "soles sit on the edge line y 2127-2128; anything more than 0.3 behind the edge would be cut off, so Zr 5.15-5.5; shoes span x 105-137 = X -3.42 to -3.26"
+    },
+    {
+     "label": "top of cap",
+     "x": 130,
+     "y": 1768,
+     "on": "frontal plane through the feet (Zr 5.35)",
+     "seen": true,
+     "X": -3.29,
+     "Zr": 5.35,
+     "H": 6.79
+    },
+    {
+     "label": "eye",
+     "x": 140,
+     "y": 1808,
+     "on": "frontal plane through the feet (Zr 5.35)",
+     "seen": true,
+     "X": -3.24,
+     "Zr": 5.35,
+     "H": 6.59
+    }
+   ],
+   "size_note": "Height 1.75-1.8 tiles; eye 1.6 above the landing. That is 0.40 of the adults' 4.4-4.5.",
+   "confidence": "medium"
+  },
+  {
+   "name": "First monk (front, light habit, hood)",
+   "category": "person",
+   "description": "Stands on the landing at the head of the stairs beside/behind the child, hands on the pier cap; strict profile to the RIGHT (+X). Habit falls to the landing edge behind the child (x 40-110 at y 2125); feet hidden. His back is cut by the frame.",
+   "points": [
+    {
+     "label": "standing point (hidden)",
+     "x": 75,
+     "y": 2133,
+     "on": "landing",
+     "seen": false,
+     "X": -3.63,
+     "Zr": 5.55,
+     "H": 4.99,
+     "note": "depth chosen: just behind the child, leaning on the pier; +/-0.3"
+    },
+    {
+     "label": "eye",
+     "x": 92,
+     "y": 1342,
+     "on": "frontal plane at assumed Zr 5.55",
+     "seen": true,
+     "X": -3.54,
+     "Zr": 5.55,
+     "H": 9
+    },
+    {
+     "label": "top of hood",
+     "x": 75,
+     "y": 1268,
+     "on": "frontal plane at assumed Zr 5.55",
+     "seen": true,
+     "X": -3.63,
+     "Zr": 5.55,
+     "H": 9.38
+    }
+   ],
+   "size_note": "Stature with hood 4.38; eye 4.01 above the landing.",
+   "confidence": "medium"
+  },
+  {
+   "name": "Second monk (behind, smiling, head inclined)",
+   "category": "person",
+   "description": "Seen only as a face and cowl between the first monk and the man in red, overlapped by both. Three-quarter view to the right, looking down toward the street.",
+   "points": [
+    {
+     "label": "standing point (hidden)",
+     "x": 128,
+     "y": 2143,
+     "on": "landing",
+     "seen": false,
+     "X": -3.59,
+     "Zr": 6.35,
+     "H": 4.99,
+     "note": "behind both others; equal-eye-height route gives Zr 5.8, overlap order asks for more; +/-0.5"
+    },
+    {
+     "label": "eye",
+     "x": 125,
+     "y": 1362,
+     "on": "frontal plane at assumed Zr 6.35",
+     "seen": true,
+     "X": -3.61,
+     "Zr": 6.35,
+     "H": 9.23
+    },
+    {
+     "label": "top of hood",
+     "x": 120,
+     "y": 1322,
+     "on": "frontal plane at assumed Zr 6.35",
+     "seen": true,
+     "X": -3.64,
+     "Zr": 6.35,
+     "H": 9.44
+    }
+   ],
+   "size_note": "Eye 4.2 above the landing at the assumed depth (4.0 if at Zr 5.8).",
+   "confidence": "low"
+  },
+  {
+   "name": "Man in red gown with black lining and red cap",
+   "category": "person",
+   "description": "Stands behind the parapet (the coping cuts him at the hip), profile to the LEFT (-X), looking at the monks; his right arm/hanging sleeve is against the parapet. Overlaps the second monk, is overlapped by the first monk's hands.",
+   "points": [
+    {
+     "label": "standing point (hidden)",
+     "x": 200,
+     "y": 2142,
+     "on": "landing",
+     "seen": false,
+     "X": -3.3,
+     "Zr": 6.2,
+     "H": 4.99,
+     "note": "X moved to just inside the parapet for the plan; on the sight ray of his head centre at this depth X is -3.17; Zr +/-0.5"
+    },
+    {
+     "label": "eye",
+     "x": 175,
+     "y": 1375,
+     "on": "frontal plane at assumed Zr 6.2",
+     "seen": true,
+     "X": -3.3,
+     "Zr": 6.2,
+     "H": 9.1
+    },
+    {
+     "label": "top of cap",
+     "x": 200,
+     "y": 1308,
+     "on": "frontal plane at assumed Zr 6.2",
+     "seen": true,
+     "X": -3.17,
+     "Zr": 6.2,
+     "H": 9.45
+    },
+    {
+     "label": "outer edge of his right shoulder",
+     "x": 298,
+     "y": 1520,
+     "on": "frontal plane at assumed Zr 6.2",
+     "seen": true,
+     "X": -2.64,
+     "Zr": 6.2,
+     "H": 8.32,
+     "note": "falls 0.2 outside the outer face of the parapet (X -2.84) - see inconsistencies"
+    }
+   ],
+   "size_note": "Eye 4.1 above the landing, top of cap 4.46.",
+   "confidence": "low"
+  },
+  {
+   "name": "Left building: stone front (receding facade)",
+   "category": "building",
+   "description": "Tall front of grey-green ashlar set back behind the stair block. Ground storey of plain ashlar (behind the people and down to the ground at its far end); first cornice; second storey of ashlar with two red pilaster-like vertical members (or red-framed bays); main cornice; attic above. All positions below are for X0 = -4.2 and move with it (see surface).",
+   "points": [
+    {
+     "label": "enters the picture at the frame",
+     "x": 28,
+     "y": 1200,
+     "on": "left_facade",
+     "seen": true,
+     "X": -4.2,
+     "Zr": 6.54,
+     "H": 10.2
+    },
+    {
+     "label": "nearest seen point of the strip beside the stair block",
+     "x": 298,
+     "y": 2400,
+     "on": "left_facade",
+     "seen": true,
+     "X": -4.2,
+     "Zr": 13.37,
+     "H": 3.26
+    },
+    {
+     "label": "far corner, lowest seen point",
+     "x": 346,
+     "y": 2697,
+     "on": "left_facade",
+     "seen": true,
+     "X": -4.2,
+     "Zr": 15.48,
+     "H": 0.36
+    },
+    {
+     "label": "far corner, foot",
+     "x": 346,
+     "y": 2735,
+     "on": "left_facade",
+     "seen": false,
+     "X": -4.2,
+     "Zr": 15.48,
+     "H": 0,
+     "note": "hidden by the wing"
+    },
+    {
+     "label": "first cornice: underside at far corner",
+     "x": 350,
+     "y": 1522,
+     "on": "left_facade",
+     "seen": true,
+     "X": -4.2,
+     "Zr": 15.65,
+     "H": 11.51
+    },
+    {
+     "label": "first cornice: outer top tip at its far end",
+     "x": 389,
+     "y": 1489,
+     "on": "facade_far_end",
+     "seen": true,
+     "X": -3.8,
+     "Zr": 15.48,
+     "H": 11.77
+    },
+    {
+     "label": "main cornice: underside at far corner",
+     "x": 347,
+     "y": 985,
+     "on": "left_facade",
+     "seen": true,
+     "X": -4.2,
+     "Zr": 15.48,
+     "H": 16.53
+    },
+    {
+     "label": "main cornice: outer lower tip at its far end",
+     "x": 409,
+     "y": 970,
+     "on": "facade_far_end",
+     "seen": true,
+     "X": -3.61,
+     "Zr": 15.48,
+     "H": 16.67
+    },
+    {
+     "label": "main cornice: outer top tip",
+     "x": 409,
+     "y": 950,
+     "on": "facade_far_end",
+     "seen": true,
+     "X": -3.61,
+     "Zr": 15.48,
+     "H": 16.86
+    },
+    {
+     "label": "red member 1, near edge",
+     "x": 50,
+     "y": 700,
+     "on": "left_facade",
+     "seen": true,
+     "X": -4.2,
+     "Zr": 6.91,
+     "H": 13.21
+    },
+    {
+     "label": "red member 1, far edge",
+     "x": 150,
+     "y": 700,
+     "on": "left_facade",
+     "seen": true,
+     "X": -4.2,
+     "Zr": 8.91,
+     "H": 14.61
+    },
+    {
+     "label": "red member 2, near edge",
+     "x": 200,
+     "y": 700,
+     "on": "left_facade",
+     "seen": true,
+     "X": -4.2,
+     "Zr": 10.17,
+     "H": 15.5
+    },
+    {
+     "label": "red member 2, far edge",
+     "x": 295,
+     "y": 700,
+     "on": "left_facade",
+     "seen": true,
+     "X": -4.2,
+     "Zr": 13.26,
+     "H": 17.66
+    }
+   ],
+   "size_note": "Storeys (X0 -4.2; multiply H-4.19 by |X0|/4.2 for another choice): landing 4.99; ground storey to 11.5; first cornice 11.5-11.8, projecting 0.40; second storey to 16.5; main cornice 16.5-16.9, projecting 0.59; attic eaves 21.8. With X0 -3.9 / -4.6: first cornice top 11.2 / 12.5, main cornice top 16.0 / 18.0, eaves 20.6 / 23.5; far corner Zr 13.9 / 17.5. Stands 1.36 +/-0.35 behind the brick street face.",
+   "confidence": "medium"
+  },
+  {
+   "name": "Attic / dovecote on the left building",
+   "category": "architecture",
+   "description": "Top storey, set back from the front part of the building: white FRONTAL face with one square pigeon hole (a dove sits in it), turning at a corner (x 255) into a grey receding face with seven or eight pigeon holes and a framed window seen edge-on, in the plane of the facade (same far corner x 345). A tiled eaves band runs level in the image at y 22-40 across both faces: over the frontal face it is the front eaves; over the receding face a line that stays level in the image at this elevation (45 degrees) means the roof edge rises toward the back at about 45 degrees. The top of the roof is cut by the frame.",
+   "points": [
+    {
+     "label": "front corner, top (front eaves)",
+     "x": 255,
+     "y": 40,
+     "on": "left_facade",
+     "seen": true,
+     "X": -4.2,
+     "Zr": 11.82,
+     "H": 21.83
+    },
+    {
+     "label": "front corner where the main cornice hides it",
+     "x": 255,
+     "y": 470,
+     "on": "left_facade",
+     "seen": true,
+     "X": -4.2,
+     "Zr": 11.82,
+     "H": 18.46
+    },
+    {
+     "label": "white front face, leftmost seen at eaves",
+     "x": 150,
+     "y": 40,
+     "on": "attic_front",
+     "seen": true,
+     "X": -5.02,
+     "Zr": 11.82,
+     "H": 21.83
+    },
+    {
+     "label": "pigeon hole, lower left",
+     "x": 180,
+     "y": 125,
+     "on": "attic_front",
+     "seen": true,
+     "X": -4.79,
+     "Zr": 11.82,
+     "H": 21.16
+    },
+    {
+     "label": "pigeon hole, upper right",
+     "x": 225,
+     "y": 80,
+     "on": "attic_front",
+     "seen": true,
+     "X": -4.44,
+     "Zr": 11.82,
+     "H": 21.51
+    },
+    {
+     "label": "roof edge on the receding face near the board",
+     "x": 320,
+     "y": 30,
+     "on": "left_facade",
+     "seen": true,
+     "X": -4.2,
+     "Zr": 14.28,
+     "H": 24.35
+    },
+    {
+     "label": "far corner, highest clear point (bottom of the board)",
+     "x": 345,
+     "y": 430,
+     "on": "left_facade",
+     "seen": true,
+     "X": -4.2,
+     "Zr": 15.41,
+     "H": 21.71
+    }
+   ],
+   "size_note": "Pigeon hole 0.35 square. Attic front eaves 5 tiles above the main cornice. Attic depth about 3.7 (Zr 11.8-15.5).",
+   "confidence": "medium"
+  },
+  {
+   "name": "Wooden board with pegs and a jointed round pole, at the far end of the attic",
+   "category": "object",
+   "description": "Brown vertical board carrying eight small blocks/pegs on its left side, with a reddish jointed round pole along its right side; from the top of the picture down to y 430, widening downward (12 to 58 px). Probably a perch rack or pipe fixed at the far corner; what it is cannot be settled.",
+   "points": [
+    {
+     "label": "top (at the frame)",
+     "x": 326,
+     "y": 30,
+     "on": "left_facade",
+     "seen": true,
+     "X": -4.2,
+     "Zr": 14.54,
+     "H": 24.61
+    },
+    {
+     "label": "bottom end",
+     "x": 345,
+     "y": 430,
+     "on": "left_facade",
+     "seen": true,
+     "X": -4.2,
+     "Zr": 15.41,
+     "H": 21.71
+    }
+   ],
+   "size_note": "About 3 tiles of it are seen.",
+   "confidence": "low"
+  },
+  {
+   "name": "Three poles sticking out of the dovecote wall",
+   "category": "object",
+   "description": "Three round wooden poles, drawn level in the image, i.e. square to the wall (parallel to the picture plane), sticking out toward the right over the stair block and the street. Each lies in the frontal plane of its fixing point.",
+   "points": [
+    {
+     "label": "pole 1 (top): fixing",
+     "x": 314,
+     "y": 78,
+     "on": "left_facade",
+     "seen": true,
+     "X": -4.2,
+     "Zr": 14.02,
+     "H": 23.67,
+     "note": "its butt overlaps the brown board; may be fixed to the board"
+    },
+    {
+     "label": "pole 1: tip",
+     "x": 548,
+     "y": 76,
+     "on": "frontal plane of its fixing (Zr 14.02)",
+     "seen": true,
+     "X": -2.14,
+     "Zr": 14.02,
+     "H": 23.69
+    },
+    {
+     "label": "pole 2 (middle): fixing, with cast shadow on the wall",
+     "x": 279,
+     "y": 311,
+     "on": "left_facade",
+     "seen": true,
+     "X": -4.2,
+     "Zr": 12.66,
+     "H": 20.43
+    },
+    {
+     "label": "pole 2: tip",
+     "x": 626,
+     "y": 315,
+     "on": "frontal plane of its fixing (Zr 12.66)",
+     "seen": true,
+     "X": -1.35,
+     "Zr": 12.66,
+     "H": 20.4
+    },
+    {
+     "label": "pole 3 (bottom in the image): fixing",
+     "x": 334,
+     "y": 533,
+     "on": "left_facade",
+     "seen": true,
+     "X": -4.2,
+     "Zr": 14.9,
+     "H": 20.34
+    },
+    {
+     "label": "pole 3: tip",
+     "x": 641,
+     "y": 538,
+     "on": "frontal plane of its fixing (Zr 14.9)",
+     "seen": true,
+     "X": -1.38,
+     "Zr": 14.9,
+     "H": 20.3
+    }
+   ],
+   "size_note": "Lengths 2.06, 2.85, 2.82 tiles (X0 -4.2; proportional to |X0|). Poles 2 and 3 are at the same height (20.4 / 20.3), 2.2 apart in depth; pole 1 is 3.3 higher. Tips reach X -1.35: about 1.5 tiles out over the street beyond the brick face.",
+   "confidence": "medium"
+  },
+  {
+   "name": "Doves and other birds",
+   "category": "animal",
+   "description": "Nine birds: one olive bird on pole 1; three on pole 2 (one with spread wings seen from behind, one olive, one white with raised wings); three on pole 3; one white dove in the pigeon hole of the attic front; one white dove flying between poles 2 and 3 (not placed).",
+   "points": [
+    {
+     "label": "bird on pole 1",
+     "x": 455,
+     "y": 60,
+     "on": "frontal plane of pole 1 (Zr 14.02)",
+     "seen": true,
+     "X": -2.96,
+     "Zr": 14.02,
+     "H": 23.8
+    },
+    {
+     "label": "pole 2, left bird",
+     "x": 442,
+     "y": 290,
+     "on": "frontal plane of pole 2 (Zr 12.66)",
+     "seen": true,
+     "X": -2.86,
+     "Zr": 12.66,
+     "H": 20.6
+    },
+    {
+     "label": "pole 2, middle bird",
+     "x": 507,
+     "y": 285,
+     "on": "frontal plane of pole 2 (Zr 12.66)",
+     "seen": true,
+     "X": -2.33,
+     "Zr": 12.66,
+     "H": 20.6
+    },
+    {
+     "label": "pole 2, right bird (white)",
+     "x": 610,
+     "y": 280,
+     "on": "frontal plane of pole 2 (Zr 12.66)",
+     "seen": true,
+     "X": -1.49,
+     "Zr": 12.66,
+     "H": 20.7
+    },
+    {
+     "label": "pole 3, left bird",
+     "x": 394,
+     "y": 510,
+     "on": "frontal plane of pole 3 (Zr 14.9)",
+     "seen": true,
+     "X": -3.65,
+     "Zr": 14.9,
+     "H": 20.5
+    },
+    {
+     "label": "pole 3, middle bird",
+     "x": 510,
+     "y": 515,
+     "on": "frontal plane of pole 3 (Zr 14.9)",
+     "seen": true,
+     "X": -2.58,
+     "Zr": 14.9,
+     "H": 20.5
+    },
+    {
+     "label": "pole 3, right bird",
+     "x": 582,
+     "y": 520,
+     "on": "frontal plane of pole 3 (Zr 14.9)",
+     "seen": true,
+     "X": -1.92,
+     "Zr": 14.9,
+     "H": 20.5
+    },
+    {
+     "label": "dove in the pigeon hole",
+     "x": 203,
+     "y": 100,
+     "on": "attic_front",
+     "seen": true,
+     "X": -4.61,
+     "Zr": 11.82,
+     "H": 21.35
+    }
+   ],
+   "size_note": "Perched birds 48-62 px tall = 0.45-0.5 tile at these depths.",
+   "confidence": "medium"
+  },
+  {
+   "name": "Man in brown gown and red cap on the far pavement",
+   "category": "person",
+   "description": "Stands on the far strip of the pavement in front of the far steps, in the open space beyond the far corner of the left building; profile to the RIGHT (+X), hands raised at the waist. His eye is on the horizon.",
+   "points": [
+    {
+     "label": "feet, centre",
+     "x": 430,
+     "y": 2648,
+     "on": "pavement",
+     "seen": true,
+     "X": -4.24,
+     "Zr": 20.68,
+     "H": 0,
+     "note": "rule 1; by counting the far joints (between the 7th and 8th far joint) Zr about 19.6; shoes span x 370-490 = X -4.9 to -3.6"
+    },
+    {
+     "label": "top of cap",
+     "x": 440,
+     "y": 2262,
+     "on": "frontal plane through the feet",
+     "seen": true,
+     "X": -4.12,
+     "Zr": 20.68,
+     "H": 4.53
+    },
+    {
+     "label": "eye",
+     "x": 452,
+     "y": 2296,
+     "on": "frontal plane through the feet",
+     "seen": true,
+     "X": -3.98,
+     "Zr": 20.68,
+     "H": 4.13
+    }
+   ],
+   "size_note": "Height with cap 4.53 tiles; eye 4.13.",
+   "confidence": "medium"
+  },
+  {
+   "name": "Ribbon with two tassels lying on the pavement (the angel's)",
+   "category": "object",
+   "description": "End of a red and gold ribbon from the kneeling angel's dress, with two tassels, lying on the pavement just in front of the arched opening.",
+   "points": [
+    {
+     "label": "left tassel",
+     "x": 205,
+     "y": 3180,
+     "on": "pavement",
+     "seen": true,
+     "X": -2.76,
+     "Zr": 4.74,
+     "H": 0
+    },
+    {
+     "label": "right tassel",
+     "x": 285,
+     "y": 3195,
+     "on": "pavement",
+     "seen": true,
+     "X": -2.35,
+     "Zr": 4.56,
+     "H": 0
+    },
+    {
+     "label": "nearest point of the loop",
+     "x": 232,
+     "y": 3250,
+     "on": "pavement",
+     "seen": true,
+     "X": -2.44,
+     "Zr": 3.96,
+     "H": 0
+    }
+   ],
+   "size_note": "Covers about 0.5 x 0.8 tile of floor (parts of it are lifted off the floor).",
+   "confidence": "medium"
+  },
+  {
+   "name": "Right-hand house: far end of its street wall and main cornice (as seen at upper centre)",
+   "category": "building",
+   "description": "At x 918-1040 the main cornice of the house on the right recedes from the top of the picture to its far end; its white under-side strip and cyma are seen from below. The far vertical corner of the street wall stands at x 1040 (sky to its left above the arch building's parapet). Slightly outside my zone on the right; given because it was asked.",
+   "points": [
+    {
+     "label": "far corner of street wall, under the cornice",
+     "x": 1040,
+     "y": 895,
+     "on": "house_street_wall",
+     "seen": true,
+     "X": 2,
+     "Zr": 12.28,
+     "H": 15.41
+    },
+    {
+     "label": "far corner of street wall where the arch building's parapet top meets it",
+     "x": 1040,
+     "y": 1303,
+     "on": "house_street_wall",
+     "seen": true,
+     "X": 2,
+     "Zr": 12.28,
+     "H": 12.13
+    },
+    {
+     "label": "cornice: outer lower tip at its far end",
+     "x": 918,
+     "y": 750,
+     "on": "frontal plane Zr 12.28 (far end of house)",
+     "seen": true,
+     "X": 1.02,
+     "Zr": 12.28,
+     "H": 16.57
+    },
+    {
+     "label": "cornice: foot of the cyma at its far end",
+     "x": 1003,
+     "y": 768,
+     "on": "frontal plane Zr 12.28 (far end of house)",
+     "seen": true,
+     "X": 1.7,
+     "Zr": 12.28,
+     "H": 16.43
+    },
+    {
+     "label": "band under the cornice, far end",
+     "x": 1005,
+     "y": 858,
+     "on": "frontal plane Zr 12.28 (far end of house)",
+     "seen": true,
+     "X": 1.72,
+     "Zr": 12.28,
+     "H": 15.71
+    }
+   ],
+   "size_note": "Cornice projects 0.98 tile over the street; its under-side is at H 16.4-16.6. The same edge read at the top of the picture ((983,20) on X = 1.02) gives H 16.2-16.4 at Zr about 6: level within reading error.",
+   "confidence": "medium"
+  },
+  {
+   "name": "Ring of cloud with golden centre, and the golden ray",
+   "category": "light",
+   "description": "Oval ring of white cloud, outer extent x 638-915, y 655-822 (277 x 167 px), centre (776.7, 738.5). Inside it two concentric golden arcs of cherub heads, open at the lower right (outer arc x 690-880, top y 693; inner arc x 715-852, top y 725), with short golden rays all round. From the centre one thick golden ray (26 px wide) runs down to the right as a straight line x = 0.69287*y + 265.37 (fit of 61 points, rms 0.85 px); it passes (805,780), (1000.5,1061), and enters a gilded arched hole in the frieze of the right-hand house at about (1352,1568). Extended upward it passes through the centre of the ring (x 776.7 at y 738). The ring is 14 px left of the vertical through V: it hangs over the eye's axis at an elevation of 34.4 degrees above the horizon. X, Zr, H of the ring below are ILLUSTRATIVE (for the assumed depth Zr 22.3), not measured.",
+   "points": [
+    {
+     "label": "centre of ring (source of ray)",
+     "x": 776.7,
+     "y": 738.5,
+     "on": "none: sight ray only (values at ASSUMED Zr 22.3)",
+     "seen": true,
+     "X": -0.18,
+     "Zr": 22.3,
+     "H": 23.52,
+     "note": "general: X = -0.00635*Ze, H = 4.19 + 0.6842*Ze, Ze = Zr + 5.953"
+    },
+    {
+     "label": "left end of cloud",
+     "x": 638,
+     "y": 738,
+     "on": "none: sight ray only (values at ASSUMED Zr 22.3)",
+     "seen": true,
+     "X": -1.91,
+     "Zr": 22.3,
+     "H": 23.52
+    },
+    {
+     "label": "right end of cloud (touches the end of the house cornice)",
+     "x": 915,
+     "y": 738,
+     "on": "none: sight ray only (values at ASSUMED Zr 22.3)",
+     "seen": true,
+     "X": 1.54,
+     "Zr": 22.3,
+     "H": 23.52
+    },
+    {
+     "label": "top of cloud",
+     "x": 776,
+     "y": 655,
+     "on": "none: sight ray only (values at ASSUMED Zr 22.3)",
+     "seen": true,
+     "X": -0.19,
+     "Zr": 22.3,
+     "H": 24.56
+    },
+    {
+     "label": "bottom of cloud",
+     "x": 776,
+     "y": 822,
+     "on": "none: sight ray only (values at ASSUMED Zr 22.3)",
+     "seen": true,
+     "X": -0.19,
+     "Zr": 22.3,
+     "H": 22.48
+    },
+    {
+     "label": "ray enters the hole in the house frieze",
+     "x": 1352,
+     "y": 1568,
+     "on": "house_street_wall",
+     "seen": true,
+     "X": 2,
+     "Zr": 2.14,
+     "H": 6.77,
+     "note": "outside my zone; +/-15 px along the ray; assumes the frieze is in the wall plane"
+    }
+   ],
+   "size_note": "Size per unit of depth: width 0.122*Ze, height 0.074*Ze (3.45 x 2.08 tiles at the assumed depth).",
+   "confidence": "low"
+  },
+  {
+   "name": "Tower-like brick building at the back (illustrative placement)",
+   "category": "building",
+   "description": "Plain tall house of light brick with stone quoins and a tiled eaves band: FRONTAL face x 347-447 (its left part hidden by the left building; square window y 640-720, arched opening y 1090-1290), corner at x 447, receding right face x 447-529 with tall windows and an oculus, a brown strip along its far edge from the roof to y 1075. Both faces disappear at y 1290-1300 behind the top of the arch building. Foot not seen: NOT placed. Values below are for the nearest position the picture allows by my reading (front in the assumed plane of the arch building).",
+   "points": [
+    {
+     "label": "front right corner at the eaves",
+     "x": 447,
+     "y": 600,
+     "on": "bridge_front_assumed",
+     "seen": true,
+     "X": -4.28,
+     "Zr": 22.3,
+     "H": 25.24,
+     "note": "general: X = -0.1517*Ze, H = 4.19 + 0.745*Ze"
+    },
+    {
+     "label": "frontal face, leftmost seen point at the eaves",
+     "x": 347,
+     "y": 600,
+     "on": "bridge_front_assumed",
+     "seen": true,
+     "X": -5.53,
+     "Zr": 22.3,
+     "H": 25.24
+    },
+    {
+     "label": "far end of the receding right face, at the eaves line",
+     "x": 529,
+     "y": 1000,
+     "on": "receding plane through the corner (X -4.28 if Zr 22.3)",
+     "seen": true,
+     "X": -4.28,
+     "Zr": 31.1,
+     "H": 25.3,
+     "note": "far end is at 1.313 times the Ze of the corner"
+    }
+   ],
+   "size_note": "If its front is at Ze: corner X = -0.152*Ze, eaves H = 4.19 + 0.75*Ze, length of right face 0.31*Ze, seen width of front at least 0.044*Ze.",
+   "confidence": "low"
+  },
+  {
+   "name": "On top of the arch building: two men, carpet with book, cage, potted plant (illustrative placement)",
+   "category": "person",
+   "description": "Above the parapet top (level line y 1303, x 347-1040): a man in black gown and black cap reading a sheet, half-length, turned to the right; a bare-headed man in an olive-brown coat, lower, leaning on the parapet and looking up at him to the left, hand raised; an oriental carpet hung over the parapet (x 462-600, down to y 1460) with an open book on it; a small cage (x 843-908, y 1250-1302) and a clipped shrub in a terracotta pot (pot x 928-1013, top of shrub y 1140) standing on the parapet. All depend on the depth of the arch building, which is outside my zone; values are for the ASSUMED plane.",
+   "points": [
+    {
+     "label": "parapet top below the reader",
+     "x": 625,
+     "y": 1303,
+     "on": "bridge_front_assumed",
+     "seen": true,
+     "X": -2.07,
+     "Zr": 22.3,
+     "H": 16.49
+    },
+    {
+     "label": "reader: top of cap",
+     "x": 625,
+     "y": 1165,
+     "on": "bridge_front_assumed",
+     "seen": true,
+     "X": -2.07,
+     "Zr": 22.3,
+     "H": 18.21
+    },
+    {
+     "label": "reader: eye",
+     "x": 648,
+     "y": 1193,
+     "on": "bridge_front_assumed",
+     "seen": true,
+     "X": -1.78,
+     "Zr": 22.3,
+     "H": 17.86
+    },
+    {
+     "label": "second man: top of head",
+     "x": 765,
+     "y": 1210,
+     "on": "bridge_front_assumed",
+     "seen": true,
+     "X": -0.32,
+     "Zr": 22.3,
+     "H": 17.65
+    },
+    {
+     "label": "carpet, left edge at parapet top",
+     "x": 462,
+     "y": 1300,
+     "on": "bridge_front_assumed",
+     "seen": true,
+     "X": -4.1,
+     "Zr": 22.3,
+     "H": 16.53
+    },
+    {
+     "label": "carpet, right edge at parapet top",
+     "x": 600,
+     "y": 1300,
+     "on": "bridge_front_assumed",
+     "seen": true,
+     "X": -2.38,
+     "Zr": 22.3,
+     "H": 16.53
+    },
+    {
+     "label": "cage, centre of base",
+     "x": 875,
+     "y": 1302,
+     "on": "bridge_front_assumed",
+     "seen": true,
+     "X": 1.04,
+     "Zr": 22.3,
+     "H": 16.5
+    },
+    {
+     "label": "pot, centre of base",
+     "x": 970,
+     "y": 1302,
+     "on": "bridge_front_assumed",
+     "seen": true,
+     "X": 2.23,
+     "Zr": 22.3,
+     "H": 16.5
+    },
+    {
+     "label": "top of shrub",
+     "x": 975,
+     "y": 1140,
+     "on": "bridge_front_assumed",
+     "seen": true,
+     "X": 2.29,
+     "Zr": 22.3,
+     "H": 18.52
+    }
+   ],
+   "size_note": "Per unit of depth: X = (x-791.1)*Ze/2269, H = 4.19 + (2291-y)*Ze/2269. At the assumed depth the parapet top is at H 16.5 (level with the main cornices of both street buildings), the reader shows 1.7 tiles above it, the carpet hangs 2.1, the cage is 0.8 wide, the pot 1.06 wide.",
+   "confidence": "low"
+  }
+ ],
+ "ambiguities": [
+  "X0 of the stone front of the left building is not measurable: its foot is hidden by the angel's wing over its whole visible length. The picture only bounds it to -3.9 ... -4.6 (ashlar still seen at (340,2697); people must have room between the parapet at X -3.07 and the wall). I chose -4.2. All depths and heights on that front scale with the choice (Ze and H-4.19 are proportional to |X0|): far corner Zr 13.9 to 17.5, main cornice 16.0 to 18.0, pole lengths 2.6 to 3.1.",
+  "The dark triangle of ground seen beyond the far end of the brick wall (x 300-330, y 2927-2970), bounded by a line that fits the pavement joint X = -3.0: I read it as shaded pavement behind the stair block (its colour ratio matches the floor, R/G 1.32, not the ashlar, 1.15; and the same joint with the same dark floor to its left is seen inside the arch). The alternative - that the line is the foot of the stone front at X0 = -3.0 - was rejected because the parapet (X -2.84 to -3.07) and the people behind it would then be inside the wall.",
+  "Where the flight of steps starts is outside the picture. Extrapolating the measured pitch gives a first riser at Zr about -0.3 (+/-0.6), i.e. at the picture plane; a turn or a different lower part cannot be excluded.",
+  "Whether the stone front continues toward the viewer alongside the whole flight (it leaves the frame at Zr about 6.5) is not shown; I assume it does, as the back wall of the stairs.",
+  "Shape of the opening under the stairs: only the near haunch is visible; I read a nearly flat (segmental) brick arch with soffit at H about 2.1-2.2 because regular brickwork is seen above mid-span at H 2.43. Whether it is a through passage or a recess is not shown; only 0.48 tile of its far wall is visible.",
+  "Depth of the three men on the landing: their feet are hidden (the landing is above eye level). I placed the first monk by his contact with the pier and the child, and the other two by assuming about the same eye height (4.0-4.2 above the landing) and by the order of overlap (first monk in front, then the man in red, then the second monk). Head sizes give a different answer (see inconsistencies).",
+  "The white wall with the square pigeon hole at the top left is read as a FRONTAL face of an attic set back on the building (hole not foreshortened), not as part of the receding front. The level eaves band continuing over the receding grey face is read as a roof edge rising at about 45 degrees toward the back; the roof top is cut by the frame, so the true top of the building is not in the picture.",
+  "The brown board with pegs and jointed pole at the far end of the attic (and a similar brown strip on the far edge of the tower): a perch rack, a pipe, or the underside of a roof verge. Not settled; treated as an object fixed at the far corner.",
+  "Pole 1 may be fixed to that board rather than to the wall; this changes nothing measurable.",
+  "The ring of cloud cannot be placed in depth by itself: it lies on a sight ray over the eye's axis (X = -0.006*Ze, H = 4.19 + 0.684*Ze). It touches the far end of the right-hand house's cornice in the image without clear overlap either way. If the golden ray is a straight line in space, the ring is fixed by two placed points of the ray (the hole in the house frieze at about X 2.0, Zr 2.1, H 6.8, and the ray's end inside the room, outside my zone): the ring is where the line through those two points meets its sight ray. A rough trial with the ray's end near the Virgin's head at Ze about 7 puts the ring only about 3.3 tiles behind row 0 and 10.5 high, i.e. low between the houses, not far away in the sky as it looks; the main agent should redo this with the surveyed end point and report whichever choice is made.",
+  "Bird sizes would favour a somewhat larger |X0| for the left front (perched birds come out 0.45-0.5 tile tall at X0 -4.2); too weak to use."
+ ],
+ "inconsistencies": [
+  "Coping of the parapet: its outer top edge (on X = -2.757) ends at (337,1705), which is Zr 7.82, while the parapet body and the brick wall under it end at Zr 7.12-7.18 (x 298-300). The far end profile is drawn 37 px wide against 21 px at the near cap: either the coping overhangs the end by 0.65 tile or its projection doubles (0.21 against 0.10). Drawn too large.",
+  "Man in red: with a normal eye height (4.1 above the landing) he is at Zr about 6.2, where his body spans X -3.43 to -2.64, i.e. through the parapet (X -3.07 to -2.84) and 0.2 beyond its outer face, although the coping covers him. To clear the inner face of the parapet at his right shoulder he would have to be at Zr 8.2 or more, beyond the end of the landing (7.15), and would then be 4.9 tiles to the eye. He is drawn too far to the right or too large for the space.",
+  "Head sizes on the landing: eye-to-chin is 60 px for the first monk, 50 px for the man in red, 46 px for the second monk. Equal heads would put the latter two 2.3 and 3.4 tiles deeper than the first monk, beyond the landing; equal eye heights put all three within 0.5 tile.",
+  "The child is 1.75-1.8 tiles tall, 0.40 of the adults (4.4-4.5 tiles), small for a standing child; his head and hand are in front of the front plane of the pier although his feet are on the landing behind that plane (he must lean out over the edge).",
+  "Two routes to the frontal plane at the head of the stairs differ: 5.10-5.14 from the corner x of the top riser and pier in the wall plane, 5.21 from the foot of the arch's far reveal directly below. Likewise the far end of the block: 7.12 (parapet) against 7.18 (foot). Both within 0.1.",
+  "Edges of the stair treads in the wall plane do not all aim exactly at V: produced to the horizon they meet it at x about 684, 607, 551, (level), 1217, 699 against 791. The lines are 30-55 px long, so this is within reading error, but the scatter is one-sided for the lower steps (drawn slightly too steep).",
+  "The floor shading follows the pavement joint X = -3.0 and not the wall line X = -2.84: left of the joint the floor is dark both inside the arch and behind the block, and the row-8 joint is drawn only up to the X = -3 joint behind the block, while the row-5 joint is carried across it inside the arch.",
+  "Far zone (at the edge of my zone): by rule 1 the far joints are 1.0-1.25 apart (as stated in the brief), the man in brown is at Zr 20.7 by rule 1 but about 19.6 by counting joints. The three far steps come out with risers 0.62, 0.50, 0.41 and treads 3.1 and 3.5 tiles deep when chained by rules 1 and 3 (foot y 2627, tread fronts y 2577, 2513, 2464, backs y 2549, 2491): not a possible stair; depth there is compressed in the drawing.",
+  "Perched birds: 62 px on pole 2 against 48 px on pole 3 (ratio 1.29) while the depths differ by 1.12 only."
+ ],
+ "not_placed": [
+  "Tower-like brick building at the back: no foot, no tie to a floor. It is behind the top of the arch building (both its faces are cut by the parapet line y 1290-1303) and behind the far corner of the left building. If its front is at Ze: front right corner X = -0.152*Ze, eaves H = 4.19 + 0.75*Ze (roof tiles to y 568), right face from Ze to 1.313*Ze. With Ze >= 28.3 (foot of the far steps): X <= -4.3, eaves >= 25.2, right face at least 8.8 long. It cannot stand on the far pavement in front of the steps: the steps are seen running on to the left at (347-355, 2577-2627) where its foot would be.",
+  "Ring of cloud: sight ray only (centre (776.7, 738.5): X = -0.00635*Ze, H = 4.19 + 0.6842*Ze; size 0.122*Ze by 0.074*Ze). Possibly not nearer than the far end of the right-hand house's cornice (Ze 18.2: H 16.7) if it passes behind it; the contact is ambiguous. See ambiguities for the tie through the ray.",
+  "Flying white dove at (455-605, 380-420): free in the air, between poles 2 and 3 in the image. If in the depth range of the poles (Ze 18.6-20.8) it is at X about -2.3, H about 20.3-21, wing span about 1.3 tiles.",
+  "Woman with a vessel on her head (x 345-380, vessel top y 2150, head y 2180, hem y 2350), turned to the right, half hidden by the far corner of the left building and by the man in brown; behind her a fluted pilaster and an arcade. She does not stand on the pavement level (that would make her 11 tiles tall at Zr 155). On her sight ray X = -0.189*Ze; her feet are (2350-2291)*Ze/2269 below eye level. If she is 4.2 tiles tall (170 px) she is at Ze about 56 (Zr 50), X about -10.6, on ground 2.7 above the street pavement. Low confidence; belongs to the far view.",
+  "Two men, carpet, book, cage and potted plant on top of the arch building, and that building's parapet: listed as an element with illustrative values only; they need the depth of the arch building's front from the surveyor of the centre (coefficients per unit Ze are given).",
+  "Left pier of the arch building with its marble panel (x 395-560, y 1880-2440), the pink plinth (front lower edge y 2452, right end x 578) and the far steps (riser feet/tops y 2627/2577, 2549/2513, 2491/2464; they run on to the left behind the far corner of the left building, seen at x 347-355): inside my x range but part of the far centre; not surveyed beyond these readings.",
+  "Kneeling angel: only his wing, ribbon and mantle reach into my zone. The wing hides the crown of the arch, the foot of the stone front and pavement rows 9-12 on the left; the tip of his red mantle on the floor reaches (85,3510) = X -2.43, Zr 1.85. The figure itself is left to the surveyor of the foreground.",
+  "The lowest five or six steps of the flight and the front end of the brick block: outside the frame on the left (extrapolated only)."
+ ]
+}

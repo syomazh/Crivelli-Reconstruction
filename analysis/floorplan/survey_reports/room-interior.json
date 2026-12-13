@@ -1,0 +1,1474 @@
+{
+ "zone": "Front of the house and the room seen through its opening: x 1540-2996, y 1640-3990 (plus one look outside the zone, at the hole in the street-wall frieze at about (1352, 1560), needed to fix the golden ray in space). Scratch files (crops, edge-profile and ray-fit scripts, calculations) are in <scratch>\\survey_room",
+ "reading": "FRONT. The house front is an orange-rendered frontal wall standing exactly on pavement row 0 (Zr 0.00), 0.45 tile thick. Two grey stone pilasters stand against it on the ledge: shaft faces 0.075 tile in front of the wall, lowest plinth blocks about 0.12 in front. Left shaft X 2.08-2.65, right shaft X 5.07-5.65; their axes are 3.00 tiles apart. The left plinth's outer side is flush with the street wall (X 2.0); the right plinth is cut by the picture's edge (X 5.75 at the wall plane), so the picture does not show where the house ends on the right. Between the pilasters is a doorway-like opening, X 2.75 to 4.99 (2.24 wide), from a marble sill at H 0.095 to a lintel soffit at H 5.80 (5.70 high). The red-brown band is the vertical front face (riser) of that sill, flush with the wall. The cream veined marble behind it is the sill top running through the wall thickness (Zr 0 to 0.45). The narrow ornamented upright strip at the right is not a door leaf but the right reveal (jamb face) of the opening: plane X 4.99, from Zr 0 to 0.45, from the sill to the soffit. No door is shown.\n\nROOM, order of depth. Immediately behind the sill: the side panel of a wooden reading desk (Zr 0.50, X 3.2-3.7), with its tall back to the left and its reading slope facing right. A patterned carpet starts at the sill's inner edge (Zr 0.45) and runs back to Zr 3.1. The woman kneels on it right of the desk, facing left (toward -X, toward the desk and the street wall), body turned about three-quarters to the viewer, head bowed; her knees are at about Zr 1.0, her mantle spreads on the floor from Zr 0.47. A strip of bare floor is seen beyond the carpet (Zr 3.1-3.6), then the wooden base of a bed whose long side is frontal: front at Zr 3.63, top at H 2.79, head (three cushions) to the right, green cover turned back from a white sheet along an orthogonal at X 7.05. The bed top runs back to the panelled back wall at Zr about 7.4, which carries a shelf (top H 4.38) and a cornice under a coffered ceiling (H about 6.3). A curtain rod crosses the room right under the ceiling above the bed's front edge; the red curtain is drawn to the right. The white bird hovers on the golden ray about 0.3 tile left of and 0.45 above the woman's head; the ray ends at the jewel on her brow.\n\nBecause the eye is far to the left (X 0), everything seen in the room lies in a wedge slanting to the right: X 2.95-4.99 at the wall's inner face, 4.4-7.5 at the bed front, 6.1-10.4 at the back wall. Neither side wall of the room is visible; the room extends at least 5 tiles to the right of the opening, behind a part of the facade that is outside the picture.\n\nMAIN CHOICE. The interior behind the woman (bed, back wall, shelf, ceiling, rod) is fixed among itself but floats along the sight lines; one anchor sets its scale. I anchored it on the floor (bed base foot at y 3261). Anchoring it instead on the ceiling being level with the lintel soffit would shrink all eye-distances by 0.76 (back wall Zr 4.2) and contradicts the floor; see inconsistencies. Rough human scale: the woman's head (chin to crown) is 0.64 tile, so a tile is about a third of a metre.",
+ "surfaces": [
+  {
+   "id": "house_front",
+   "kind": "frontal_plane",
+   "value": 0,
+   "uncertainty": 0.04,
+   "description": "Outer face of the house's front wall (orange render; red-brown sill riser is flush with it).",
+   "how_found": "Route 1: foot of the red-brown riser on the ledge/pavement (H=0): y=3893.6 at x=1900, 3896.6 at x=2670, mean 3895.5: Ze=2269*4.19/(3895.5-2291)=5.925, Zr=-0.03. Route 2: house corner where it meets house_street_wall X0=2.0: arris at x=1547.4 (y=3700), 1548.6 extrapolated to the foot: Ze=2269*2/(1548.6-791.1)=5.991, Zr=+0.04 (with the given foot point x=1551: +0.02). Route 3: right plinth's side face ends against the wall at (2697,3894): Zr=-0.02. Mean 0.00."
+  },
+  {
+   "id": "pilaster_face",
+   "kind": "frontal_plane",
+   "value": -0.075,
+   "uncertainty": 0.02,
+   "description": "Front faces of the two pilaster shafts.",
+   "how_found": "Each shaft shows a light-grey left side face receding to the wall. Left: wall edge x=1583.7, front edge x=1594.7 (foot level): Ze_front=5.953*(1583.7-791.1)/(1594.7-791.1)=5.872, projection 0.081. Right: 2727.3 and 2749.9: ratio 0.98846, projection 0.069. Mean 0.075."
+  },
+  {
+   "id": "plinth_front",
+   "kind": "frontal_plane",
+   "value": -0.12,
+   "uncertainty": 0.03,
+   "description": "Front faces of the lowest plinth blocks of both pilasters (they stand on the ledge).",
+   "how_found": "Route 1: block foot on the ledge y=3926.3 (left, x=1700) and 3926.5 (right, x=2850): Ze=2269*4.19/(3926.3-2291)=5.814, Zr=-0.14. Route 2: right block's side face from the wall (x=2697) to its front corner (x=2729.6): Ze=5.953*1905.9/1938.5=5.853, Zr=-0.10. Adopted -0.12."
+  },
+  {
+   "id": "sill_top",
+   "kind": "floor",
+   "value": 0.095,
+   "uncertainty": 0.015,
+   "description": "Top of the cream marble sill (threshold) lying in the thickness of the front wall, Zr 0 to 0.45, X 2.75 to 4.99.",
+   "how_found": "Riser in house_front: top edge y=3853.8 (x=1900) to 3857.3 (x=2670), mean 3855.5; foot 3895.5: 40 px at Ze 5.94 = 0.105 tile. Nominal camera on the top edge at Zr=0: H=4.19-(3855.5-2291)*5.953/2269=0.085. Check: the lowest plinth block has the same height (3886.7 to 3926.3 = 0.10) and its top-back corner coincides with the sill corner (2697,3857). That the band is a vertical riser and not a level strip: its right end is the vertical line x=2697 from y=3857 to 3893 (the back edge of the plinth's side face), not a line running to V."
+  },
+  {
+   "id": "room_floor",
+   "kind": "floor",
+   "value": 0.095,
+   "uncertainty": 0.03,
+   "description": "Floor of the room (tan stone where lit, brown in shadow behind the sill). ASSUMED level with the sill top.",
+   "how_found": "Not measurable. Behind the sill's inner edge (y=3745) a brown strip 11 px high runs to the desk base (y=3731-3733) and the carpet starts at the same edge; no riser face can be told apart. A step the height of that strip (0.03 tile) would change room depths by under 1 %."
+  },
+  {
+   "id": "front_wall_inner_face",
+   "kind": "frontal_plane",
+   "value": 0.45,
+   "uncertainty": 0.03,
+   "description": "Inner face of the front wall = inner edge of the sill = far edge of the right reveal = back edge of the lintel soffit. Wall thickness 0.45 tile.",
+   "how_found": "Route 1: sill inner edge y=3744.2-3745.6 on sill_top: Ze=2269*4.095/(3745.4-2291)=6.389, Zr=0.44. Route 2: right reveal (X0=4.99): far edge x=2559.3 against near edge x=2693.3 at the foot: Ze=5.953*1902.2/1768.2=6.404, Zr=0.45. Route 3: reveal far top corner (2549,1722.5) on X0=4.99: Zr=0.49 (the 0.04 difference is the lean of the verticals)."
+  },
+  {
+   "id": "opening_right_reveal",
+   "kind": "receding_wall",
+   "value": 4.99,
+   "uncertainty": 0.03,
+   "description": "Right jamb face of the opening, with cream frame and a brown field with white candelabra ornament (the supposed door leaf). Zr 0 to 0.45, H 0.095 to 5.80.",
+   "how_found": "Near arris (cream/orange) x=2692.1 at y=3700, 2693.3 at the sill, in house_front: X=(2693.3-791.1)*5.953/2269=4.99. Foot line (2693.3,3857)-(2559.3,3745) has slope 0.836, the line to V 0.822; top edge from (2549,1722.5) toward (2683,1681) has slope -0.306, the line to V -0.324: both orthogonals."
+  },
+  {
+   "id": "opening_left_jamb",
+   "kind": "receding_wall",
+   "value": 2.75,
+   "uncertainty": 0.03,
+   "description": "Left jamb of the opening. Only its front arris is seen; the jamb face looks away from the eye.",
+   "how_found": "Arris x=1836.4 at y=3700, 1837.6 at sill level, in house_front: X=(1837.6-791.1)*5.953/2269=2.746. Opening width 4.991-2.746=2.245 tiles (855.7 px at Ze 5.953)."
+  },
+  {
+   "id": "lintel_soffit",
+   "kind": "floor",
+   "value": 5.8,
+   "uncertainty": 0.04,
+   "description": "Underside of the architrave/lintel over the opening (plain dark brown), from about Zr -0.23 to +0.45.",
+   "how_found": "Back edge y=1722.2-1723.6 at the inner face (Ze 6.40): H=4.19+(2291-1722.5)*6.40/2269=5.79. Reveal far top corner (2549,1722.5) on X0=4.99: H=5.80; reveal near top corner (hidden behind the capital, extrapolated to (2683,1675)): H=5.81. Front edge y=1652.3-1653.2: at H=5.80 it is at Ze=2269*1.61/638.5=5.72, Zr=-0.23; the architrave's lower corner over the house corner at (1502,1650) gives an equal overhang on the street side (X=1.80 at Zr=-0.20, H=5.82)."
+  },
+  {
+   "id": "desk_side",
+   "kind": "frontal_plane",
+   "value": 0.5,
+   "uncertainty": 0.03,
+   "description": "Side panel of the reading desk that faces the viewer (with the arched niche).",
+   "how_found": "Base front edge on room_floor, y=3731 (x=1902) to 3733 (x=2125): Ze=2269*4.095/(3731-2291)=6.452, Zr=0.50."
+  },
+  {
+   "id": "desk_back",
+   "kind": "receding_wall",
+   "value": 3.205,
+   "uncertainty": 0.03,
+   "description": "Tall back of the reading desk (its left face, seen obliquely).",
+   "how_found": "Front-left vertical edge of the desk body x=1918 in desk_side: X=(1918-791.1)*6.453/2269=3.205. Its top edge (1918,3027)-(1840,2978) has slope 0.63, the line to V 0.65."
+  },
+  {
+   "id": "figure_plane",
+   "kind": "frontal_plane",
+   "value": 1.1,
+   "uncertainty": 0.4,
+   "description": "Working depth of the woman's head and upper body (not a wall).",
+   "how_found": "No floor contact of the knees is visible. Bounds: mantle hem lies on the floor from Zr 0.47 (y=3738); she reads at the desk, which runs from Zr 0.50 to beyond 0.98; the knee bulge of the mantle meets the pooled drapery near (2285,3620), Zr=1.04 on the floor; the mantle silhouette crosses the far carpet at y=3400, so nothing of her is beyond Zr 2.4."
+  },
+  {
+   "id": "bed_front",
+   "kind": "frontal_plane",
+   "value": 3.63,
+   "uncertainty": 0.15,
+   "description": "Front of the bed: wooden base with horizontal boards, above it white bedding and the hanging green cover (taken as one plane).",
+   "how_found": "Foot of the wooden base on room_floor, seen right of the woman between x=2490 and 2553: y=3260.6 (x=2500), 3261.3 (x=2530): Ze=2269*4.095/(3261-2291)=9.579, Zr=3.63. In front of it bare tan floor (y 3261-3318) and the carpet's far edge (y 3313-3321). Uncertainty from the floor height (0.03 tile gives 0.07) and from the cover possibly overhanging the base."
+  },
+  {
+   "id": "bed_top",
+   "kind": "floor",
+   "value": 2.79,
+   "uncertainty": 0.08,
+   "description": "Top surface of the bed (2.69 above the room floor).",
+   "how_found": "Near top edge in bed_front: y=2620.3 at the sheet corner (x=2460), 2625-2627 where the lit top of the green cover turns into the shaded front (x 2330-2440): H=4.19-(2623-2291)*9.579/2269=2.79."
+  },
+  {
+   "id": "back_wall",
+   "kind": "frontal_plane",
+   "value": 7.4,
+   "uncertainty": 0.4,
+   "description": "Wood-panelled back wall with cornice and shelf. Depth rests on the bed standing against it. (Alternative by the ceiling route: 4.2, see inconsistencies.)",
+   "how_found": "Route 1 (bed top, y): far edge of the bed top (panelling/cover boundary) y=2526.5-2526.8: Ze=2269*(4.19-2.79)/(2526.6-2291)=13.5, Zr=7.55. Route 2 (bed top, x): the edge of the turned-back cover runs on the bed top from (2460,2620.3) to (2002,2526.6) and is an orthogonal (it meets the horizon at x about 850, V is 791): Ze_far/Ze_near=(2460-791.1)/(2002-791.1)=1.378, Ze=13.2, Zr=7.25. Adopted 7.4 (Ze 13.3). The wall's foot is hidden behind the bed. Route 3 (ceiling flush with lintel soffit, H 5.80): Ze=2269*1.61/(2291-1932)=10.18, Zr=4.2; rejected because the bed front would then be at Zr 1.4 while floor is seen up to Zr 3.6."
+  },
+  {
+   "id": "ceiling",
+   "kind": "floor",
+   "value": 6.3,
+   "uncertainty": 0.15,
+   "description": "Underside of the ceiling beams (red beaded mouldings); coffer fields lie higher. 6.2 above the room floor, 0.5 above the lintel soffit.",
+   "how_found": "Nothing ties the ceiling to a near surface: its first 2 tiles behind the lintel are hidden. Found from back_wall: last transverse moulding y=1929.5 and top of the wall cornice y=1932 at Ze 13.31: H=4.19+(2291-1932)*13.31/2269=6.30. Check: the curtain rod (y=1779) placed over the bed's front edge (Ze 9.58) gives H=6.35. Alternative 5.80 if flush with lintel_soffit."
+  },
+  {
+   "id": "rod_plane",
+   "kind": "frontal_plane",
+   "value": 3.4,
+   "uncertainty": 0.4,
+   "description": "Plane of the curtain rod and the hanging curtain (low confidence).",
+   "how_found": "The rod (y=1779, level across the whole opening) cannot be above the ceiling: Ze <= 2269*(6.30-4.19)/(2291-1779)=9.35, Zr <= 3.4. Taken as touching the ceiling; that is 0.2 tile in front of the bed's front edge, i.e. a bed curtain hung along the bed's open side. It could be lower and nearer (down to H 5.64 at Zr 0.5)."
+  },
+  {
+   "id": "shelf_front",
+   "kind": "frontal_plane",
+   "value": 6.6,
+   "uncertainty": 0.5,
+   "description": "Front edge of the wall shelf (board 0.06 thick, top at H 4.38).",
+   "how_found": "The two brackets show their left side faces. Left: wall edge x=1898, tip x=1975: (1898-791.1)/(1975-791.1)=0.935. Right: 2265 and 2353: 0.944. The shelf projects 5.6-6.5 % of the wall's eye-distance = 0.75-0.87 tile; front at Ze 12.5. Shelf top y=2256: H=4.19+(2291-2256)*12.52/2269=4.38."
+  },
+  {
+   "id": "shelf_mid",
+   "kind": "frontal_plane",
+   "value": 6.96,
+   "uncertainty": 0.5,
+   "description": "Mid-depth of the shelf, used to place the objects standing on it.",
+   "how_found": "Half-way between shelf_front (6.56) and back_wall (7.36)."
+  }
+ ],
+ "elements": [
+  {
+   "name": "House front wall",
+   "category": "building",
+   "description": "Orange-rendered frontal wall, 0.45 tile thick (Zr 0 to 0.45), from the house corner at X 2.0 to beyond the picture's right edge. Seen only as narrow strips: left of the left pilaster (X 1.99-2.08, lit), between left pilaster and opening (X 2.68-2.75, in the pilaster's shadow), between opening and right pilaster (X 4.99-5.08, lit), right of the right pilaster (from X 5.66, in shadow, cut by the picture edge).",
+   "points": [
+    {
+     "label": "house corner at the foot (arris read at y 2000-3700, extrapolated; the foot is behind the plinth)",
+     "x": 1548.6,
+     "y": 3890,
+     "on": "house_street_wall",
+     "seen": false,
+     "X": 2,
+     "Zr": 0,
+     "H": 0,
+     "note": "arris x=1536.6 at y=2000, 1547.4 at y=3700"
+    },
+    {
+     "label": "wall foot under the opening (riser foot), middle",
+     "x": 2200,
+     "y": 3895.5,
+     "on": "pavement",
+     "seen": true,
+     "X": 3.68,
+     "Zr": -0.03,
+     "H": 0
+    },
+    {
+     "label": "wall face at the picture's right edge",
+     "x": 2983,
+     "y": 3700,
+     "on": "house_front",
+     "seen": true,
+     "X": 5.75,
+     "Zr": 0,
+     "H": 0.49
+    },
+    {
+     "label": "inner face, leftmost point seen (lintel back edge at the left jamb)",
+     "x": 1830,
+     "y": 1722.5,
+     "on": "front_wall_inner_face",
+     "seen": true,
+     "X": 2.93,
+     "Zr": 0.45,
+     "H": 5.79
+    }
+   ],
+   "size_note": "Thickness 0.45. Visible length 3.75 (X 2.0 to 5.75); true length unknown, the picture cuts it.",
+   "confidence": "high"
+  },
+  {
+   "name": "Left pilaster",
+   "category": "architecture",
+   "description": "Grey stone pilaster with inset ornamented panel and a signature inscription low on the shaft, standing on the ledge against the front wall. Plinth block 0.72 wide and 0.10 high, its outer side flush with the street wall plane; base mouldings up to H 0.27; shaft 0.57 wide; gilded composite capital.",
+   "points": [
+    {
+     "label": "plinth block, front-left foot",
+     "x": 1566.4,
+     "y": 3926.3,
+     "on": "ledge",
+     "seen": true,
+     "X": 1.99,
+     "Zr": -0.14,
+     "H": 0
+    },
+    {
+     "label": "plinth block, front-right foot",
+     "x": 1847.6,
+     "y": 3926.3,
+     "on": "ledge",
+     "seen": true,
+     "X": 2.71,
+     "Zr": -0.14,
+     "H": 0
+    },
+    {
+     "label": "shaft front-left edge",
+     "x": 1593.5,
+     "y": 3700,
+     "on": "pilaster_face",
+     "seen": true,
+     "X": 2.08,
+     "Zr": -0.075,
+     "H": 0.54
+    },
+    {
+     "label": "shaft front-right edge",
+     "x": 1813.9,
+     "y": 3700,
+     "on": "pilaster_face",
+     "seen": true,
+     "X": 2.65,
+     "Zr": -0.075,
+     "H": 0.54
+    },
+    {
+     "label": "shaft side face meets the wall",
+     "x": 1582.5,
+     "y": 3700,
+     "on": "house_front",
+     "seen": true,
+     "X": 2.08,
+     "Zr": 0,
+     "H": 0.49
+    },
+    {
+     "label": "top of base mouldings / start of shaft",
+     "x": 1700,
+     "y": 3804.7,
+     "on": "pilaster_face",
+     "seen": true,
+     "X": 2.36,
+     "Zr": -0.075,
+     "H": 0.27
+    },
+    {
+     "label": "capital bottom (top of astragal)",
+     "x": 1700,
+     "y": 1921,
+     "on": "pilaster_face",
+     "seen": true,
+     "X": 2.36,
+     "Zr": -0.075,
+     "H": 5.15
+    },
+    {
+     "label": "capital top under the architrave",
+     "x": 1700,
+     "y": 1652,
+     "on": "lintel_soffit",
+     "seen": true,
+     "X": 2.29,
+     "Zr": -0.23,
+     "H": 5.8,
+     "note": "5.85 if read in the shaft plane; 5.80 at the abacus front"
+    }
+   ],
+   "size_note": "Shaft X 2.08-2.65 (0.57 wide), 0.075 proud of the wall. Plinth X 1.99-2.71, 0.12 proud. Total height 5.80: base 0.27, shaft to 5.07, astragal to 5.15, capital 0.65.",
+   "confidence": "high"
+  },
+  {
+   "name": "Right pilaster",
+   "category": "architecture",
+   "description": "Twin of the left one, with a date low on the shaft. Its plinth block is cut by the picture's right edge about 20 px before its end; the shaft is complete.",
+   "points": [
+    {
+     "label": "plinth block, front-left foot",
+     "x": 2729.6,
+     "y": 3926.5,
+     "on": "ledge",
+     "seen": true,
+     "X": 4.97,
+     "Zr": -0.14,
+     "H": 0
+    },
+    {
+     "label": "plinth side face meets the wall, foot",
+     "x": 2697,
+     "y": 3894,
+     "on": "ledge",
+     "seen": true,
+     "X": 4.98,
+     "Zr": -0.02,
+     "H": 0
+    },
+    {
+     "label": "shaft front-left edge",
+     "x": 2748.7,
+     "y": 3700,
+     "on": "pilaster_face",
+     "seen": true,
+     "X": 5.07,
+     "Zr": -0.075,
+     "H": 0.54
+    },
+    {
+     "label": "shaft front-right edge",
+     "x": 2973.1,
+     "y": 3700,
+     "on": "pilaster_face",
+     "seen": true,
+     "X": 5.65,
+     "Zr": -0.075,
+     "H": 0.54
+    },
+    {
+     "label": "shaft side face meets the wall",
+     "x": 2726.1,
+     "y": 3700,
+     "on": "house_front",
+     "seen": true,
+     "X": 5.08,
+     "Zr": 0,
+     "H": 0.49
+    },
+    {
+     "label": "capital bottom",
+     "x": 2850,
+     "y": 1925,
+     "on": "pilaster_face",
+     "seen": true,
+     "X": 5.33,
+     "Zr": -0.075,
+     "H": 5.14
+    },
+    {
+     "label": "plinth block right end (expected by symmetry, outside the picture)",
+     "x": 3010,
+     "y": 3926,
+     "on": "ledge",
+     "seen": false,
+     "X": 5.69,
+     "Zr": -0.14,
+     "H": 0
+    }
+   ],
+   "size_note": "Shaft X 5.07-5.65 (0.58 wide). Pilaster axes 2.37 and 5.36: 3.00 tiles apart; the opening is centred between them (centre X 3.87).",
+   "confidence": "high"
+  },
+  {
+   "name": "Opening in the front wall (doorway)",
+   "category": "architecture",
+   "description": "Rectangular opening through the 0.45-thick front wall, without door. Clear width 2.24, clear height 5.70 (sill 0.095 to soffit 5.80).",
+   "points": [
+    {
+     "label": "left edge at sill level",
+     "x": 1837.6,
+     "y": 3855.5,
+     "on": "house_front",
+     "seen": true,
+     "X": 2.75,
+     "Zr": 0,
+     "H": 0.09
+    },
+    {
+     "label": "right edge at sill level",
+     "x": 2693.3,
+     "y": 3857,
+     "on": "house_front",
+     "seen": true,
+     "X": 4.99,
+     "Zr": 0,
+     "H": 0.08
+    },
+    {
+     "label": "inner right corner at sill level",
+     "x": 2559.3,
+     "y": 3745,
+     "on": "opening_right_reveal",
+     "seen": true,
+     "X": 4.99,
+     "Zr": 0.45,
+     "H": 0.09
+    },
+    {
+     "label": "inner right corner at the soffit",
+     "x": 2549,
+     "y": 1722.5,
+     "on": "opening_right_reveal",
+     "seen": true,
+     "X": 4.99,
+     "Zr": 0.49,
+     "H": 5.8
+    }
+   ],
+   "size_note": "X 2.75 to 4.99 = 2.24 tiles; 5.70 high; 0.45 deep.",
+   "confidence": "high"
+  },
+  {
+   "name": "Sill (threshold) with red-brown riser",
+   "category": "architecture",
+   "description": "Cream veined marble slab filling the opening's depth; its front face is the red-brown marble band, a vertical riser 0.10 high flush with the wall face. One step up from the pavement.",
+   "points": [
+    {
+     "label": "riser foot, left",
+     "x": 1900,
+     "y": 3893.6,
+     "on": "pavement",
+     "seen": true,
+     "X": 2.9,
+     "Zr": -0.02,
+     "H": 0
+    },
+    {
+     "label": "riser foot, right",
+     "x": 2670,
+     "y": 3896.6,
+     "on": "pavement",
+     "seen": true,
+     "X": 4.9,
+     "Zr": -0.03,
+     "H": 0
+    },
+    {
+     "label": "sill top, front edge",
+     "x": 2200,
+     "y": 3855,
+     "on": "house_front",
+     "seen": true,
+     "X": 3.7,
+     "Zr": 0,
+     "H": 0.09
+    },
+    {
+     "label": "sill top, inner edge",
+     "x": 2200,
+     "y": 3745.4,
+     "on": "sill_top",
+     "seen": true,
+     "X": 3.97,
+     "Zr": 0.44,
+     "H": 0.095
+    }
+   ],
+   "size_note": "2.24 wide, 0.45 deep, 0.095 above the pavement.",
+   "confidence": "high"
+  },
+  {
+   "name": "Right reveal of the opening with ornamented panel (the supposed door leaf)",
+   "category": "architecture",
+   "description": "Jamb face of the opening, plane X 4.99, 0.45 deep and 5.70 high, framed in cream with a brown field and white candelabra ornament. It reaches exactly from the sill to the lintel soffit and from the wall's outer face to its inner face, so it is wall thickness, not a leaf. If one insists on a leaf, it would be a 0.45-wide shutter folded flat against the jamb, hinged at the outer right arris and opened inward by 90 degrees; nothing in the picture separates the two readings.",
+   "points": [
+    {
+     "label": "near foot",
+     "x": 2693.3,
+     "y": 3857,
+     "on": "opening_right_reveal",
+     "seen": true,
+     "X": 4.99,
+     "Zr": 0,
+     "H": 0.08
+    },
+    {
+     "label": "far foot",
+     "x": 2559.3,
+     "y": 3745,
+     "on": "opening_right_reveal",
+     "seen": true,
+     "X": 4.99,
+     "Zr": 0.45,
+     "H": 0.09
+    },
+    {
+     "label": "far top",
+     "x": 2549,
+     "y": 1722.5,
+     "on": "opening_right_reveal",
+     "seen": true,
+     "X": 4.99,
+     "Zr": 0.49,
+     "H": 5.8
+    },
+    {
+     "label": "near top (behind the capital volute, extrapolated along the top edge)",
+     "x": 2683,
+     "y": 1675,
+     "on": "opening_right_reveal",
+     "seen": false,
+     "X": 4.99,
+     "Zr": 0.03,
+     "H": 5.81
+    }
+   ],
+   "size_note": "0.45 deep, 5.70 high.",
+   "confidence": "high"
+  },
+  {
+   "name": "Lintel soffit (underside of the architrave)",
+   "category": "architecture",
+   "description": "Level dark-brown underside of the entablature over the opening, H 5.80, from about Zr -0.23 (flush with the capital's projection) back to the wall's inner face at 0.45.",
+   "points": [
+    {
+     "label": "front edge",
+     "x": 2200,
+     "y": 1652.5,
+     "on": "lintel_soffit",
+     "seen": true,
+     "X": 3.55,
+     "Zr": -0.23,
+     "H": 5.8
+    },
+    {
+     "label": "back edge",
+     "x": 2200,
+     "y": 1722.5,
+     "on": "front_wall_inner_face",
+     "seen": true,
+     "X": 3.98,
+     "Zr": 0.45,
+     "H": 5.79
+    },
+    {
+     "label": "architrave lower corner over the house corner",
+     "x": 1502,
+     "y": 1650,
+     "on": "lintel_soffit",
+     "seen": true,
+     "X": 1.8,
+     "Zr": -0.2,
+     "H": 5.82
+    }
+   ],
+   "size_note": "About 0.7 deep front to back; overhangs the wall faces by 0.20-0.23.",
+   "confidence": "medium"
+  },
+  {
+   "name": "Reading desk (prie-dieu)",
+   "category": "object",
+   "description": "Wooden desk left of the woman. The pentagonal side panel faces the viewer; the tall back is on the left (plane X 3.205) and the reading slope falls at about 44 degrees to the right, toward the woman. Moulded base. The panel has an arched open niche (X 3.45-3.61, H 0.79-1.41).",
+   "points": [
+    {
+     "label": "base, front-left foot",
+     "x": 1902,
+     "y": 3731,
+     "on": "room_floor",
+     "seen": true,
+     "X": 3.16,
+     "Zr": 0.5,
+     "H": 0.095
+    },
+    {
+     "label": "base front edge where the mantle covers it",
+     "x": 2125,
+     "y": 3733,
+     "on": "room_floor",
+     "seen": true,
+     "X": 3.79,
+     "Zr": 0.49,
+     "H": 0.095,
+     "note": "base continues a little further right, hidden"
+    },
+    {
+     "label": "top-back corner of the side panel",
+     "x": 1918,
+     "y": 3027,
+     "on": "desk_side",
+     "seen": true,
+     "X": 3.21,
+     "Zr": 0.5,
+     "H": 2.1
+    },
+    {
+     "label": "low end of the slope",
+     "x": 2092,
+     "y": 3195,
+     "on": "desk_side",
+     "seen": true,
+     "X": 3.7,
+     "Zr": 0.5,
+     "H": 1.62
+    },
+    {
+     "label": "back's top edge where the left jamb cuts it",
+     "x": 1840,
+     "y": 2978,
+     "on": "desk_back",
+     "seen": true,
+     "X": 3.21,
+     "Zr": 0.98,
+     "H": 2.09,
+     "note": "desk continues deeper, hidden"
+    }
+   ],
+   "size_note": "Side panel 0.50 wide (X 3.20-3.70), base 0.63+ (X 3.16-3.79). High end 2.00 above the floor, low end 1.52. Depth (its width as a user sees it) at least 0.48, far end hidden; about 1.2 if centred on the woman.",
+   "confidence": "medium"
+  },
+  {
+   "name": "Books: open book on the desk and book in the desk niche",
+   "category": "object",
+   "description": "An open book with fanned pages stands on the high end of the reading slope. In the arched niche a red book leans diagonally; behind it a strip with the carpet's border pattern appears at the same image heights as the carpet's far edge on the right (y 3325-3380).",
+   "points": [
+    {
+     "label": "top of the fanned pages",
+     "x": 1870,
+     "y": 2880,
+     "on": "desk_side",
+     "seen": true,
+     "X": 3.19,
+     "Zr": 0.75,
+     "H": 2.45,
+     "note": "depth assumed 0.25 behind the side panel"
+    },
+    {
+     "label": "book's lower end on the slope",
+     "x": 1950,
+     "y": 3010,
+     "on": "desk_side",
+     "seen": true,
+     "X": 3.42,
+     "Zr": 0.75,
+     "H": 2.07,
+     "note": "depth assumed"
+    },
+    {
+     "label": "niche centre",
+     "x": 2030,
+     "y": 3380,
+     "on": "desk_side",
+     "seen": true,
+     "X": 3.52,
+     "Zr": 0.5,
+     "H": 1.09
+    }
+   ],
+   "size_note": "Open book about 0.35 across.",
+   "confidence": "low"
+  },
+  {
+   "name": "Kneeling woman",
+   "category": "person",
+   "description": "Kneels on the carpet right of the desk, facing left (toward -X), torso turned about three-quarters toward the viewer, head bowed down-left to the book, hands crossed on the breast, a tilted disc halo over the head. Knees toward the desk and the viewer, lower legs and feet behind her to the right (hidden by the mantle and the reveal). The mantle pools on the floor from the desk to beyond the reveal's edge.",
+   "points": [
+    {
+     "label": "top of head",
+     "x": 2112,
+     "y": 2590,
+     "on": "figure_plane",
+     "seen": true,
+     "X": 4.11,
+     "Zr": 1.1,
+     "H": 3.26
+    },
+    {
+     "label": "eye",
+     "x": 2085,
+     "y": 2722,
+     "on": "figure_plane",
+     "seen": true,
+     "X": 4.02,
+     "Zr": 1.1,
+     "H": 2.85
+    },
+    {
+     "label": "chin",
+     "x": 2090,
+     "y": 2797,
+     "on": "figure_plane",
+     "seen": true,
+     "X": 4.04,
+     "Zr": 1.1,
+     "H": 2.62
+    },
+    {
+     "label": "crossed hands",
+     "x": 2215,
+     "y": 2950,
+     "on": "figure_plane",
+     "seen": true,
+     "X": 4.43,
+     "Zr": 1.1,
+     "H": 2.14
+    },
+    {
+     "label": "knees on the floor (inferred under the mantle)",
+     "x": 2285,
+     "y": 3620,
+     "on": "room_floor",
+     "seen": false,
+     "X": 4.6,
+     "Zr": 1.04,
+     "H": 0.095
+    },
+    {
+     "label": "mantle hem, nearest point on the floor",
+     "x": 2180,
+     "y": 3738,
+     "on": "room_floor",
+     "seen": true,
+     "X": 3.93,
+     "Zr": 0.47,
+     "H": 0.095
+    },
+    {
+     "label": "mantle hem at the desk",
+     "x": 2097,
+     "y": 3700,
+     "on": "room_floor",
+     "seen": true,
+     "X": 3.8,
+     "Zr": 0.64,
+     "H": 0.095
+    },
+    {
+     "label": "mantle hem where the reveal cuts it",
+     "x": 2555,
+     "y": 3690,
+     "on": "room_floor",
+     "seen": true,
+     "X": 5.16,
+     "Zr": 0.69,
+     "H": 0.095
+    }
+   ],
+   "size_note": "Footprint centre about X 4.6, Zr 1.1. Mantle on the floor X 3.8 to beyond 5.2, Zr 0.47 to roughly 2 (far side hidden, not beyond 2.4). Kneeling height 3.17 above the floor, eye 2.76 above the floor (at Zr 1.1; each 0.1 tile of depth changes these by about 0.013). Head 0.64 tile chin to crown.",
+   "confidence": "medium"
+  },
+  {
+   "name": "Carpet",
+   "category": "object",
+   "description": "Patterned rug with a meander border lying on the room floor under the woman, from the sill's inner edge back to a wavy far edge. Its near-left corner is just right of the desk base.",
+   "points": [
+    {
+     "label": "near-left corner",
+     "x": 2135,
+     "y": 3742,
+     "on": "room_floor",
+     "seen": true,
+     "X": 3.79,
+     "Zr": 0.45,
+     "H": 0.095
+    },
+    {
+     "label": "near edge where the reveal cuts it",
+     "x": 2555,
+     "y": 3745,
+     "on": "room_floor",
+     "seen": true,
+     "X": 4.97,
+     "Zr": 0.44,
+     "H": 0.095
+    },
+    {
+     "label": "far edge",
+     "x": 2500,
+     "y": 3320,
+     "on": "room_floor",
+     "seen": true,
+     "X": 6.8,
+     "Zr": 3.08,
+     "H": 0.095
+    },
+    {
+     "label": "far edge where the reveal cuts it",
+     "x": 2553,
+     "y": 3316,
+     "on": "room_floor",
+     "seen": true,
+     "X": 7.04,
+     "Zr": 3.11,
+     "H": 0.095
+    },
+    {
+     "label": "far edge possibly seen through the desk niche",
+     "x": 2005,
+     "y": 3327,
+     "on": "room_floor",
+     "seen": false,
+     "X": 4.8,
+     "Zr": 3.02,
+     "H": 0.095
+    }
+   ],
+   "size_note": "2.65 deep (Zr 0.45-3.1); left edge at X 3.8; right edge beyond X 7.0.",
+   "confidence": "medium"
+  },
+  {
+   "name": "Bed",
+   "category": "object",
+   "description": "High bed with its long side frontal, head to the right. Wooden base with horizontal boards (to H 1.72), white bedding (to 1.90), green cover with red-and-gold border hanging from the top edge (2.79). On the top the cover is turned back along an orthogonal at X 7.05, exposing a white sheet that also hangs over the front. The far side meets the panelled back wall. Neither end is visible: the left end is behind the left jamb, the head end behind the right reveal.",
+   "points": [
+    {
+     "label": "foot of the wooden base on the floor",
+     "x": 2500,
+     "y": 3261,
+     "on": "room_floor",
+     "seen": true,
+     "X": 7.21,
+     "Zr": 3.63,
+     "H": 0.095
+    },
+    {
+     "label": "base foot where the reveal cuts it",
+     "x": 2553,
+     "y": 3261,
+     "on": "room_floor",
+     "seen": true,
+     "X": 7.44,
+     "Zr": 3.63,
+     "H": 0.095
+    },
+    {
+     "label": "top near edge at the cover/sheet boundary",
+     "x": 2460,
+     "y": 2620.3,
+     "on": "bed_front",
+     "seen": true,
+     "X": 7.05,
+     "Zr": 3.63,
+     "H": 2.8
+    },
+    {
+     "label": "top near edge where the left jamb cuts it",
+     "x": 1829,
+     "y": 2623,
+     "on": "bed_front",
+     "seen": true,
+     "X": 4.38,
+     "Zr": 3.63,
+     "H": 2.79
+    },
+    {
+     "label": "top far edge at the cover/sheet boundary",
+     "x": 2002,
+     "y": 2526.6,
+     "on": "bed_top",
+     "seen": true,
+     "X": 7.2,
+     "Zr": 7.55,
+     "H": 2.79
+    },
+    {
+     "label": "top far edge where the left jamb cuts it",
+     "x": 1830,
+     "y": 2526.6,
+     "on": "bed_top",
+     "seen": true,
+     "X": 6.18,
+     "Zr": 7.55,
+     "H": 2.79
+    },
+    {
+     "label": "lower edge of the hanging cover (fringe)",
+     "x": 2200,
+     "y": 2834,
+     "on": "bed_front",
+     "seen": true,
+     "X": 5.95,
+     "Zr": 3.63,
+     "H": 1.9
+    },
+    {
+     "label": "top of the wooden base",
+     "x": 2200,
+     "y": 2877,
+     "on": "bed_front",
+     "seen": true,
+     "X": 5.95,
+     "Zr": 3.63,
+     "H": 1.72
+    }
+   ],
+   "size_note": "Front at Zr 3.63, back at 7.25-7.55: 3.6-3.9 deep. Top 2.69 above the floor. Length more than 4.2: visible front X 4.38-7.44, cushions reach X 8.6; head end probably near X 9-10.",
+   "confidence": "medium"
+  },
+  {
+   "name": "Three cushions at the head of the bed",
+   "category": "object",
+   "description": "A red cushion lying on the sheet near the back, a green one in front of it nearer the bed's front, a white one on top of both; all with gold bands and tassels, cut on the right by the reveal.",
+   "points": [
+    {
+     "label": "red cushion, left end on the sheet",
+     "x": 2305,
+     "y": 2545,
+     "on": "bed_top",
+     "seen": true,
+     "X": 8.35,
+     "Zr": 6.57,
+     "H": 2.79
+    },
+    {
+     "label": "red cushion, near lower edge",
+     "x": 2440,
+     "y": 2581,
+     "on": "bed_top",
+     "seen": true,
+     "X": 7.97,
+     "Zr": 5.01,
+     "H": 2.79
+    },
+    {
+     "label": "green cushion, near lower edge",
+     "x": 2500,
+     "y": 2600,
+     "on": "bed_top",
+     "seen": true,
+     "X": 7.75,
+     "Zr": 4.34,
+     "H": 2.79
+    },
+    {
+     "label": "white cushion, top (depth assumed 5.5)",
+     "x": 2500,
+     "y": 2395,
+     "on": "bed_top",
+     "seen": true,
+     "X": 8.6,
+     "Zr": 5.5,
+     "H": 3.67
+    }
+   ],
+   "size_note": "They occupy X from 7.75 rightward, Zr 4.3 to 7.3; each roughly 0.5 high.",
+   "confidence": "low"
+  },
+  {
+   "name": "Curtain rod and red curtain",
+   "category": "object",
+   "description": "A level iron rod with rings crosses the whole opening at y 1779; a red-and-gold curtain hangs from it from x 2185 rightward and is drawn or tied back to the right, its lower edge running diagonally to (2548, 2388) where the reveal cuts it. It passes in front of the shelf's right end and the wall cornice.",
+   "points": [
+    {
+     "label": "rod where the left jamb cuts it",
+     "x": 1830,
+     "y": 1779,
+     "on": "rod_plane",
+     "seen": true,
+     "X": 4.28,
+     "Zr": 3.4,
+     "H": 6.3
+    },
+    {
+     "label": "rod where the reveal cuts it",
+     "x": 2548,
+     "y": 1779,
+     "on": "rod_plane",
+     "seen": true,
+     "X": 7.24,
+     "Zr": 3.4,
+     "H": 6.3
+    },
+    {
+     "label": "curtain, top-left corner",
+     "x": 2185,
+     "y": 1792,
+     "on": "rod_plane",
+     "seen": true,
+     "X": 5.75,
+     "Zr": 3.4,
+     "H": 6.25
+    },
+    {
+     "label": "curtain lower edge at the reveal",
+     "x": 2548,
+     "y": 2388,
+     "on": "rod_plane",
+     "seen": true,
+     "X": 7.24,
+     "Zr": 3.4,
+     "H": 3.79
+    }
+   ],
+   "size_note": "Rod longer than 3 tiles (both ends hidden). Curtain from X 5.75 rightward.",
+   "confidence": "low"
+  },
+  {
+   "name": "Back wall: wood panelling and cornice",
+   "category": "architecture",
+   "description": "Frontal wall of vertical wood boards from the bed top up to a painted cornice (leaf moulding and a frieze with winged heads and garlands, H 5.76 to 6.30) directly under the ceiling. Seen from X 6.1 (left jamb) to X 10.3 (between curtain and cushions); no corner with a side wall appears.",
+   "points": [
+    {
+     "label": "cornice top at the ceiling, left",
+     "x": 1830,
+     "y": 1932,
+     "on": "back_wall",
+     "seen": true,
+     "X": 6.1,
+     "Zr": 7.36,
+     "H": 6.3
+    },
+    {
+     "label": "cornice lower edge",
+     "x": 2100,
+     "y": 2024,
+     "on": "back_wall",
+     "seen": true,
+     "X": 7.68,
+     "Zr": 7.36,
+     "H": 5.76
+    },
+    {
+     "label": "panelling meets the bed top",
+     "x": 1900,
+     "y": 2526.6,
+     "on": "back_wall",
+     "seen": true,
+     "X": 6.51,
+     "Zr": 7.36,
+     "H": 2.81
+    },
+    {
+     "label": "rightmost panelling seen",
+     "x": 2540,
+     "y": 2390,
+     "on": "back_wall",
+     "seen": true,
+     "X": 10.26,
+     "Zr": 7.36,
+     "H": 3.61
+    }
+   ],
+   "size_note": "Cornice 0.54 high. Wall seen over 4.2 tiles of length.",
+   "confidence": "medium"
+  },
+  {
+   "name": "Wall shelf on two brackets",
+   "category": "architecture",
+   "description": "A board on two profiled wooden brackets on the back wall, just above eye level (its top is not seen, objects are cut by its front edge). Left end hidden by the jamb, right end hidden by the curtain.",
+   "points": [
+    {
+     "label": "front edge where the left jamb cuts it",
+     "x": 1830,
+     "y": 2256,
+     "on": "shelf_front",
+     "seen": true,
+     "X": 5.73,
+     "Zr": 6.56,
+     "H": 4.38
+    },
+    {
+     "label": "front edge where the curtain covers it",
+     "x": 2405,
+     "y": 2256,
+     "on": "shelf_front",
+     "seen": true,
+     "X": 8.9,
+     "Zr": 6.56,
+     "H": 4.38
+    },
+    {
+     "label": "left bracket at the wall, lower end",
+     "x": 1898,
+     "y": 2343,
+     "on": "back_wall",
+     "seen": true,
+     "X": 6.5,
+     "Zr": 7.36,
+     "H": 3.89
+    },
+    {
+     "label": "left bracket tip",
+     "x": 1975,
+     "y": 2277,
+     "on": "shelf_front",
+     "seen": true,
+     "X": 6.53,
+     "Zr": 6.56,
+     "H": 4.27
+    },
+    {
+     "label": "right bracket at the wall, lower end",
+     "x": 2265,
+     "y": 2345,
+     "on": "back_wall",
+     "seen": true,
+     "X": 8.65,
+     "Zr": 7.36,
+     "H": 3.87
+    },
+    {
+     "label": "right bracket tip",
+     "x": 2353,
+     "y": 2280,
+     "on": "shelf_front",
+     "seen": true,
+     "X": 8.62,
+     "Zr": 6.56,
+     "H": 4.25
+    }
+   ],
+   "size_note": "Depth 0.75-0.87; top 4.29 above the room floor; visible length 3.2 (X 5.7-8.9); brackets 2.15 apart.",
+   "confidence": "medium"
+  },
+  {
+   "name": "Objects on the shelf",
+   "category": "object",
+   "description": "Left to right: a brass candlestick with candle standing on a red book lying flat (partly cut by the jamb); a green jar with a tied cover; a stack of white plates on an upturned bowl on a round wooden box; a glass flask half full, standing on a red book that lies on a green book; a grey book leaning against them, its right part behind the curtain.",
+   "points": [
+    {
+     "label": "candle, top",
+     "x": 1862,
+     "y": 2032,
+     "on": "shelf_mid",
+     "seen": true,
+     "X": 6.1,
+     "Zr": 6.96,
+     "H": 5.66
+    },
+    {
+     "label": "candlestick foot on the red book",
+     "x": 1862,
+     "y": 2215,
+     "on": "shelf_mid",
+     "seen": true,
+     "X": 6.1,
+     "Zr": 6.96,
+     "H": 4.62
+    },
+    {
+     "label": "jar, top",
+     "x": 1952,
+     "y": 2122,
+     "on": "shelf_mid",
+     "seen": true,
+     "X": 6.61,
+     "Zr": 6.96,
+     "H": 5.15
+    },
+    {
+     "label": "plates, top of the stack",
+     "x": 2072,
+     "y": 2140,
+     "on": "shelf_mid",
+     "seen": true,
+     "X": 7.29,
+     "Zr": 6.96,
+     "H": 5.05
+    },
+    {
+     "label": "round box, left edge",
+     "x": 2000,
+     "y": 2230,
+     "on": "shelf_mid",
+     "seen": true,
+     "X": 6.88,
+     "Zr": 6.96,
+     "H": 4.54
+    },
+    {
+     "label": "round box, right edge",
+     "x": 2143,
+     "y": 2230,
+     "on": "shelf_mid",
+     "seen": true,
+     "X": 7.7,
+     "Zr": 6.96,
+     "H": 4.54
+    },
+    {
+     "label": "flask, top",
+     "x": 2212,
+     "y": 2050,
+     "on": "shelf_mid",
+     "seen": true,
+     "X": 8.09,
+     "Zr": 6.96,
+     "H": 5.56
+    },
+    {
+     "label": "leaning book, right end at the curtain",
+     "x": 2390,
+     "y": 2245,
+     "on": "shelf_mid",
+     "seen": true,
+     "X": 9.1,
+     "Zr": 6.96,
+     "H": 4.45
+    }
+   ],
+   "size_note": "Candlestick with candle 1.0 high; jar 0.43 wide and 0.73 high; box and plates 0.8 across; flask 0.7 high.",
+   "confidence": "low"
+  },
+  {
+   "name": "Coffered ceiling",
+   "category": "architecture",
+   "description": "Wooden ceiling with a grid of beams carrying red beaded mouldings and gilt bosses at the crossings, recessed green fields with gilt rosettes. Three transverse mouldings are seen (y 1815.5, 1878.5, 1929.5); the nearest coffer row starts at the lintel's back edge. Receding mouldings run to V; two are seen and a third appears at one boss.",
+   "points": [
+    {
+     "label": "boss, first transverse moulding / receding moulding a",
+     "x": 1893,
+     "y": 1815.5,
+     "on": "ceiling",
+     "seen": true,
+     "X": 4.89,
+     "Zr": 4.12,
+     "H": 6.3
+    },
+    {
+     "label": "boss, first transverse / receding moulding b",
+     "x": 2163,
+     "y": 1816,
+     "on": "ceiling",
+     "seen": true,
+     "X": 6.09,
+     "Zr": 4.13,
+     "H": 6.3
+    },
+    {
+     "label": "boss, second transverse / receding moulding b",
+     "x": 1980,
+     "y": 1878.5,
+     "on": "ceiling",
+     "seen": true,
+     "X": 6.08,
+     "Zr": 5.65,
+     "H": 6.3
+    },
+    {
+     "label": "boss, third transverse / receding moulding c (approximate)",
+     "x": 2040,
+     "y": 1929.5,
+     "on": "ceiling",
+     "seen": true,
+     "X": 7.29,
+     "Zr": 7.29,
+     "H": 6.3
+    },
+    {
+     "label": "receding moulding a at the lintel edge (first ceiling point seen)",
+     "x": 2108.5,
+     "y": 1722.5,
+     "on": "ceiling",
+     "seen": true,
+     "X": 4.89,
+     "Zr": 2.47,
+     "H": 6.3
+    },
+    {
+     "label": "ceiling at the lintel edge, right limit",
+     "x": 2549,
+     "y": 1722.5,
+     "on": "ceiling",
+     "seen": true,
+     "X": 6.52,
+     "Zr": 2.47,
+     "H": 6.3
+    }
+   ],
+   "size_note": "Coffer pitch 1.20 across (receding mouldings at X 4.89, 6.09, 7.29) and 1.54-1.63 in depth (transverse mouldings at Zr 4.1, 5.6, 7.3; a fourth would fall at Zr 2.6, at the lintel edge). Room height floor to beams 6.2.",
+   "confidence": "low"
+  },
+  {
+   "name": "White bird (dove) with gilt rays",
+   "category": "animal",
+   "description": "Hovers with spread wings in a small glory of rays; its body lies on the golden ray within 2 px. Placed on the 3D line from the hole in the street wall to the woman's brow.",
+   "points": [
+    {
+     "label": "body centre",
+     "x": 1958,
+     "y": 2449,
+     "on": "golden_ray_line",
+     "seen": true,
+     "X": 3.7,
+     "Zr": 1.24,
+     "H": 3.69,
+     "note": "for the head at Zr 0.7 / 1.5: X 3.51 / 3.88, Zr 0.88 / 1.59, H 3.71 / 3.66"
+    },
+    {
+     "label": "left wing tip",
+     "x": 1885,
+     "y": 2440,
+     "on": "golden_ray_line",
+     "seen": true,
+     "X": 3.47,
+     "Zr": 1.24,
+     "H": 3.72
+    },
+    {
+     "label": "right wing tip",
+     "x": 2030,
+     "y": 2440,
+     "on": "golden_ray_line",
+     "seen": true,
+     "X": 3.93,
+     "Zr": 1.24,
+     "H": 3.72
+    }
+   ],
+   "size_note": "Wingspan 0.46. It is 87 % of the way from the hole to the head: 0.25 left of, 0.14 behind and 0.47 above the ray's end; 3.6 above the room floor.",
+   "confidence": "low"
+  },
+  {
+   "name": "Golden ray inside the room",
+   "category": "light",
+   "description": "One straight gilt line. Fitted above the dove (24 samples, rms 0.3 px): x = 0.6815*y + 288.43. Extended upward it passes through the gilt arched hole in the street-wall frieze at (1351.6, 1560) (outside the zone); it ends on the jewel of the woman's hair band. In space it runs from the hole down, to the right and toward the viewer.",
+   "points": [
+    {
+     "label": "hole in the street-wall frieze (outside the zone)",
+     "x": 1351.6,
+     "y": 1560,
+     "on": "house_street_wall",
+     "seen": true,
+     "X": 2,
+     "Zr": 2.14,
+     "H": 6.8
+    },
+    {
+     "label": "first point seen inside, at the left jamb",
+     "x": 1832,
+     "y": 2264,
+     "on": "golden_ray_line",
+     "seen": true,
+     "X": 3.38,
+     "Zr": 1.41,
+     "H": 4.27
+    },
+    {
+     "label": "at the dove",
+     "x": 1958,
+     "y": 2449,
+     "on": "golden_ray_line",
+     "seen": true,
+     "X": 3.7,
+     "Zr": 1.24,
+     "H": 3.69
+    },
+    {
+     "label": "end at the woman's brow",
+     "x": 2062,
+     "y": 2603,
+     "on": "figure_plane",
+     "seen": true,
+     "X": 3.95,
+     "Zr": 1.1,
+     "H": 3.22
+    }
+   ],
+   "size_note": "Length hole to head 4.2 tiles; inside the visible part 1.2. In plan it runs from (2.0, 2.14) to (3.95, 1.10).",
+   "confidence": "low"
+  },
+  {
+   "name": "Cast shadows on the sill and ledge (direction of the daylight)",
+   "category": "light",
+   "description": "The left pilaster throws a shadow to the right across the sill; its edge runs from the sill's front edge to its inner edge. The plinth throws a like shadow on the ledge. Both give the horizontal direction of the light: toward +X and +Zr, 56-59 degrees from the depth axis, i.e. the sun is in front-left of the house, behind the viewer's left shoulder. The wall strips right of each pilaster are fully in shadow, as this direction requires. The elevation is not derived.",
+   "points": [
+    {
+     "label": "shadow edge on the sill, front",
+     "x": 1901,
+     "y": 3854,
+     "on": "sill_top",
+     "seen": true,
+     "X": 2.91,
+     "Zr": 0,
+     "H": 0.095
+    },
+    {
+     "label": "shadow edge on the sill, inner edge",
+     "x": 2082,
+     "y": 3746,
+     "on": "sill_top",
+     "seen": true,
+     "X": 3.63,
+     "Zr": 0.43,
+     "H": 0.095
+    },
+    {
+     "label": "plinth shadow on the ledge, start at the plinth corner",
+     "x": 1849,
+     "y": 3925,
+     "on": "ledge",
+     "seen": true,
+     "X": 2.71,
+     "Zr": -0.14,
+     "H": 0
+    },
+    {
+     "label": "plinth shadow on the ledge, at the riser",
+     "x": 1890,
+     "y": 3896,
+     "on": "ledge",
+     "seen": true,
+     "X": 2.87,
+     "Zr": -0.03,
+     "H": 0
+    }
+   ],
+   "size_note": "Shadow direction in plan (dX, dZr) = (0.73, 0.44) on the sill and (0.16, 0.11) on the ledge.",
+   "confidence": "medium"
+  },
+  {
+   "name": "Tip of a peacock's tail",
+   "category": "animal",
+   "description": "The eyed tail of a bird perched on the entablature above the zone hangs down in front of the architrave and ends in front of the lintel soffit.",
+   "points": [
+    {
+     "label": "tail tip",
+     "x": 2260,
+     "y": 1712,
+     "on": "lintel_soffit",
+     "seen": true,
+     "X": 3.69,
+     "Zr": -0.25,
+     "H": 5.65,
+     "note": "depth assumed at the architrave front"
+    }
+   ],
+   "size_note": "Tail about 0.4 wide at the tip.",
+   "confidence": "low"
+  }
+ ],
+ "ambiguities": [
+  "Scale of the room's interior. Bed, back wall, shelf, ceiling and rod are tied to each other but not to the front of the house; one anchor fixes their distance from the eye. I chose the floor: the bed's wooden base meets the floor at y 3261 (Zr 3.63). The other possible anchor, a ceiling level with the lintel soffit, gives eye-distances 0.76 times as large (back wall Zr 4.2, bed front Zr 1.4, bed top H 3.12, ceiling 5.80).",
+  "Room floor level. Taken equal to the sill top (0.095). The floor right behind the sill is a thin brown strip; a small step up or down cannot be excluded.",
+  "Back wall depth assumes the bed stands against the wall. A gap behind the bed would not show, so Zr 7.4 is strictly a lower bound for the wall, and the ceiling height 6.30 follows it.",
+  "Bed front taken as one plane (wooden base flush with the hanging cover). If the bedding overhangs the base, the bed's top edge is slightly nearer than 3.63.",
+  "Left wall of the room is never visible (it faces away and lies behind the left pilaster). Its inner face is somewhere between X 2.0 and 2.95; if the street wall is as thick as the front wall (0.45) it is at X 2.45. The street wall's thickness cannot be measured in this zone.",
+  "Right wall of the room is never visible. It is beyond X 7.5 at the bed front and beyond X 10.3 at the back wall. Room width is therefore at least 7.8 if the left wall is at 2.45; depth 6.9 (Zr 0.45 to 7.4).",
+  "The picture's right edge cuts the house at X 5.75 (wall plane), through the right pilaster's plinth. Whether the facade ends just right of that pilaster (as it does left of the left one) or continues cannot be seen; the room behind certainly continues to X 10 or more.",
+  "The ornamented strip is read as the opening's right reveal. A narrow shutter leaf folded flat against that reveal would look the same.",
+  "Woman's depth. Knees are hidden; Zr 1.1 plus or minus 0.4 from the mantle hem, the desk and the knee bulge. Her head, the dove and the ray's end move with this choice.",
+  "Desk depth (front to back) is hidden behind the left jamb beyond Zr 0.98.",
+  "The desk niche: either a closed cupboard with books, or open right through, showing the carpet's far border behind a leaning book. The border pattern at matching image heights favours the second.",
+  "Curtain rod depth: anywhere from Zr 0.5 (H 5.64) to Zr 3.4 (H 6.30, touching the ceiling). I placed it at the ceiling, over the bed's front edge.",
+  "The hole for the ray is taken in the street-wall plane X 2.0. If the frieze it pierces stands 0.2 proud of the wall, the hole is at Zr 1.3, H 6.5 and the dove moves by under 0.1 tile.",
+  "Bed length and both bed ends are hidden; shelf length likewise."
+ ],
+ "inconsistencies": [
+  "Ceiling against floor. The visible ceiling begins at the lintel's back edge (y 1722.5) with exactly three coffer rows up to the back wall: extrapolating the transverse mouldings (y 1815.5, 1878.5, 1929.5) puts the next one at y 1728, within 6 px of the lintel edge. That suggests a ceiling meant to start at the wall's inner face, level with the lintel soffit (H 5.80), which gives back wall Zr 4.2 and bed front Zr 1.4. But the bed base meets the floor at Zr 3.63 and lit floor with the carpet's far edge is seen in front of it up to Zr 3.1. The two routes differ by a factor 1.31 in eye-distance. The plan follows the floor; the ceiling then sits at H 6.30, half a tile above the soffit, with its first 2 tiles hidden behind the lintel and 4.3 rather than 3 coffer rows in the room's depth.",
+  "Coffers are not square under the pavement's viewing distance: 1.20 wide by 1.54-1.63 deep (ratio 1.28-1.36), whichever anchor is used. Square coffers would need a viewing distance of about 1700 px instead of 2269.",
+  "The ray enters through a hole at H 6.8, above the room's ceiling (6.3, or 5.8), yet is drawn unbroken inside the room: in space it would pass through the wall and the ceiling near (X 2.3, Zr 2.0).",
+  "Back wall depth from the bed top by two routes: 7.55 (far edge height) and 7.25 (convergence of the cover's turned-back edge, which meets the horizon at x about 850 instead of 791).",
+  "Plinth front by two routes: Zr -0.14 (foot on the ledge) and -0.10 (side-face foreshortening). The plinth also projects 0.075 beyond the shaft sideways but only about 0.04 forward.",
+  "Shelf depth from the two brackets: 6.5 % and 5.6 % of the wall's eye-distance (0.87 and 0.75 tile).",
+  "All verticals in the zone lean the same way: x grows by 11 px from y 2000 to y 3700 (0.0064), on both pilasters and the reveal. Frontal level lines run 3-6 px lower here than the nominal camera expects: sill edge 3853.8 at x 1900 to 3857.3 at x 2670; riser foot at 3895.5 against row 0 given as 3890; ledge front edge at 3973 against 3967 given (Zr -0.30 against -0.28). The effect on positions is under 0.04 tile near the front and about 0.06 at the bed.",
+  "Wall front plane by three routes: -0.03 (riser foot), -0.02 (right plinth side), +0.02 to +0.04 (house corner on X 2.0); spread 0.07.",
+  "Lintel soffit front edge read in the shaft plane would be at H 5.85, 0.05 above its back edge; taken level at 5.80 it lies at Zr -0.23, 0.15 in front of the shaft face."
+ ],
+ "not_placed": [
+  "Room's left wall: no part visible. Inner face between X 2.0 and 2.95; 2.45 if as thick as the front wall.",
+  "Room's right wall: no part visible. Beyond X 7.5 at Zr 3.6 and beyond X 10.3 at the back wall.",
+  "Bed's left end and head end: hidden. Left end left of X 4.4; head end right of X 8.6 (cushions), probably X 9-10.",
+  "Woman's lower legs and feet: hidden under the mantle and behind the reveal; to the right of and behind the knees, roughly X 5-5.6, Zr 1.2-2.",
+  "Far end of the reading desk: hidden behind the left jamb, beyond Zr 0.98.",
+  "Right end of the shelf (behind the curtain, beyond X 8.9) and its left end (behind the jamb, left of X 5.7).",
+  "Where the curtain is tied back: right of X 7.2, behind the reveal.",
+  "The peacock whose tail tip enters the zone: its body is above the zone; only the tail tip is given, with an assumed depth.",
+  "Foot of the back wall on the floor: hidden behind the bed (would be at y about 2990)."
+ ]
+}

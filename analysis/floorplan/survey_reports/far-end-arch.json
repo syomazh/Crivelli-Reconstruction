@@ -1,0 +1,1547 @@
+{
+ "zone": "Far end of the street: image x 100-1120, y 1100-2800 (far strip of pavement, steps, raised platform, gate with arch, terrace over it, yard behind). Left building (x < 347) and the house on the right (x > 1047) only bound this zone and were not surveyed.",
+ "reading": "Order in depth (Zr, tiles behind pavement row 0; X to the right of the eye axis; H above pavement).\n1) Far strip of the same pavement, Zr 13.4 to 22.3. Its orthogonal joints fall exactly on the near grid's X = -5, -4, -3 and +1, so it is the same grid, but it is wider than the street: pavement is seen from X = -5.5 (cut by the far edge of the left building, x = 347) to X = +3.2 (cut by the far edge of the house, x = 1047-1055). The house street wall (X = +2) ends at Zr about 11.5; behind that corner the pavement continues to the right. So the street opens into a wider cross space in front of the gate.\n2) A man in a brown robe and red cap stands on the pavement at X = -4.1, Zr = 20.4, two tiles before the steps, in profile to the right. Eye at H = 4.14 (the horizon), top of cap 4.60.\n3) Three broad low steps across the whole visible width: riser feet at Zr 22.3, 25.6, 29.1; levels H = 0.59, 1.07, 1.50; treads 3.3 and 3.4 tiles deep.\n4) Raised platform, H = 1.50, from Zr 29.1: a white stone border 4 tiles deep, a red-brown field (Zr 33.1 to 45.2), a white back strip (to Zr 49.8). No riser is seen at its back; earth ground follows.\n5) On the white front border, right of the axis, a man in a gold striped robe (X = +2.1, Zr about 31), facing the viewer, head turned up to the viewer's left, left hand shading his eyes.\n6) The gate: one frontal facade at Zr about 31.8, far wider than the street. Central round arch centred on the eye axis (X = 0.0), clear width 8.1 (X = -4.03 to +4.07), springing H = 11.55, apex H = 15.6 (14.1 above the platform). Left of it a pier 2.5 wide with a framed marble panel (X = -6.52 to -4.03), then a pilaster and a smaller side arch (about 3.4 wide, X about -10.3 to -6.9, mostly hidden by the left building). The right pier mirrors the left; only 0.2 tile of its front shows before the house hides it. The passage is a barrel vault about 14.8 tiles long (back face Zr about 46.6; other routes 45.1 to 49.8).\n7) Over the arch a terrace with a parapet (top H = 20.6; deck hidden, inferred H about 18.2). A carpet hangs over the parapet (X = -5.6 to -1.8); two men lean on it (X about -2.6 and -0.7), a cage (X = 0.9 to 2.0) and a potted bush (X = 2.3 to 3.7) stand on the coping. At the left a brick tower rises behind the parapet line; its right flank recedes over exactly the same depth ratio as the passage (1.38), so I read it as standing on the gate, right flank at X about -5.75.\n8) Behind the gate, earth ground with pebbles: a woman in blue with a red-hooded figure behind her (left), two men talking in front of a barred window (centre), a woman carrying a vessel on her head seen through the side arch (far left). One frontal brick wall closes the view: stone plinth, barred window, swallow-tail merlons, three trees behind it. The window wall and the crenellated wall are the same wall.\nDepth behind the gate is weakly determined: everything there lies 40-110 px below the horizon. On level ground at platform height the wall is at Zr about 149; the figures are then 6.1-6.9 tiles to the eye, against 4.1-5.0 for the figures in front. Shadows of the brown-robed man (on the pavement) and of the gold-robed man (on the right pier base) fall to the right and slightly away from the viewer: light from the upper left front.\nScratch computations: <scratch>\\survey_farend\\final.py and <scratch>\\survey_farend\\build.py",
+ "surfaces": [
+  {
+   "id": "riser1",
+   "kind": "frontal_plane",
+   "value": 22.34,
+   "uncertainty": 0.7,
+   "description": "Face of the first step, standing on the pavement.",
+   "how_found": "Foot y = 2627 (dark line 2627-2628, same at x 505, 890) on pavement: Ze = 2269*4.19/(2627-2291) = 28.29, Zr = 22.34. Alternative by counting rows (first far joint taken as row 13, step = row 21): Zr = 21.0."
+  },
+  {
+   "id": "step1",
+   "kind": "floor",
+   "value": 0.586,
+   "uncertainty": 0.03,
+   "description": "Tread of the first step (white band y 2550-2580).",
+   "how_found": "Riser top y = 2580, foot 2627: 47 px * 28.29/2269 = 0.586."
+  },
+  {
+   "id": "riser2",
+   "kind": "frontal_plane",
+   "value": 25.62,
+   "uncertainty": 0.5,
+   "description": "Face of the second step (grey band y 2515.5-2550).",
+   "how_found": "Its foot y = 2550 on step1: Ze = 2269*(4.19-0.586)/(2550-2291) = 31.57. Tread 1 depth 3.28."
+  },
+  {
+   "id": "step2",
+   "kind": "floor",
+   "value": 1.066,
+   "uncertainty": 0.04,
+   "description": "Tread of the second step (white band y 2493.5-2515.5).",
+   "how_found": "Riser 2: 34.5 px * 31.57/2269 = 0.480; 0.586 + 0.480."
+  },
+  {
+   "id": "riser3",
+   "kind": "frontal_plane",
+   "value": 29.05,
+   "uncertainty": 0.6,
+   "description": "Face of the third step (grey band y 2465.5-2493.5).",
+   "how_found": "Its foot y = 2493.5 on step2: Ze = 2269*(4.19-1.066)/(2493.5-2291) = 35.00. Tread 2 depth 3.43."
+  },
+  {
+   "id": "platform",
+   "kind": "floor",
+   "value": 1.498,
+   "uncertainty": 0.05,
+   "description": "Raised level: white front border (y 2447.5-2465.5), red-brown field (2410.5-2447.5), white back strip (2400.5-2410.5). Both piers stand on it.",
+   "how_found": "Riser 3: 28 px * 35.00/2269 = 0.432; 1.066 + 0.432 = 1.498. With the row-count depth for riser 1 the result is 1.477. 1 px noise on every reading gives sd 0.03."
+  },
+  {
+   "id": "gate_front",
+   "kind": "frontal_plane",
+   "value": 31.8,
+   "uncertainty": 1,
+   "description": "Front faces of the piers, spandrel wall with roundels, archivolt; parapet face assumed in the same plane.",
+   "how_found": "Route A: plinth front feet on platform, y = 2454 (left, x 579) and 2456.5 (right, x 1008): Ze = 37.5 and 37.0, mean 37.2. Plinth corners are 214.5 px from the axis, pier edges (x 549 and 1036) 243.5 px; taking the base to project equally forward and sideways gives projection 0.53 and pier face Ze = 37.75, Zr = 31.8. Route B: front edge of the brown field y = 2447.5 gives Zr = 33.1. Route C: back floor edge (Ze 55.5-55.8) divided by the front/back width ratio 1.39 gives Zr = 34.1."
+  },
+  {
+   "id": "passage_wall_L",
+   "kind": "receding_wall",
+   "value": -4.03,
+   "uncertainty": 0.15,
+   "description": "Inner face of the left pier = left wall of the passage.",
+   "how_found": "Front vertical edge x = 549 in gate_front (Ze 37.75): X = (549-791.1)*37.75/2269 = -4.03. Agrees with the intrados circle (fit centre 792.1, 1848.9, r 242.7 px, rms 0.33 px): left end x = 549.4."
+  },
+  {
+   "id": "passage_wall_R",
+   "kind": "receding_wall",
+   "value": 4.07,
+   "uncertainty": 0.15,
+   "description": "Inner face of the right pier (framed marble panel seen on it, x 967-1036).",
+   "how_found": "Front vertical edge x = 1036 in gate_front: X = +4.07. Circle right end x = 1034.8 gives +4.05."
+  },
+  {
+   "id": "gate_back",
+   "kind": "frontal_plane",
+   "value": 46.6,
+   "uncertainty": 2,
+   "description": "Back face of the gate: back opening of the vault, back edges of the piers.",
+   "how_found": "Width route: back pier edges x = 617 and 967 (half-span 175 px) against front 243.5 px, ratio 1.391: Ze = 52.5, Zr = 46.6; back opening circle fit r = 173.8 px (centre 791.8, 1963.6) gives ratio 1.396. Level-line route: back springing and apex at the front heights (11.55, 15.58) give Zr = 45.1 and 45.6. Floor route: plinth back corner (641, 2401) and white strip back edge y = 2400.5 on platform give Zr = 49.6 and 49.8."
+  },
+  {
+   "id": "parapet_top",
+   "kind": "floor",
+   "value": 20.6,
+   "uncertainty": 0.6,
+   "description": "Top of the coping of the terrace parapet (level line y = 1304).",
+   "how_found": "y = 1304 read in gate_front: H = 4.19 + (2291-1304)*37.75/2269 = 20.61. Assumes the parapet face is in the gate front plane."
+  },
+  {
+   "id": "bridge_deck",
+   "kind": "floor",
+   "value": 18.2,
+   "uncertainty": 0.7,
+   "description": "Floor of the terrace over the arch. Hidden; inferred.",
+   "how_found": "Taken at the top of the lower cornice (y = 1447, H = 18.23 in gate_front). Check: man 1 then has eye 4.76 and cap top 5.24 above it, close to the gold-robed man below (5.04, 5.4)."
+  },
+  {
+   "id": "terrace_men_plane",
+   "kind": "frontal_plane",
+   "value": 32.8,
+   "uncertainty": 1,
+   "description": "Assumed plane of the two men leaning on the parapet: one tile behind the gate front.",
+   "how_found": "Assumption; nothing in the picture fixes how far behind the parapet face they stand."
+  },
+  {
+   "id": "tower_side",
+   "kind": "receding_wall",
+   "value": -5.75,
+   "uncertainty": 0.3,
+   "description": "Right flank of the brick tower that rises behind the parapet at the left (x 446.5 to 541.5).",
+   "how_found": "Front corner x = 446.5 placed in gate_front: X = -5.73. The flank's far edge x = 541.5 gives depth ratio 344.6/249.6 = 1.381, equal to the passage ratio 1.39, hence the reading that the tower stands on the gate from front face to back face. The tower's own depth is not otherwise fixed."
+  },
+  {
+   "id": "ground_behind",
+   "kind": "floor",
+   "value": 1.5,
+   "uncertainty": 1,
+   "description": "Earth ground behind the gate. Height assumed equal to the platform.",
+   "how_found": "No riser or drop is seen where the earth meets the white back strip (y = 2400.5). If the figures there were the size of the gold-robed man the ground would be at H 2.0-2.2; if the white strip is a riser, 1.72."
+  },
+  {
+   "id": "far_wall",
+   "kind": "frontal_plane",
+   "value": 148.7,
+   "uncertainty": 40,
+   "description": "Brick wall with stone plinth, barred window and swallow-tail merlons closing the view.",
+   "how_found": "Foot of the stone plinth y = 2330.5 (dark line 2330-2331 at x 695, 815, 956) on ground_behind: Ze = 2269*2.692/39.5 = 154.6. 1 px = 4 tiles. By figure scale it would be at Zr about 85-110."
+  }
+ ],
+ "elements": [
+  {
+   "name": "Far strip of pavement",
+   "category": "architecture",
+   "description": "Same tile grid as the street, seen between the kneeling figures and the steps; wider than the street on both sides.",
+   "points": [
+    {
+     "label": "first joint beyond the kneeling figures",
+     "x": 520,
+     "y": 2783.5,
+     "on": "pavement",
+     "seen": true,
+     "X": -2.31,
+     "Zr": 13.35,
+     "H": 0
+    },
+    {
+     "label": "joint",
+     "x": 520,
+     "y": 2659.5,
+     "on": "pavement",
+     "seen": true,
+     "X": -3.08,
+     "Zr": 19.85,
+     "H": 0
+    },
+    {
+     "label": "last joint before the step",
+     "x": 520,
+     "y": 2643,
+     "on": "pavement",
+     "seen": true,
+     "X": -3.23,
+     "Zr": 21.06,
+     "H": 0
+    },
+    {
+     "label": "orthogonal joint, falls on X = -3",
+     "x": 542,
+     "y": 2638,
+     "on": "pavement",
+     "seen": true,
+     "X": -3.01,
+     "Zr": 21.45,
+     "H": 0
+    },
+    {
+     "label": "orthogonal joint, falls on X = -4",
+     "x": 448,
+     "y": 2650,
+     "on": "pavement",
+     "seen": true,
+     "X": -4,
+     "Zr": 20.53,
+     "H": 0
+    },
+    {
+     "label": "orthogonal joint, falls on X = -5",
+     "x": 351,
+     "y": 2660,
+     "on": "pavement",
+     "seen": true,
+     "X": -5,
+     "Zr": 19.81,
+     "H": 0
+    },
+    {
+     "label": "orthogonal joint, falls on X = +1",
+     "x": 873,
+     "y": 2627,
+     "on": "pavement",
+     "seen": true,
+     "X": 1.02,
+     "Zr": 22.34,
+     "H": 0
+    },
+    {
+     "label": "pavement seen right of the house far edge",
+     "x": 1045,
+     "y": 2700,
+     "on": "pavement",
+     "seen": true,
+     "X": 2.6,
+     "Zr": 17.29,
+     "H": 0
+    }
+   ],
+   "size_note": "Transverse joints read at y 2783.5, 2757.5, 2735.5, 2714.5, 2696, 2677.5, 2659.5, 2643 = Zr 13.35, 14.43, 15.44, 16.50, 17.52, 18.64, 19.85, 21.06; step foot 22.34. Visible width at the step: X -5.5 to +3.2.",
+   "confidence": "medium"
+  },
+  {
+   "name": "Three steps",
+   "category": "architecture",
+   "description": "Broad low stone steps across the whole visible width; grey risers, white treads.",
+   "points": [
+    {
+     "label": "riser 1 foot, left visible end",
+     "x": 347,
+     "y": 2627,
+     "on": "pavement",
+     "seen": true,
+     "X": -5.54,
+     "Zr": 22.34,
+     "H": 0
+    },
+    {
+     "label": "riser 1 foot, right visible end",
+     "x": 1047,
+     "y": 2627,
+     "on": "pavement",
+     "seen": true,
+     "X": 3.19,
+     "Zr": 22.34,
+     "H": 0
+    },
+    {
+     "label": "riser 1 top",
+     "x": 791,
+     "y": 2580,
+     "on": "riser1",
+     "seen": true,
+     "X": 0,
+     "Zr": 22.34,
+     "H": 0.59
+    },
+    {
+     "label": "tread 1 back = riser 2 foot",
+     "x": 791,
+     "y": 2550,
+     "on": "step1",
+     "seen": true,
+     "X": 0,
+     "Zr": 25.62,
+     "H": 0.59
+    },
+    {
+     "label": "riser 2 top",
+     "x": 791,
+     "y": 2515.5,
+     "on": "riser2",
+     "seen": true,
+     "X": 0,
+     "Zr": 25.62,
+     "H": 1.07
+    },
+    {
+     "label": "tread 2 back = riser 3 foot",
+     "x": 791,
+     "y": 2493.5,
+     "on": "step2",
+     "seen": true,
+     "X": 0,
+     "Zr": 29.05,
+     "H": 1.07
+    },
+    {
+     "label": "riser 3 top = platform front edge",
+     "x": 791,
+     "y": 2465.5,
+     "on": "riser3",
+     "seen": true,
+     "X": 0,
+     "Zr": 29.05,
+     "H": 1.5
+    }
+   ],
+   "size_note": "Risers 0.586, 0.480, 0.432; treads 3.28 and 3.43 deep; total rise 1.50. Both ends hidden (left building, house). Stone joints in the top riser at X = -2.7, 0.0, +2.6.",
+   "confidence": "medium"
+  },
+  {
+   "name": "Raised platform",
+   "category": "architecture",
+   "description": "Top level the gate stands on: white front border, red-brown field, white back strip.",
+   "points": [
+    {
+     "label": "front edge, left visible end",
+     "x": 347,
+     "y": 2465.5,
+     "on": "platform",
+     "seen": true,
+     "X": -6.85,
+     "Zr": 29.05,
+     "H": 1.5
+    },
+    {
+     "label": "front edge, right visible end",
+     "x": 1050,
+     "y": 2466.5,
+     "on": "platform",
+     "seen": true,
+     "X": 3.97,
+     "Zr": 28.85,
+     "H": 1.5
+    },
+    {
+     "label": "white border back / brown field front",
+     "x": 791,
+     "y": 2447.5,
+     "on": "platform",
+     "seen": true,
+     "X": 0,
+     "Zr": 33.08,
+     "H": 1.5
+    },
+    {
+     "label": "brown field back / white strip front",
+     "x": 791,
+     "y": 2410.5,
+     "on": "platform",
+     "seen": true,
+     "X": 0,
+     "Zr": 45.16,
+     "H": 1.5
+    },
+    {
+     "label": "white back strip, back edge",
+     "x": 791,
+     "y": 2400.5,
+     "on": "platform",
+     "seen": true,
+     "X": 0,
+     "Zr": 49.83,
+     "H": 1.5
+    }
+   ],
+   "size_note": "Front border 4.0 deep, brown field 12.1, back strip 4.7; total 20.8 by the floor rule. The back readings are probably 2-3 tiles too deep (the width route puts the gate back at 46.6). The same brown field and white strip are seen through the side arch at x 347-372.",
+   "confidence": "medium"
+  },
+  {
+   "name": "Left pier with marble panel",
+   "category": "architecture",
+   "description": "Pier between the main arch and the side arch: framed marble panel on the front, moulded base, entablature with scroll frieze.",
+   "points": [
+    {
+     "label": "inner front edge, top of base",
+     "x": 549,
+     "y": 2425,
+     "on": "gate_front",
+     "seen": true,
+     "X": -4.03,
+     "Zr": 31.8,
+     "H": 1.96
+    },
+    {
+     "label": "outer (left) edge, top of base",
+     "x": 399,
+     "y": 2422,
+     "on": "gate_front",
+     "seen": true,
+     "X": -6.52,
+     "Zr": 31.8,
+     "H": 2.01
+    },
+    {
+     "label": "impost cornice top",
+     "x": 549,
+     "y": 1872.5,
+     "on": "gate_front",
+     "seen": true,
+     "X": -4.03,
+     "Zr": 31.8,
+     "H": 11.15
+    },
+    {
+     "label": "back edge, top of base",
+     "x": 617,
+     "y": 2389,
+     "on": "passage_wall_L",
+     "seen": true,
+     "X": -4.03,
+     "Zr": 46.57,
+     "H": 1.92
+    },
+    {
+     "label": "plinth front right corner",
+     "x": 579,
+     "y": 2454,
+     "on": "platform",
+     "seen": true,
+     "X": -3.5,
+     "Zr": 31.52,
+     "H": 1.5
+    },
+    {
+     "label": "plinth front left end",
+     "x": 362,
+     "y": 2454,
+     "on": "platform",
+     "seen": true,
+     "X": -7.09,
+     "Zr": 31.52,
+     "H": 1.5
+    },
+    {
+     "label": "plinth back corner",
+     "x": 641,
+     "y": 2401,
+     "on": "platform",
+     "seen": true,
+     "X": -3.67,
+     "Zr": 49.58,
+     "H": 1.5,
+     "note": "x fits a corner at Zr 47.1; the y reading puts it 2.5 deeper"
+    }
+   ],
+   "size_note": "Body 2.49 wide (X -6.52 to -4.03), 14.8 long (Zr 31.8 to 46.6), 9.65 high from platform to impost top. Base 0.46 high, projecting 0.53. Top-of-base height agrees front and back (1.96, 1.92).",
+   "confidence": "medium"
+  },
+  {
+   "name": "Right pier",
+   "category": "architecture",
+   "description": "Mirror of the left pier; inner face with framed marble panel is seen, front face almost wholly hidden by the house.",
+   "points": [
+    {
+     "label": "inner front edge, top of base",
+     "x": 1036,
+     "y": 2425,
+     "on": "gate_front",
+     "seen": true,
+     "X": 4.07,
+     "Zr": 31.8,
+     "H": 1.96
+    },
+    {
+     "label": "back edge, top of base",
+     "x": 967,
+     "y": 2389,
+     "on": "passage_wall_R",
+     "seen": true,
+     "X": 4.07,
+     "Zr": 46.55,
+     "H": 1.92
+    },
+    {
+     "label": "plinth front left corner",
+     "x": 1008,
+     "y": 2456.5,
+     "on": "platform",
+     "seen": true,
+     "X": 3.53,
+     "Zr": 30.95,
+     "H": 1.5
+    },
+    {
+     "label": "front face, last seen point before the house edge",
+     "x": 1047,
+     "y": 2300,
+     "on": "gate_front",
+     "seen": true,
+     "X": 4.26,
+     "Zr": 31.8,
+     "H": 4.04
+    },
+    {
+     "label": "outer edge, assumed mirror of the left pier",
+     "x": 1183,
+     "y": 2422,
+     "on": "gate_front",
+     "seen": false,
+     "X": 6.52,
+     "Zr": 31.8,
+     "H": 2.01
+    }
+   ],
+   "size_note": "Only X 4.07 to 4.26 of the front is visible. Width assumed 2.5 by symmetry.",
+   "confidence": "medium"
+  },
+  {
+   "name": "Main arch (front)",
+   "category": "architecture",
+   "description": "Round arch with carved archivolt, centred on the eye axis; marble spandrels with a roundel each side (profile head on the left one, a sliver of the right one at x 1035-1047).",
+   "points": [
+    {
+     "label": "centre of the intrados circle (springing level)",
+     "x": 792.1,
+     "y": 1848.9,
+     "on": "gate_front",
+     "seen": true,
+     "X": 0.02,
+     "Zr": 31.8,
+     "H": 11.55
+    },
+    {
+     "label": "intrados apex",
+     "x": 792.1,
+     "y": 1606.2,
+     "on": "gate_front",
+     "seen": true,
+     "X": 0.02,
+     "Zr": 31.8,
+     "H": 15.58
+    },
+    {
+     "label": "intrados left springing",
+     "x": 549.4,
+     "y": 1848.9,
+     "on": "gate_front",
+     "seen": true,
+     "X": -4.02,
+     "Zr": 31.8,
+     "H": 11.55
+    },
+    {
+     "label": "intrados right springing (hidden by house cornice; from the fitted circle)",
+     "x": 1034.8,
+     "y": 1848.9,
+     "on": "gate_front",
+     "seen": false,
+     "X": 4.05,
+     "Zr": 31.8,
+     "H": 11.55
+    },
+    {
+     "label": "archivolt outer apex",
+     "x": 790,
+     "y": 1479.5,
+     "on": "gate_front",
+     "seen": true,
+     "X": -0.02,
+     "Zr": 31.8,
+     "H": 17.69
+    },
+    {
+     "label": "left roundel centre",
+     "x": 496,
+     "y": 1553,
+     "on": "gate_front",
+     "seen": true,
+     "X": -4.91,
+     "Zr": 31.8,
+     "H": 16.47
+    }
+   ],
+   "size_note": "Clear width 8.08 (radius 4.04), apex 14.1 above the platform, springing 10.05 above it and 0.4 above the impost cornice. Archivolt band 2.07 wide (outer radius 367 px). Roundel radius 0.95.",
+   "confidence": "medium"
+  },
+  {
+   "name": "Passage vault and back opening",
+   "category": "architecture",
+   "description": "Barrel vault through the gate: grey band, ring of marble panels, grey band on the soffit; longitudinal joints run toward V.",
+   "points": [
+    {
+     "label": "back opening centre",
+     "x": 791.8,
+     "y": 1963.6,
+     "on": "gate_back",
+     "seen": true,
+     "X": 0.02,
+     "Zr": 46.57,
+     "H": 11.77
+    },
+    {
+     "label": "back opening apex",
+     "x": 791.8,
+     "y": 1789.8,
+     "on": "gate_back",
+     "seen": true,
+     "X": 0.02,
+     "Zr": 46.57,
+     "H": 15.79
+    },
+    {
+     "label": "back opening left",
+     "x": 618,
+     "y": 1963.6,
+     "on": "gate_back",
+     "seen": true,
+     "X": -4.01,
+     "Zr": 46.57,
+     "H": 11.77
+    },
+    {
+     "label": "back opening right",
+     "x": 965.6,
+     "y": 1963.6,
+     "on": "gate_back",
+     "seen": true,
+     "X": 4.04,
+     "Zr": 46.57,
+     "H": 11.77
+    }
+   ],
+   "size_note": "Length 14.8 by widths; 13.3-13.8 by level lines; 17.8 by the floor. Soffit joints at apex y 1651.5 and 1759.5: front band about 2.8 deep, panels about 8.9, back band about 3.2.",
+   "confidence": "medium"
+  },
+  {
+   "name": "Side arch and pilaster (left)",
+   "category": "architecture",
+   "description": "Smaller round arch left of the pier, springing from a fluted pilaster; only its right haunch is seen, the rest is behind the left building.",
+   "points": [
+    {
+     "label": "pilaster left edge, top of base",
+     "x": 378,
+     "y": 2422,
+     "on": "gate_front",
+     "seen": true,
+     "X": -6.87,
+     "Zr": 31.8,
+     "H": 2.01
+    },
+    {
+     "label": "springing at the capital",
+     "x": 378,
+     "y": 2112,
+     "on": "gate_front",
+     "seen": true,
+     "X": -6.87,
+     "Zr": 31.8,
+     "H": 7.17
+    },
+    {
+     "label": "centre (from circle through 7 intrados points, r 103 px)",
+     "x": 275,
+     "y": 2112,
+     "on": "gate_front",
+     "seen": false,
+     "X": -8.59,
+     "Zr": 31.8,
+     "H": 7.17
+    },
+    {
+     "label": "apex",
+     "x": 275,
+     "y": 2009,
+     "on": "gate_front",
+     "seen": false,
+     "X": -8.59,
+     "Zr": 31.8,
+     "H": 8.88
+    },
+    {
+     "label": "left springing",
+     "x": 172,
+     "y": 2112,
+     "on": "gate_front",
+     "seen": false,
+     "X": -10.3,
+     "Zr": 31.8,
+     "H": 7.17
+    }
+   ],
+   "size_note": "Opening about 3.4 wide, 7.4 high above the platform; pilaster 0.33 wide. Assumes a semicircle springing at the capital, in the gate front plane; extrados points fit the same centre (r 134.6 px).",
+   "confidence": "low"
+  },
+  {
+   "name": "Terrace parapet over the arch",
+   "category": "architecture",
+   "description": "Entablature and parapet crowning the gate: brown fascia, laurel cornice, scroll frieze, egg-and-dart, coping. Runs across the whole visible width.",
+   "points": [
+    {
+     "label": "lower cornice bottom",
+     "x": 791,
+     "y": 1470,
+     "on": "gate_front",
+     "seen": true,
+     "X": 0,
+     "Zr": 31.8,
+     "H": 17.85
+    },
+    {
+     "label": "lower cornice top (taken as deck level)",
+     "x": 791,
+     "y": 1447,
+     "on": "gate_front",
+     "seen": true,
+     "X": 0,
+     "Zr": 31.8,
+     "H": 18.23
+    },
+    {
+     "label": "coping top",
+     "x": 791,
+     "y": 1304,
+     "on": "gate_front",
+     "seen": true,
+     "X": 0,
+     "Zr": 31.8,
+     "H": 20.61
+    },
+    {
+     "label": "left visible end (cut by left building)",
+     "x": 347,
+     "y": 1304,
+     "on": "gate_front",
+     "seen": true,
+     "X": -7.39,
+     "Zr": 31.8,
+     "H": 20.61
+    },
+    {
+     "label": "right visible end (cut by house)",
+     "x": 1047,
+     "y": 1304,
+     "on": "gate_front",
+     "seen": true,
+     "X": 4.26,
+     "Zr": 31.8,
+     "H": 20.61
+    }
+   ],
+   "size_note": "Parapet about 2.4 above the inferred deck; coping 19.1 above the platform. Deck depth not seen; presumably that of the gate (about 14.8).",
+   "confidence": "medium"
+  },
+  {
+   "name": "Tower over the left part of the gate",
+   "category": "building",
+   "description": "Brick tower with stone quoins and an arched opening, rising behind the parapet line at the left; frontal face x < 446.5, receding right flank x 446.5-541.5 with a small window. Continues above the zone.",
+   "points": [
+    {
+     "label": "front right corner where it emerges above the coping",
+     "x": 446.5,
+     "y": 1304,
+     "on": "gate_front",
+     "seen": true,
+     "X": -5.73,
+     "Zr": 31.8,
+     "H": 20.61
+    },
+    {
+     "label": "back right edge, lowest seen point (cut by the coping line)",
+     "x": 541.5,
+     "y": 1304,
+     "on": "tower_side",
+     "seen": true,
+     "X": -5.75,
+     "Zr": 46.32,
+     "H": 26.93
+    }
+   ],
+   "size_note": "Flank 14.5 deep if the front is in the gate front plane. Top beyond y = 1100 (H > 24).",
+   "confidence": "low"
+  },
+  {
+   "name": "Carpet over the parapet",
+   "category": "object",
+   "description": "Patterned carpet hung over the coping, under an open book on a red cushion.",
+   "points": [
+    {
+     "label": "top left",
+     "x": 456,
+     "y": 1304,
+     "on": "gate_front",
+     "seen": true,
+     "X": -5.58,
+     "Zr": 31.8,
+     "H": 20.61
+    },
+    {
+     "label": "top right",
+     "x": 681,
+     "y": 1304,
+     "on": "gate_front",
+     "seen": true,
+     "X": -1.83,
+     "Zr": 31.8,
+     "H": 20.61
+    },
+    {
+     "label": "fringe",
+     "x": 565,
+     "y": 1448,
+     "on": "gate_front",
+     "seen": true,
+     "X": -3.76,
+     "Zr": 31.8,
+     "H": 18.22
+    },
+    {
+     "label": "book and cushion, left end",
+     "x": 553,
+     "y": 1300,
+     "on": "gate_front",
+     "seen": true,
+     "X": -3.96,
+     "Zr": 31.8,
+     "H": 20.68
+    },
+    {
+     "label": "book and cushion, right end",
+     "x": 645,
+     "y": 1300,
+     "on": "gate_front",
+     "seen": true,
+     "X": -2.43,
+     "Zr": 31.8,
+     "H": 20.68
+    }
+   ],
+   "size_note": "Carpet 3.75 wide, hangs 2.4. Book 1.5 wide.",
+   "confidence": "medium"
+  },
+  {
+   "name": "Man in black on the terrace (reading a sheet)",
+   "category": "person",
+   "description": "Black robe and cap, fair curly hair; behind the parapet, seen from the hips up; faces right, looks down at a sheet held in both hands.",
+   "points": [
+    {
+     "label": "feet (hidden, on the inferred deck)",
+     "x": 640,
+     "y": 1447,
+     "on": "bridge_deck",
+     "seen": false,
+     "X": -2.58,
+     "Zr": 32.8,
+     "H": 18.2
+    },
+    {
+     "label": "eye",
+     "x": 640,
+     "y": 1192,
+     "on": "terrace_men_plane",
+     "seen": true,
+     "X": -2.58,
+     "Zr": 32.8,
+     "H": 22.96
+    },
+    {
+     "label": "top of cap",
+     "x": 632,
+     "y": 1164,
+     "on": "terrace_men_plane",
+     "seen": true,
+     "X": -2.72,
+     "Zr": 32.8,
+     "H": 23.44
+    }
+   ],
+   "size_note": "Eye 4.76 and cap top 5.24 above the inferred deck. Placed one tile behind the gate front: an assumption.",
+   "confidence": "low"
+  },
+  {
+   "name": "Man in brown on the terrace",
+   "category": "person",
+   "description": "Dark tousled hair, brown coat; leans on the parapet, faces left toward the reader, one hand raised, a dark hat in the other.",
+   "points": [
+    {
+     "label": "feet (hidden, on the inferred deck)",
+     "x": 755,
+     "y": 1447,
+     "on": "bridge_deck",
+     "seen": false,
+     "X": -0.62,
+     "Zr": 32.8,
+     "H": 18.2
+    },
+    {
+     "label": "eye",
+     "x": 742,
+     "y": 1235,
+     "on": "terrace_men_plane",
+     "seen": true,
+     "X": -0.84,
+     "Zr": 32.8,
+     "H": 22.23
+    },
+    {
+     "label": "top of hair",
+     "x": 750,
+     "y": 1213,
+     "on": "terrace_men_plane",
+     "seen": true,
+     "X": -0.7,
+     "Zr": 32.8,
+     "H": 22.6
+    }
+   ],
+   "size_note": "Eye 4.03, head top 4.4 above the deck: lower than his companion because he leans, or stands about 1.5 tiles further back.",
+   "confidence": "low"
+  },
+  {
+   "name": "Cage on the parapet",
+   "category": "object",
+   "description": "Rectangular wicker cage standing on the coping.",
+   "points": [
+    {
+     "label": "base left",
+     "x": 845,
+     "y": 1303,
+     "on": "gate_front",
+     "seen": true,
+     "X": 0.9,
+     "Zr": 31.8,
+     "H": 20.63
+    },
+    {
+     "label": "base right",
+     "x": 910,
+     "y": 1303,
+     "on": "gate_front",
+     "seen": true,
+     "X": 1.98,
+     "Zr": 31.8,
+     "H": 20.63
+    },
+    {
+     "label": "top",
+     "x": 877,
+     "y": 1250,
+     "on": "gate_front",
+     "seen": true,
+     "X": 1.43,
+     "Zr": 31.8,
+     "H": 21.51
+    }
+   ],
+   "size_note": "1.08 wide, 0.88 high.",
+   "confidence": "medium"
+  },
+  {
+   "name": "Potted bush on the parapet",
+   "category": "plant",
+   "description": "Terracotta pot with a clipped bush on the coping, near the right end.",
+   "points": [
+    {
+     "label": "pot base centre",
+     "x": 968,
+     "y": 1303,
+     "on": "gate_front",
+     "seen": true,
+     "X": 2.94,
+     "Zr": 31.8,
+     "H": 20.63
+    },
+    {
+     "label": "rim left",
+     "x": 928,
+     "y": 1262,
+     "on": "gate_front",
+     "seen": true,
+     "X": 2.28,
+     "Zr": 31.8,
+     "H": 21.31
+    },
+    {
+     "label": "rim right",
+     "x": 1012,
+     "y": 1262,
+     "on": "gate_front",
+     "seen": true,
+     "X": 3.68,
+     "Zr": 31.8,
+     "H": 21.31
+    },
+    {
+     "label": "bush top",
+     "x": 965,
+     "y": 1140,
+     "on": "gate_front",
+     "seen": true,
+     "X": 2.89,
+     "Zr": 31.8,
+     "H": 23.34
+    }
+   ],
+   "size_note": "Rim 1.4 wide, pot 0.7 high, bush top 2.7 above the coping.",
+   "confidence": "medium"
+  },
+  {
+   "name": "Man in brown robe and red cap",
+   "category": "person",
+   "description": "Stands on the pavement before the steps at the left, in profile to the right, slightly stooped, hands at his waist. His shadow falls to the right toward the step.",
+   "points": [
+    {
+     "label": "footprint centre",
+     "x": 436,
+     "y": 2652,
+     "on": "pavement",
+     "seen": true,
+     "X": -4.12,
+     "Zr": 20.38,
+     "H": 0
+    },
+    {
+     "label": "rear shoe, left end",
+     "x": 382,
+     "y": 2654,
+     "on": "pavement",
+     "seen": true,
+     "X": -4.72,
+     "Zr": 20.24,
+     "H": 0
+    },
+    {
+     "label": "front shoe, toe",
+     "x": 490,
+     "y": 2649,
+     "on": "pavement",
+     "seen": true,
+     "X": -3.52,
+     "Zr": 20.6,
+     "H": 0
+    },
+    {
+     "label": "robe hem, left end",
+     "x": 352,
+     "y": 2650,
+     "on": "pavement",
+     "seen": true,
+     "X": -5.12,
+     "Zr": 20.53,
+     "H": 0
+    },
+    {
+     "label": "eye",
+     "x": 448,
+     "y": 2295,
+     "on": "frontal plane through own feet",
+     "seen": true,
+     "X": -3.98,
+     "Zr": 20.38,
+     "H": 4.14
+    },
+    {
+     "label": "top of red cap",
+     "x": 430,
+     "y": 2256,
+     "on": "frontal plane through own feet",
+     "seen": true,
+     "X": -4.19,
+     "Zr": 20.38,
+     "H": 4.6
+    }
+   ],
+   "size_note": "Eye 4.14 (4 px below the horizon: he fits the viewer's eye height 4.19), cap top 4.60. Shoes span 1.2 in X. He is two tiles in front of riser 1.",
+   "confidence": "high"
+  },
+  {
+   "name": "Man in gold striped robe shading his eyes",
+   "category": "person",
+   "description": "Stands on the white front border of the platform, right of the axis, at the mouth of the passage; body frontal, head turned up to the viewer's left, left hand raised over the eyes, right hand on hip. Shadow falls right onto the right pier base.",
+   "points": [
+    {
+     "label": "footprint centre",
+     "x": 922,
+     "y": 2456,
+     "on": "platform",
+     "seen": true,
+     "X": 2.14,
+     "Zr": 31.07,
+     "H": 1.5
+    },
+    {
+     "label": "toes",
+     "x": 923,
+     "y": 2463,
+     "on": "platform",
+     "seen": true,
+     "X": 2.06,
+     "Zr": 29.56,
+     "H": 1.5
+    },
+    {
+     "label": "heels",
+     "x": 923,
+     "y": 2449,
+     "on": "platform",
+     "seen": true,
+     "X": 2.25,
+     "Zr": 32.71,
+     "H": 1.5
+    },
+    {
+     "label": "left shoe",
+     "x": 890,
+     "y": 2456,
+     "on": "platform",
+     "seen": true,
+     "X": 1.61,
+     "Zr": 31.07,
+     "H": 1.5
+    },
+    {
+     "label": "right shoe",
+     "x": 956,
+     "y": 2456,
+     "on": "platform",
+     "seen": true,
+     "X": 2.69,
+     "Zr": 31.07,
+     "H": 1.5
+    },
+    {
+     "label": "eye",
+     "x": 903,
+     "y": 2147,
+     "on": "frontal plane through own feet",
+     "seen": true,
+     "X": 1.83,
+     "Zr": 31.07,
+     "H": 6.54
+    },
+    {
+     "label": "top of cap",
+     "x": 900,
+     "y": 2125,
+     "on": "frontal plane through own feet",
+     "seen": true,
+     "X": 1.78,
+     "Zr": 31.07,
+     "H": 6.9
+    }
+   ],
+   "size_note": "Eye 5.04, head top 5.4 above the platform: 22% larger than the brown-robed man. Depth good to about 1.6 tiles only: his shoes span 14 px in y, which the floor rule reads as 3.2 tiles.",
+   "confidence": "medium"
+  },
+  {
+   "name": "Woman in blue",
+   "category": "person",
+   "description": "Behind the gate at the left of the opening; profile to the right, hands clasped, white veil, red underskirt trailing left behind the pier.",
+   "points": [
+    {
+     "label": "footprint centre (hem)",
+     "x": 662,
+     "y": 2376,
+     "on": "ground_behind",
+     "seen": true,
+     "X": -4.09,
+     "Zr": 65.91,
+     "H": 1.5,
+     "note": "if she had the gold-robed man's eye height 5.04: Zr 53.3, X -3.4, ground H 1.97"
+    },
+    {
+     "label": "eye",
+     "x": 681,
+     "y": 2183,
+     "on": "frontal plane through own feet",
+     "seen": true,
+     "X": -3.49,
+     "Zr": 65.91,
+     "H": 7.61
+    },
+    {
+     "label": "top of veil",
+     "x": 672,
+     "y": 2166,
+     "on": "frontal plane through own feet",
+     "seen": true,
+     "X": -3.77,
+     "Zr": 65.91,
+     "H": 8.15
+    }
+   ],
+   "size_note": "On level ground at platform height: eye 6.11, total 6.65: too large by 21% against the gold-robed man, 48% against the brown-robed man. 1 px in y = 0.9 tile of depth. Certainly beyond the gate back (her skirt passes behind the pier's back edge).",
+   "confidence": "low"
+  },
+  {
+   "name": "Red-hooded figure",
+   "category": "person",
+   "description": "Figure in a red hooded mantle over green, just behind and left of the woman in blue, facing right; mostly hidden by her and by the pier.",
+   "points": [
+    {
+     "label": "footprint centre (hidden; estimated)",
+     "x": 630,
+     "y": 2370,
+     "on": "ground_behind",
+     "seen": false,
+     "X": -5.49,
+     "Zr": 71.37,
+     "H": 1.5,
+     "note": "figure-scale alternative: Zr 56.9, X -4.5"
+    },
+    {
+     "label": "eye",
+     "x": 645,
+     "y": 2188,
+     "on": "frontal plane through own feet",
+     "seen": true,
+     "X": -4.98,
+     "Zr": 71.37,
+     "H": 7.7
+    },
+    {
+     "label": "top of hood",
+     "x": 632,
+     "y": 2175,
+     "on": "frontal plane through own feet",
+     "seen": true,
+     "X": -5.42,
+     "Zr": 71.37,
+     "H": 8.14
+    }
+   ],
+   "size_note": "Eye 6.2 above ground on the level-ground reading. Placed only relative to the woman in blue.",
+   "confidence": "low"
+  },
+  {
+   "name": "Man in green tunic and red hose",
+   "category": "person",
+   "description": "Left of the pair talking in front of the barred window; red cap; turned to the right toward his companion, hands gesturing.",
+   "points": [
+    {
+     "label": "footprint centre",
+     "x": 733,
+     "y": 2344,
+     "on": "ground_behind",
+     "seen": true,
+     "X": -2.95,
+     "Zr": 109.3,
+     "H": 1.5,
+     "note": "figure-scale alternative (eye 5.04): Zr 79.4, X -2.2, ground H 2.2"
+    },
+    {
+     "label": "eye",
+     "x": 743,
+     "y": 2210,
+     "on": "frontal plane through own feet",
+     "seen": true,
+     "X": -2.44,
+     "Zr": 109.3,
+     "H": 8.3
+    },
+    {
+     "label": "top of cap",
+     "x": 745,
+     "y": 2196,
+     "on": "frontal plane through own feet",
+     "seen": true,
+     "X": -2.34,
+     "Zr": 109.3,
+     "H": 9.02
+    }
+   ],
+   "size_note": "Level-ground reading: eye 6.8, total 7.5. 1 px in y = 2.2 tiles of depth.",
+   "confidence": "low"
+  },
+  {
+   "name": "Man in brown cloak and red cap",
+   "category": "person",
+   "description": "Right of the pair at the window, seen from behind, turned left toward the other.",
+   "points": [
+    {
+     "label": "footprint centre",
+     "x": 768,
+     "y": 2344,
+     "on": "ground_behind",
+     "seen": true,
+     "X": -1.17,
+     "Zr": 109.3,
+     "H": 1.5,
+     "note": "figure-scale alternative (eye 5.04): Zr 78.1, X -0.9"
+    },
+    {
+     "label": "eye",
+     "x": 775,
+     "y": 2208,
+     "on": "frontal plane through own feet",
+     "seen": true,
+     "X": -0.82,
+     "Zr": 109.3,
+     "H": 8.41
+    },
+    {
+     "label": "top of cap",
+     "x": 776,
+     "y": 2190,
+     "on": "frontal plane through own feet",
+     "seen": true,
+     "X": -0.77,
+     "Zr": 109.3,
+     "H": 9.32
+    }
+   ],
+   "size_note": "Level-ground reading: eye 6.9, total 7.8.",
+   "confidence": "low"
+  },
+  {
+   "name": "Woman with a vessel on her head",
+   "category": "person",
+   "description": "Seen through the side arch at the far left, cut by the left building's edge; turned to the right, a metal vessel on her head, a distaff in her hand; brick wall behind her.",
+   "points": [
+    {
+     "label": "footprint centre",
+     "x": 362,
+     "y": 2357,
+     "on": "ground_behind",
+     "seen": true,
+     "X": -17.5,
+     "Zr": 86.59,
+     "H": 1.5,
+     "note": "figure-scale alternative (eye 5.04): Zr 65.1, X -13.4"
+    },
+    {
+     "label": "eye",
+     "x": 362,
+     "y": 2196,
+     "on": "frontal plane through own feet",
+     "seen": true,
+     "X": -17.5,
+     "Zr": 86.59,
+     "H": 8.06
+    },
+    {
+     "label": "top of head (under the vessel)",
+     "x": 360,
+     "y": 2180,
+     "on": "frontal plane through own feet",
+     "seen": true,
+     "X": -17.58,
+     "Zr": 86.59,
+     "H": 8.72
+    }
+   ],
+   "size_note": "Level-ground reading: eye 6.6, total 7.2 without the vessel (vessel top y 2148). Beyond the white back strip, so behind the gate.",
+   "confidence": "low"
+  },
+  {
+   "name": "Far wall with barred window and merlons",
+   "category": "building",
+   "description": "One frontal brick wall: grey stone plinth, square barred window in a stone frame (foliage seen through the bars), white drips below a lighter upper zone, swallow-tail merlons. Spans the whole opening.",
+   "points": [
+    {
+     "label": "foot of the stone plinth",
+     "x": 815,
+     "y": 2330.5,
+     "on": "ground_behind",
+     "seen": true,
+     "X": 1.63,
+     "Zr": 148.68,
+     "H": 1.5
+    },
+    {
+     "label": "plinth top",
+     "x": 815,
+     "y": 2294,
+     "on": "far_wall",
+     "seen": true,
+     "X": 1.63,
+     "Zr": 148.7,
+     "H": 3.99
+    },
+    {
+     "label": "window opening, bottom left",
+     "x": 735,
+     "y": 2232,
+     "on": "far_wall",
+     "seen": true,
+     "X": -3.82,
+     "Zr": 148.7,
+     "H": 8.21
+    },
+    {
+     "label": "window opening, top right",
+     "x": 818,
+     "y": 2148,
+     "on": "far_wall",
+     "seen": true,
+     "X": 1.83,
+     "Zr": 148.7,
+     "H": 13.94
+    },
+    {
+     "label": "foot of the merlons",
+     "x": 791,
+     "y": 2073,
+     "on": "far_wall",
+     "seen": true,
+     "X": -0.01,
+     "Zr": 148.7,
+     "H": 19.05
+    },
+    {
+     "label": "merlon tips",
+     "x": 791,
+     "y": 2037,
+     "on": "far_wall",
+     "seen": true,
+     "X": -0.01,
+     "Zr": 148.7,
+     "H": 21.5
+    },
+    {
+     "label": "left seen end (pier back edge)",
+     "x": 618,
+     "y": 2330.5,
+     "on": "far_wall",
+     "seen": true,
+     "X": -11.8,
+     "Zr": 148.7,
+     "H": 1.5
+    },
+    {
+     "label": "right seen end (pier back edge)",
+     "x": 967,
+     "y": 2330.5,
+     "on": "far_wall",
+     "seen": true,
+     "X": 11.99,
+     "Zr": 148.7,
+     "H": 1.5
+    }
+   ],
+   "size_note": "Level-ground reading: Zr 149 (145-153 for 1 px), 17.6 high to the merlon feet and 20.0 to the tips, window opening 5.7 x 5.7 with sill 6.7 above ground, merlons 2.1 wide at 4.1 pitch. If the wall were at Ze 95 instead: 10.7 / 12.2 high, window 3.5 square, sill 4.1 up, ground there at H 2.6. The plinth top lies 3 px below the horizon, so it is at H about 4.0 whatever the depth.",
+   "confidence": "low"
+  },
+  {
+   "name": "Trees behind the far wall",
+   "category": "plant",
+   "description": "Three conifer-like trees rising behind the merlons: a large one at the left (trunks seen between merlons at x 652 and 695), one in the middle, a smaller one at the right.",
+   "points": [
+    {
+     "label": "left tree, top seen under the back arch",
+     "x": 700,
+     "y": 1805,
+     "on": "far_wall",
+     "seen": true,
+     "X": -6.21,
+     "Zr": 148.7,
+     "H": 37.32,
+     "note": "wall plane used as nearest possible depth"
+    },
+    {
+     "label": "left tree, trunk between merlons",
+     "x": 695,
+     "y": 2060,
+     "on": "far_wall",
+     "seen": true,
+     "X": -6.55,
+     "Zr": 148.7,
+     "H": 19.93
+    },
+    {
+     "label": "middle tree top",
+     "x": 815,
+     "y": 1868,
+     "on": "far_wall",
+     "seen": true,
+     "X": 1.63,
+     "Zr": 148.7,
+     "H": 33.02
+    },
+    {
+     "label": "right tree top",
+     "x": 925,
+     "y": 1955,
+     "on": "far_wall",
+     "seen": true,
+     "X": 9.13,
+     "Zr": 148.7,
+     "H": 27.09
+    }
+   ],
+   "size_note": "Only known to be behind the wall. Heights are minima for a tree standing right at the wall on the level-ground reading.",
+   "confidence": "low"
+  },
+  {
+   "name": "House far corner (edge of the zone)",
+   "category": "building",
+   "description": "Vertical far edge of the house street wall; it hides everything right of it. Read at x 1047 above the cornices and x 1055 below.",
+   "points": [
+    {
+     "label": "edge, upper wall",
+     "x": 1047,
+     "y": 1500,
+     "on": "house_street_wall",
+     "seen": true,
+     "X": 2,
+     "Zr": 11.78,
+     "H": 10.37
+    },
+    {
+     "label": "edge, lower wall",
+     "x": 1055,
+     "y": 2500,
+     "on": "house_street_wall",
+     "seen": true,
+     "X": 2,
+     "Zr": 11.24,
+     "H": 2.61
+    }
+   ],
+   "size_note": "House street wall ends at Zr about 11.5, some 20 tiles before the gate. Its foot there (y about 2830) is outside the zone and behind the kneeling bishop.",
+   "confidence": "medium"
+  }
+ ],
+ "ambiguities": [
+  "Depth of the first riser: by projection of its foot (y 2627) Zr = 22.3; by counting rows (if the first far joint is row 13) Zr = 21.0. I used the projection, to stay with the given camera. Levels change by only 0.02, later depths by 0.3.",
+  "White and grey bands of the steps are read as treads and risers. The white strip at the back of the platform (y 2400.5-2410.5) is read as a flat border like the front one; it could instead be a riser 0.22 high at Zr 45.2, with the ground behind at H 1.72.",
+  "Gate front plane: 31.8 from the plinth feet plus a base projection of 0.53 derived by assuming the base projects equally forward and sideways. The brown field's front edge gives 33.1; working back from the far floor edge gives 34.1. I chose 31.8.",
+  "Gate back plane: 46.6 (width ratio 1.39, my choice), 45.1-45.6 (springing and apex heights carried back), 49.6-49.8 (floor readings).",
+  "The parapet, cage, pot and carpet are placed in the gate front plane; the cornices certainly project a little. The two men are placed one tile behind it and the deck at the lower cornice (H 18.2): assumptions, the deck is not seen.",
+  "The tower at the left is read as part of the gate (front flush with the gate front) because its flank shows the same front-to-back ratio as the passage. If it stood further back it would be larger and further left in proportion.",
+  "Ground behind the gate is taken level with the platform (H 1.5). Nothing fixes its height. All positions behind the gate depend on it: woman in blue Zr 66, vessel woman 87, the two men 109, wall 149. Scaling the figures to the gold-robed man (eye 5.04) gives 53, 65, 79 and a wall at about 85-110, with the ground at H 2.0-2.2. I report the level-ground values and give the alternative in each note.",
+  "The far wall with the barred window and the crenellated wall are read as one wall (continuous brickwork from plinth to merlons).",
+  "Right pier, right roundel and the right half of the facade are taken as mirror images of the left; only slivers are seen.",
+  "The vertical edge at x 1047-1055 is read as the far corner of the house on the plane X = +2. What stands between that corner (Zr 11.5) and the gate (Zr 31.8) on the right is hidden.",
+  "Side arch: only a 50 px arc is seen. Size rests on assuming a semicircle springing at the pilaster capital.",
+  "Facing and shadow direction are read by eye; the shadow patches are too soft to give an azimuth."
+ ],
+ "inconsistencies": [
+  "Far-strip transverse joints are spaced 1.07, 1.01, 1.06, 1.03, 1.13, 1.19, 1.21, 1.29 tiles by the camera instead of 1.00, growing with depth.",
+  "Risers come out unequal: 0.586, 0.480, 0.432 (47, 34.5, 28 px). Equal risers would need 42 and 38 px at the depths the treads give, so the risers shrink faster than the treads recede.",
+  "Gate back plane by three routes: 45.1-45.6, 46.6, 49.6-49.8. The floor edges at the back are drawn about 4-5 px higher than the widths predict.",
+  "The vault does not converge exactly on V: front and back opening circles are homothetic about (791, 2253), 38 px above the horizon, so the back opening is drawn about 11 px too high (springing 11.77 against 11.55). The cornice returns on the pier's inner face do aim at V.",
+  "Left and right plinth feet differ by 2.5 px (2454, 2456.5) and the platform front edge drops 2 px from left to right; read as depth that is 0.5 tile.",
+  "Figure sizes do not follow the floor. Eye height above own floor: brown-robed man 4.14; gold-robed man 5.04; terrace reader 4.76 (inferred deck); woman in blue 6.11; red-hooded figure 6.2; vessel woman 6.6; the two men 6.8 and 6.9. The farther the figure, the larger it comes out.",
+  "With eye height 4.14 the woman in blue would stand at Zr 42.7, inside the passage, though she is plainly behind it; so no single human size fits both the floor and the overlaps.",
+  "The gold-robed man's shoes cover 14 px in y, which is 3.2 tiles on the platform; a foot should be about 0.7.",
+  "Side faces of the merlons are 7-19% of the wall's distance wide, far too thick for any depth; drawn by eye.",
+  "On the level-ground reading the far wall has a window 5.7 tiles square with its sill 6.7 above ground and brick courses about 0.6 tile high, out of scale with the gate.",
+  "House far edge is at x 1047 above y 1600 and x 1055 below y 2300: the edge is not quite vertical (8 px).",
+  "Brick courses on the tower flank meet the horizon near x 860, about 70 px right of V (rough reading)."
+ ],
+ "not_placed": [
+  "Trees behind the far wall: nothing ties them to the ground; only 'behind the wall'.",
+  "Left building's far edge (vertical at x 345-347, y 1880-2700): bounds the view on the left; its foot is hidden by the angel's wing, so only Zr < 17.3 and |X| < 4.55 follow if it stands on the pavement. Not surveyed (outside the brief's list).",
+  "Left half of the side arch, anything left of X = -7.4 at the gate, and everything right of X = +4.3 at the gate: hidden.",
+  "Right end of the terrace and whether a second tower stands there: hidden by the house.",
+  "Brick wall seen through the side arch behind the woman with the vessel (x 347-378, y 2075-2350): frontal courses, but no foot or junction is seen; it may be the far wall continuing left.",
+  "Pole lashed to the house wall near its far corner (lower end 1003, 1535; rings at 1005-1040, 1450 and 1075-1095, 1170): fixed to the house, so near X = +2, Zr about 11; how far it stands off the wall is not readable.",
+  "Golden ray crossing the top right corner (1010, 1100) to (1047, 1150) and on across the house wall: its source is above the zone.",
+  "Small plants growing from the far wall and from its merlons, pebbles on the earth ground (x 640-900, y 2350-2395): surface details, not placed individually.",
+  "Tower's arched opening (x 347-372, y 1110-1300) and its flank window (x 517-527, y 1140-1190): positions follow the tower, which is itself an inference."
+ ]
+}

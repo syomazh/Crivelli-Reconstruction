@@ -1,0 +1,1350 @@
+{
+ "zone": "Upper part of the house on the right, x 1250-2996, y 0-1700: entablature, parapet, loggia (piers, arches, coffered ceiling, back and side wall) and the loose things on and in front of it.",
+ "reading": "The upper storey stands exactly on the lower wall; it does not overhang. The street corner of the house is one continuous edge from the pavement to the loggia pier: orange quoin strip (x 1551 at the foot, 1535 at capital height), main frieze (1526), parapet dado (1527), corner pier (1520-1523). That edge leans steadily to the left as it rises (about 0.0076 px per px, 0.45 degrees), so the formulas give X = 1.91-1.93 for the upper storey where the plan should have X = 2.0; I read this as a shear of the drawing or photograph and not as an overhang (add about +0.05 tile to X at the frieze, +0.06 at the parapet, +0.07 at the loggia). Front plane of frieze, parapet dado and pier faces: Zr = 0.0, the plane of the house front wall behind the pilasters (pilaster slab face Zr = -0.07, its plinth -0.12).\n\nIn order of height: pilaster capitals H 5.15 to 5.74; architrave (a small relief band and mouldings) 5.74 to 6.38, standing proud of the wall by about 0.1; main frieze 6.38 to 6.94, flush; cornice 6.94 to about 7.25, its edge projecting about 0.5 tile to the front and toward the street; on the cornice a parapet with marble pedestal panels under the piers and a putti relief between, dado top 8.12, coping top about 8.3, coping projecting about 0.15-0.25; on the parapet three piers 0.39-0.40 wide and 0.28 deep at X 1.91-2.31, 3.60-4.01, 5.30-5.70 (literal; the third is cut by the frame), clear bays 1.30; pier capitals 9.85 to 10.04; round arches spring at 10.04 and leave the picture at the top.\n\nBehind the corner pier the street side has a gap about 0.85 tile deep, then a second pier or wall end (anta) with the same capital at Zr about 1.15, with dark ashlar rising above its capital to the top of the picture; behind it the brick street wall of the upper storey continues.\n\nThrough the arches a coffered ceiling is seen from below: beams running to V and transverse beams, bosses at the crossings, sunk square panels with rosettes. It is not tied directly to any known plane (its front is cut off by the top of the picture). Tied by the assumption that every second longitudinal beam sits over a pier axis (which the beam spacing supports: two coffers = one pier bay), it is at H about 11.4, coffer pitch 0.83 tile, six coffers across from X about 2.2 to a lit right side wall at X about 7.3, with a dark back wall at Zr about 3.6 as drawn. The coffers are drawn only 0.45-0.75 as deep as wide; if they are meant as squares (6 x 6), the back wall would be at Zr about 5.3.\n\nLoose things: a bamboo pole across the whole front on three iron brackets, about 0.2 in front of the piers at H 9.47, from X 1.35 (0.6 tile out over the street) to 5.5; a dove on it at X 2.96; a slatted wooden cage with birds hanging from it in front of pier 1; a carpet over the parapet in the first bay, hanging down to the cornice edge; a white bowl with a spiky plant standing on the carpet; a peacock standing on the cornice ledge in front of the parapet in the second bay, back to the viewer, head turned left, tail hanging 1.65 tiles down over the entablature; a clay jug with a small tree on the front edge of the coping beside pier 3.\n\nWorking files (outside the repository): <scratch>\\survey_loggia\\calc.py and <scratch>\\survey_loggia\\final.py reproduce every number.",
+ "surfaces": [
+  {
+   "id": "house_front_wall",
+   "kind": "frontal_plane",
+   "value": 0,
+   "uncertainty": 0.03,
+   "description": "Front face of the house wall: the orange brick quoin strip between the street wall and the grey pilaster slab (x 1551-1583 at the foot). Its brick joints are level, so it is frontal.",
+   "how_found": "Its left edge is the house corner and meets the pavement at (1551, 3888): floor rule gives Ze = 2269*4.19/(3888-2291) = 5.953, Zr = 0.00, X = 1.99. So the corner of the house is X = 2.0, Zr = 0.0, in agreement with the given street wall."
+  },
+  {
+   "id": "pilaster_face",
+   "kind": "frontal_plane",
+   "value": -0.07,
+   "uncertainty": 0.04,
+   "description": "Carved front face of the grey pilaster slab applied to the front wall (x 1592-1818 at the foot, X 2.08-2.66, width 0.59).",
+   "how_found": "Route 1: the lit side of the slab is seen as a strip x 1583 to 1592; on one receding plane that is a thickness of 5.953*(1 - 791.9/800.9) = 0.067 in front of the wall. Route 2: plinth front foot on the ledge at y 3922 gives Zr = -0.124; the plinth projects about 0.06 beyond the shaft (24-30 px each side), so shaft at about -0.06. Both agree."
+  },
+  {
+   "id": "upper_front",
+   "kind": "frontal_plane",
+   "value": 0,
+   "uncertainty": 0.08,
+   "description": "Common front plane of the main frieze, the parapet dado (with its pedestal and relief panels) and the three pier faces of the loggia.",
+   "how_found": "Tie by the corner edge (an assumption, see ambiguities). The lower wall corner reads x = 1550 (y 3780), 1547 (3500), 1544 (2900), 1538 (2300), 1535 (1800): a straight lean of 0.0076 px/px. Extended upward it gives 1532 at y 1350, 1528 at y 900, 1524 at y 400. Read: frieze corner 1526, dado corner 1527, pier corner 1520-1523. Residuals -6, -1, -4 px. A projection or setback p equal on both faces would move the corner 26 px per 0.1 tile, so p < 0.03: flush with the wall on the front and on the street side. Second route (literal camera, forcing the street faces to X = 2.0): Ze = 2269*2/(x-791.1) gives Zr = +0.22 (frieze), +0.21 (dado), +0.27 (pier), i.e. set back; rejected because the same literal reading would also tilt the lower wall itself."
+  },
+  {
+   "id": "upper_street_face",
+   "kind": "receding_wall",
+   "value": 2,
+   "uncertainty": 0.07,
+   "description": "Street-side faces of frieze, parapet dado, corner pier and anta; continuation of house_street_wall upward.",
+   "how_found": "Same corner-line tie. Literal camera X of the corner at Zr 0: 1.93 (frieze, x 1526), 1.93 (dado, 1527), 1.91 (pier, 1520); after removing the lean (x + 0.0076*(3888-y)): 1.98, 1.99, 1.98."
+  },
+  {
+   "id": "architrave_face",
+   "kind": "frontal_plane",
+   "value": -0.1,
+   "uncertainty": 0.2,
+   "description": "Front of the small relief band (lower frieze) directly over the capitals, y 1583-1650, with the leaf moulding and fascia above it.",
+   "how_found": "Three routes that disagree. (a) corner x 1499 against wall corner 1535 at that height, read as a section in the front plane: 36 px = 0.09 sideways. (b) same, read as a mitre with equal projection forward and sideways: 0.14-0.20. (c) the dark strip under the band, y 1650 to the wall top at y 1699, read as a level soffit: Ze = 5.953*(2291-1699)/(2291-1650) = 5.50, i.e. 0.45 in front of the wall. A grey cavetto bed moulding on the street side ends under it with its tip at x 1455 and its wall edge at x 1518: overhang toward the street 0.16. Adopted: -0.1 forward, 0.15 toward the street."
+  },
+  {
+   "id": "cornice_edge",
+   "kind": "frontal_plane",
+   "value": -0.5,
+   "uncertainty": 0.15,
+   "description": "Front edge of the main cornice (top fillet y 1016-1040 over the big brown cavetto y 1040-1118). The same projection applies toward the street.",
+   "how_found": "Corner of top fillet at (1340, 1016); wall corner line at that height x 1529. Read as a section in the front plane: 189 px*5.953/2269 = 0.50 sideways. Read as a true mitre (equal projection p): p = (2269*2 - (x'-791.1)*5.953)/(2269-(x'-791.1)) with x' = 1364 gives 0.66. Forward projection from the visible undersides (cavetto strip 78 px, corona soffits 10 and 6 px): at most about 0.55. Lower bound 0.18: the bottom frame of the dado panels (at least 45 px) is hidden behind the cornice edge."
+  },
+  {
+   "id": "cornice_top",
+   "kind": "floor",
+   "value": 7.25,
+   "uncertainty": 0.12,
+   "description": "Top of the cornice = ledge in front of the parapet; taken also as the level of the loggia floor (not seen).",
+   "how_found": "Rule 3 on the cornice edge: H = 4.19 + (2291-1016)*(5.953-p)/2269 = 7.25 for p = 0.5 (7.16 for p = 0.66, 7.42 for p = 0.2, 7.53 if the edge were drawn in the wall plane). Upper bound 7.43 from the hidden bottom frame of the dado panels."
+  },
+  {
+   "id": "coping_face",
+   "kind": "frontal_plane",
+   "value": -0.15,
+   "uncertainty": 0.08,
+   "description": "Front face of the parapet coping (top rail, y 682-710, with a cavetto and fillets below to y 792).",
+   "how_found": "Coping corner (1436, 688) against dado corner 1527: sideways 91 px = 0.24 as a section, 0.35 as a mitre. Forward from the visible underside of its cavetto (y 720-757): Ze ratio (2291-757)/(2291-720) = 0.976, at most 0.14, plus two small steps. Adopted 0.15 forward, 0.24 toward the street."
+  },
+  {
+   "id": "coping_top",
+   "kind": "floor",
+   "value": 8.29,
+   "uncertainty": 0.08,
+   "description": "Top of the parapet, on which the piers, the bowl (on the carpet) and the jug stand. Parapet height above the cornice top about 1.05.",
+   "how_found": "Rule 3 on coping_face: H = 4.19 + (2291-688)*(5.953-0.15)/2269 = 8.29 (8.40 if no forward projection, 8.25 for 0.2). Dado top (y 792, flush plane) H = 8.12."
+  },
+  {
+   "id": "pier_capital_top",
+   "kind": "floor",
+   "value": 10.04,
+   "uncertainty": 0.06,
+   "description": "Top of the pier abaci = springing level of the loggia arches (front) and of the anta capital.",
+   "how_found": "Abacus top y 62 on upper_front: H = 4.19 + (2291-62)*5.953/2269 = 10.04; capital bottom y 135: 9.85. Check on the anta: abacus top y 400 at Zr 1.15 gives 10.11."
+  },
+  {
+   "id": "pier_back",
+   "kind": "frontal_plane",
+   "value": 0.28,
+   "uncertainty": 0.03,
+   "description": "Back faces of the three front piers (inner face of the front arcade).",
+   "how_found": "Each pier shows its street-facing side as a beige strip: pier 1 x 1487-1520, pier 2 x 2103-2165, pier 3 x 2722-2811. On a receding plane the depth is 5.953*((xf-791.1)/(xb-791.1)-1) = 0.282, 0.281, 0.274. Three independent readings agree."
+  },
+  {
+   "id": "anta_front",
+   "kind": "frontal_plane",
+   "value": 1.15,
+   "uncertainty": 0.12,
+   "description": "Front face of the second pier / wall end on the street side behind the corner pier (orange face with marble panel x 1393-1487, capital y 400-466, grey ashlar above).",
+   "how_found": "Route 1, equal capital heights: capital bottom y 466 against y 135 on the corner pier: Ze = 5.953*(2291-135)/(2291-466) = 7.03, Zr = 1.08 (abacus tops y 400 and 62 give 7.00-7.02). Route 2, its street corner x 1393 on the same street plane as the pier corner x 1520: Ze = 5.953*(1520-791.1)/(1393-791.1) = 7.21, Zr = 1.26."
+  },
+  {
+   "id": "pole_plane",
+   "kind": "frontal_plane",
+   "value": -0.2,
+   "uncertainty": 0.1,
+   "description": "Vertical frontal plane of the bamboo pole (level line y 198-222) in front of the pier faces.",
+   "how_found": "Not tied to a floor. (a) The cage (0.26-0.3 deep) hangs from the pole and its back corner is drawn in front of pier 1's face, so the pole is at least 0.15-0.17 in front. (b) Bracket at pier 2 read as an arm square to the wall: root (2238, 293), pole (2305, 222): d = 5.953*(1-1446.9/1513.9) = 0.26; the same reading gives 0.38 at pier 1 and 0.19 at pier 3 (brackets were drawn as copies). Adopted 0.2."
+  },
+  {
+   "id": "cage_front",
+   "kind": "frontal_plane",
+   "value": -0.33,
+   "uncertainty": 0.12,
+   "description": "Front face of the hanging cage.",
+   "how_found": "Pole plane minus half the cage depth (0.13), assuming the cage hangs centred under the pole."
+  },
+  {
+   "id": "loggia_ceiling",
+   "kind": "floor",
+   "value": 11.4,
+   "uncertainty": 0.4,
+   "description": "Underside of the coffered ceiling of the loggia (level surface seen from below; kind 'floor' used for a level plane).",
+   "how_found": "No direct tie: its front edge is above the picture. Measured without assumption: longitudinal bead lines have (x-791.1)/(2291-y) = 0.431, 0.542, 0.660, 0.775, 0.891, 1.007, pitch 0.1152 of dh (dh = H-4.19). Tie (assumption): every second beam sits on a pier axis. Pier spacing 1.69-1.70 = 2 pitches gives dh = 7.3; beam on pier 2 centre (3.81/0.542) gives 7.0, on pier 3 centre (5.50/0.775) 7.1. Adopted dh = 7.2, H = 11.4. Hard lower bound from the picture: ceiling visible at y 25 behind the front arcade (Ze > 6.23) needs dh > 6.2, H > 10.4. With dh 7.2 the front transverse beam at the picture top falls at Zr 1.2, the depth of the anta, and one square coffer row fits in the hidden strip behind the arcade."
+  },
+  {
+   "id": "loggia_back_wall",
+   "kind": "frontal_plane",
+   "value": 3.64,
+   "uncertainty": 0.5,
+   "description": "Dark grey back wall of the loggia, seen between ceiling (y 588) and parapet top (y 682).",
+   "how_found": "Meets the ceiling at y 588: Ze = 2269*7.2/(2291-588) = 9.59, Zr = 3.64 (3.2 to 4.2 for dh 6.9 to 7.6). Its foot is hidden. Alternative if the coffers are true squares of 0.83: front inner face 0.28 + 6 rows = Zr 5.3."
+  },
+  {
+   "id": "loggia_right_wall",
+   "kind": "receding_wall",
+   "value": 7.3,
+   "uncertainty": 0.4,
+   "description": "Lit light-grey side wall closing the loggia on the right, seen between pier 2 and the jug; meets the back wall in a vertical corner at x 2521 and the ceiling along a line to V.",
+   "how_found": "Corner (2521, 588): X = (2521-791.1)/(2291-588)*dh = 1.016*7.2 = 7.31. A fourth pier at the same spacing would stand at X 7.0-7.4, so the wall is where a fourth pier would be."
+  }
+ ],
+ "elements": [
+  {
+   "name": "House corner toward the street (tie line)",
+   "category": "building",
+   "description": "One continuous vertical edge from the pavement to the loggia: quoin strip of the wall, main frieze, parapet dado, corner pier. It leans 0.45 degrees to the left going up.",
+   "points": [
+    {
+     "label": "foot of corner on pavement",
+     "x": 1551,
+     "y": 3888,
+     "on": "pavement",
+     "seen": true,
+     "X": 1.99,
+     "Zr": 0,
+     "H": 0
+    },
+    {
+     "label": "same edge at capital height",
+     "x": 1535,
+     "y": 1800,
+     "on": "house_front_wall",
+     "seen": true,
+     "X": 1.95,
+     "Zr": 0,
+     "H": 5.48,
+     "note": "literal X drifts from 1.99 to 1.95 on one and the same wall edge"
+    },
+    {
+     "label": "top of wall under architrave",
+     "x": 1545,
+     "y": 1699,
+     "on": "house_front_wall",
+     "seen": true,
+     "X": 1.98,
+     "Zr": 0,
+     "H": 5.74,
+     "note": "edge between lit quoin and dark underside; could be a shadow edge"
+    }
+   ],
+   "size_note": "Lower wall height to the underside of the architrave 5.74. Pilaster capital from H 5.15 to 5.74.",
+   "confidence": "high"
+  },
+  {
+   "name": "Architrave (small relief band and mouldings)",
+   "category": "architecture",
+   "description": "Directly above the gold capitals: a narrow relief band, a leaf moulding, a projecting fascia. Returns around the corner and runs back along the street.",
+   "points": [
+    {
+     "label": "relief band corner, bottom",
+     "x": 1499,
+     "y": 1650,
+     "on": "architrave_face",
+     "seen": true,
+     "X": 1.83,
+     "Zr": -0.1,
+     "H": 5.84,
+     "note": "plan X about 1.87"
+    },
+    {
+     "label": "relief band corner, top",
+     "x": 1499,
+     "y": 1583,
+     "on": "architrave_face",
+     "seen": true,
+     "X": 1.83,
+     "Zr": -0.1,
+     "H": 6.02
+    },
+    {
+     "label": "fascia corner (most projecting)",
+     "x": 1451,
+     "y": 1492,
+     "on": "architrave_face",
+     "seen": true,
+     "X": 1.7,
+     "Zr": -0.1,
+     "H": 6.25,
+     "note": "projects 0.2-0.25 beyond the wall toward the street"
+    }
+   ],
+   "size_note": "Height 5.74 to 6.38 (0.64). Proud of the wall by 0.1 (0.07-0.45) in front, 0.15-0.25 toward the street.",
+   "confidence": "medium"
+  },
+  {
+   "name": "Main frieze",
+   "category": "architecture",
+   "description": "Orange frieze with acanthus, vases and cherub heads, flush with the wall on both faces; runs the full visible width and back along the street.",
+   "points": [
+    {
+     "label": "corner, bottom",
+     "x": 1526,
+     "y": 1457,
+     "on": "upper_front",
+     "seen": true,
+     "X": 1.93,
+     "Zr": 0,
+     "H": 6.38,
+     "note": "plan X 1.98"
+    },
+    {
+     "label": "corner, top",
+     "x": 1526,
+     "y": 1244,
+     "on": "upper_front",
+     "seen": true,
+     "X": 1.93,
+     "Zr": 0,
+     "H": 6.94
+    },
+    {
+     "label": "bottom at right frame",
+     "x": 2962,
+     "y": 1457,
+     "on": "upper_front",
+     "seen": true,
+     "X": 5.7,
+     "Zr": 0,
+     "H": 6.38,
+     "note": "cut by the picture edge; the house continues"
+    }
+   ],
+   "size_note": "Height 0.56 (H 6.38 to 6.94). Level within 2 px over 1400 px.",
+   "confidence": "high"
+  },
+  {
+   "name": "Main cornice",
+   "category": "architecture",
+   "description": "Egg-and-dart, corona, large brown cavetto and top fillet. Its top is the ledge on which the parapet stands and the peacock perches.",
+   "points": [
+    {
+     "label": "corona corner",
+     "x": 1457,
+     "y": 1128,
+     "on": "upper_front",
+     "seen": true,
+     "X": 1.75,
+     "Zr": 0,
+     "H": 7.24,
+     "note": "projects 0.18 toward the street if read in the wall plane"
+    },
+    {
+     "label": "top fillet corner, top",
+     "x": 1340,
+     "y": 1016,
+     "on": "cornice_edge",
+     "seen": true,
+     "X": 1.32,
+     "Zr": -0.5,
+     "H": 7.25,
+     "note": "plan X 1.37-1.50: overhang into the street 0.5 to 0.66"
+    },
+    {
+     "label": "top fillet corner, bottom",
+     "x": 1341,
+     "y": 1040,
+     "on": "cornice_edge",
+     "seen": true,
+     "X": 1.32,
+     "Zr": -0.5,
+     "H": 7.2
+    },
+    {
+     "label": "top edge at right frame",
+     "x": 2962,
+     "y": 1016,
+     "on": "cornice_edge",
+     "seen": true,
+     "X": 5.22,
+     "Zr": -0.5,
+     "H": 7.25
+    }
+   ],
+   "size_note": "From H 6.94 to about 7.25. Projection about 0.5 (0.35-0.66) in front of the frieze and into the street.",
+   "confidence": "medium"
+  },
+  {
+   "name": "Parapet of the loggia",
+   "category": "architecture",
+   "description": "Solid parapet standing on the cornice, face flush with frieze and piers: grey pedestal panels with marble insets under piers 1 and 3 (and under pier 2, mostly hidden by the carpet), an orange relief of putti between piers 2 and 3, a moulded coping. The piers stand on it. Its foot is hidden behind the cornice edge. On the street side it returns with a relief panel.",
+   "points": [
+    {
+     "label": "dado corner, lowest visible",
+     "x": 1527,
+     "y": 1012,
+     "on": "upper_front",
+     "seen": true,
+     "X": 1.93,
+     "Zr": 0,
+     "H": 7.55,
+     "note": "not the foot: cut off by the cornice edge"
+    },
+    {
+     "label": "dado corner, top",
+     "x": 1527,
+     "y": 792,
+     "on": "upper_front",
+     "seen": true,
+     "X": 1.93,
+     "Zr": 0,
+     "H": 8.12
+    },
+    {
+     "label": "coping corner, top",
+     "x": 1436,
+     "y": 688,
+     "on": "coping_face",
+     "seen": true,
+     "X": 1.65,
+     "Zr": -0.15,
+     "H": 8.29,
+     "note": "plan X 1.71-1.76"
+    },
+    {
+     "label": "coping top edge, middle",
+     "x": 2400,
+     "y": 682,
+     "on": "coping_face",
+     "seen": true,
+     "X": 4.11,
+     "Zr": -0.15,
+     "H": 8.31
+    },
+    {
+     "label": "left pedestal panel, right edge",
+     "x": 1665,
+     "y": 900,
+     "on": "upper_front",
+     "seen": true,
+     "X": 2.29,
+     "Zr": 0,
+     "H": 7.84
+    },
+    {
+     "label": "putti relief, left edge",
+     "x": 2305,
+     "y": 900,
+     "on": "upper_front",
+     "seen": true,
+     "X": 3.97,
+     "Zr": 0,
+     "H": 7.84
+    },
+    {
+     "label": "right pedestal, left edge",
+     "x": 2795,
+     "y": 900,
+     "on": "upper_front",
+     "seen": true,
+     "X": 5.26,
+     "Zr": 0,
+     "H": 7.84
+    }
+   ],
+   "size_note": "Height about 1.05 above the cornice top (7.25 to 8.3). Thickness not seen; at least the pier depth 0.28 plus coping overhangs.",
+   "confidence": "medium"
+  },
+  {
+   "name": "Loggia pier 1 (corner pier)",
+   "category": "architecture",
+   "description": "Orange pier with marble panel, on the street corner. Free-standing: its street-facing side is fully seen and its capital returns along the side.",
+   "points": [
+    {
+     "label": "front-left corner",
+     "x": 1520,
+     "y": 300,
+     "on": "upper_front",
+     "seen": true,
+     "X": 1.91,
+     "Zr": 0,
+     "H": 9.41,
+     "note": "plan X 1.98"
+    },
+    {
+     "label": "front-right corner",
+     "x": 1670,
+     "y": 300,
+     "on": "upper_front",
+     "seen": true,
+     "X": 2.31,
+     "Zr": 0,
+     "H": 9.41,
+     "note": "plan X 2.38"
+    },
+    {
+     "label": "back edge of street side",
+     "x": 1487,
+     "y": 300,
+     "on": "pier_back",
+     "seen": true,
+     "X": 1.91,
+     "Zr": 0.28,
+     "H": 9.66
+    },
+    {
+     "label": "capital bottom",
+     "x": 1520,
+     "y": 135,
+     "on": "upper_front",
+     "seen": true,
+     "X": 1.91,
+     "Zr": 0,
+     "H": 9.85
+    },
+    {
+     "label": "abacus top",
+     "x": 1475,
+     "y": 62,
+     "on": "upper_front",
+     "seen": true,
+     "X": 1.79,
+     "Zr": 0,
+     "H": 10.04,
+     "note": "abacus overhangs the shaft 0.11 each side"
+    }
+   ],
+   "size_note": "0.39 wide, 0.28 deep. Shaft seen from coping top 8.3 to capital 9.85; capital 0.19 high.",
+   "confidence": "high"
+  },
+  {
+   "name": "Loggia pier 2",
+   "category": "architecture",
+   "description": "Same pier, over the middle of the room opening below.",
+   "points": [
+    {
+     "label": "front-left corner",
+     "x": 2165,
+     "y": 300,
+     "on": "upper_front",
+     "seen": true,
+     "X": 3.6,
+     "Zr": 0,
+     "H": 9.41,
+     "note": "plan X 3.68"
+    },
+    {
+     "label": "front-right corner",
+     "x": 2318,
+     "y": 300,
+     "on": "upper_front",
+     "seen": true,
+     "X": 4.01,
+     "Zr": 0,
+     "H": 9.41,
+     "note": "plan X 4.08"
+    },
+    {
+     "label": "back edge of left side",
+     "x": 2103,
+     "y": 300,
+     "on": "pier_back",
+     "seen": true,
+     "X": 3.6,
+     "Zr": 0.28,
+     "H": 9.66
+    },
+    {
+     "label": "abacus top, left end",
+     "x": 2122,
+     "y": 62,
+     "on": "upper_front",
+     "seen": true,
+     "X": 3.49,
+     "Zr": 0,
+     "H": 10.04
+    }
+   ],
+   "size_note": "0.40 wide, 0.28 deep. Axis X 3.81 (plan 3.88); the midpoint between the two lower pilasters is 3.87.",
+   "confidence": "high"
+  },
+  {
+   "name": "Loggia pier 3",
+   "category": "architecture",
+   "description": "Same pier; its right edge coincides with the right edge of the picture.",
+   "points": [
+    {
+     "label": "front-left corner",
+     "x": 2811,
+     "y": 300,
+     "on": "upper_front",
+     "seen": true,
+     "X": 5.3,
+     "Zr": 0,
+     "H": 9.41,
+     "note": "plan X 5.37"
+    },
+    {
+     "label": "right edge at picture frame",
+     "x": 2962,
+     "y": 300,
+     "on": "upper_front",
+     "seen": true,
+     "X": 5.7,
+     "Zr": 0,
+     "H": 9.41,
+     "note": "visible width 151 px, the same as piers 1 and 2, so the pier is about complete"
+    },
+    {
+     "label": "back edge of left side",
+     "x": 2722,
+     "y": 300,
+     "on": "pier_back",
+     "seen": true,
+     "X": 5.3,
+     "Zr": 0.28,
+     "H": 9.66
+    }
+   ],
+   "size_note": "0.40 wide, 0.27 deep. Pier spacing 1.69 and 1.70; clear bays 1.30 and 1.29.",
+   "confidence": "high"
+  },
+  {
+   "name": "Second pier / wall end on the street side (anta)",
+   "category": "architecture",
+   "description": "Behind the corner pier along the street: an orange face with marble panel turned to the viewer, same capital, dark grey ashlar above the capital up to the top of the picture, whose lit street face widens in a curve above H 11. Between it and the corner pier the street side is open or deeply recessed (its whole front face is seen).",
+   "points": [
+    {
+     "label": "front-left corner",
+     "x": 1393,
+     "y": 600,
+     "on": "anta_front",
+     "seen": true,
+     "X": 1.88,
+     "Zr": 1.15,
+     "H": 9.48,
+     "note": "plan X 1.96"
+    },
+    {
+     "label": "visible right limit (goes on behind pier 1)",
+     "x": 1487,
+     "y": 600,
+     "on": "anta_front",
+     "seen": true,
+     "X": 2.18,
+     "Zr": 1.15,
+     "H": 9.48
+    },
+    {
+     "label": "capital bottom",
+     "x": 1393,
+     "y": 466,
+     "on": "anta_front",
+     "seen": true,
+     "X": 1.88,
+     "Zr": 1.15,
+     "H": 9.9
+    },
+    {
+     "label": "abacus top, left end",
+     "x": 1361,
+     "y": 400,
+     "on": "anta_front",
+     "seen": true,
+     "X": 1.78,
+     "Zr": 1.15,
+     "H": 10.11
+    },
+    {
+     "label": "ashlar at top of picture",
+     "x": 1420,
+     "y": 20,
+     "on": "anta_front",
+     "seen": true,
+     "X": 1.97,
+     "Zr": 1.15,
+     "H": 11.3
+    }
+   ],
+   "size_note": "Front face at least 0.30 wide. Gap to the corner pier 0.8-0.95 deep (Zr 0.28 to 1.08-1.26). Its street side strip (x 1378-1393) is 0.18 deep, then the brick wall.",
+   "confidence": "medium"
+  },
+  {
+   "name": "Arches of the loggia front",
+   "category": "architecture",
+   "description": "Round arches between the piers: lit intrados seen at the upper left of piers 2 and 3 (x 2065-2110 and 2690-2800, y 20-110), grey arch stones and brick above the capitals. Crowns are above the picture.",
+   "points": [
+    {
+     "label": "springing on pier 2",
+     "x": 2165,
+     "y": 62,
+     "on": "upper_front",
+     "seen": true,
+     "X": 3.6,
+     "Zr": 0,
+     "H": 10.04
+    },
+    {
+     "label": "springing on pier 3",
+     "x": 2811,
+     "y": 62,
+     "on": "upper_front",
+     "seen": true,
+     "X": 5.3,
+     "Zr": 0,
+     "H": 10.04
+    }
+   ],
+   "size_note": "Span 1.30. A half-round arch would have its crown at H about 10.7; the picture top (y 18) is H 10.15 in this plane.",
+   "confidence": "medium"
+  },
+  {
+   "name": "Coffered ceiling of the loggia",
+   "category": "architecture",
+   "description": "Grid of brown beams with blue bead lines and bosses at the crossings; sunk panels, pink or dark green, with rosettes. Longitudinal beams run to V. Six coffers across (five full columns between seen beams, the sixth partly seen at the far left; left edge hidden behind pier 1); five rows seen, probably one more hidden in front above the picture.",
+   "points": [
+    {
+     "label": "boss, row line 1, beam b",
+     "x": 1925,
+     "y": 192,
+     "on": "loggia_ceiling",
+     "seen": true,
+     "X": 3.89,
+     "Zr": 1.83,
+     "H": 11.39
+    },
+    {
+     "label": "boss, row line 1, beam d",
+     "x": 2418,
+     "y": 191,
+     "on": "loggia_ceiling",
+     "seen": true,
+     "X": 5.58,
+     "Zr": 1.83,
+     "H": 11.39
+    },
+    {
+     "label": "boss, row line 2, beam b",
+     "x": 1854,
+     "y": 333,
+     "on": "loggia_ceiling",
+     "seen": true,
+     "X": 3.91,
+     "Zr": 2.39,
+     "H": 11.39
+    },
+    {
+     "label": "boss, row line 2, beam c",
+     "x": 2083,
+     "y": 333,
+     "on": "loggia_ceiling",
+     "seen": true,
+     "X": 4.75,
+     "Zr": 2.39,
+     "H": 11.39
+    },
+    {
+     "label": "boss, row line 2, beam e",
+     "x": 2540,
+     "y": 331,
+     "on": "loggia_ceiling",
+     "seen": true,
+     "X": 6.42,
+     "Zr": 2.38,
+     "H": 11.39
+    },
+    {
+     "label": "boss, row line 3, beam e",
+     "x": 2444,
+     "y": 435,
+     "on": "loggia_ceiling",
+     "seen": true,
+     "X": 6.41,
+     "Zr": 2.85,
+     "H": 11.39
+    },
+    {
+     "label": "boss, row line 4, beam e",
+     "x": 2367,
+     "y": 520,
+     "on": "loggia_ceiling",
+     "seen": true,
+     "X": 6.41,
+     "Zr": 3.27,
+     "H": 11.39
+    },
+    {
+     "label": "boss, row line 4, edge beam f",
+     "x": 2575,
+     "y": 520,
+     "on": "loggia_ceiling",
+     "seen": true,
+     "X": 7.25,
+     "Zr": 3.27,
+     "H": 11.39
+    },
+    {
+     "label": "beam a at row line 1",
+     "x": 1697,
+     "y": 191,
+     "on": "loggia_ceiling",
+     "seen": true,
+     "X": 3.11,
+     "Zr": 1.83,
+     "H": 11.39
+    },
+    {
+     "label": "front transverse beam (bead line just above the picture)",
+     "x": 1900,
+     "y": 8,
+     "on": "loggia_ceiling",
+     "seen": false,
+     "X": 3.5,
+     "Zr": 1.2,
+     "H": 11.39,
+     "note": "its lower edge is seen at y 18-36"
+    },
+    {
+     "label": "leftmost ceiling seen",
+     "x": 1672,
+     "y": 45,
+     "on": "loggia_ceiling",
+     "seen": true,
+     "X": 2.82,
+     "Zr": 1.32,
+     "H": 11.39
+    },
+    {
+     "label": "corner of ceiling, back wall and right wall",
+     "x": 2521,
+     "y": 588,
+     "on": "loggia_ceiling",
+     "seen": true,
+     "X": 7.31,
+     "Zr": 3.64,
+     "H": 11.39
+    }
+   ],
+   "size_note": "With H 11.4: beams at X 3.11, 3.90, 4.75, 5.58, 6.42, 7.25 (plus one inferred at 2.28), pitch 0.83; row lines at Zr 1.20, 1.83, 2.39, 2.85, 3.27, wall 3.64, so rows 0.63, 0.56, 0.46, 0.42, 0.37 deep. All X and Zr scale with (H-4.19)/7.2. Add about 0.1 to X for the lean.",
+   "confidence": "low"
+  },
+  {
+   "name": "Back wall of the loggia",
+   "category": "architecture",
+   "description": "Plain dark grey wall in shadow, seen as a band between the ceiling and the parapet top in both bays.",
+   "points": [
+    {
+     "label": "ceiling junction, first bay",
+     "x": 1760,
+     "y": 588,
+     "on": "loggia_back_wall",
+     "seen": true,
+     "X": 4.1,
+     "Zr": 3.64,
+     "H": 11.39
+    },
+    {
+     "label": "ceiling junction at the right-wall corner",
+     "x": 2521,
+     "y": 588,
+     "on": "loggia_back_wall",
+     "seen": true,
+     "X": 7.31,
+     "Zr": 3.64,
+     "H": 11.39
+    },
+    {
+     "label": "lowest visible point above the coping",
+     "x": 2400,
+     "y": 680,
+     "on": "loggia_back_wall",
+     "seen": true,
+     "X": 6.8,
+     "Zr": 3.64,
+     "H": 11
+    }
+   ],
+   "size_note": "As drawn 3.4 tiles behind the inner face of the front arcade. 5.0 if the coffers are squares.",
+   "confidence": "low"
+  },
+  {
+   "name": "Right side wall of the loggia",
+   "category": "architecture",
+   "description": "Light grey lit wall facing left, seen between the peacock's head and the jug; vertical corner with the back wall at x 2521; the ceiling ends against it along a line to V.",
+   "points": [
+    {
+     "label": "corner with back wall at the ceiling",
+     "x": 2521,
+     "y": 588,
+     "on": "loggia_right_wall",
+     "seen": true,
+     "X": 7.31,
+     "Zr": 3.64,
+     "H": 11.39
+    },
+    {
+     "label": "ceiling junction further forward",
+     "x": 2600,
+     "y": 505,
+     "on": "loggia_right_wall",
+     "seen": true,
+     "X": 7.31,
+     "Zr": 3.22,
+     "H": 11.41
+    }
+   ],
+   "size_note": "Interior width of the loggia from about X 2.2 (left ceiling edge, inferred) to 7.3: about 5.1 = 6 coffers = 3 pier bays.",
+   "confidence": "low"
+  },
+  {
+   "name": "Bamboo pole on iron brackets",
+   "category": "object",
+   "description": "Long level pole across the whole front, held by three iron brackets with trefoil finials driven into the marble panels of the piers. Its left end sticks out over the street; its right end stops at the picture edge. It casts a level shadow band on all three piers.",
+   "points": [
+    {
+     "label": "left end",
+     "x": 1322,
+     "y": 210,
+     "on": "pole_plane",
+     "seen": true,
+     "X": 1.35,
+     "Zr": -0.2,
+     "H": 9.47,
+     "note": "0.6 tile beyond the house corner"
+    },
+    {
+     "label": "right end",
+     "x": 2958,
+     "y": 210,
+     "on": "pole_plane",
+     "seen": true,
+     "X": 5.49,
+     "Zr": -0.2,
+     "H": 9.47
+    },
+    {
+     "label": "bracket root in pier 1",
+     "x": 1586,
+     "y": 301,
+     "on": "upper_front",
+     "seen": true,
+     "X": 2.09,
+     "Zr": 0,
+     "H": 9.41
+    },
+    {
+     "label": "bracket root in pier 2",
+     "x": 2238,
+     "y": 293,
+     "on": "upper_front",
+     "seen": true,
+     "X": 3.8,
+     "Zr": 0,
+     "H": 9.43
+    },
+    {
+     "label": "bracket root in pier 3",
+     "x": 2885,
+     "y": 292,
+     "on": "upper_front",
+     "seen": true,
+     "X": 5.49,
+     "Zr": 0,
+     "H": 9.43
+    },
+    {
+     "label": "pole shadow on pier 2 (centre of band y 336-366)",
+     "x": 2240,
+     "y": 350,
+     "on": "upper_front",
+     "seen": true,
+     "X": 3.8,
+     "Zr": 0,
+     "H": 9.28,
+     "note": "0.19 below the pole axis; the shadow of the bracket head falls about 0.4 to the right of it"
+    }
+   ],
+   "size_note": "Length 4.15, diameter 0.06, 0.2 (0.1-0.3) in front of the piers.",
+   "confidence": "medium"
+  },
+  {
+   "name": "Dove on the pole",
+   "category": "animal",
+   "description": "Grey dove perched on the pole in the first bay, in profile, facing left.",
+   "points": [
+    {
+     "label": "feet on the pole",
+     "x": 1960,
+     "y": 198,
+     "on": "pole_plane",
+     "seen": true,
+     "X": 2.96,
+     "Zr": -0.2,
+     "H": 9.5
+    },
+    {
+     "label": "top of head",
+     "x": 1950,
+     "y": 62,
+     "on": "pole_plane",
+     "seen": true,
+     "X": 2.94,
+     "Zr": -0.2,
+     "H": 9.84
+    },
+    {
+     "label": "eye",
+     "x": 1943,
+     "y": 73,
+     "on": "pole_plane",
+     "seen": true,
+     "X": 2.92,
+     "Zr": -0.2,
+     "H": 9.81
+    },
+    {
+     "label": "tail tip",
+     "x": 1993,
+     "y": 250,
+     "on": "pole_plane",
+     "seen": true,
+     "X": 3.05,
+     "Zr": -0.2,
+     "H": 9.36
+    }
+   ],
+   "size_note": "0.35 high above the pole, about 0.5 from beak to tail tip.",
+   "confidence": "medium"
+  },
+  {
+   "name": "Hanging cage",
+   "category": "object",
+   "description": "Two-tier cage of wooden slats and rods with a small red-headed bird above and a larger bird below, hung by a cord from the pole, in front of the right part of pier 1. Seen from below and from the left.",
+   "points": [
+    {
+     "label": "cord on the pole",
+     "x": 1688,
+     "y": 222,
+     "on": "pole_plane",
+     "seen": true,
+     "X": 2.27,
+     "Zr": -0.2,
+     "H": 9.44
+    },
+    {
+     "label": "front top-left",
+     "x": 1612,
+     "y": 328,
+     "on": "cage_front",
+     "seen": true,
+     "X": 2.03,
+     "Zr": -0.33,
+     "H": 9.05
+    },
+    {
+     "label": "front top-right",
+     "x": 1745,
+     "y": 328,
+     "on": "cage_front",
+     "seen": true,
+     "X": 2.36,
+     "Zr": -0.33,
+     "H": 9.05
+    },
+    {
+     "label": "front bottom-left",
+     "x": 1612,
+     "y": 475,
+     "on": "cage_front",
+     "seen": true,
+     "X": 2.03,
+     "Zr": -0.33,
+     "H": 8.69
+    }
+   ],
+   "size_note": "0.33 wide, 0.36 high, 0.26-0.30 deep (side x 1612 to 1572; underside y 475 to 548). Footprint about X 2.03-2.36, Zr -0.33 to -0.05.",
+   "confidence": "medium"
+  },
+  {
+   "name": "Carpet over the parapet",
+   "category": "object",
+   "description": "Patterned rug laid over the coping in the first bay, hanging down the front of the parapet, across the cornice ledge and a little over its edge, with a fringe; it hangs skewed to the right. The bowl stands on it. It throws a shadow to its right on the dado.",
+   "points": [
+    {
+     "label": "left edge at the coping",
+     "x": 1668,
+     "y": 690,
+     "on": "coping_face",
+     "seen": true,
+     "X": 2.24,
+     "Zr": -0.15,
+     "H": 8.28
+    },
+    {
+     "label": "right edge at the coping",
+     "x": 2190,
+     "y": 690,
+     "on": "coping_face",
+     "seen": true,
+     "X": 3.58,
+     "Zr": -0.15,
+     "H": 8.28
+    },
+    {
+     "label": "bottom-left corner (fringe)",
+     "x": 1748,
+     "y": 1105,
+     "on": "cornice_edge",
+     "seen": true,
+     "X": 2.3,
+     "Zr": -0.5,
+     "H": 7.04
+    },
+    {
+     "label": "bottom-right corner (fringe)",
+     "x": 2305,
+     "y": 1080,
+     "on": "cornice_edge",
+     "seen": true,
+     "X": 3.64,
+     "Zr": -0.5,
+     "H": 7.1
+    }
+   ],
+   "size_note": "1.33 wide; hangs 1.05 down the parapet and about 0.2 over the cornice edge. Fills the bay between piers 1 and 2 and overlaps the left part of pier 2.",
+   "confidence": "medium"
+  },
+  {
+   "name": "Bowl with a spiky plant",
+   "category": "plant",
+   "description": "White bowl with a dotted star pattern holding a plant with long narrow leaves, standing on the carpet on the parapet, a little right of the middle of the first bay.",
+   "points": [
+    {
+     "label": "base centre",
+     "x": 1995,
+     "y": 688,
+     "on": "upper_front",
+     "seen": false,
+     "X": 3.16,
+     "Zr": 0,
+     "H": 8.4,
+     "note": "hidden by the carpet fold; depth on the coping not seen, Zr -0.15 to +0.28; plan X 3.2"
+    },
+    {
+     "label": "rim, left",
+     "x": 1868,
+     "y": 588,
+     "on": "upper_front",
+     "seen": true,
+     "X": 2.83,
+     "Zr": 0,
+     "H": 8.66
+    },
+    {
+     "label": "rim, right",
+     "x": 2133,
+     "y": 588,
+     "on": "upper_front",
+     "seen": true,
+     "X": 3.52,
+     "Zr": 0,
+     "H": 8.66
+    },
+    {
+     "label": "top of plant",
+     "x": 2000,
+     "y": 420,
+     "on": "upper_front",
+     "seen": true,
+     "X": 3.17,
+     "Zr": 0,
+     "H": 9.1
+    }
+   ],
+   "size_note": "Rim 0.69 across, bowl 0.3 high, plant reaches 0.8 above the coping and spreads 0.9 wide.",
+   "confidence": "medium"
+  },
+  {
+   "name": "Clay jug with a small tree",
+   "category": "plant",
+   "description": "Terracotta jug with one handle holding a small round-headed tree, standing at the very front edge of the coping in the second bay, close to pier 3. The front of its base shows just above the coping edge and its belly shadows the coping face.",
+   "points": [
+    {
+     "label": "front of base at the coping edge",
+     "x": 2692,
+     "y": 676,
+     "on": "coping_top",
+     "seen": true,
+     "X": 4.83,
+     "Zr": -0.19,
+     "H": 8.29
+    },
+    {
+     "label": "base centre",
+     "x": 2692,
+     "y": 680,
+     "on": "upper_front",
+     "seen": false,
+     "X": 4.99,
+     "Zr": 0,
+     "H": 8.42,
+     "note": "estimate: base radius 0.13 behind its front point, Zr -0.06 +/- 0.1; plan X 5.0"
+    },
+    {
+     "label": "belly, left",
+     "x": 2590,
+     "y": 590,
+     "on": "upper_front",
+     "seen": true,
+     "X": 4.72,
+     "Zr": 0,
+     "H": 8.65
+    },
+    {
+     "label": "belly, right",
+     "x": 2780,
+     "y": 590,
+     "on": "upper_front",
+     "seen": true,
+     "X": 5.22,
+     "Zr": 0,
+     "H": 8.65
+    },
+    {
+     "label": "rim",
+     "x": 2700,
+     "y": 478,
+     "on": "upper_front",
+     "seen": true,
+     "X": 5.01,
+     "Zr": 0,
+     "H": 8.95
+    },
+    {
+     "label": "tree top",
+     "x": 2690,
+     "y": 287,
+     "on": "upper_front",
+     "seen": true,
+     "X": 4.98,
+     "Zr": 0,
+     "H": 9.45
+    }
+   ],
+   "size_note": "Jug 0.5 across the belly, 0.27 at the base, 0.52 high; tree crown 0.63 across; top 1.05-1.15 above the coping.",
+   "confidence": "medium"
+  },
+  {
+   "name": "Peacock",
+   "category": "animal",
+   "description": "Stands on the cornice ledge in front of the parapet, in the second bay just right of pier 2. One foot shows at the cornice edge. Back to the viewer, body turned toward the right and the building, head turned to the left; the tail hangs over the cornice edge and down in front of the entablature, slanting to the left, to below the architrave.",
+   "points": [
+    {
+     "label": "foot on the cornice ledge",
+     "x": 2538,
+     "y": 1008,
+     "on": "cornice_top",
+     "seen": true,
+     "X": 4.17,
+     "Zr": -0.54,
+     "H": 7.25,
+     "note": "plan X 4.2"
+    },
+    {
+     "label": "top of head",
+     "x": 2535,
+     "y": 618,
+     "on": "cornice_edge",
+     "seen": true,
+     "X": 4.19,
+     "Zr": -0.5,
+     "H": 8.21
+    },
+    {
+     "label": "eye",
+     "x": 2532,
+     "y": 643,
+     "on": "cornice_edge",
+     "seen": true,
+     "X": 4.18,
+     "Zr": -0.5,
+     "H": 8.15
+    },
+    {
+     "label": "crest top",
+     "x": 2540,
+     "y": 582,
+     "on": "cornice_edge",
+     "seen": true,
+     "X": 4.2,
+     "Zr": -0.5,
+     "H": 8.3
+    },
+    {
+     "label": "body, left",
+     "x": 2380,
+     "y": 1000,
+     "on": "cornice_edge",
+     "seen": true,
+     "X": 3.82,
+     "Zr": -0.5,
+     "H": 7.29
+    },
+    {
+     "label": "body, right",
+     "x": 2660,
+     "y": 880,
+     "on": "cornice_edge",
+     "seen": true,
+     "X": 4.49,
+     "Zr": -0.5,
+     "H": 7.58
+    },
+    {
+     "label": "tail where it crosses the cornice edge",
+     "x": 2440,
+     "y": 1012,
+     "on": "cornice_edge",
+     "seen": true,
+     "X": 3.96,
+     "Zr": -0.5,
+     "H": 7.26
+    },
+    {
+     "label": "tail tip",
+     "x": 2265,
+     "y": 1700,
+     "on": "cornice_edge",
+     "seen": true,
+     "X": 3.54,
+     "Zr": -0.5,
+     "H": 5.61
+    },
+    {
+     "label": "shadow of the head on the coping face",
+     "x": 2710,
+     "y": 705,
+     "on": "coping_face",
+     "seen": true,
+     "X": 4.91,
+     "Zr": -0.15,
+     "H": 8.25,
+     "note": "0.7 to the right of the head and almost level with it"
+    }
+   ],
+   "size_note": "Head 0.96 above the ledge (crest 1.05); body 0.67 wide in X; tail 1.65 long below the ledge. Footprint X 3.8-4.5, Zr about -0.55 to -0.15.",
+   "confidence": "medium"
+  },
+  {
+   "name": "Upper street wall behind the anta",
+   "category": "building",
+   "description": "Beige wall with a lattice of light joints (brick courses seen very obliquely) continuing the street face of the house upward and backward, left of x 1378. It rises above the top of the picture (H over 13), so the house is higher than the loggia.",
+   "points": [
+    {
+     "label": "start of brick wall behind the anta side strip",
+     "x": 1378,
+     "y": 600,
+     "on": "house_street_wall",
+     "seen": true,
+     "X": 2,
+     "Zr": 1.78,
+     "H": 9.95,
+     "note": "literal; about Zr 1.4 if the lean is removed"
+    },
+    {
+     "label": "vertical line in the wall",
+     "x": 1285,
+     "y": 400,
+     "on": "house_street_wall",
+     "seen": true,
+     "X": 2,
+     "Zr": 3.24,
+     "H": 11.85,
+     "note": "edge of a white stone surface with a dark opening further left (x 1215-1262); about Zr 2.8 if the lean is removed"
+    }
+   ],
+   "size_note": "Only the strip x 1250-1380 is in this zone.",
+   "confidence": "low"
+  }
+ ],
+ "ambiguities": [
+  "Tie of the upper storey. Nothing in the upper storey touches a known floor. I tied it by the corner edge: frieze, dado and pier corners lie on the upward extension of the lower wall's own (leaning) corner edge, so I take them as the same vertical edge, flush with the wall on both faces (Zr 0, X 2.0). This is an assumption. Read literally, without removing the lean, the camera gives either an overhang into the street of 0.07-0.09 at Zr 0, or a setback of 0.21-0.27 at X 2.0.",
+  "Lean. Vertical edges of the house lean left going up: 0.0076 px/px on the corner, 0.005 on the right pilaster, up to 0.013 on the piers, while level lines stay level within 5 px. I treat it as a shear and give X as the formulas produce it (literal), with the corrected plan value in notes: add about 0.05 at the frieze, 0.06 at the parapet, 0.07 at the piers, 0.1 on the ceiling.",
+  "Forward projection of cornice, coping and architrave is not measured directly. Sideways projection is read at the corner; forward projection is bounded by the visible undersides and by what the cornice edge hides. Chosen: cornice 0.5 (0.35-0.66), coping 0.15 (0.1-0.35), architrave 0.1 (0.07-0.45). Cornice top and coping top heights move with these choices (7.16-7.42 and 8.15-8.40).",
+  "Level of the loggia floor: not seen. Taken equal to the cornice top (7.25). The parapet foot and pier bases are hidden behind cornice edge and coping.",
+  "Ceiling height. The ceiling touches no known plane in the picture. The picture fixes only ratios: beam positions and the right wall as multiples of (H-4.19), and a lower bound H > 10.4. I chose H 11.4 by assuming every second beam sits over a pier axis; pier spacing = 2 coffers gives 11.5, alignment with the centres of piers 2 and 3 gives 11.2-11.3. All ceiling, back-wall and right-wall positions scale with this choice.",
+  "Depth of the loggia. As drawn (camera taken literally) the back wall is at Zr 3.6 and the five visible coffer rows are 0.63 to 0.37 deep against 0.83 wide. If the coffers are meant as squares (6 x 6 of 0.83), the back wall is at Zr about 5.3 and the interior is about 5 x 5 tiles. The picture does not settle which was intended.",
+  "Number of coffers across: five full columns lie between the six bead lines seen, and part of a sixth column is seen at the far left; I take six, with the left edge beam hidden behind pier 1 at X about 2.2-2.3. Seven or more would need a ceiling much higher than 14.",
+  "Right side wall. I read the light grey area right of x 2521 as a side wall because the ceiling ends against it along a line to V. It lies at X about 7.3, where a fourth pier would stand, beyond the picture's right edge at the front.",
+  "Street side of the loggia. Between the corner pier and the anta there is a gap 0.8-0.95 deep; the anta's whole front face is seen, so the gap is open or recessed at least 0.25. What spans it above (arch or lintel) is cut off by the picture top. The anta depth has two routes: Zr 1.08 (equal capital heights) and 1.26 (same street plane).",
+  "Depth of the things on the parapet. Their bases are hidden behind the coping edge (seen from below). The jug shows the front of its base at the edge, so it stands at the front. The bowl's base is under a carpet fold; anywhere on the coping (Zr -0.15 to +0.28) is possible, X changes by 0.15 over that range.",
+  "Pole distance from the piers: 0.2 chosen, 0.1-0.3 possible; the cage and dove positions follow it.",
+  "Peacock: placed at the cornice edge because a foot shows there; its head is taken vertically above the foot. Its shadow on the coping suggests the head is less than 0.2 in front of the coping face, i.e. the bird leans toward the parapet.",
+  "Dark strip under the architrave band (y 1650-1699): level underside (then the band projects 0.45) or a recessed lower face in shadow (then it projects about 0.1). I took the second.",
+  "Light. Shadows in this zone all fall to the right and slightly down on the house front: pole on the piers (shadow 0.19 below the axis for a pole 0.2 out, bracket head shadow 0.4 to the right), peacock head on the coping (0.7 right, almost level), carpet on the dado, leaves on pier 2, tail on the frieze. So the light comes from the left, nearly along the house front and somewhat from the viewer's side, at a low to moderate height (about 10-40 degrees depending on the unknown offsets). I did not fix a direction."
+ ],
+ "inconsistencies": [
+  "Verticals are not vertical: the house corner drifts from x 1551 at the foot to 1535 at the capital and 1520 at the loggia pier (27-30 px over the height of the house), the right pilaster 8 px over 1500, pier edges 5-7 px over 380. Horizontals of the same facade are level within 5 px (frieze bottom y 1458 at x 1560 and 1457 at x 2940).",
+  "Corner profiles of the mouldings are drawn as flat sections in the front plane, not as mitres in perspective. Read strictly as a mitre, the brown cavetto of the cornice comes out as a level underside (top outer edge H 7.11, bottom inner edge H 7.11), and the cavetto of the parapet coping comes out upside down (outer top edge H 8.08, inner bottom edge H 8.19). Read as sections they are sensible (cornice cavetto 0.29 out and 0.21 up; coping cavetto 0.21 out and 0.10 up).",
+  "Pier capitals overhang 45 px on the left and 42 px on the right of each pier. In true perspective a capital that also projects forward would show more on the left than on the right here; solving both sides gives 0.11 sideways and 0.0 forward. The capitals are drawn as elevations.",
+  "The gold capitals of the lower pilasters: the abacus is drawn with a curve 45 px deep (horns at y 1603, middle at y 1648). At that height this would be a concavity of about 0.4 tile on a capital 0.9 wide, and it would put the horn tips 0.4 in front of the architrave face. Drawn by eye.",
+  "Architrave: its corner offset gives a projection of 0.09-0.2, the dark strip under it gives 0.45 if it is a level underside.",
+  "Ceiling coffers. Their width is 0.115 of (H-4.19) in every column, their depth 0.087, 0.077, 0.064, 0.059, 0.051 from the front row to the back. Squares would need equal steps of 0.115. A diagonal through two bosses (2418, 191) and (2540, 331) meets the horizon 3400 px right of V, not 2269 px. The ceiling is foreshortened more strongly than the pavement, and increasingly so toward the back.",
+  "The longitudinal ceiling beams do run to V within reading error (one pair of bosses points 60 px left of V), and so do the street-side edges of cornice, coping and architrave. So the orthogonals of the upper storey agree with the pavement; only depths along them disagree.",
+  "The three pole brackets are drawn alike (the arm rises 57-70 px to the right) although they sit at very different distances from V. As arms square to the wall they would be 0.38, 0.26 and 0.19 long.",
+  "Shadows give different light directions: pole and bracket on pier 2 ask for a drop of 0.16 and a shift of 0.4 for 0.2 of depth; the peacock's head shadow asks for almost no drop and a shift of 0.5-0.7.",
+  "The coping top edge is at y 688 at the left corner and y 682 from the middle to the right; the entablature lines below run the other way by 2-3 px.",
+  "With H 11.4 the ceiling beams fall 0.0-0.1 to the right of the pier axes, and the inferred left edge of the ceiling (X 2.2) falls 0.1-0.2 left of the inner face of pier 1 (2.31): small misfits of the ceiling against the piers, of the size of the lean."
+ ],
+ "not_placed": [
+  "Loggia floor and the feet of piers, parapet and back wall: hidden from below. Floor level assumed 7.25 (possible 7.16-7.43).",
+  "Crowns of the front arches and everything above them: above the top of the picture. Springing at H 10.04; a half-round arch would reach about 10.7.",
+  "Left inner side of the loggia and the left edge of the ceiling: hidden behind pier 1. Inferred at X about 2.2-2.3.",
+  "What spans the street-side gap between corner pier and anta: cut off by the picture top.",
+  "The curved lit surface at the top of the anta's ashlar (x 1310-1390, y 20-100, H about 11.0-11.3 at Zr 1.15): start of a corbel, vault or cornice on the street face; cannot be completed.",
+  "Tall white stone surface with a dark opening in the upper street wall (x 1205-1285, y 90-700): probably a tall window or recess; on the street plane it would lie at Zr about 2.8-4.2 with its top above H 12.5. Its shape is not readable. Mostly left of this zone.",
+  "Left of this zone but belonging to the same wall: three gilded winged heads (x 1065-1180), a long pole carried on iron rings along the street wall (from (1245, 570) toward V; about H 11 if it is 0.25 off the wall, from Zr about 2.8 to about 12), and the large cavetto roof cornice (x 900-1100). Not surveyed.",
+  "The two birds inside the cage: inside its footprint, not placed separately.",
+  "The far end of the entablature along the street (near x 1000, y 1860-2050) is outside this zone; the entablature and cornice run the whole length of the street side."
+ ]
+}
