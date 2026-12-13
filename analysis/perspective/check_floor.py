@@ -148,7 +148,8 @@ def main():
     m = json.loads((folder / "measurements.json").read_text())
     vx, vy = m["vp"]
     rng = np.random.default_rng(1)
-    p = ridge_pixels(load_grey())
+    grey = load_grey()
+    p = ridge_pixels(grey)
     out = {"vp": [vx, vy]}
 
     # ---------- 1. orthogonal joints and the vanishing point
@@ -462,6 +463,62 @@ def main():
                    "d2_predicted": round(float(vx + dist_model), 1), "d1_predicted": round(float(vx - dist_model), 1)}
     print(f"GRID  joints meet the front edge at {front[:, 1].round(1).tolist()}; widths {np.diff(front[:, 1]).round(1).tolist()}; mean {width:.1f}")
     print(f"  distance from tile width and row spacing (square tiles): {dist_model:.1f} -> D1 = {vx - dist_model:.1f}, D2 = {vx + dist_model:.1f}")
+
+    # ---------- 5. where the viewer's eye is, in tiles
+    # A floor point at depth z (from the eye) is drawn at y - horizon = h D / z, and a tile of side s there is s D / z wide
+    # (h = eye height, D = distance of the eye from the picture in px). So rows give 1/(y - horizon) = a + b k with
+    # a / b = depth of row 0 in tile DEPTHS (no square tiles needed), and width / (y0 - horizon) = s / h.
+    keep_all = np.ones(len(k), bool)
+
+    def front_distance(horizon, keep=keep_all):
+        (a_, b_), _, _ = series(k[keep], y[keep], horizon)
+        return float(a_ / b_)
+
+    from_rows = front_distance(vy)
+    leave_one_out = [front_distance(vy, np.arange(len(k)) != i) for i in range(len(k))]
+    horizon_moved = {dh: front_distance(vy + dh) for dh in (-8, -4, 4, 8)}
+    d_right = abs(out["right_diagonals"]["x_at_horizon_weighted_mean_of_full_diagonals"] - vx)
+    d_left = abs(out["left_diagonals"]["x_at_horizon_weighted_mean_of_full_diagonals"] - vx)
+    med = {fam: float(np.median([t["x_at_horizon"] for t in out[fam]["pairs"] if t["tiles"] >= 2])) for fam in ("right_diagonals", "left_diagonals")}
+    d_med = (abs(med["right_diagonals"] - vx) + abs(med["left_diagonals"] - vx)) / 2
+    d_tilt = (out["right_diagonals"]["distance_from_vp_along_horizon_tilted_like_rows"]
+              + out["left_diagonals"]["distance_from_vp_along_horizon_tilted_like_rows"]) / 2
+    # the stone ledge in front of the tiles: its front edge is the strongest light-to-dark step between y 3940 and 3990
+    from scipy import ndimage as ndi
+    step = ndi.gaussian_filter1d(ndi.gaussian_filter1d(grey, 2, axis=0, order=1), 6, axis=1)
+    ledge = {x: 3940 + int(step[3940:3990, x].argmin()) for x in range(100, 1501, 100)}
+    y_ledge = float(3940 + step[3940:3990, int(round(vx))].argmin())
+    ledge_rows = (1 / (y_ledge - vy) - a) / b            # row number of the ledge's front edge (negative: in front of row 0)
+    width_at_ledge = width * (y_ledge - vy) / (y0 - vy)   # px width of a tile lying at the ledge's front edge
+    size = grey.shape[::-1]
+    viewer = {
+        "eye_to_first_row_in_tile_depths_from_rows": round(from_rows, 2),
+        "from_rows_leave_one_row_out": [round(t, 2) for t in leave_one_out],
+        "from_rows_horizon_moved_px": {str(dh): round(t, 2) for dh, t in horizon_moved.items()},
+        "eye_to_first_row_in_tile_widths_from_diagonals": {
+            "right_family": round(d_right / width, 2), "left_family": round(d_left / width, 2),
+            "mean_of_the_two": round((d_right + d_left) / 2 / width, 2),
+            "mean_of_medians_of_diagonals_over_2_or_more_tiles": round(d_med / width, 2),
+            "on_horizon_sloping_like_rows": round(d_tilt / width, 2)},
+        "viewing_distance_px": {"from_rows_and_tile_width": round(from_rows * width, 0), "from_diagonals_mean": round((d_right + d_left) / 2, 0),
+                                "from_diagonal_medians": round(d_med, 0)},
+        "eye_height_in_tile_widths": round((y0 - vy) / width, 2),
+        "eye_height_horizon_moved_8px": [round((y0 - vy - 8) / width, 2), round((y0 - vy + 8) / width, 2)],
+        "eye_sideways_tiles_right_of_joint_0": round((vx - front[0, 1]) / width, 2),
+        "eye_sideways_px_from_joint_2": round(float(vx - corners[(2, 0)][0]), 1),
+        "ledge_front_edge_y_at_vp_x": y_ledge, "ledge_front_edge_y_by_x": ledge,
+        "ledge_depth_in_tiles": round(float(-ledge_rows), 2),
+        "eye_to_ledge_front_edge_in_tiles": round(float(from_rows + ledge_rows), 2),
+        "tile_width_px_at_ledge_front_edge": round(float(width_at_ledge), 1),
+        "picture_size_in_tiles_if_picture_plane_at_ledge_front": [round(size[0] / width_at_ledge, 2), round(size[1] / width_at_ledge, 2)],
+        "picture_size_in_tiles_if_picture_plane_at_first_row": [round(size[0] / width, 2), round(size[1] / width, 2)],
+        "viewing_distance_over_picture_width": round(from_rows * width / size[0], 3),
+    }
+    viewer = json.loads(json.dumps(viewer, default=float))   # plain numbers
+    out["viewer"] = viewer
+    print("VIEWER")
+    for key, val in viewer.items():
+        print(f"  {key}: {val}")
     (folder / "floor_check.json").write_text(json.dumps(out, indent=2))
 
 

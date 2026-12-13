@@ -6,8 +6,11 @@
                            line actually passes
   floor_check.jpg          the pavement test: joints against V, tile diagonals against the
                            distance points, with enlargements of the three meeting places
+  viewer_position.jpg      where the eye is, in floor tiles: a section and a plan
+  ceiling_check.jpg        the ceiling of the Virgin's room: its mouldings and the diagonals
+                           of its cells, continued to the horizon (needs ceiling_check.json)
 
-Usage: python draw.py [folder with measurements.json, lines.csv and floor_check.json]
+Usage: python draw.py [folder with measurements.json, lines.csv, floor_check.json and ceiling_check.json]
 """
 import csv
 import json
@@ -417,12 +420,210 @@ def floor_figure(folder, m, fc):
     print("floor_check.jpg", canvas.size)
 
 
+def arrow_dim(d, p, q, text, fnt, fill=INK, offset=(0, -16), anchor="mm"):
+    """A dimension line from p to q with end ticks and a label at its middle."""
+    p, q = np.array(p, float), np.array(q, float)
+    u = (q - p) / max(np.hypot(*(q - p)), 1e-9)
+    n = np.array([-u[1], u[0]])
+    d.line([tuple(p), tuple(q)], fill=fill + (255,), width=3)
+    for e in (p, q):
+        d.line([tuple(e - n * 9), tuple(e + n * 9)], fill=fill + (255,), width=3)
+    mid = (p + q) / 2 + np.array(offset)
+    tag(d, tuple(mid), text, fnt, fill, anchor=anchor, pad=3)
+
+
+def viewer_figure(folder, m, fc):
+    """Where the eye is, measured in floor tiles: a section along the line of sight and a plan."""
+    v = fc["viewer"]
+    vx, vy = m["vp"]
+    dist, ledge = v["eye_to_first_row_in_tile_depths_from_rows"], v["ledge_depth_in_tiles"]
+    eye_h, side = v["eye_height_in_tile_widths"], v["eye_sideways_tiles_right_of_joint_0"]
+    wl = v["tile_width_px_at_ledge_front_edge"]          # px width of a tile lying in the picture plane
+    src_w, src_h = Image.open(IMAGE).size
+    up, down, left, right = vy / wl, (src_h - vy) / wl, vx / wl, (src_w - vx) / wl   # picture around the eye's foot point, tiles
+    s, z0, top1 = 92, 300, 190                           # px per tile; page x of the eye; top of the section
+    far = 9.4
+    Zx = lambda zt: z0 + (zt + dist) * s
+    ys = lambda ht: top1 + (eye_h + up - ht) * s
+    top2 = ys(eye_h - down) + 290
+    yp = lambda xt: top2 + (xt - (side - left)) * s
+    W, H = round(Zx(far)) + 250, round(yp(side + right)) + 150
+    canvas = Image.new("RGB", (W, H), (255, 255, 255))
+    d = ImageDraw.Draw(canvas, "RGBA")
+    f_title, f_med, f_small = font(40, True), font(27), font(23)
+    d.text((24, 18), "Where the viewer's eye is, in floor tiles", font=f_title, fill=INK)
+    d.text((24, 72), f"Eye: {dist - ledge:.2f} tiles from the picture plane (front of the stone ledge), {dist:.2f} tiles from the first joint of the tiles,",
+           font=f_med, fill=INK)
+    d.text((24, 106), f"{eye_h:.2f} tiles above the floor, straight in front of joint 2 (the middle of the four tiles).", font=f_med, fill=INK)
+
+    # --- section
+    d.text((24, top1 - 40), "Section along the line of sight (seen from the viewer's left)", font=font(27, True), fill=INK)
+    eye = (Zx(-dist), ys(eye_h))
+    dashed(d, (Zx(-dist) - 110, ys(0)), (Zx(-ledge), ys(0)), GREY + (255,), 2, dash=14, gap=10)
+    d.text((Zx(-dist) + 16, ys(0) - 34), "floor level continued (not in the picture)", font=f_small, fill=GREY)
+    d.line([(Zx(-ledge), ys(0)), (Zx(0), ys(0))], fill=GREY + (255,), width=9)
+    d.line([(Zx(0), ys(0)), (Zx(far), ys(0))], fill=CYAN + (255,), width=5)
+    for k in range(9):
+        d.line([(Zx(k), ys(0) - 12), (Zx(k), ys(0) + 12)], fill=CYAN + (255,), width=4)
+        d.text((Zx(k), ys(0) + 16), str(k), font=f_small, fill=CYAN, anchor="ma")
+        d.line([eye, (Zx(k), ys(0))], fill=GREY + (150,), width=1)
+        t = (dist - ledge) / (dist + k)                  # where this sight line crosses the picture plane
+        q = (Zx(-ledge), eye[1] + (ys(0) - eye[1]) * t)
+        d.ellipse([q[0] - 5, q[1] - 5, q[0] + 5, q[1] + 5], fill=CYAN + (255,))
+    tag(d, (Zx(4.4), ys(0) - 34), "pavement joints (rows 0 to 8 measured)", f_small, CYAN, anchor="mm", pad=3)
+    d.line([(Zx(-ledge), ys(eye_h + up)), (Zx(-ledge), ys(eye_h - down))], fill=INK + (255,), width=7)
+    tag(d, (Zx(-ledge) + 16, ys(eye_h + up) + 22), "picture plane (top edge of the painting here)", f_small, INK, pad=3)
+    tag(d, (Zx(-ledge) + 16, ys(eye_h - down) + 20), "bottom edge of the painting", f_small, INK, pad=3)
+    tag(d, (Zx(-ledge) + 16, ys(eye_h * 0.55)), "dots: where the joints appear in the picture", f_small, CYAN, pad=3)
+    dashed(d, eye, (Zx(far), eye[1]), BLUE + (255,), 3, dash=20, gap=12)
+    tag(d, (Zx(4.4), eye[1] - 24), "eye level = horizon of the picture", f_small, BLUE, anchor="mm", pad=3)
+    d.ellipse([eye[0] - 11, eye[1] - 11, eye[0] + 11, eye[1] + 11], fill=RED + (255,), outline=(255, 255, 255, 255))
+    tag(d, (eye[0], eye[1] - 34), "eye", f_med, RED, anchor="mm", pad=3)
+    arrow_dim(d, (eye[0] - 60, ys(0)), (eye[0] - 60, eye[1]), f"{eye_h:.2f} tiles", f_med, offset=(-12, 0), anchor="rm")
+    arrow_dim(d, (eye[0], ys(0) + 120), (Zx(-ledge), ys(0) + 120), f"{dist - ledge:.2f} tiles to the picture plane", f_med, offset=(0, -22))
+    arrow_dim(d, (eye[0], ys(0) + 200), (Zx(0), ys(0) + 200), f"{dist:.2f} tiles to the first joint (row 0)", f_med, offset=(0, 26))
+
+    # --- plan
+    d.text((24, top2 - 70), "Plan (seen from above; the viewer's left is up)", font=font(27, True), fill=INK)
+    pe = (Zx(-dist), yp(side))
+    d.rectangle([Zx(-ledge), yp(side - left), Zx(0), yp(side + right)], fill=GREY + (70,))
+    for c in range(5):
+        d.line([(Zx(0), yp(c)), (Zx(8.6), yp(c))], fill=GREEN + (255,), width=5 if c == 2 else 3)
+        d.text((Zx(8.6) + 10, yp(c)), "foot of the house wall" if c == 4 else f"joint {c}", font=f_small, fill=GREEN, anchor="lm")
+    for k in range(9):
+        d.line([(Zx(k), yp(0)), (Zx(k), yp(4))], fill=CYAN + (255,), width=3)
+    d.line([(Zx(-ledge), yp(side - left)), (Zx(-ledge), yp(side + right))], fill=INK + (255,), width=7)
+    tag(d, (Zx(-ledge) + 18, yp(side + right) - 60), "picture plane: the painting", f_small, INK, pad=3)
+    tag(d, (Zx(-ledge) + 18, yp(side + right) - 26), f"is {left + right:.2f} tiles wide here", f_small, INK, pad=3)
+    for edge in (side - left, side + right):
+        d.line([pe, (Zx(-ledge), yp(edge))], fill=GREY + (200,), width=2)
+    dashed(d, pe, (Zx(8.5), pe[1]), BLUE + (255,), 3, dash=20, gap=12)
+    tag(d, (Zx(4.4), pe[1] + 26), "straight ahead of the eye: towards V", f_small, BLUE, anchor="mm", pad=3)
+    d.ellipse([pe[0] - 11, pe[1] - 11, pe[0] + 11, pe[1] + 11], fill=RED + (255,), outline=(255, 255, 255, 255))
+    tag(d, (pe[0], pe[1] - 34), "eye", f_med, RED, anchor="mm", pad=3)
+    arrow_dim(d, (Zx(-ledge) - 50, yp(0)), (Zx(-ledge) - 50, yp(side)), f"{side:.2f} tiles", f_med, offset=(-12, 0), anchor="rm")
+    yb = yp(side + right) + 40
+    d.text((24, yb), "One tile = one pavement tile, taken as square (the picture cannot show whether a tile is as deep as it is wide). "
+           "In front of row 0 lies a plain stone ledge.", font=f_small, fill=INK)
+    d.text((24, yb + 32), "The picture plane is put at the front face of that ledge (the face with the inscription). "
+           "That is a choice; see the write-up.", font=f_small, fill=INK)
+    canvas.save(folder / "viewer_position.jpg", quality=90)
+    print("viewer_position.jpg", canvas.size)
+
+
+def ceiling_figure(folder, m, fc):
+    """The ceiling of the Virgin's room: fitted mouldings, crossings and cell diagonals, and where they lead."""
+    path = folder / "ceiling_check.json"
+    if not path.exists():
+        print("no ceiling_check.json: run check_ceiling.py first")
+        return
+    cc = json.loads(path.read_text())
+    vx, vy = m["vp"]
+    src = Image.open(IMAGE).convert("RGB")
+    w, h = src.size
+    cx0, cy0, cx1, cy1, z, top = 1795, 1778, 2235, 1946, 5.5, 200
+    zw, zh = round((cx1 - cx0) * z), round((cy1 - cy0) * z)
+    X0, X1, Y0, Y1, sc = -1660, 3260, 1640, 2400, 0.5
+    W = round((X1 - X0) * sc)
+    ov_top = top + zh + 100
+    canvas = Image.new("RGB", (W, ov_top + round((Y1 - Y0) * sc) + 150), (255, 255, 255))
+    f_title, f_med, f_small = font(44, True), font(30), font(25)
+    left0 = (W - zw) // 2
+    Z = lambda x, y: (left0 + (x - cx0) * z, top + (y - cy0) * z)
+    piece = src.crop((cx0, cy0, cx1, cy1)).resize((zw, zh), Image.BICUBIC)
+    canvas.paste(Image.blend(piece, Image.new("RGB", piece.size, (255, 255, 255)), 0.12), (left0, top))
+    layer = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+    ld = ImageDraw.Draw(layer)
+    y_on = lambda t, x: t["c"][1] + t["u"][1] / t["u"][0] * (x - t["c"][0])
+    for t in cc["level_mouldings"]:
+        xa, xb = t["visible_x"]
+        ld.line([Z(xa, y_on(t, xa)), Z(xb, y_on(t, xb))], fill=CYAN + (255,), width=2)
+        tag(ld, Z(2229, y_on(t, 2229) - 7), f"T{t['number']}", font(24, True), CYAN, anchor="rm", pad=2)
+    for r in cc["receding_lines"]:
+        bead = r["name"].startswith("bead")
+        colr = GREEN if bead else ORANGE
+        c, u = np.array(r["c"]), np.array(r["u"])
+        ld.line([Z(cx0 - 60, y_on(r, cx0 - 60)), Z(cx1 + 60, y_on(r, cx1 + 60))], fill=colr + (110,), width=1)
+        ld.line([Z(*r["ends"][0]), Z(*r["ends"][1])], fill=colr + (255,), width=2)
+    names = {"a": (1848, 1836), "b": (1905, 1905), "c": (2105, 1909)}
+    for name, (x, y) in names.items():
+        tag(ld, Z(x, y), name, font(26, True), GREEN, anchor="mm", pad=2)
+    for g in cc["diagonals"]:
+        colr = MAGENTA if g["direction"].startswith("right") else VIOLET
+        if "hidden" in g["span"]:
+            dashed(ld, Z(*g["p"]), Z(*g["q"]), colr + (255,), 3, dash=18, gap=12)
+        elif g["span"] != "one cell" or g["direction"].startswith("left"):
+            ld.line([Z(*g["p"]), Z(*g["q"])], fill=colr + (255,), width=3)
+    for t in cc["crossings"]:
+        q = Z(t["x"], t["y"])
+        ld.ellipse([q[0] - 8, q[1] - 8, q[0] + 8, q[1] + 8], fill=(255, 255, 255, 255), outline=INK + (255,), width=3)
+        tag(ld, (q[0] + 14, q[1] + 24), f"({t['bead']},{t['level']})", font(22, True), INK, pad=2)
+    mask = Image.new("L", canvas.size, 0)
+    ImageDraw.Draw(mask).rectangle([left0, top, left0 + zw, top + zh], fill=255)
+    canvas.paste(Image.alpha_composite(canvas.convert("RGBA"), layer).convert("RGB"), (0, 0), mask)
+    d = ImageDraw.Draw(canvas, "RGBA")
+    d.rectangle([left0, top, left0 + zw, top + zh], outline=INK + (255,), width=2)
+    d.text((20, 18), "Ceiling of the Virgin's room: where its lines and the diagonals of its cells lead", font=f_title, fill=INK)
+    d.text((20, 78), f"The visible piece of the ceiling, enlarged {z}x. Thin lines are fitted to the rows of pearls: cyan = level mouldings T1 to T3, "
+           "green = receding mouldings a, b, c,", font=f_small, fill=INK)
+    d.text((20, 110), "orange = thin gold lines. Circles = crossings of the mouldings. Magenta and violet = diagonals of the cells "
+           "(dashed: its far end is hidden behind the capital).", font=f_small, fill=INK)
+    d.line([(left0 + zw - 16 - 20 * z, top + zh - 18), (left0 + zw - 16, top + zh - 18)], fill=(255, 255, 255, 255), width=5)
+    d.text((left0 + zw - 24 - 20 * z, top + zh - 18), "20 px", font=font(19), fill=(255, 255, 255), anchor="rm")
+
+    # --- overview along the horizon
+    P = lambda x, y: ((x - X0) * sc, ov_top + (y - Y0) * sc)
+    part = Image.blend(src, Image.new("RGB", src.size, (255, 255, 255)), 0.5).crop((0, Y0, w, Y1))
+    canvas.paste(part.resize((round(w * sc), round((Y1 - Y0) * sc)), Image.LANCZOS), (round(-X0 * sc), ov_top))
+    d.text((20, ov_top - 60), "The same lines continued to the horizon (the painting is the faded strip; the picture ends at the thin frame).",
+           font=f_small, fill=INK)
+    d.line([P(X0, vy), P(X1, vy)], fill=BLUE + (255,), width=3)
+    for r in cc["receding_lines"]:
+        colr = GREEN if r["name"].startswith("bead") else ORANGE
+        d.line([P(*r["ends"][1]), P(r["x_at_horizon"], vy)], fill=colr + (200,), width=2)
+    for g in cc["diagonals"]:
+        colr = MAGENTA if g["direction"].startswith("right") else VIOLET
+        far_pt = P(g["x_at_horizon"], vy)
+        if "hidden" in g["span"]:
+            dashed(d, P(*g["p"]), far_pt, colr + (255,), 2, dash=16, gap=10)
+        else:
+            d.line([P(*g["p"]), far_pt], fill=colr + (230,), width=3 if g["span"] == "two cells" else 1)
+        d.line([(far_pt[0], far_pt[1] - 12), (far_pt[0], far_pt[1] + 12)], fill=colr + (255,), width=3)
+    two = cc["diagonals"][0]
+    lefts = [g for g in cc["diagonals"] if g["direction"].startswith("left")]
+    tag(d, P(two["x_at_horizon"], vy - 56), f"ceiling, right: x = {two['x_at_horizon']:.0f} +/- {two['sd']:.0f}", f_med, MAGENTA, anchor="mm", pad=4)
+    tag(d, P(np.mean([g["x_at_horizon"] for g in lefts]), vy - 56),
+        "ceiling, left: x = " + " and ".join(f"{g['x_at_horizon']:.0f}" for g in lefts), f_med, VIOLET, anchor="mm", pad=4)
+    for fam, name in (("right_diagonals", "D2"), ("left_diagonals", "D1")):
+        x = fc[fam]["x_at_horizon_weighted_mean_of_full_diagonals"]
+        q = P(x, vy)
+        d.line([(q[0], q[1] - 22), (q[0], q[1] + 22)], fill=INK + (255,), width=5)
+        tag(d, (q[0] - 10, q[1] + 50), f"floor {name}: x = {x:.0f}", f_med, INK, anchor="lm" if name == "D1" else "rm", pad=4)
+    q = P(vx, vy)
+    d.ellipse([q[0] - 9, q[1] - 9, q[0] + 9, q[1] + 9], outline=BLUE + (255,), width=4)
+    tag(d, P(vx, vy + 50), f"V ({vx:.0f}, {vy:.0f})", f_med, BLUE, anchor="mm", pad=4)
+    d.rectangle([P(0, Y0), P(w, Y1)], outline=INK + (120,), width=1)
+    yb = ov_top + round((Y1 - Y0) * sc) + 20
+    mp = cc["meeting_point_all_receding_lines"]
+    s_ = cc["summary"]
+    d.text((20, yb), f"Receding lines of the ceiling meet at ({mp['point'][0]:.0f}, {mp['point'][1]:.0f}) +/- ({mp['sd'][0]:.0f}, {mp['sd'][1]:.0f}); "
+           f"V is ({vx:.0f}, {vy:.0f}). The diagonals of the cells meet the horizon about {s_['distance_from_two_cell_diagonal']:.0f} px from V;",
+           font=f_small, fill=INK)
+    d.text((20, yb + 34), f"the diagonals of the floor tiles meet it about {cc['floor_viewing_distance_px']:.0f} px from V. "
+           f"Tiles and cells cannot both be square: if the tiles are, the cells are {s_['cell_depth_over_width_if_seen_from_floor_distance']:.2f} "
+           "times as deep as wide.", font=f_small, fill=INK)
+    canvas.save(folder / "ceiling_check.jpg", quality=90)
+    print("ceiling_check.jpg", canvas.size)
+
+
 def main():
     folder = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).parent
     m, rows, fc = load(folder)
     main_diagram(folder, m, rows, fc)
     detail(folder, m, rows)
     floor_figure(folder, m, fc)
+    viewer_figure(folder, m, fc)
+    ceiling_figure(folder, m, fc)
 
 
 if __name__ == "__main__":

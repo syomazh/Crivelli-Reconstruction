@@ -1984,5 +1984,74 @@
     "distance_from_width_and_row_spacing": 2265.7,
     "d2_predicted": 3056.8,
     "d1_predicted": -1474.6
+  },
+  "viewer": {
+    "eye_to_first_row_in_tile_depths_from_rows": 5.95,
+    "from_rows_leave_one_row_out": [
+      5.99,
+      5.94,
+      5.95,
+      5.95,
+      5.95,
+      5.94,
+      5.95,
+      5.96,
+      5.96
+    ],
+    "from_rows_horizon_moved_px": {
+      "-8": 6.01,
+      "-4": 5.98,
+      "4": 5.92,
+      "8": 5.89
+    },
+    "eye_to_first_row_in_tile_widths_from_diagonals": {
+      "right_family": 5.88,
+      "left_family": 6.0,
+      "mean_of_the_two": 5.94,
+      "mean_of_medians_of_diagonals_over_2_or_more_tiles": 5.96,
+      "on_horizon_sloping_like_rows": 5.94
+    },
+    "viewing_distance_px": {
+      "from_rows_and_tile_width": 2269.0,
+      "from_diagonals_mean": 2265.0,
+      "from_diagonal_medians": 2274.0
+    },
+    "eye_height_in_tile_widths": 4.2,
+    "eye_height_horizon_moved_8px": [
+      4.17,
+      4.22
+    ],
+    "eye_sideways_tiles_right_of_joint_0": 2.0,
+    "eye_sideways_px_from_joint_2": 6.4,
+    "ledge_front_edge_y_at_vp_x": 3967.0,
+    "ledge_front_edge_y_by_x": {
+      "100": 3974,
+      "200": 3972,
+      "300": 3971,
+      "400": 3969,
+      "500": 3969,
+      "600": 3968,
+      "700": 3967,
+      "800": 3967,
+      "900": 3967,
+      "1000": 3968,
+      "1100": 3978,
+      "1200": 3967,
+      "1300": 3968,
+      "1400": 3968,
+      "1500": 3971
+    },
+    "ledge_depth_in_tiles": 0.28,
+    "eye_to_ledge_front_edge_in_tiles": 5.67,
+    "tile_width_px_at_ledge_front_edge": 399.4,
+    "picture_size_in_tiles_if_picture_plane_at_ledge_front": [
+      7.5,
+      10.58
+    ],
+    "picture_size_in_tiles_if_picture_plane_at_first_row": [
+      7.86,
+      11.09
+    ],
+    "viewing_distance_over_picture_width": 0.757
   }
 }

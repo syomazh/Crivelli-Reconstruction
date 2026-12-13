@@ -6,6 +6,8 @@ Everything here comes from one input: the image file in the repository root (299
 
 - Enlargement around the vanishing point, showing where each measured line really passes: [vp_detail.jpg](vp_detail.jpg).
 - The pavement test (joints against V, tile diagonals against the distance points): [floor_check.jpg](floor_check.jpg), explained in [Pavement test](#pavement-test) below.
+- Where the viewer's eye is, in floor tiles: [viewer_position.jpg](viewer_position.jpg), explained in [Where the viewer stands](#where-the-viewer-stands-in-floor-tiles).
+- The ceiling of the Virgin's room and the diagonals of its cells: [ceiling_check.jpg](ceiling_check.jpg), explained in [Ceiling of the Virgin's room](#ceiling-of-the-virgins-room).
 
 ## Result
 
@@ -14,6 +16,8 @@ Everything here comes from one input: the image file in the repository root (299
 - **How well it holds.** 95 receding lines were measured, 72,000 px of edge in total, in ten building elements. 67 of them pass V within 0.35°, 19 more within 0.8°, and 9 miss by 0.8° to 1.9°. The median miss is 4 px.
 - **How well V is known.** About ±5 px. The least-squares fit gives (791.1, 2291.0) with a formal error of (0.5, 1.0) px. The voting estimate is (787.5, 2296.5), the best single element alone gives (793.5, 2288.4), and an earlier run with a stricter edge threshold gave (795.6, 2288.0). The spread between these is the honest uncertainty.
 - **Pavement.** The near pavement is a grid of equal tiles that agrees with V. Its diagonals meet the horizon about 2270 px either side of V. The strip of pavement beyond the figures does not continue that grid exactly.
+- **Viewer.** The eye is 5.95 ± 0.08 tiles in front of the first joint of the tiles and about 5.7 tiles in front of the picture surface, if that surface is the front face of the stone ledge at the bottom. It is 4.2 tiles above the floor and straight in front of the middle joint of the street. In round numbers: six tiles back, at the eye height of the man standing at the far end of the street.
+- **Ceiling of the Virgin's room.** Its slanting mouldings are orthogonals and meet at V, loosely (each passes 7 to 13 px above V). The diagonals of its cells meet the horizon about 1680 px from V: at x ≈ 2450 on the right, which is on the red bed curtain, and at x ≈ −900 to −1000 on the left. They do not go to the distance points of the floor (3034 and −1496).
 
 ## Main elements and grid of construction
 
@@ -69,6 +73,8 @@ Everything here comes from one input: the image file in the repository root (299
 - **D1 and D2 are not symmetric on a level horizon.** The right diagonals meet it about 2250 px from V and the left ones about 2295 px. The slope of the rows accounts for this (see the pavement test).
 - **Left-hand pavement joints.** Joints 0, −1 and −2 cross the horizon 7 to 9 px left of V. Joints 1, 2, 3 and the wall foot cross it 2 to 5 px right of V.
 - **Far strip of the pavement.** Its tiles are about 9 % deeper than the near grid allows, and its own diagonals meet the horizon about 10 % nearer to V. It is not an exact continuation of the near pavement.
+- **Ceiling of the Virgin's room against the floor.** The diagonals of the ceiling cells meet the horizon about 1680 px from V, the diagonals of the floor tiles about 2270 px from V. The two grids cannot both be made of squares seen from one distance (see [Ceiling of the Virgin's room](#ceiling-of-the-virgins-room)).
+- **Ceiling mouldings of the room.** All seven measured lines pass above V, six of them by 7 to 13 px.
 
 None of these is a second construction. They are deviations of about 1° or less inside a single one-point scheme.
 
@@ -189,6 +195,121 @@ Beyond the figures the eight transversal joints lie at y = 2783.0, 2757.3, 2735.
 - The pavement is not "one grid, at least 18 tiles deep". The near grid is certain for rows 0 to 8.
 - The diagram draws every row, and marks what is seen and what is inferred.
 
+## Where the viewer stands, in floor tiles
+
+![Viewer position](viewer_position.jpg)
+
+**Answer.** The eye is **5.95 ± 0.08 tiles in front of the first joint of the tiles**, and **about 5.7 tiles in front of the picture surface** if that surface is the front face of the stone ledge. In round numbers it is six tiles back. It is **4.2 tiles above the floor** and **straight in front of joint 2**, the middle joint of the four tiles of the street.
+
+| | Tiles | Measured from |
+| --- | --- | --- |
+| Eye to the first joint of the tiles (row 0) | 5.95 ± 0.08 | the spacing of rows 0 to 8 and the horizon |
+| Depth of the stone ledge in front of the tiles | 0.28 | its front edge, at y = 3967 |
+| Eye to the picture plane, put at the front face of the ledge | 5.67 ± 0.08 | the two lines above |
+| Eye height above the floor | 4.20 ± 0.04 | the height of the horizon over row 0, in tile widths |
+| Eye sideways | on joint 2, within 0.03 tile | V is 6 px right of joint 2 at the front edge |
+
+### How it follows from the measurements
+
+A point of the floor at depth z in front of the eye is drawn h·d / z below the horizon, where h is the eye height and d the distance of the eye from the picture. For rows of equal tiles, 1 / (y − horizon) therefore grows by the same step from each row to the next: 1 / (y of row k − horizon) = a + b·k. The ratio a / b is the depth of row 0 from the eye, counted in tiles. It needs no scale and no assumption about the shape of a tile.
+
+- **Rows.** Rows 0 to 8 with the horizon at y = 2291 give a / b = 5.95. The fit leaves 1.8 px rms. Leaving out any one row gives 5.94 to 5.99. Moving the horizon by 8 px either way gives 6.01 and 5.89. Rows that find their own horizon give 5.93 ± 0.09.
+- **Diagonals.** The distance of a distance point from V, divided by the width of a tile on row 0 (381.2 px), is the same quantity. The right family gives 5.88, the left 6.00, their mean 5.94, and the diagonals over two or more tiles 5.96.
+- **Tile widths alone.** The tiles of rows 0 to 4 are 381, 326, 286, 254 and 228 px wide. That rate of shrinking gives 5.98 ± 0.03, and it uses neither the horizon nor V.
+- **Eye height.** The horizon is 1599 px above row 0, and a tile is 381.2 px wide there: 4.20 tiles.
+- **In pixels.** If the tiles are square, the eye is 2269 px from the picture, 0.757 of its width. Someone who looks at the real painting from the constructed point stands three quarters of its width away, with the eye 54 % of the way down and 26 % of the way in from the left edge.
+
+### What lies in front of the tiles, and where the picture plane is
+
+The perspective fixes the eye relative to the pavement, not relative to the picture surface. A picture plane placed nearer or farther gives the same picture, larger or smaller. So "distance from the painting, in tiles" needs a place for the picture plane in the scene. This is what the image shows at the bottom:
+
+- The tiles end at a dark line at y = 3890 (row 0). The joints do not continue below it.
+- Below it is a plain light band, 77 px deep, down to a sharp edge at y = 3967 to 3974. It is a level surface flush with the pavement. The bases of both pilasters stand on it, the lower side edges of their plinths run across it towards V, and the apple and the gourd lie across the seam with unbroken shadows.
+- Below that edge is a vertical face seen square on, with the inscription panels and the shields. The end of the gourd hangs about 25 px past the edge and throws a shadow on this face.
+
+I put the picture plane at that front face. It is the nearest thing in the scene, it is frontal, and the gourd is painted as if it came out past it. With that choice a tile lying in the picture plane is 399 px wide, the painting is 7.5 tiles wide and 10.6 tiles high, and the eye is 5.67 tiles in front of it. With the picture plane at row 0 the figure is 5.95.
+
+### A check with the standing man
+
+One figure stands upright on the pavement: the man in the brown robe and red cap at the far end of the street. His shoes are at y = 2653 and his eye at y = 2295. The horizon is at 2291. A person standing on the floor whose eyes are at the viewer's eye level has them on the horizon, wherever he stands. His eye is 4 px under the horizon in a height of 362 px, so the viewer's eye is 1.01 times as high as his. The viewer is a standing person on the level of the street, a tile is close to a quarter of a man's eye height, and the viewing distance is about 1.35 eye heights. Turning tiles into metres needs a size from outside the picture, and none is used here.
+
+### Checked independently
+
+Two more agents worked without seeing any of the above. One was given only the measured rows and corners and derived the eye position from first principles. It gives 5.95 ± 0.08 from the rows, 5.94 ± 0.06 from the diagonals, 5.98 ± 0.03 from the tile widths alone, an eye height of 4.19 ± 0.04 and the eye over joint 2 within 0.03 tile. The other read the bottom of the picture and the standing figures by eye. It puts the edge of the ledge at y = 3967 to 3974, reads the band as a level surface for the reasons listed above, finds that only the gourd overhangs the edge, and reads the man's shoes at 2653 and his eye at 2295.
+
+The derivation corrected one statement of mine. I had taken the agreement between the row route (5.95) and the diagonal route (5.94) as a sign that the tiles are square. It is not: both routes measure the depth of row 0 in tile depths, whatever the shape of a tile. Their reports are in `blind_viewer_and_ceiling.json`.
+
+### What this rests on
+
+- The pavement is flat and level and its tiles are equal. Rows 0 to 8 fit that within 1.8 px.
+- "5.95 tiles" counts tile depths. It is also 5.95 tile widths, and 2269 px, only if the tiles are square. The picture cannot show that.
+- The picture plane at the front face of the ledge is my choice.
+- The ledge is taken to be level with the pavement. A step of a few pixels would not be visible.
+- The check with the man takes the far strip of pavement, where he stands, to be on the same level as the near pavement.
+
+## Ceiling of the Virgin's room
+
+![Ceiling check](ceiling_check.jpg)
+
+A piece of the room's ceiling shows between the capital of the pilaster and the red bed curtain, at x 1830 to 2200 and y 1785 to 1935. It carries a grid of mouldings, each a red strip with a row of pearls. Three run level across the picture (T1, T2, T3 from the top; T1 is the nearest to the viewer) and three run into depth (a, b, c from the left). Thin gold lines run beside the receding mouldings. Each cell of the grid holds a blue and gold panel.
+
+"The diagonals of the ceiling pattern" can mean two things, and both were measured:
+
+1. The slanting lines that are painted: the receding mouldings and the gold lines. In space they are orthogonals, so they should meet at V.
+2. The diagonals of the cells, from crossing to crossing. They are not painted. For square cells they should meet the horizon at the distance points, like the diagonals of the floor tiles.
+
+`check_ceiling.py` fits a straight line to the row of pearls of each moulding and to each gold line, in the same way as the pavement joints were fitted, and writes `ceiling_check.json`.
+
+### 1. The slanting lines meet at V, loosely
+
+| Line | Length fitted | Crosses the horizon at x | Passes V |
+| --- | --- | --- | --- |
+| Moulding a | 116 px | 772 ± 13 | 8 px above (0.36°) |
+| Moulding b | 320 px | 764 ± 2 | 9 px above (0.39°) |
+| Moulding c | 151 px | 745 ± 5 | 13 px above (0.52°) |
+| Gold line, top band | 27 px | 740 ± 47 | 20 px above (0.95°) |
+| Gold line, middle band | 123 px | 770 ± 12 | 7 px above (0.31°) |
+| Gold line, lower band, left | 68 px | 761 ± 17 | 10 px above (0.49°) |
+| Gold line, lower band, right | 107 px | 743 ± 12 | 13 px above (0.57°) |
+
+- Together the seven lines meet at (776, 2284) ± (40, 13). V = (791, 2291) is inside that range. The three mouldings alone meet at (823, 2270) ± (40, 12).
+- The meeting point is poorly fixed from side to side, because the lines differ in direction by only 7° and are short.
+- Every line passes V on the same side, above it, and crosses the horizon 20 to 50 px left of it. Six lines pass 7 to 13 px above V; the seventh is only 27 px long. That is a small systematic miss, of the same size as the other lines of the room (element G).
+
+### 2. The diagonals of the cells do not go to the floor's distance points
+
+Crossings of the mouldings (x, y):
+
+| | Moulding a | Moulding b | Moulding c |
+| --- | --- | --- | --- |
+| T1 | 1893.9, 1814.9 | 2163.3, 1816.3 | hidden by the curtain |
+| T2 | 1741.6, 1879.6 (hidden behind the capital) | 1977.8, 1879.2 | 2207.3, 1878.9 (17 px behind the edge of the curtain) |
+| T3 | hidden | 1831.9, 1928.7 | 2028.5, 1929.3 |
+
+Three of them, (a,1), (b,1) and (b,2), are marked on the painting by a small gold ring, and the fitted crossings fall on the rings within about 2 px.
+
+| Diagonal | Meets the horizon at x | Distance from V |
+| --- | --- | --- |
+| Right-going, two cells: (a,1), (b,2), (c,3) | 2454 ± 12 | 1663 px |
+| Right-going, one cell: (a,1) to (b,2) | 2515 ± 25 | 1724 px |
+| Right-going, one cell: (b,2) to (c,3) | 2395 ± 23 | 1604 px |
+| Left-going, one cell: (c,2) to (b,3) | −898 ± 130 | 1689 px |
+| Left-going, one cell: (b,1) to the hidden (a,2) | −1000 | 1791 px |
+
+- **Right-going diagonals** meet the horizon at x ≈ 2450. That point is inside the picture, on the red bed curtain at the height of the shelf. The middle crossing (b,2) lies 5 px off the straight line from (a,1) to (c,3), which is why the two halves give 2395 and 2515.
+- **Left-going diagonals** meet it at x ≈ −900 to −1000, outside the picture. Neither is seen whole: each uses one crossing that is hidden, so this side is weak.
+- **Half the distance between the two meeting points** is 1680 to 1730 px. It does not depend on where V is.
+- **A second route** gives the same: the cells are 0.556 times as wide as the ceiling is high above the eye, and their depths step 1 / (2291 − y) by 3.30 × 10⁻⁴ per cell (the two steps are 3.25 and 3.36, equal within 3 %). For square cells that is a distance of 1682 px.
+- **The floor** gives 2269 px, with D2 at x = 3034 and D1 at x = −1496.
+
+The difference is far outside the measuring error. For the long diagonal to reach the floor's D2, crossing (c,3) would have to lie 139 px further right than it does.
+
+What it means: the cells of the ceiling and the tiles of the floor cannot both be squares seen from one distance. Either the cells are oblongs, 1.35 times as deep as wide, or the ceiling was drawn for an eye at three quarters of the floor's distance (1680 against 2269 px). The image cannot tell these apart.
+
+### Checked independently
+
+A second agent is measuring the ceiling blind, from the image alone. Its result is not in yet and will be added here.
+
 ## Choices the picture does not settle
 
 1. **Direction of the horizon.** I drew it parallel to the image rows, following the level horizontals of the house front. The pavement rows suggest a line rising 0.2° to 0.4° to the right. That alternative would put the horizon about 13 px higher at the right edge and 5 px lower at the left edge, and it makes D1 and D2 symmetric.
@@ -200,10 +321,13 @@ Beyond the figures the eight transversal joints lie at y = 2783.0, 2757.3, 2735.
 7. **Corner error.** The ± ranges of the diagonals assume a corner is good to 1 px. The three measurements agree to about that.
 8. **Thresholds.** Lines shorter than 150 px are not used for V. Green, orange and red on the diagram mean under 0.35°, under 0.8° and over 0.8°. These limits are mine.
 9. **Which estimate to quote for V.** I quote the fit over all elements and take the uncertainty from the spread between methods, not from the formal error of the fit.
+10. **Where the picture plane is.** The distance of the viewer "from the painting" in tiles depends on it. I put it at the front face of the stone ledge, which gives 5.67 tiles. At the first joint of the tiles it is 5.95. The distance of the eye from the tiles themselves does not depend on this choice.
+11. **What "the diagonals of the ceiling pattern" are.** I measured both the painted slanting lines (orthogonals, which meet at V) and the unpainted diagonals of the cells (which meet the horizon at x ≈ 2450 and x ≈ −900 to −1000). I took a cell to be the space between neighbouring pearl mouldings.
+12. **Square cells or a second distance.** The ceiling and the floor disagree about the distance points. Whether the ceiling cells are oblong or were drawn for a nearer eye is not settled by the image.
 
 ## Not done
 
-- The viewing distance has no check outside the pavement (for example from the ceiling coffers).
+- The viewing distance has one check outside the pavement, the ceiling of the Virgin's room, and that check disagrees with the pavement. The coffers of the loggia ceiling have not been tested.
 - Figures and loose objects (bird cage, carpet, poles, books) were not analysed. They are not aligned with the buildings.
 - Only pixel units are given. The image carries no scale.
 - The pavement was measured three times independently. The wall measurements (`measure.py`) have not been reviewed by a second agent or person.
@@ -213,5 +337,6 @@ Beyond the figures the eight transversal joints lie at y = 2783.0, 2757.3, 2735.
 ```
 python analysis/perspective/measure.py       # about 2.5 minutes; needs numpy, scipy, Pillow
 python analysis/perspective/check_floor.py   # about 10 seconds; reads measurements.json
-python analysis/perspective/draw.py          # redraws the three diagrams
+python analysis/perspective/check_ceiling.py # a few seconds; reads measurements.json and floor_check.json
+python analysis/perspective/draw.py          # redraws the five diagrams
 ```
