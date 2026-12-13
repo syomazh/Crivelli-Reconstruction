@@ -1,0 +1,4642 @@
+{
+ "about": "Readings for the floor plan (Task II). Pixels are in the full-size painting (2996 x 4226). Each point lies on the named surface; plan.py turns it into a position in tiles with the camera of Task I. 'given' points are positions that follow from reasoning, not from one pixel.",
+ "axes": "X to the right of the eye's axis (joint 2 of the street = 0); Zr into depth from the first transverse joint (row 0); H up from the pavement. Unit: one pavement tile.",
+ "surfaces": {
+  "pavement": {
+   "kind": "floor",
+   "value": 0.0,
+   "how": "the tiled street; zero of heights"
+  },
+  "room_floor": {
+   "kind": "floor",
+   "value": 0.095,
+   "how": "top of the marble sill; the room floor is assumed level with it"
+  },
+  "tread1": {
+   "kind": "floor",
+   "value": 0.59,
+   "how": "first far step: riser 2580-2628 px at Zr 22.3"
+  },
+  "tread2": {
+   "kind": "floor",
+   "value": 1.07,
+   "how": "second far step"
+  },
+  "platform": {
+   "kind": "floor",
+   "value": 1.5,
+   "how": "platform under the gate, three risers above the pavement"
+  },
+  "ground_behind": {
+   "kind": "floor",
+   "value": 1.5,
+   "how": "ASSUMED: ground behind the gate level with the platform"
+  },
+  "landing": {
+   "kind": "floor",
+   "value": 4.99,
+   "how": "landing at the head of the outside stair, read on the brick face"
+  },
+  "bed_top": {
+   "kind": "floor",
+   "value": 2.79,
+   "how": "top of the bed, read in the plane of the bed front"
+  },
+  "house_wall": {
+   "kind": "receding_wall",
+   "value": 2.0,
+   "how": "street face of the house; its foot runs along joint X = +2"
+  },
+  "left_wall": {
+   "kind": "receding_wall",
+   "value": -2.84,
+   "how": "brick street face of the stair block; foot read at five points"
+  },
+  "left_facade": {
+   "kind": "receding_wall",
+   "value": -4.2,
+   "how": "CHOSEN: stone front of the left building; foot hidden, bounded to -3.9 ... -4.6"
+  },
+  "jamb_right": {
+   "kind": "receding_wall",
+   "value": 4.99,
+   "how": "right reveal of the doorway"
+  },
+  "passage_L": {
+   "kind": "receding_wall",
+   "value": -4.03,
+   "how": "left wall of the passage under the gate"
+  },
+  "passage_R": {
+   "kind": "receding_wall",
+   "value": 4.07,
+   "how": "right wall of the passage under the gate"
+  },
+  "house_front": {
+   "kind": "frontal_plane",
+   "value": 0.0,
+   "how": "front wall of the house: it stands on row 0"
+  },
+  "front_inner": {
+   "kind": "frontal_plane",
+   "value": 0.45,
+   "how": "inner face of the front wall (wall 0.45 thick)"
+  },
+  "desk_side": {
+   "kind": "frontal_plane",
+   "value": 0.5,
+   "how": "side panel of the reading desk, from its base on the room floor"
+  },
+  "figure_plane": {
+   "kind": "frontal_plane",
+   "value": 1.1,
+   "how": "CHOSEN: depth of the Virgin's head and body, 0.7 ... 1.5"
+  },
+  "angel_plane": {
+   "kind": "frontal_plane",
+   "value": 1.45,
+   "how": "depth of the angel's body, from knee and shoe on the pavement"
+  },
+  "bishop_plane": {
+   "kind": "frontal_plane",
+   "value": 2.2,
+   "how": "depth of the bishop's body, from alb hem and shoe on the pavement"
+  },
+  "bed_front": {
+   "kind": "frontal_plane",
+   "value": 3.63,
+   "how": "front of the bed: its wooden base meets the room floor at y 3261"
+  },
+  "back_wall": {
+   "kind": "frontal_plane",
+   "value": 7.4,
+   "how": "back wall of the room, from the far edge of the bed top (7.25 ... 7.55)"
+  },
+  "shelf_front": {
+   "kind": "frontal_plane",
+   "value": 6.56,
+   "how": "front edge of the wall shelf, from the foreshortening of its brackets"
+  },
+  "landing_front": {
+   "kind": "frontal_plane",
+   "value": 5.14,
+   "how": "top riser of the outside stair"
+  },
+  "gate_front": {
+   "kind": "frontal_plane",
+   "value": 31.8,
+   "how": "front of the gate, from the feet of the pier plinths on the platform (31.5 ... 34.1)"
+  },
+  "gate_back": {
+   "kind": "frontal_plane",
+   "value": 46.6,
+   "how": "back of the passage, by three routes (45.1 ... 49.8)"
+  },
+  "terrace_men": {
+   "kind": "frontal_plane",
+   "value": 32.8,
+   "how": "ASSUMED: the two men stand one tile behind the terrace parapet"
+  },
+  "far_wall": {
+   "kind": "frontal_plane",
+   "value": 148.7,
+   "how": "wall with merlons behind the gate, from its foot on the assumed level ground"
+  },
+  "cornice_edge": {
+   "kind": "frontal_plane",
+   "value": -0.5,
+   "how": "edge of the house's main cornice, about 0.5 in front of the wall (0.35 ... 0.66)"
+  },
+  "pole_plane": {
+   "kind": "frontal_plane",
+   "value": -0.2,
+   "how": "bamboo pole in front of the loggia piers (0.1 ... 0.3 in front)"
+  },
+  "coping_face": {
+   "kind": "frontal_plane",
+   "value": -0.15,
+   "how": "front of the loggia parapet's coping"
+  },
+  "pier_back": {
+   "kind": "frontal_plane",
+   "value": 0.28,
+   "how": "back of the loggia piers"
+  },
+  "anta_front": {
+   "kind": "frontal_plane",
+   "value": 1.15,
+   "how": "second pier on the street side of the loggia (1.08 ... 1.26)"
+  },
+  "loggia_ceiling": {
+   "kind": "floor",
+   "value": 11.39,
+   "how": "CHOSEN: loggia ceiling, by putting every second beam over a pier"
+  },
+  "loggia_back": {
+   "kind": "frontal_plane",
+   "value": 3.64,
+   "how": "back wall of the loggia as drawn (5.3 if its coffers are squares)"
+  },
+  "pole1": {
+   "kind": "frontal_plane",
+   "value": 14.02,
+   "how": "plane of the upper dovecote pole (square to the left facade)"
+  },
+  "pole2": {
+   "kind": "frontal_plane",
+   "value": 12.66,
+   "how": "plane of the middle dovecote pole"
+  },
+  "pole3": {
+   "kind": "frontal_plane",
+   "value": 14.9,
+   "how": "plane of the lower dovecote pole"
+  },
+  "sill_top": {
+   "kind": "floor",
+   "value": 2.3,
+   "how": "top of the window sill on the street wall"
+  }
+ },
+ "overlay": {
+  "grid_x": [
+   -6,
+   4
+  ],
+  "grid_z": [
+   0,
+   22
+  ]
+ },
+ "light": {
+  "azimuth_deg": 35,
+  "azimuth_range": [
+   31,
+   50
+  ],
+  "elevation_deg": 28,
+  "elevation_range": [
+   25,
+   33
+  ],
+  "how": "Shadow edges on the sill (31 deg), under the apple (about 35 to 50) and beside the kneeling figures (about 45): the light travels to the right and into depth. Elevation from the apple's shadow length."
+ },
+ "dimensions": [
+  {
+   "from": [
+    -2.84,
+    6.6
+   ],
+   "to": [
+    2.0,
+    6.6
+   ],
+   "text": "street {:.2f} wide",
+   "panels": [
+    "near"
+   ]
+  },
+  {
+   "from": [
+    2.75,
+    -0.95
+   ],
+   "to": [
+    4.99,
+    -0.95
+   ],
+   "text": "doorway {:.2f}",
+   "panels": [
+    "near"
+   ]
+  },
+  {
+   "from": [
+    10.95,
+    0.45
+   ],
+   "to": [
+    10.95,
+    7.4
+   ],
+   "text": "{:.2f}",
+   "panels": [
+    "near"
+   ],
+   "off": [
+    0,
+    0
+   ]
+  },
+  {
+   "from": [
+    -4.2,
+    8.3
+   ],
+   "to": [
+    -2.84,
+    8.3
+   ],
+   "text": "{:.2f}",
+   "panels": [
+    "near"
+   ]
+  },
+  {
+   "from": [
+    1.15,
+    0.0
+   ],
+   "to": [
+    1.15,
+    11.2
+   ],
+   "text": "{:.1f}",
+   "panels": [
+    "all"
+   ]
+  },
+  {
+   "from": [
+    -1.3,
+    0.0
+   ],
+   "to": [
+    -1.3,
+    22.34
+   ],
+   "text": "{:.1f}",
+   "panels": [
+    "all"
+   ]
+  },
+  {
+   "from": [
+    -4.03,
+    39.5
+   ],
+   "to": [
+    4.07,
+    39.5
+   ],
+   "text": "{:.1f}",
+   "panels": [
+    "all"
+   ]
+  },
+  {
+   "from": [
+    5.0,
+    31.8
+   ],
+   "to": [
+    5.0,
+    46.6
+   ],
+   "text": "{:.1f}",
+   "panels": [
+    "all"
+   ]
+  },
+  {
+   "from": [
+    -5.0,
+    0.0
+   ],
+   "to": [
+    -5.0,
+    15.48
+   ],
+   "text": "{:.1f}",
+   "panels": [
+    "all"
+   ]
+  }
+ ],
+ "features": [
+  {
+   "id": "pavement",
+   "name": "Pavement of the street (tiles 1 x 1)",
+   "kind": "ground",
+   "confidence": "high",
+   "given": [
+    [
+     "a",
+     -2.84,
+     -0.28,
+     0
+    ],
+    [
+     "b",
+     2.0,
+     -0.28,
+     0
+    ],
+    [
+     "c",
+     2.0,
+     11.2,
+     0
+    ],
+    [
+     "d",
+     3.3,
+     22.34,
+     0
+    ],
+    [
+     "e",
+     -5.54,
+     22.34,
+     0
+    ],
+    [
+     "f",
+     -4.2,
+     15.48,
+     0
+    ],
+    [
+     "g",
+     -4.2,
+     7.15,
+     0
+    ],
+    [
+     "h",
+     -2.84,
+     7.15,
+     0
+    ]
+   ],
+   "note": "Outline of the pavement that is seen or implied. Beyond the two far corners it is bounded by the sight lines past them; the cross space goes on to both sides, unseen.",
+   "draw": {
+    "type": "floor",
+    "panels": [
+     "all",
+     "near"
+    ]
+   }
+  },
+  {
+   "id": "ledge_front",
+   "name": "Front edge of the ledge (picture plane)",
+   "kind": "ground",
+   "confidence": "high",
+   "pts": [
+    [
+     "left",
+     29.5,
+     3973,
+     "pavement",
+     1
+    ],
+    [
+     "centre",
+     800,
+     3969,
+     "pavement",
+     1
+    ],
+    [
+     "right",
+     1500,
+     3968,
+     "pavement",
+     1
+    ]
+   ],
+   "note": "Plain band 0.28 deep in front of row 0. Task I puts the picture plane at its front face.",
+   "draw": {
+    "type": "none",
+    "panels": [
+     "all",
+     "near"
+    ]
+   }
+  },
+  {
+   "id": "far_joints",
+   "name": "Transverse joints of the far strip",
+   "kind": "ground",
+   "confidence": "medium",
+   "pts": [
+    [
+     "j1",
+     791,
+     2784,
+     "pavement",
+     1
+    ],
+    [
+     "j2",
+     791,
+     2757.5,
+     "pavement",
+     1
+    ],
+    [
+     "j3",
+     791,
+     2736,
+     "pavement",
+     1
+    ],
+    [
+     "j4",
+     791,
+     2715.6,
+     "pavement",
+     1
+    ],
+    [
+     "j5",
+     791,
+     2696,
+     "pavement",
+     1
+    ],
+    [
+     "j6",
+     791,
+     2677,
+     "pavement",
+     1
+    ],
+    [
+     "j7",
+     791,
+     2660,
+     "pavement",
+     1
+    ],
+    [
+     "j8",
+     791,
+     2643,
+     "pavement",
+     1
+    ]
+   ],
+   "note": "Eight joints seen beyond the kneeling figures. By the camera they come out 1.0 to 1.25 apart, not 1.0.",
+   "draw": {
+    "type": "rungs",
+    "x_from": -4.2,
+    "x_to": 2.6,
+    "colour": [
+     0,
+     150,
+     190
+    ],
+    "width": 1,
+    "panels": [
+     "all"
+    ]
+   }
+  },
+  {
+   "id": "house_body",
+   "name": "House on the right",
+   "kind": "building",
+   "confidence": "medium",
+   "given": [
+    [
+     "a",
+     2.0,
+     0.0,
+     0
+    ],
+    [
+     "b",
+     14.0,
+     0.0,
+     0
+    ],
+    [
+     "c",
+     14.0,
+     11.2,
+     0
+    ],
+    [
+     "d",
+     2.0,
+     11.2,
+     0
+    ]
+   ],
+   "note": "Only the street wall (X = 2, Zr 0 to 11.2) and the front wall (Zr 0, seen to X 5.75) are seen. How far the house goes to the right is not shown.",
+   "draw": {
+    "type": "mass",
+    "panels": [
+     "all",
+     "near"
+    ],
+    "label_all": {
+     "text": "HOUSE",
+     "at": [
+      5.6,
+      9.3
+     ]
+    },
+    "label_near": {
+     "text": "HOUSE (interior beyond the room not seen)",
+     "at": [
+      6.6,
+      9.4
+     ]
+    }
+   }
+  },
+  {
+   "id": "house_street_wall",
+   "name": "House: wall along the street",
+   "kind": "building",
+   "confidence": "high",
+   "pts": [
+    [
+     "front corner foot",
+     1549.5,
+     3888,
+     "pavement",
+     1
+    ],
+    [
+     "foot at row 4",
+     1246,
+     3240,
+     "pavement",
+     1
+    ],
+    [
+     "foot at row 8",
+     1113,
+     2971,
+     "pavement",
+     1
+    ],
+    [
+     "far corner",
+     1056,
+     2795,
+     "house_wall",
+     1
+    ]
+   ],
+   "note": "11.2 tiles long. Higher up the far corner reads 11.8 to 12.3 because the verticals lean.",
+   "draw": {
+    "type": "wall",
+    "panels": [
+     "all",
+     "near"
+    ],
+    "verticals": [
+     [
+      "front corner foot",
+      5.7
+     ],
+     [
+      "far corner",
+      5.7
+     ]
+    ]
+   }
+  },
+  {
+   "id": "house_far_end",
+   "name": "House: far end (never seen)",
+   "kind": "building",
+   "confidence": "low",
+   "given": [
+    [
+     "a",
+     2.0,
+     11.2,
+     0
+    ],
+    [
+     "b",
+     14.0,
+     11.2,
+     0
+    ]
+   ],
+   "draw": {
+    "type": "assumed",
+    "panels": [
+     "all",
+     "near"
+    ]
+   }
+  },
+  {
+   "id": "room_floor",
+   "name": "Room of the Virgin: floor",
+   "kind": "ground",
+   "confidence": "medium",
+   "given": [
+    [
+     "a",
+     2.45,
+     0.45,
+     0.095
+    ],
+    [
+     "b",
+     10.7,
+     0.45,
+     0.095
+    ],
+    [
+     "c",
+     10.7,
+     7.4,
+     0.095
+    ],
+    [
+     "d",
+     2.45,
+     7.4,
+     0.095
+    ]
+   ],
+   "note": "Depth 6.95 (inner face of the front wall to the back wall). Left wall assumed 0.45 thick like the front wall; the right wall is beyond X 10.3.",
+   "draw": {
+    "type": "floor",
+    "panels": [
+     "all",
+     "near"
+    ],
+    "fill": [
+     250,
+     244,
+     232
+    ]
+   }
+  },
+  {
+   "id": "front_wall_left",
+   "name": "House front wall, left of the doorway",
+   "kind": "building",
+   "confidence": "high",
+   "pts": [
+    [
+     "corner",
+     1549.5,
+     3888,
+     "pavement",
+     1
+    ],
+    [
+     "jamb",
+     1837.6,
+     3855.5,
+     "house_front",
+     1
+    ]
+   ],
+   "given": [
+    [
+     "jamb inner",
+     2.75,
+     0.45,
+     0.095
+    ],
+    [
+     "inner",
+     2.0,
+     0.45,
+     0.095
+    ]
+   ],
+   "draw": {
+    "type": "mass",
+    "panels": [
+     "near"
+    ],
+    "fill": [
+     120,
+     95,
+     85
+    ],
+    "level": 0.0
+   }
+  },
+  {
+   "id": "front_wall_right",
+   "name": "House front wall, right of the doorway",
+   "kind": "building",
+   "confidence": "high",
+   "pts": [
+    [
+     "jamb",
+     2693.3,
+     3857,
+     "house_front",
+     1
+    ],
+    [
+     "at the picture's edge",
+     2983,
+     3700,
+     "house_front",
+     1
+    ],
+    [
+     "_inner",
+     2559.3,
+     3745,
+     "jamb_right",
+     1
+    ]
+   ],
+   "given": [
+    [
+     "edge inner",
+     5.75,
+     0.45,
+     0.095
+    ]
+   ],
+   "draw": {
+    "type": "mass",
+    "panels": [
+     "near"
+    ],
+    "fill": [
+     120,
+     95,
+     85
+    ],
+    "order": [
+     "jamb",
+     "at the picture's edge",
+     "edge inner",
+     "_inner"
+    ],
+    "level": 0.0
+   }
+  },
+  {
+   "id": "front_wall_beyond",
+   "name": "House front wall beyond the picture's edge",
+   "kind": "building",
+   "confidence": "low",
+   "given": [
+    [
+     "a",
+     5.75,
+     0.0,
+     0
+    ],
+    [
+     "b",
+     14.0,
+     0.0,
+     0
+    ]
+   ],
+   "draw": {
+    "type": "assumed",
+    "panels": [
+     "all",
+     "near"
+    ]
+   }
+  },
+  {
+   "id": "front_wall_all",
+   "name": "House front wall",
+   "kind": "building",
+   "confidence": "high",
+   "given": [
+    [
+     "a",
+     2.0,
+     0.0,
+     0
+    ],
+    [
+     "b",
+     2.75,
+     0.0,
+     0
+    ]
+   ],
+   "draw": {
+    "type": "wall",
+    "panels": [
+     "all"
+    ]
+   }
+  },
+  {
+   "id": "front_wall_all2",
+   "name": "House front wall",
+   "kind": "building",
+   "confidence": "high",
+   "given": [
+    [
+     "a",
+     4.99,
+     0.0,
+     0
+    ],
+    [
+     "b",
+     5.75,
+     0.0,
+     0
+    ]
+   ],
+   "draw": {
+    "type": "wall",
+    "panels": [
+     "all"
+    ]
+   }
+  },
+  {
+   "id": "room_left_wall",
+   "name": "Room: left wall, inner face (assumed)",
+   "kind": "building",
+   "confidence": "low",
+   "given": [
+    [
+     "a",
+     2.45,
+     0.45,
+     0.095
+    ],
+    [
+     "b",
+     2.45,
+     7.4,
+     0.095
+    ]
+   ],
+   "draw": {
+    "type": "assumed",
+    "panels": [
+     "near"
+    ]
+   }
+  },
+  {
+   "id": "room_right",
+   "name": "Room: right side (not seen)",
+   "kind": "building",
+   "confidence": "low",
+   "given": [
+    [
+     "a",
+     10.7,
+     0.45,
+     0.095
+    ],
+    [
+     "b",
+     10.7,
+     7.4,
+     0.095
+    ]
+   ],
+   "draw": {
+    "type": "assumed",
+    "panels": [
+     "near"
+    ],
+    "label": {
+     "text": "right wall\nnot seen",
+     "at": [
+      10.25,
+      5.3
+     ],
+     "small": 1,
+     "colour": [
+      120,
+      120,
+      120
+     ]
+    }
+   }
+  },
+  {
+   "id": "room_back_wall",
+   "name": "Room: back wall (wood panelling)",
+   "kind": "building",
+   "confidence": "medium",
+   "pts": [
+    [
+     "leftmost seen",
+     1830,
+     1932,
+     "back_wall",
+     1
+    ],
+    [
+     "rightmost seen",
+     2540,
+     2390,
+     "back_wall",
+     1
+    ]
+   ],
+   "note": "Zr 7.4 if the bed stands against it (a lower bound). If the ceiling is level with the doorway's lintel the whole interior shrinks: back wall 4.2, bed front 1.4.",
+   "draw": {
+    "type": "wall",
+    "panels": [
+     "near"
+    ],
+    "label": {
+     "text": "back wall of the room, Zr 7.4 (7.25 ... 7.55)",
+     "at": [
+      6.4,
+      7.75
+     ],
+     "small": 1
+    }
+   }
+  },
+  {
+   "id": "room_back_wall_rest",
+   "name": "Room: back wall, part not seen",
+   "kind": "building",
+   "confidence": "low",
+   "given": [
+    [
+     "a",
+     2.45,
+     7.4,
+     0.095
+    ],
+    [
+     "b",
+     6.1,
+     7.4,
+     0.095
+    ]
+   ],
+   "draw": {
+    "type": "assumed",
+    "panels": [
+     "near"
+    ]
+   }
+  },
+  {
+   "id": "pilaster_left",
+   "name": "Left pilaster (plinth on the ledge)",
+   "kind": "architecture",
+   "confidence": "high",
+   "pts": [
+    [
+     "plinth front left",
+     1566.4,
+     3926.3,
+     "pavement",
+     1
+    ],
+    [
+     "plinth front right",
+     1847.6,
+     3926.3,
+     "pavement",
+     1
+    ]
+   ],
+   "given": [
+    [
+     "back right",
+     2.71,
+     0.0,
+     0
+    ],
+    [
+     "back left",
+     1.99,
+     0.0,
+     0
+    ]
+   ],
+   "draw": {
+    "type": "mass",
+    "panels": [
+     "near"
+    ],
+    "fill": [
+     170,
+     170,
+     170
+    ]
+   }
+  },
+  {
+   "id": "pilaster_right",
+   "name": "Right pilaster (cut by the picture's edge)",
+   "kind": "architecture",
+   "confidence": "high",
+   "pts": [
+    [
+     "plinth front left",
+     2729.6,
+     3926.5,
+     "pavement",
+     1
+    ]
+   ],
+   "given": [
+    [
+     "front right",
+     5.69,
+     -0.14,
+     0
+    ],
+    [
+     "back right",
+     5.69,
+     0.0,
+     0
+    ],
+    [
+     "back left",
+     4.97,
+     0.0,
+     0
+    ]
+   ],
+   "draw": {
+    "type": "mass",
+    "panels": [
+     "near"
+    ],
+    "fill": [
+     170,
+     170,
+     170
+    ]
+   }
+  },
+  {
+   "id": "sill",
+   "name": "Doorway: marble sill (one step up, H 0.095)",
+   "kind": "architecture",
+   "confidence": "high",
+   "pts": [
+    [
+     "front left",
+     1837.6,
+     3855.5,
+     "house_front",
+     1
+    ],
+    [
+     "front right",
+     2693.3,
+     3857,
+     "house_front",
+     1
+    ],
+    [
+     "inner right",
+     2559.3,
+     3745,
+     "jamb_right",
+     1
+    ]
+   ],
+   "given": [
+    [
+     "inner left",
+     2.75,
+     0.45,
+     0.095
+    ]
+   ],
+   "note": "Doorway 2.24 wide (X 2.75 to 4.99), 5.70 high, through a wall 0.45 thick. No door leaf is shown.",
+   "draw": {
+    "type": "raised",
+    "panels": [
+     "near"
+    ],
+    "level": 0.095
+   }
+  },
+  {
+   "id": "desk",
+   "name": "Reading desk",
+   "kind": "object",
+   "confidence": "medium",
+   "pts": [
+    [
+     "base front left",
+     1902,
+     3731,
+     "room_floor",
+     1
+    ],
+    [
+     "base front right",
+     2125,
+     3733,
+     "room_floor",
+     1
+    ]
+   ],
+   "given": [
+    [
+     "back right",
+     3.79,
+     1.45,
+     0.095
+    ],
+    [
+     "back left",
+     3.16,
+     1.45,
+     0.095
+    ]
+   ],
+   "note": "Side panel faces the viewer at Zr 0.50; seen back to Zr 0.98, the far end is hidden behind the jamb.",
+   "draw": {
+    "type": "mass",
+    "panels": [
+     "near"
+    ],
+    "fill": [
+     176,
+     132,
+     84
+    ],
+    "label": {
+     "text": "desk",
+     "at": [
+      3.47,
+      0.98
+     ],
+     "small": 1,
+     "bare": 1
+    }
+   }
+  },
+  {
+   "id": "carpet_room",
+   "name": "Carpet in the room",
+   "kind": "object",
+   "confidence": "medium",
+   "pts": [
+    [
+     "near left",
+     2135,
+     3742,
+     "room_floor",
+     1
+    ],
+    [
+     "near edge at the reveal",
+     2555,
+     3745,
+     "room_floor",
+     1
+    ],
+    [
+     "far edge at the reveal",
+     2553,
+     3316,
+     "room_floor",
+     1
+    ],
+    [
+     "far edge",
+     2500,
+     3320,
+     "room_floor",
+     1
+    ]
+   ],
+   "given": [
+    [
+     "far left (hidden)",
+     3.79,
+     3.09,
+     0.095
+    ]
+   ],
+   "note": "2.65 deep (Zr 0.45 to 3.1). Its right edge is beyond X 7.0; only the wedge seen through the doorway is drawn.",
+   "draw": {
+    "type": "raised",
+    "panels": [
+     "near"
+    ],
+    "fill": [
+     226,
+     196,
+     190
+    ],
+    "label": {
+     "text": "carpet",
+     "at": [
+      5.25,
+      2.45
+     ],
+     "small": 1,
+     "bare": 1
+    }
+   }
+  },
+  {
+   "id": "bed",
+   "name": "Bed",
+   "kind": "object",
+   "confidence": "medium",
+   "pts": [
+    [
+     "front at the left jamb",
+     1829,
+     2623,
+     "bed_front",
+     1
+    ],
+    [
+     "base foot at the reveal",
+     2553,
+     3261,
+     "room_floor",
+     1
+    ]
+   ],
+   "given": [
+    [
+     "front right (hidden)",
+     9.6,
+     3.63,
+     0.095
+    ],
+    [
+     "back right (hidden)",
+     9.6,
+     7.4,
+     0.095
+    ],
+    [
+     "back left",
+     4.38,
+     7.4,
+     0.095
+    ]
+   ],
+   "note": "Front at Zr 3.63, top 2.69 above the floor, about 3.7 deep, head to the right. Both ends are hidden: the left end is left of X 4.4, the head end right of X 8.6.",
+   "draw": {
+    "type": "mass",
+    "panels": [
+     "near"
+    ],
+    "fill": [
+     196,
+     214,
+     190
+    ],
+    "order": [
+     "front at the left jamb",
+     "front right (hidden)",
+     "back right (hidden)",
+     "back left"
+    ],
+    "label": {
+     "text": "bed (top H 2.8)\nfront at Zr 3.63",
+     "at": [
+      7.0,
+      5.5
+     ]
+    }
+   }
+  },
+  {
+   "id": "shelf",
+   "name": "Wall shelf with candlestick, jar, plates, flask, books",
+   "kind": "object",
+   "confidence": "medium",
+   "pts": [
+    [
+     "left end seen",
+     1830,
+     2256,
+     "shelf_front",
+     1
+    ],
+    [
+     "right end seen",
+     2405,
+     2256,
+     "shelf_front",
+     1
+    ]
+   ],
+   "draw": {
+    "type": "upper",
+    "panels": [
+     "near"
+    ],
+    "label": {
+     "text": "shelf (H 4.4)",
+     "at": [
+      7.4,
+      6.85
+     ],
+     "small": 1,
+     "colour": [
+      150,
+      110,
+      170
+     ],
+     "bare": 1
+    }
+   }
+  },
+  {
+   "id": "window_sill",
+   "name": "Street window: sill and iron grille, potted plant",
+   "kind": "architecture",
+   "confidence": "high",
+   "pts": [
+    [
+     "near inner",
+     1454,
+     2919,
+     "house_wall",
+     1
+    ],
+    [
+     "far outer",
+     1201,
+     2772,
+     "sill_top",
+     1
+    ]
+   ],
+   "given": [
+    [
+     "near outer",
+     1.61,
+     0.89,
+     2.3
+    ],
+    [
+     "far inner",
+     2.0,
+     2.96,
+     2.3
+    ]
+   ],
+   "note": "Sill 2.07 long (Zr 0.89 to 2.96) projecting 0.39 into the street at H 2.3; the grille stands on it at X 1.71.",
+   "draw": {
+    "type": "upper",
+    "panels": [
+     "near"
+    ],
+    "closed": 1,
+    "order": [
+     "near inner",
+     "near outer",
+     "far outer",
+     "far inner"
+    ],
+    "label": {
+     "text": "window with iron grille and\npotted plant (sill H 2.3)",
+     "at": [
+      1.66,
+      2.9
+     ],
+     "leader": [
+      -28,
+      -150
+     ],
+     "small": 1,
+     "colour": [
+      150,
+      110,
+      170
+     ]
+    }
+   }
+  },
+  {
+   "id": "street_window",
+   "name": "Street window: opening behind the grille",
+   "kind": "architecture",
+   "confidence": "high",
+   "pts": [
+    [
+     "near jamb",
+     1398,
+     2862,
+     "house_wall",
+     1
+    ],
+    [
+     "far jamb",
+     1325,
+     2400,
+     "house_wall",
+     1
+    ]
+   ],
+   "note": "Opening 0.98 wide (Zr 1.46 to 2.44), H 2.32 to 5.24, in a stone frame Zr 1.00 to 2.97.",
+   "draw": {
+    "type": "stroke",
+    "colour": [
+     235,
+     235,
+     235
+    ],
+    "width": 5,
+    "panels": [
+     "near"
+    ]
+   }
+  },
+  {
+   "id": "street_door",
+   "name": "Doorway in the street wall",
+   "kind": "architecture",
+   "confidence": "medium",
+   "pts": [
+    [
+     "near jamb",
+     1137,
+     2900,
+     "house_wall",
+     1
+    ],
+    [
+     "far jamb",
+     1110,
+     2940,
+     "house_wall",
+     1
+    ]
+   ],
+   "note": "Opening about 1.05 wide (Zr 7.14 to 8.2) and 5.1 high over a low threshold, in a frame Zr 6.33 to 8.86. Seen very obliquely: door or narrow passage.",
+   "draw": {
+    "type": "stroke",
+    "colour": [
+     235,
+     235,
+     235
+    ],
+    "width": 5,
+    "panels": [
+     "near"
+    ],
+    "label": {
+     "text": "doorway\n(Zr 7.1 ... 8.2)",
+     "at": [
+      1.85,
+      7.7
+     ],
+     "small": 1,
+     "anchor": "rm"
+    }
+   }
+  },
+  {
+   "id": "left_building",
+   "name": "Left building (stone front)",
+   "kind": "building",
+   "confidence": "medium",
+   "given": [
+    [
+     "a",
+     -4.2,
+     -0.4,
+     0
+    ],
+    [
+     "b",
+     -4.2,
+     15.48,
+     0
+    ],
+    [
+     "c",
+     -14.0,
+     15.48,
+     0
+    ],
+    [
+     "d",
+     -14.0,
+     -0.4,
+     0
+    ]
+   ],
+   "note": "Only its street front is seen. Extent to the left unknown.",
+   "draw": {
+    "type": "mass",
+    "panels": [
+     "all",
+     "near"
+    ],
+    "label_all": {
+     "text": "LEFT\nBUILDING",
+     "at": [
+      -7.9,
+      9.0
+     ]
+    },
+    "label_near": {
+     "text": "LEFT\nBUILDING",
+     "at": [
+      -4.85,
+      11.3
+     ],
+     "small": 1
+    }
+   }
+  },
+  {
+   "id": "left_facade",
+   "name": "Left building: stone front along the street",
+   "kind": "building",
+   "confidence": "medium",
+   "pts": [
+    [
+     "at the picture's edge",
+     28,
+     1200,
+     "left_facade",
+     1
+    ],
+    [
+     "far corner",
+     346,
+     2697,
+     "left_facade",
+     1
+    ]
+   ],
+   "note": "Foot hidden by the angel's wing, so X is bounded, not measured: -3.9 to -4.6, taken -4.2. The far corner moves with it: Zr 13.9 to 17.5.",
+   "draw": {
+    "type": "wall",
+    "panels": [
+     "all",
+     "near"
+    ],
+    "verticals": [
+     [
+      "far corner",
+      11.5
+     ]
+    ]
+   }
+  },
+  {
+   "id": "left_facade_near",
+   "name": "Left building: stone front beside the stair (outside the picture)",
+   "kind": "building",
+   "confidence": "low",
+   "given": [
+    [
+     "a",
+     -4.2,
+     -0.4,
+     0
+    ],
+    [
+     "b",
+     -4.2,
+     6.54,
+     0
+    ]
+   ],
+   "draw": {
+    "type": "assumed",
+    "panels": [
+     "all",
+     "near"
+    ]
+   }
+  },
+  {
+   "id": "left_far_end",
+   "name": "Left building: far end (never seen)",
+   "kind": "building",
+   "confidence": "low",
+   "given": [
+    [
+     "a",
+     -4.2,
+     15.48,
+     0
+    ],
+    [
+     "b",
+     -14.0,
+     15.48,
+     0
+    ]
+   ],
+   "draw": {
+    "type": "assumed",
+    "panels": [
+     "all",
+     "near"
+    ]
+   }
+  },
+  {
+   "id": "stair_block",
+   "name": "Brick stair block in front of the left building",
+   "kind": "building",
+   "confidence": "high",
+   "given": [
+    [
+     "a",
+     -2.84,
+     -0.4,
+     0
+    ],
+    [
+     "b",
+     -2.84,
+     7.15,
+     0
+    ],
+    [
+     "c",
+     -4.2,
+     7.15,
+     0
+    ],
+    [
+     "d",
+     -4.2,
+     -0.4,
+     0
+    ]
+   ],
+   "note": "Outside stair climbing into depth behind a brick face at X = -2.84; landing at its head.",
+   "draw": {
+    "type": "mass",
+    "panels": [
+     "all",
+     "near"
+    ],
+    "fill": [
+     226,
+     190,
+     170
+    ]
+   }
+  },
+  {
+   "id": "stair_face_a",
+   "name": "Stair block: brick face, near stretch",
+   "kind": "building",
+   "confidence": "high",
+   "pts": [
+    [
+     "foot at the picture's edge",
+     32,
+     3410,
+     "pavement",
+     1
+    ],
+    [
+     "foot at row 3",
+     72,
+     3356,
+     "pavement",
+     1
+    ],
+    [
+     "near jamb of the opening",
+     117,
+     3289,
+     "pavement",
+     1
+    ]
+   ],
+   "draw": {
+    "type": "wall",
+    "panels": [
+     "all",
+     "near"
+    ]
+   }
+  },
+  {
+   "id": "stair_face_b",
+   "name": "Stair block: brick face beyond the opening",
+   "kind": "building",
+   "confidence": "high",
+   "pts": [
+    [
+     "far jamb of the opening",
+     213,
+     3141,
+     "pavement",
+     1
+    ],
+    [
+     "foot mid",
+     239.5,
+     3105.5,
+     "pavement",
+     1
+    ],
+    [
+     "far end",
+     300,
+     3018,
+     "pavement",
+     1
+    ]
+   ],
+   "draw": {
+    "type": "wall",
+    "panels": [
+     "all",
+     "near"
+    ],
+    "verticals": [
+     [
+      "far end",
+      4.99
+     ]
+    ]
+   }
+  },
+  {
+   "id": "stair_face_out",
+   "name": "Stair block: brick face outside the picture (assumed)",
+   "kind": "building",
+   "confidence": "low",
+   "given": [
+    [
+     "a",
+     -2.84,
+     -0.4,
+     0
+    ],
+    [
+     "b",
+     -2.84,
+     2.54,
+     0
+    ]
+   ],
+   "draw": {
+    "type": "assumed",
+    "panels": [
+     "all",
+     "near"
+    ]
+   }
+  },
+  {
+   "id": "stair_opening",
+   "name": "Opening under the stair",
+   "kind": "architecture",
+   "confidence": "medium",
+   "pts": [
+    [
+     "near jamb",
+     117,
+     3289,
+     "pavement",
+     1
+    ],
+    [
+     "far jamb",
+     213,
+     3141,
+     "pavement",
+     1
+    ],
+    [
+     "far reveal, leftmost seen",
+     113,
+     3146,
+     "pavement",
+     1
+    ]
+   ],
+   "given": [
+    [
+     "near side (hidden)",
+     -3.32,
+     3.58,
+     0
+    ]
+   ],
+   "note": "1.64 wide (Zr 3.58 to 5.21), about 2.1 high, at least 0.5 deep. The pavement runs into it. Passage or recess: not shown.",
+   "draw": {
+    "type": "floor",
+    "panels": [
+     "near"
+    ],
+    "label": {
+     "text": "opening under\nthe stair",
+     "at": [
+      -2.9,
+      4.4
+     ],
+     "leader": [
+      150,
+      -55
+     ],
+     "small": 1
+    }
+   }
+  },
+  {
+   "id": "stair_risers",
+   "name": "Outside stair: risers seen (it climbs into depth)",
+   "kind": "architecture",
+   "confidence": "high",
+   "pts": [
+    [
+     "step A",
+     51,
+     2572,
+     "left_wall",
+     1
+    ],
+    [
+     "step B",
+     91,
+     2550,
+     "left_wall",
+     1
+    ],
+    [
+     "step C",
+     126,
+     2445,
+     "left_wall",
+     1
+    ],
+    [
+     "step D",
+     156,
+     2357,
+     "left_wall",
+     1
+    ],
+    [
+     "step E",
+     183,
+     2276,
+     "left_wall",
+     1
+    ],
+    [
+     "top riser",
+     210,
+     2200,
+     "left_wall",
+     1
+    ]
+   ],
+   "note": "Rise 0.37, going 0.46, about 39 degrees. Thirteen risers if uniform; the first would stand near Zr -0.3, outside the picture.",
+   "draw": {
+    "type": "rungs",
+    "x_from": -2.84,
+    "x_to": -4.2,
+    "colour": [
+     90,
+     70,
+     60
+    ],
+    "width": 2,
+    "panels": [
+     "near"
+    ]
+   }
+  },
+  {
+   "id": "stair_risers_out",
+   "name": "Outside stair: lower risers (extrapolated)",
+   "kind": "architecture",
+   "confidence": "low",
+   "given": [
+    [
+     "r7",
+     -2.84,
+     2.3,
+     2.7
+    ],
+    [
+     "r6",
+     -2.84,
+     1.85,
+     2.3
+    ],
+    [
+     "r5",
+     -2.84,
+     1.39,
+     1.9
+    ],
+    [
+     "r4",
+     -2.84,
+     0.94,
+     1.5
+    ],
+    [
+     "r3",
+     -2.84,
+     0.49,
+     1.15
+    ],
+    [
+     "r2",
+     -2.84,
+     0.03,
+     0.77
+    ],
+    [
+     "r1",
+     -2.84,
+     -0.42,
+     0.38
+    ]
+   ],
+   "draw": {
+    "type": "rungs",
+    "x_from": -2.84,
+    "x_to": -4.2,
+    "colour": [
+     150,
+     150,
+     150
+    ],
+    "width": 1,
+    "dash": 1,
+    "panels": [
+     "near"
+    ],
+    "label": {
+     "text": "outside stair,\nup into depth\n(13 risers to\nH 5.0)",
+     "at": [
+      -4.95,
+      2.6
+     ],
+     "small": 1
+    }
+   }
+  },
+  {
+   "id": "landing",
+   "name": "Landing at the head of the stair (H 4.99)",
+   "kind": "architecture",
+   "confidence": "medium",
+   "pts": [
+    [
+     "front right",
+     210,
+     2128,
+     "left_wall",
+     1
+    ],
+    [
+     "far right",
+     298,
+     2151,
+     "left_wall",
+     1
+    ]
+   ],
+   "given": [
+    [
+     "far left",
+     -4.2,
+     7.15,
+     4.99
+    ],
+    [
+     "front left",
+     -4.2,
+     5.14,
+     4.99
+    ]
+   ],
+   "note": "2.0 deep; 1.36 wide if the stone front is at X -4.2. Parapet 2.7 high along the street side.",
+   "draw": {
+    "type": "raised",
+    "panels": [
+     "near"
+    ],
+    "fill": [
+     240,
+     226,
+     205
+    ],
+    "label": {
+     "text": "landing\nH 5.0,\n2.0 deep",
+     "at": [
+      -4.88,
+      6.15
+     ],
+     "small": 1
+    }
+   }
+  },
+  {
+   "id": "parapet",
+   "name": "Parapet of the landing",
+   "kind": "architecture",
+   "confidence": "high",
+   "pts": [
+    [
+     "pier front left",
+     162,
+     2128,
+     "landing_front",
+     1
+    ],
+    [
+     "pier front right",
+     208,
+     2128,
+     "landing_front",
+     1
+    ],
+    [
+     "far end",
+     298,
+     2151,
+     "left_wall",
+     1
+    ]
+   ],
+   "given": [
+    [
+     "far end inner",
+     -3.07,
+     7.12,
+     4.99
+    ]
+   ],
+   "draw": {
+    "type": "mass",
+    "panels": [
+     "near"
+    ],
+    "fill": [
+     150,
+     150,
+     150
+    ],
+    "order": [
+     "pier front right",
+     "far end",
+     "far end inner",
+     "pier front left"
+    ]
+   }
+  },
+  {
+   "id": "recess",
+   "name": "Open pavement behind the stair block",
+   "kind": "ground",
+   "confidence": "medium",
+   "pts": [
+    [
+     "joint X=-3 seen",
+     304,
+     2973.5,
+     "pavement",
+     1
+    ],
+    [
+     "joint X=-3 seen, far",
+     331,
+     2932,
+     "pavement",
+     1
+    ]
+   ],
+   "note": "Dark floor with the X = -3 joint seen at Zr 8 to 8.9: read as shaded pavement between the end of the stair block and the stone front.",
+   "draw": {
+    "type": "none",
+    "panels": [
+     "near"
+    ],
+    "label": {
+     "text": "pavement\n(in shade)",
+     "at": [
+      -3.5,
+      9.6
+     ],
+     "small": 1,
+     "bare": 1
+    }
+   }
+  },
+  {
+   "id": "dovecote_poles",
+   "name": "Three poles with doves on the left building (H 20 to 24)",
+   "kind": "object",
+   "confidence": "medium",
+   "pts": [
+    [
+     "pole 1 fixing",
+     314,
+     78,
+     "left_facade",
+     1
+    ],
+    [
+     "pole 1 tip",
+     548,
+     76,
+     "pole1",
+     1
+    ]
+   ],
+   "draw": {
+    "type": "upper",
+    "panels": [
+     "all",
+     "near"
+    ]
+   }
+  },
+  {
+   "id": "dovecote_pole2",
+   "name": "Dovecote pole 2",
+   "kind": "object",
+   "confidence": "medium",
+   "pts": [
+    [
+     "fixing",
+     279,
+     311,
+     "left_facade",
+     1
+    ],
+    [
+     "tip",
+     626,
+     315,
+     "pole2",
+     1
+    ]
+   ],
+   "draw": {
+    "type": "upper",
+    "panels": [
+     "all",
+     "near"
+    ],
+    "label_near": {
+     "text": "3 poles with doves,\nhigh on the left building\n(H 20 ... 24)",
+     "at": [
+      -1.3,
+      12.3
+     ],
+     "small": 1,
+     "colour": [
+      150,
+      110,
+      170
+     ],
+     "anchor": "lm"
+    },
+    "label_all": {
+     "text": "poles with doves\n(H 20 ... 24)",
+     "at": [
+      -1.1,
+      14.6
+     ],
+     "small": 1,
+     "colour": [
+      150,
+      110,
+      170
+     ],
+     "anchor": "lm"
+    }
+   }
+  },
+  {
+   "id": "dovecote_pole3",
+   "name": "Dovecote pole 3",
+   "kind": "object",
+   "confidence": "medium",
+   "pts": [
+    [
+     "fixing",
+     334,
+     533,
+     "left_facade",
+     1
+    ],
+    [
+     "tip",
+     641,
+     538,
+     "pole3",
+     1
+    ]
+   ],
+   "draw": {
+    "type": "upper",
+    "panels": [
+     "all",
+     "near"
+    ]
+   }
+  },
+  {
+   "id": "ribbon",
+   "name": "Ribbon with tassels on the pavement (the angel's)",
+   "kind": "object",
+   "confidence": "medium",
+   "pts": [
+    [
+     "left tassel",
+     205,
+     3180,
+     "pavement",
+     1
+    ],
+    [
+     "right tassel",
+     285,
+     3195,
+     "pavement",
+     1
+    ],
+    [
+     "loop",
+     232,
+     3250,
+     "pavement",
+     1
+    ]
+   ],
+   "draw": {
+    "type": "stroke",
+    "colour": [
+     200,
+     30,
+     30
+    ],
+    "width": 2,
+    "panels": [
+     "near"
+    ]
+   }
+  },
+  {
+   "id": "gourd",
+   "name": "Gourd on the ledge",
+   "kind": "object",
+   "confidence": "medium",
+   "pts": [
+    [
+     "near tip",
+     1027,
+     3987,
+     "pavement",
+     1
+    ],
+    [
+     "far tip",
+     1200,
+     3812,
+     "pavement",
+     1
+    ]
+   ],
+   "given": [
+    [
+     "_centre",
+     0.83,
+     -0.19,
+     0.115
+    ]
+   ],
+   "note": "0.82 long; overhangs the front edge of the ledge by about 0.2. Tips placed at the level of its axis (H 0.115): (0.57, -0.50) and (1.10, 0.13).",
+   "draw": {
+    "type": "stroke",
+    "colour": [
+     20,
+     130,
+     60
+    ],
+    "width": 9,
+    "at_given": [
+     [
+      0.57,
+      -0.5
+     ],
+     [
+      1.1,
+      0.13
+     ]
+    ],
+    "panels": [
+     "near"
+    ],
+    "label": {
+     "text": "gourd",
+     "at": [
+      0.7,
+      -0.75
+     ],
+     "small": 1,
+     "colour": [
+      20,
+      130,
+      60
+     ]
+    }
+   }
+  },
+  {
+   "id": "apple",
+   "name": "Apple on the ledge",
+   "kind": "object",
+   "confidence": "high",
+   "pts": [
+    [
+     "contact with the floor",
+     1384,
+     3914,
+     "pavement",
+     1
+    ]
+   ],
+   "draw": {
+    "type": "object",
+    "radius": 0.16,
+    "colour": [
+     200,
+     30,
+     30
+    ],
+    "panels": [
+     "near"
+    ],
+    "label": {
+     "text": "apple",
+     "at": [
+      1.53,
+      -0.62
+     ],
+     "small": 1,
+     "colour": [
+      200,
+      30,
+      30
+     ]
+    }
+   }
+  },
+  {
+   "id": "angel",
+   "name": "Kneeling angel",
+   "kind": "person",
+   "confidence": "medium",
+   "pts": [
+    [
+     "kneeling knee",
+     525,
+     3595,
+     "pavement",
+     1
+    ],
+    [
+     "forward shoe",
+     952,
+     3558,
+     "pavement",
+     1
+    ],
+    [
+     "_crown of head",
+     648,
+     2571,
+     "angel_plane",
+     1
+    ],
+    [
+     "_eye",
+     705,
+     2670,
+     "angel_plane",
+     1
+    ]
+   ],
+   "given": [
+    [
+     "_body centre",
+     -0.6,
+     1.45,
+     0
+    ]
+   ],
+   "note": "Genuflects facing the house (+X): rear foot X -2.0, knee -0.86, forward shoe +0.5 to +0.7. Head top H 3.28, eye 2.95. Wings reach left past X -2.5.",
+   "draw": {
+    "type": "person",
+    "number": 1,
+    "facing": [
+     1,
+     0
+    ],
+    "at": [
+     -0.6,
+     1.45
+    ],
+    "panels": [
+     "all",
+     "near"
+    ]
+   }
+  },
+  {
+   "id": "angel_cloth",
+   "name": "Angel: hem of mantle and train on the pavement",
+   "kind": "person",
+   "confidence": "medium",
+   "pts": [
+    [
+     "train tip",
+     82,
+     3510,
+     "pavement",
+     1
+    ],
+    [
+     "hem 1",
+     183,
+     3563,
+     "pavement",
+     1
+    ],
+    [
+     "hem 2",
+     260,
+     3593,
+     "pavement",
+     1
+    ],
+    [
+     "hem 3",
+     340,
+     3640,
+     "pavement",
+     1
+    ],
+    [
+     "hem 4",
+     440,
+     3658,
+     "pavement",
+     1
+    ],
+    [
+     "hem 5",
+     572,
+     3684,
+     "pavement",
+     1
+    ],
+    [
+     "front tip",
+     671,
+     3723,
+     "pavement",
+     1
+    ],
+    [
+     "lining",
+     780,
+     3638,
+     "pavement",
+     1
+    ],
+    [
+     "fold right",
+     1013,
+     3628,
+     "pavement",
+     1
+    ],
+    [
+     "right tip",
+     1030,
+     3595,
+     "pavement",
+     1
+    ],
+    [
+     "shoe toe",
+     993,
+     3541,
+     "pavement",
+     1
+    ]
+   ],
+   "draw": {
+    "type": "stroke",
+    "colour": [
+     200,
+     30,
+     30
+    ],
+    "width": 2,
+    "panels": [
+     "near"
+    ]
+   }
+  },
+  {
+   "id": "bishop",
+   "name": "Kneeling bishop saint with the model of a town",
+   "kind": "person",
+   "confidence": "medium",
+   "pts": [
+    [
+     "alb hem",
+     966,
+     3494,
+     "pavement",
+     1
+    ],
+    [
+     "shoe",
+     1095,
+     3472,
+     "pavement",
+     1
+    ],
+    [
+     "_mitre top",
+     1054,
+     2551,
+     "bishop_plane",
+     1
+    ],
+    [
+     "_eye",
+     885,
+     2681.5,
+     "bishop_plane",
+     1
+    ]
+   ],
+   "given": [
+    [
+     "_body centre",
+     0.55,
+     2.2,
+     0
+    ]
+   ],
+   "note": "Kneels beside and behind the angel, turned to him and to the viewer. Mitre top H 3.26.",
+   "draw": {
+    "type": "person",
+    "number": 2,
+    "facing": [
+     -0.8,
+     -0.6
+    ],
+    "at": [
+     0.55,
+     2.2
+    ],
+    "panels": [
+     "all",
+     "near"
+    ]
+   }
+  },
+  {
+   "id": "town_model",
+   "name": "Model of a town held by the bishop (H 1.2 to 2.0)",
+   "kind": "object",
+   "confidence": "low",
+   "given": [
+    [
+     "left end",
+     0.21,
+     2.15,
+     1.32
+    ],
+    [
+     "right end",
+     1.75,
+     2.15,
+     1.39
+    ]
+   ],
+   "note": "1.54 long as seen; its depth is not measurable. Read in the frontal plane Zr 2.15: pixels (851, 3095) and (1281, 3075).",
+   "draw": {
+    "type": "stroke",
+    "colour": [
+     150,
+     110,
+     170
+    ],
+    "width": 4,
+    "panels": [
+     "near"
+    ],
+    "label": {
+     "text": "town model",
+     "at": [
+      1.38,
+      2.42
+     ],
+     "small": 1,
+     "colour": [
+      150,
+      110,
+      170
+     ],
+     "bare": 1
+    }
+   }
+  },
+  {
+   "id": "virgin",
+   "name": "The Virgin kneeling at the desk",
+   "kind": "person",
+   "confidence": "medium",
+   "pts": [
+    [
+     "_top of head",
+     2112,
+     2590,
+     "figure_plane",
+     1
+    ],
+    [
+     "_eye",
+     2085,
+     2722,
+     "figure_plane",
+     1
+    ],
+    [
+     "knees (under the mantle)",
+     2285,
+     3620,
+     "room_floor",
+     0
+    ],
+    [
+     "mantle hem, nearest",
+     2180,
+     3738,
+     "room_floor",
+     1
+    ]
+   ],
+   "note": "Kneels on the carpet right of the desk, facing left. Depth of the body 1.1 +/- 0.4 (knees hidden). Head top H 3.26.",
+   "draw": {
+    "type": "person",
+    "number": 3,
+    "facing": [
+     -1,
+     -0.4
+    ],
+    "at": [
+     4.35,
+     1.1
+    ],
+    "panels": [
+     "all",
+     "near"
+    ]
+   }
+  },
+  {
+   "id": "dove",
+   "name": "White dove on the golden ray (H 3.7)",
+   "kind": "object",
+   "confidence": "low",
+   "given": [
+    [
+     "body",
+     3.7,
+     1.24,
+     3.69
+    ]
+   ],
+   "note": "Pixel (1958, 2449). Placed on the line in space from the hole in the wall to the Virgin's brow.",
+   "draw": {
+    "type": "object",
+    "colour": [
+     200,
+     150,
+     0
+    ],
+    "panels": [
+     "near"
+    ],
+    "label": {
+     "text": "dove",
+     "at": [
+      3.7,
+      1.24
+     ],
+     "leader": [
+      -18,
+      -52
+     ],
+     "small": 1,
+     "colour": [
+      160,
+      120,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "id": "child",
+   "name": "Child looking round the parapet pier",
+   "kind": "person",
+   "confidence": "medium",
+   "pts": [
+    [
+     "soles",
+     122,
+     2126,
+     "landing",
+     1
+    ]
+   ],
+   "note": "On the landing, H 4.99, at the edge of the top step. 1.75 to 1.8 tall.",
+   "draw": {
+    "type": "person",
+    "number": 4,
+    "ring": 1,
+    "facing": [
+     1,
+     -0.3
+    ],
+    "r": 0.24,
+    "panels": [
+     "near"
+    ]
+   }
+  },
+  {
+   "id": "monk_front",
+   "name": "Monk in a light habit, hands on the pier",
+   "kind": "person",
+   "confidence": "medium",
+   "given": [
+    [
+     "standing point",
+     -3.63,
+     5.55,
+     4.99
+    ]
+   ],
+   "note": "Feet hidden (the landing is above eye level). Placed by his contact with the pier; eye 4.0 above the landing.",
+   "draw": {
+    "type": "person",
+    "number": 5,
+    "ring": 1,
+    "facing": [
+     1,
+     0
+    ],
+    "r": 0.24,
+    "panels": [
+     "near"
+    ]
+   }
+  },
+  {
+   "id": "man_red",
+   "name": "Man in a red gown leaning on the parapet",
+   "kind": "person",
+   "confidence": "low",
+   "given": [
+    [
+     "standing point",
+     -3.3,
+     6.2,
+     4.99
+    ]
+   ],
+   "note": "Feet hidden. Placed by a normal eye height; drawn too large for the space (his shoulder passes the parapet).",
+   "draw": {
+    "type": "person",
+    "number": 6,
+    "ring": 1,
+    "facing": [
+     -1,
+     0
+    ],
+    "r": 0.24,
+    "panels": [
+     "near"
+    ]
+   }
+  },
+  {
+   "id": "monk_back",
+   "name": "Second monk, behind the other two",
+   "kind": "person",
+   "confidence": "low",
+   "given": [
+    [
+     "standing point",
+     -3.75,
+     6.6,
+     4.99
+    ]
+   ],
+   "note": "Only a face is seen. Placed behind both others (Zr 5.8 to 6.6).",
+   "draw": {
+    "type": "person",
+    "number": 7,
+    "ring": 1,
+    "facing": [
+     1,
+     -0.3
+    ],
+    "r": 0.24,
+    "panels": [
+     "near"
+    ]
+   }
+  },
+  {
+   "id": "step1",
+   "name": "Far step 1 (H 0.59)",
+   "kind": "architecture",
+   "confidence": "medium",
+   "pts": [
+    [
+     "riser foot, left end seen",
+     347,
+     2627,
+     "pavement",
+     1
+    ],
+    [
+     "riser foot, right end seen",
+     1047,
+     2627,
+     "pavement",
+     1
+    ]
+   ],
+   "given": [
+    [
+     "back right",
+     3.6,
+     25.62,
+     0.59
+    ],
+    [
+     "back left",
+     -6.1,
+     25.62,
+     0.59
+    ]
+   ],
+   "draw": {
+    "type": "raised",
+    "panels": [
+     "all"
+    ],
+    "fill": [
+     238,
+     232,
+     222
+    ]
+   }
+  },
+  {
+   "id": "step2",
+   "name": "Far step 2 (H 1.07)",
+   "kind": "architecture",
+   "confidence": "medium",
+   "pts": [
+    [
+     "riser foot (centre)",
+     791,
+     2550,
+     "tread1",
+     1
+    ]
+   ],
+   "given": [
+    [
+     "front left",
+     -6.1,
+     25.62,
+     0.59
+    ],
+    [
+     "front right",
+     3.6,
+     25.62,
+     0.59
+    ],
+    [
+     "back right",
+     4.0,
+     29.05,
+     1.07
+    ],
+    [
+     "back left",
+     -6.85,
+     29.05,
+     1.07
+    ]
+   ],
+   "draw": {
+    "type": "raised",
+    "panels": [
+     "all"
+    ],
+    "fill": [
+     232,
+     224,
+     212
+    ],
+    "order": [
+     "front left",
+     "front right",
+     "back right",
+     "back left"
+    ]
+   }
+  },
+  {
+   "id": "platform",
+   "name": "Platform under the gate (H 1.50)",
+   "kind": "architecture",
+   "confidence": "medium",
+   "pts": [
+    [
+     "front edge, left end seen",
+     347,
+     2465.5,
+     "platform",
+     1
+    ],
+    [
+     "front edge, right end seen",
+     1050,
+     2466.5,
+     "platform",
+     1
+    ]
+   ],
+   "given": [
+    [
+     "c",
+     4.07,
+     31.8,
+     1.5
+    ],
+    [
+     "d",
+     4.07,
+     49.8,
+     1.5
+    ],
+    [
+     "e",
+     -4.03,
+     49.8,
+     1.5
+    ],
+    [
+     "f",
+     -4.03,
+     31.8,
+     1.5
+    ],
+    [
+     "g",
+     -6.85,
+     31.8,
+     1.5
+    ]
+   ],
+   "note": "Three risers above the pavement: 0.59, 0.48, 0.43. Treads 3.3 and 3.4 deep, far too deep for steps of that rise.",
+   "draw": {
+    "type": "raised",
+    "panels": [
+     "all"
+    ],
+    "fill": [
+     232,
+     214,
+     200
+    ]
+   }
+  },
+  {
+   "id": "platform_bands",
+   "name": "Platform: bands of its paving",
+   "kind": "architecture",
+   "confidence": "medium",
+   "pts": [
+    [
+     "white border / brown field",
+     791,
+     2447.5,
+     "platform",
+     1
+    ],
+    [
+     "brown field / white strip",
+     791,
+     2410.5,
+     "platform",
+     1
+    ],
+    [
+     "back edge of the white strip",
+     791,
+     2400.5,
+     "platform",
+     1
+    ]
+   ],
+   "draw": {
+    "type": "rungs",
+    "x_from": -4.03,
+    "x_to": 4.07,
+    "colour": [
+     150,
+     130,
+     120
+    ],
+    "width": 1,
+    "panels": [
+     "all"
+    ]
+   }
+  },
+  {
+   "id": "pier_left",
+   "name": "Gate: left pier with marble panel",
+   "kind": "building",
+   "confidence": "medium",
+   "pts": [
+    [
+     "outer front",
+     399,
+     2422,
+     "gate_front",
+     1
+    ],
+    [
+     "inner front",
+     549,
+     2425,
+     "gate_front",
+     1
+    ],
+    [
+     "inner back",
+     617,
+     2389,
+     "passage_L",
+     1
+    ]
+   ],
+   "given": [
+    [
+     "outer back",
+     -6.52,
+     46.6,
+     1.96
+    ]
+   ],
+   "note": "2.5 wide (X -6.52 to -4.03); the passage wall is 14.8 long.",
+   "draw": {
+    "type": "mass",
+    "panels": [
+     "all"
+    ],
+    "fill": [
+     150,
+     135,
+     125
+    ]
+   }
+  },
+  {
+   "id": "pier_right",
+   "name": "Gate: right pier (only its edge is seen)",
+   "kind": "building",
+   "confidence": "low",
+   "pts": [
+    [
+     "inner front",
+     1036,
+     2425,
+     "gate_front",
+     1
+    ],
+    [
+     "inner back",
+     967,
+     2389,
+     "passage_R",
+     1
+    ]
+   ],
+   "given": [
+    [
+     "outer back",
+     6.52,
+     46.6,
+     1.96
+    ],
+    [
+     "outer front",
+     6.52,
+     31.8,
+     1.96
+    ]
+   ],
+   "note": "Seen only from X 4.07 to 4.26, then the house hides it. Drawn as the mirror image of the left pier (assumption).",
+   "draw": {
+    "type": "mass",
+    "panels": [
+     "all"
+    ],
+    "fill": [
+     190,
+     180,
+     172
+    ],
+    "order": [
+     "inner front",
+     "inner back",
+     "outer back",
+     "outer front"
+    ]
+   }
+  },
+  {
+   "id": "gate_arch",
+   "name": "Gate: main arch over the street",
+   "kind": "architecture",
+   "confidence": "medium",
+   "pts": [
+    [
+     "left springing",
+     549.4,
+     1848.9,
+     "gate_front",
+     1
+    ],
+    [
+     "apex",
+     792.1,
+     1606.2,
+     "gate_front",
+     1
+    ]
+   ],
+   "given": [
+    [
+     "right springing",
+     4.05,
+     31.8,
+     11.55
+    ]
+   ],
+   "note": "Round arch centred on the eye's axis (X 0.02): clear width 8.08, springing H 11.55, crown H 15.58.",
+   "draw": {
+    "type": "upper",
+    "panels": [
+     "all"
+    ],
+    "order": [
+     "left springing",
+     "right springing"
+    ]
+   }
+  },
+  {
+   "id": "gate_back",
+   "name": "Gate: back opening of the passage",
+   "kind": "architecture",
+   "confidence": "medium",
+   "pts": [
+    [
+     "left",
+     618,
+     1963.6,
+     "gate_back",
+     1
+    ],
+    [
+     "right",
+     965.6,
+     1963.6,
+     "gate_back",
+     1
+    ]
+   ],
+   "draw": {
+    "type": "upper",
+    "panels": [
+     "all",
+     "far"
+    ]
+   }
+  },
+  {
+   "id": "side_arch",
+   "name": "Gate: side arch on the left",
+   "kind": "architecture",
+   "confidence": "low",
+   "pts": [
+    [
+     "pilaster at its right",
+     378,
+     2422,
+     "gate_front",
+     1
+    ]
+   ],
+   "given": [
+    [
+     "left springing",
+     -10.3,
+     31.8,
+     7.17
+    ]
+   ],
+   "note": "A lower arch left of the left pier, mostly hidden. Its span is from a circle fitted to a few points.",
+   "draw": {
+    "type": "assumed",
+    "panels": [
+     "all"
+    ],
+    "label": {
+     "text": "side arch\n(low confidence)",
+     "at": [
+      -8.6,
+      33.3
+     ],
+     "small": 1,
+     "colour": [
+      120,
+      120,
+      120
+     ]
+    }
+   }
+  },
+  {
+   "id": "terrace_parapet",
+   "name": "Terrace over the gate: parapet (coping H 20.6)",
+   "kind": "architecture",
+   "confidence": "medium",
+   "pts": [
+    [
+     "left end seen",
+     347,
+     1304,
+     "gate_front",
+     1
+    ],
+    [
+     "right end seen",
+     1047,
+     1304,
+     "gate_front",
+     1
+    ]
+   ],
+   "draw": {
+    "type": "upper",
+    "panels": [
+     "all"
+    ]
+   }
+  },
+  {
+   "id": "terrace_carpet",
+   "name": "Carpet with a book over the terrace parapet",
+   "kind": "object",
+   "confidence": "medium",
+   "pts": [
+    [
+     "left",
+     456,
+     1304,
+     "gate_front",
+     1
+    ],
+    [
+     "right",
+     681,
+     1304,
+     "gate_front",
+     1
+    ]
+   ],
+   "draw": {
+    "type": "stroke",
+    "colour": [
+     150,
+     110,
+     170
+    ],
+    "width": 6,
+    "panels": [
+     "all"
+    ]
+   }
+  },
+  {
+   "id": "terrace_cage",
+   "name": "Cage on the terrace parapet",
+   "kind": "object",
+   "confidence": "medium",
+   "pts": [
+    [
+     "left",
+     845,
+     1303,
+     "gate_front",
+     1
+    ],
+    [
+     "right",
+     910,
+     1303,
+     "gate_front",
+     1
+    ]
+   ],
+   "draw": {
+    "type": "stroke",
+    "colour": [
+     150,
+     110,
+     170
+    ],
+    "width": 6,
+    "panels": [
+     "all"
+    ]
+   }
+  },
+  {
+   "id": "terrace_bush",
+   "name": "Potted bush on the terrace parapet",
+   "kind": "object",
+   "confidence": "medium",
+   "pts": [
+    [
+     "rim left",
+     928,
+     1262,
+     "gate_front",
+     1
+    ],
+    [
+     "rim right",
+     1012,
+     1262,
+     "gate_front",
+     1
+    ]
+   ],
+   "draw": {
+    "type": "stroke",
+    "colour": [
+     150,
+     110,
+     170
+    ],
+    "width": 6,
+    "panels": [
+     "all"
+    ]
+   }
+  },
+  {
+   "id": "tower",
+   "name": "Brick tower above the left part of the gate",
+   "kind": "building",
+   "confidence": "low",
+   "pts": [
+    [
+     "front corner",
+     446.5,
+     1304,
+     "gate_front",
+     1
+    ]
+   ],
+   "given": [
+    [
+     "back",
+     -5.75,
+     46.3,
+     20.6
+    ]
+   ],
+   "note": "No foot and no tie to a floor: placed as standing on the gate.",
+   "draw": {
+    "type": "upper",
+    "panels": [
+     "all"
+    ]
+   }
+  },
+  {
+   "id": "man_far_pavement",
+   "name": "Man in a brown gown and red cap on the far pavement",
+   "kind": "person",
+   "confidence": "high",
+   "pts": [
+    [
+     "footprint centre",
+     436,
+     2652,
+     "pavement",
+     1
+    ]
+   ],
+   "note": "His eye is at H 4.14, the viewer's eye height (4.19). 4.6 tall with the cap.",
+   "draw": {
+    "type": "person",
+    "number": 8,
+    "facing": [
+     1,
+     0
+    ],
+    "panels": [
+     "all"
+    ]
+   }
+  },
+  {
+   "id": "man_platform",
+   "name": "Man in a gold robe shading his eyes, on the platform",
+   "kind": "person",
+   "confidence": "medium",
+   "pts": [
+    [
+     "footprint centre",
+     922,
+     2456,
+     "platform",
+     1
+    ]
+   ],
+   "note": "Depth 29.6 to 32.7 (toes to heels). His eye comes out 5.04 above his floor: about a fifth too tall for that depth.",
+   "draw": {
+    "type": "person",
+    "number": 9,
+    "facing": [
+     -0.3,
+     -1
+    ],
+    "panels": [
+     "all"
+    ]
+   }
+  },
+  {
+   "id": "man_terrace_black",
+   "name": "Man in black reading, on the terrace over the gate",
+   "kind": "person",
+   "confidence": "low",
+   "pts": [
+    [
+     "_eye",
+     640,
+     1192,
+     "terrace_men",
+     1
+    ]
+   ],
+   "given": [
+    [
+     "feet (hidden)",
+     -2.58,
+     32.8,
+     18.2
+    ]
+   ],
+   "draw": {
+    "type": "person",
+    "number": 10,
+    "ring": 1,
+    "facing": [
+     1,
+     -0.5
+    ],
+    "panels": [
+     "all"
+    ]
+   }
+  },
+  {
+   "id": "man_terrace_brown",
+   "name": "Bare-headed man beside him on the terrace",
+   "kind": "person",
+   "confidence": "low",
+   "pts": [
+    [
+     "_eye",
+     742,
+     1235,
+     "terrace_men",
+     1
+    ]
+   ],
+   "given": [
+    [
+     "feet (hidden)",
+     -0.62,
+     32.8,
+     18.2
+    ]
+   ],
+   "draw": {
+    "type": "person",
+    "number": 11,
+    "ring": 1,
+    "facing": [
+     -1,
+     -0.5
+    ],
+    "panels": [
+     "all"
+    ]
+   }
+  },
+  {
+   "id": "woman_blue",
+   "name": "Woman in blue behind the gate",
+   "kind": "person",
+   "confidence": "low",
+   "pts": [
+    [
+     "hem",
+     662,
+     2376,
+     "ground_behind",
+     1
+    ]
+   ],
+   "note": "Level-ground rule: Zr 66. By her size (a figure about 4.4 tall): Zr 53.",
+   "draw": {
+    "type": "person",
+    "number": 12,
+    "alt_zr": 53.3,
+    "panels": [
+     "far"
+    ]
+   }
+  },
+  {
+   "id": "figure_red_hood",
+   "name": "Figure in a red hood beside her",
+   "kind": "person",
+   "confidence": "low",
+   "pts": [
+    [
+     "feet (estimated)",
+     630,
+     2370,
+     "ground_behind",
+     0
+    ]
+   ],
+   "note": "Level-ground rule: Zr 71. By size: Zr 57.",
+   "draw": {
+    "type": "person",
+    "number": 13,
+    "alt_zr": 57.0,
+    "panels": [
+     "far"
+    ]
+   }
+  },
+  {
+   "id": "man_green",
+   "name": "Man in a green tunic and red hose",
+   "kind": "person",
+   "confidence": "low",
+   "pts": [
+    [
+     "feet",
+     733,
+     2344,
+     "ground_behind",
+     1
+    ]
+   ],
+   "note": "Level-ground rule: Zr 109. By size: Zr 78.",
+   "draw": {
+    "type": "person",
+    "number": 14,
+    "alt_zr": 78.0,
+    "panels": [
+     "far"
+    ]
+   }
+  },
+  {
+   "id": "man_cloak",
+   "name": "Man in a brown cloak and red cap",
+   "kind": "person",
+   "confidence": "low",
+   "pts": [
+    [
+     "feet",
+     768,
+     2344,
+     "ground_behind",
+     1
+    ]
+   ],
+   "note": "Level-ground rule: Zr 109. By size: Zr 79.",
+   "draw": {
+    "type": "person",
+    "number": 15,
+    "alt_zr": 79.0,
+    "panels": [
+     "far"
+    ]
+   }
+  },
+  {
+   "id": "woman_vessel",
+   "name": "Woman carrying a vessel on her head",
+   "kind": "person",
+   "confidence": "low",
+   "pts": [
+    [
+     "feet",
+     362,
+     2357,
+     "ground_behind",
+     1
+    ]
+   ],
+   "note": "Far to the left behind the side arch. Level-ground rule: Zr 87, X -17.5. By size: Zr 50 to 65, X -11 to -13.",
+   "draw": {
+    "type": "person",
+    "number": 16,
+    "alt_zr": 58.0,
+    "panels": [
+     "far"
+    ]
+   }
+  },
+  {
+   "id": "far_wall",
+   "name": "Wall with a barred window and merlons",
+   "kind": "building",
+   "confidence": "low",
+   "pts": [
+    [
+     "left end seen",
+     618,
+     2330.5,
+     "far_wall",
+     1
+    ],
+    [
+     "right end seen",
+     967,
+     2330.5,
+     "far_wall",
+     1
+    ]
+   ],
+   "note": "Foot on the assumed level ground: Zr 149 (1 px = 4 tiles there). If the figures in front of it are of normal size: 85 to 110.",
+   "draw": {
+    "type": "wall",
+    "panels": [
+     "far"
+    ],
+    "alt_zr": 97.0
+   }
+  },
+  {
+   "id": "trees",
+   "name": "Three trees behind the far wall",
+   "kind": "object",
+   "confidence": "low",
+   "pts": [
+    [
+     "left tree",
+     695,
+     2060,
+     "far_wall",
+     1
+    ],
+    [
+     "middle tree",
+     815,
+     1868,
+     "far_wall",
+     1
+    ],
+    [
+     "right tree",
+     925,
+     1955,
+     "far_wall",
+     1
+    ]
+   ],
+   "note": "Behind the wall; no depth of their own. Drawn at the wall.",
+   "draw": {
+    "type": "trees",
+    "panels": [
+     "far"
+    ]
+   }
+  },
+  {
+   "id": "up_house_corner",
+   "name": "House corner (walls below)",
+   "kind": "building",
+   "confidence": "high",
+   "given": [
+    [
+     "far",
+     2.0,
+     6.8,
+     0
+    ],
+    [
+     "corner",
+     2.0,
+     0.0,
+     0
+    ],
+    [
+     "right",
+     8.6,
+     0.0,
+     0
+    ]
+   ],
+   "draw": {
+    "type": "edge",
+    "panels": [
+     "upper"
+    ]
+   }
+  },
+  {
+   "id": "up_cornice",
+   "name": "Main cornice: edge (H 7.25), about 0.5 out",
+   "kind": "architecture",
+   "confidence": "medium",
+   "pts": [
+    [
+     "corner",
+     1340,
+     1016,
+     "cornice_edge",
+     1
+    ]
+   ],
+   "given": [
+    [
+     "far",
+     1.5,
+     6.8,
+     7.25
+    ],
+    [
+     "right",
+     8.6,
+     -0.5,
+     7.25
+    ]
+   ],
+   "draw": {
+    "type": "assumed",
+    "panels": [
+     "upper"
+    ],
+    "order": [
+     "far",
+     "corner",
+     "right"
+    ]
+   }
+  },
+  {
+   "id": "up_pier1",
+   "name": "Loggia pier 1",
+   "kind": "architecture",
+   "confidence": "high",
+   "pts": [
+    [
+     "front left",
+     1520,
+     300,
+     "house_front",
+     1
+    ],
+    [
+     "front right",
+     1670,
+     300,
+     "house_front",
+     1
+    ]
+   ],
+   "given": [
+    [
+     "back right",
+     2.31,
+     0.28,
+     9.4
+    ],
+    [
+     "back left",
+     1.91,
+     0.28,
+     9.4
+    ]
+   ],
+   "note": "0.40 wide, 0.28 deep; clear bays 1.30. Read literally the piers lie 0.07 left of the wall below, because the verticals of the house lean.",
+   "draw": {
+    "type": "mass",
+    "panels": [
+     "upper"
+    ],
+    "fill": [
+     214,
+     150,
+     110
+    ]
+   }
+  },
+  {
+   "id": "up_pier2",
+   "name": "Loggia pier 2",
+   "kind": "architecture",
+   "confidence": "high",
+   "pts": [
+    [
+     "front left",
+     2165,
+     300,
+     "house_front",
+     1
+    ],
+    [
+     "front right",
+     2318,
+     300,
+     "house_front",
+     1
+    ]
+   ],
+   "given": [
+    [
+     "back right",
+     4.01,
+     0.28,
+     9.4
+    ],
+    [
+     "back left",
+     3.6,
+     0.28,
+     9.4
+    ]
+   ],
+   "note": "0.40 wide, 0.28 deep; clear bays 1.30. Read literally the piers lie 0.07 left of the wall below, because the verticals of the house lean.",
+   "draw": {
+    "type": "mass",
+    "panels": [
+     "upper"
+    ],
+    "fill": [
+     214,
+     150,
+     110
+    ]
+   }
+  },
+  {
+   "id": "up_pier3",
+   "name": "Loggia pier 3",
+   "kind": "architecture",
+   "confidence": "high",
+   "pts": [
+    [
+     "front left",
+     2811,
+     300,
+     "house_front",
+     1
+    ],
+    [
+     "front right",
+     2962,
+     300,
+     "house_front",
+     1
+    ]
+   ],
+   "given": [
+    [
+     "back right",
+     5.7,
+     0.28,
+     9.4
+    ],
+    [
+     "back left",
+     5.3,
+     0.28,
+     9.4
+    ]
+   ],
+   "note": "0.40 wide, 0.28 deep; clear bays 1.30. Read literally the piers lie 0.07 left of the wall below, because the verticals of the house lean.",
+   "draw": {
+    "type": "mass",
+    "panels": [
+     "upper"
+    ],
+    "fill": [
+     214,
+     150,
+     110
+    ]
+   }
+  },
+  {
+   "id": "up_anta",
+   "name": "Second pier on the street side of the loggia",
+   "kind": "architecture",
+   "confidence": "medium",
+   "pts": [
+    [
+     "front left",
+     1393,
+     600,
+     "anta_front",
+     1
+    ],
+    [
+     "right limit seen",
+     1487,
+     600,
+     "anta_front",
+     1
+    ]
+   ],
+   "draw": {
+    "type": "wall",
+    "panels": [
+     "upper"
+    ],
+    "label": {
+     "text": "second pier",
+     "at": [
+      2.1,
+      1.15
+     ],
+     "leader": [
+      70,
+      -42
+     ],
+     "small": 1
+    }
+   }
+  },
+  {
+   "id": "up_pole",
+   "name": "Bamboo pole on three iron brackets (H 9.5)",
+   "kind": "object",
+   "confidence": "medium",
+   "pts": [
+    [
+     "left end",
+     1322,
+     210,
+     "pole_plane",
+     1
+    ],
+    [
+     "right end",
+     2958,
+     210,
+     "pole_plane",
+     1
+    ]
+   ],
+   "draw": {
+    "type": "stroke",
+    "colour": [
+     150,
+     110,
+     60
+    ],
+    "width": 3,
+    "panels": [
+     "upper"
+    ],
+    "label": {
+     "text": "pole (H 9.5)",
+     "at": [
+      1.45,
+      -0.2
+     ],
+     "leader": [
+      -10,
+      60
+     ],
+     "small": 1
+    }
+   }
+  },
+  {
+   "id": "up_street_pole",
+   "name": "Long pole along the street wall on three brackets (H 10)",
+   "kind": "object",
+   "confidence": "high",
+   "given": [
+    [
+     "near end",
+     1.69,
+     1.59,
+     10.0
+    ],
+    [
+     "far end",
+     1.69,
+     11.1,
+     10.0
+    ]
+   ],
+   "note": "Pixels (1283, 573) to the far corner. One level pole 0.31 out from the wall, 9.5 long.",
+   "draw": {
+    "type": "stroke",
+    "colour": [
+     150,
+     110,
+     60
+    ],
+    "width": 3,
+    "panels": [
+     "upper"
+    ],
+    "label": {
+     "text": "long pole along the street wall\n(H 10, from Zr 1.6 to 11.1)",
+     "at": [
+      1.69,
+      5.3
+     ],
+     "leader": [
+      70,
+      -40
+     ],
+     "small": 1
+    }
+   }
+  },
+  {
+   "id": "up_dove",
+   "name": "Dove on the pole",
+   "kind": "object",
+   "confidence": "medium",
+   "pts": [
+    [
+     "feet",
+     1960,
+     198,
+     "pole_plane",
+     1
+    ]
+   ],
+   "draw": {
+    "type": "object",
+    "colour": [
+     90,
+     90,
+     90
+    ],
+    "panels": [
+     "upper"
+    ],
+    "label": {
+     "text": "dove",
+     "at": [
+      2.96,
+      -0.2
+     ],
+     "leader": [
+      0,
+      62
+     ],
+     "small": 1
+    }
+   }
+  },
+  {
+   "id": "up_cage",
+   "name": "Cage hanging from the pole",
+   "kind": "object",
+   "confidence": "medium",
+   "pts": [
+    [
+     "cord on the pole",
+     1688,
+     222,
+     "pole_plane",
+     1
+    ]
+   ],
+   "draw": {
+    "type": "object",
+    "colour": [
+     150,
+     110,
+     60
+    ],
+    "panels": [
+     "upper"
+    ],
+    "label": {
+     "text": "cage",
+     "at": [
+      2.27,
+      -0.2
+     ],
+     "leader": [
+      -30,
+      80
+     ],
+     "small": 1
+    }
+   }
+  },
+  {
+   "id": "up_carpet",
+   "name": "Carpet over the loggia parapet",
+   "kind": "object",
+   "confidence": "medium",
+   "pts": [
+    [
+     "left at the coping",
+     1668,
+     690,
+     "coping_face",
+     1
+    ],
+    [
+     "right at the coping",
+     2190,
+     690,
+     "coping_face",
+     1
+    ]
+   ],
+   "given": [
+    [
+     "right back",
+     3.58,
+     0.28,
+     8.3
+    ],
+    [
+     "left back",
+     2.24,
+     0.28,
+     8.3
+    ]
+   ],
+   "draw": {
+    "type": "raised",
+    "panels": [
+     "upper"
+    ],
+    "fill": [
+     226,
+     196,
+     190
+    ],
+    "label": {
+     "text": "carpet",
+     "at": [
+      2.62,
+      0.07
+     ],
+     "small": 1,
+     "bare": 1
+    }
+   }
+  },
+  {
+   "id": "up_bowl",
+   "name": "Bowl with a spiky plant",
+   "kind": "object",
+   "confidence": "medium",
+   "pts": [
+    [
+     "base centre",
+     1995,
+     688,
+     "house_front",
+     1
+    ]
+   ],
+   "draw": {
+    "type": "object",
+    "colour": [
+     20,
+     130,
+     60
+    ],
+    "radius": 0.2,
+    "panels": [
+     "upper"
+    ],
+    "label": {
+     "text": "bowl with plant",
+     "at": [
+      3.16,
+      0.0
+     ],
+     "leader": [
+      30,
+      -90
+     ],
+     "small": 1
+    }
+   }
+  },
+  {
+   "id": "up_peacock",
+   "name": "Peacock on the cornice ledge",
+   "kind": "object",
+   "confidence": "medium",
+   "pts": [
+    [
+     "foot on the ledge",
+     2538,
+     1008,
+     "cornice_edge",
+     1
+    ]
+   ],
+   "draw": {
+    "type": "object",
+    "colour": [
+     20,
+     60,
+     210
+    ],
+    "radius": 0.24,
+    "panels": [
+     "upper"
+    ],
+    "label": {
+     "text": "peacock (on the cornice, H 7.25)",
+     "at": [
+      4.17,
+      -0.5
+     ],
+     "leader": [
+      70,
+      66
+     ],
+     "small": 1
+    }
+   }
+  },
+  {
+   "id": "up_jug",
+   "name": "Clay jug with a small tree",
+   "kind": "object",
+   "confidence": "medium",
+   "pts": [
+    [
+     "base centre",
+     2692,
+     680,
+     "house_front",
+     1
+    ]
+   ],
+   "draw": {
+    "type": "object",
+    "colour": [
+     20,
+     130,
+     60
+    ],
+    "radius": 0.22,
+    "panels": [
+     "upper"
+    ],
+    "label": {
+     "text": "jug with tree",
+     "at": [
+      4.99,
+      0.0
+     ],
+     "leader": [
+      60,
+      -70
+     ],
+     "small": 1
+    }
+   }
+  },
+  {
+   "id": "up_back_wall",
+   "name": "Loggia: back wall as drawn",
+   "kind": "architecture",
+   "confidence": "low",
+   "pts": [
+    [
+     "left seen",
+     1760,
+     588,
+     "loggia_back",
+     1
+    ],
+    [
+     "corner with the right wall",
+     2521,
+     588,
+     "loggia_back",
+     1
+    ]
+   ],
+   "note": "Zr 3.6 as drawn; 5.3 if the ceiling coffers are meant as squares. Both rest on a chosen ceiling height (11.4).",
+   "draw": {
+    "type": "wall",
+    "panels": [
+     "upper"
+    ],
+    "label": {
+     "text": "back wall of the loggia: Zr 3.6 as drawn,\n5.3 if its ceiling coffers are squares",
+     "at": [
+      5.3,
+      4.2
+     ],
+     "small": 1
+    }
+   }
+  },
+  {
+   "id": "up_right_wall",
+   "name": "Loggia: right side wall",
+   "kind": "architecture",
+   "confidence": "low",
+   "pts": [
+    [
+     "corner",
+     2521,
+     588,
+     "loggia_back",
+     1
+    ],
+    [
+     "forward",
+     2600,
+     505,
+     "loggia_ceiling",
+     1
+    ]
+   ],
+   "given": [
+    [
+     "front",
+     7.31,
+     0.28,
+     11.39
+    ]
+   ],
+   "draw": {
+    "type": "assumed",
+    "panels": [
+     "upper"
+    ],
+    "order": [
+     "corner",
+     "forward",
+     "front"
+    ],
+    "label": {
+     "text": "right wall\nX 7.3",
+     "at": [
+      7.75,
+      2.0
+     ],
+     "small": 1
+    }
+   }
+  },
+  {
+   "id": "up_hole",
+   "name": "Hole in the entablature where the golden ray enters (H 6.8)",
+   "kind": "light",
+   "confidence": "medium",
+   "pts": [
+    [
+     "hole",
+     1355,
+     1578,
+     "house_wall",
+     1
+    ]
+   ],
+   "draw": {
+    "type": "none",
+    "panels": [
+     "upper"
+    ]
+   }
+  },
+  {
+   "id": "golden_ray",
+   "name": "Golden ray",
+   "kind": "light",
+   "confidence": "low",
+   "pts": [
+    [
+     "hole in the wall",
+     1355,
+     1578,
+     "house_wall",
+     1
+    ],
+    [
+     "end at the Virgin's brow",
+     2062,
+     2603,
+     "figure_plane",
+     1
+    ]
+   ],
+   "note": "One straight line in the picture from the ring of cloud to the Virgin's brow (fit rms 2.7 px outside, 6.5 px inside).",
+   "draw": {
+    "type": "ray",
+    "ring_px": [
+     776.7,
+     738.5
+    ],
+    "ring_size_px": [
+     277,
+     167
+    ],
+    "panels": [
+     "all",
+     "near"
+    ]
+   }
+  },
+  {
+   "id": "shadow_sill",
+   "name": "Shadow of the left jamb and pilaster on the sill",
+   "kind": "light",
+   "confidence": "medium",
+   "pts": [
+    [
+     "start",
+     1901,
+     3854,
+     "room_floor",
+     1
+    ],
+    [
+     "end",
+     2082,
+     3746,
+     "room_floor",
+     1
+    ]
+   ],
+   "draw": {
+    "type": "shadow",
+    "panels": [
+     "near"
+    ]
+   }
+  },
+  {
+   "id": "shadow_apple",
+   "name": "Shadow of the apple and its stem",
+   "kind": "light",
+   "confidence": "medium",
+   "pts": [
+    [
+     "apple",
+     1384,
+     3914,
+     "pavement",
+     1
+    ],
+    [
+     "tip of the stem's shadow",
+     1490.8,
+     3794,
+     "pavement",
+     1
+    ]
+   ],
+   "draw": {
+    "type": "shadow",
+    "panels": [
+     "near"
+    ]
+   }
+  },
+  {
+   "id": "shadow_figures",
+   "name": "Near edge of the kneeling figures' shadow",
+   "kind": "light",
+   "confidence": "low",
+   "pts": [
+    [
+     "start",
+     1110,
+     3600,
+     "pavement",
+     1
+    ],
+    [
+     "at the house wall",
+     1340,
+     3432,
+     "pavement",
+     1
+    ]
+   ],
+   "draw": {
+    "type": "shadow",
+    "panels": [
+     "near"
+    ]
+   }
+  }
+ ]
+}

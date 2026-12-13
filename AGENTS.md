@@ -12,6 +12,7 @@ What the owner has stated so far:
 
 - **Image only (Prompt 3).** All analysis of the painting must be based solely on the image in this repository. Do not consult other sources, published analyses or earlier work on the painting, and do not bring in outside knowledge of it. Say so when a conclusion needs an assumption that the image cannot settle.
 - **Task I, linear perspective (Prompt 3).** Find the main elements, the grid of construction, the vanishing points and the horizon; draw them on the painting; report consistent and inconsistent elements and every choice the picture does not settle. The work is in `analysis/perspective/`.
+- **Task II, floor plan (Prompt 10).** From the geometry in the painting, draw a top-view floor plan in units of one floor tile, with true distances and the positions of buildings, elements, people and the light source in the sky; state every choice made from ambiguity; summarize ambiguity, consistency and inconsistency. The work is in `analysis/floorplan/`. It is a draft: the owner stopped it before the written summary and the verification were done.
 
 ## Standing rules
 
@@ -93,10 +94,12 @@ This repository is public on GitHub, and so are both logs.
 | `.claude/settings.json`, `.claude/hooks/log-prompt.js` | The prompt-logging hook. It needs Node.js. |
 | `.gitattributes` | Keeps the logs LF and merges parallel appends to them. |
 | `analysis/perspective/` | Task I, linear perspective: `README.md` (findings), `measure.py`, `check_floor.py`, `check_ceiling.py` and `draw.py` (scripts), `measurements.json`, `lines.csv`, `floor_check.json` and `ceiling_check.json` (measured numbers), `blind_measurements.json` and `blind_viewer_and_ceiling.json` (independent blind checks by subagents), `perspective_diagram.jpg`, `vp_detail.jpg`, `floor_check.jpg`, `viewer_position.jpg` and `ceiling_check.jpg` (diagrams). |
+| `analysis/floorplan/` | Task II, floor plan (draft, unfinished): `plan.py` (script), `survey.json` (readings: points on the painting and the surface each lies on), `plan_data.json` (computed positions, people, distances, light), `floor_plan.jpg` (the plan), `survey_overlay.jpg` (the plan projected back onto the painting). No README yet. |
 
 ## Commands
 
 - `python analysis/perspective/measure.py` measures the perspective from the image (about 2.5 minutes). `python analysis/perspective/check_floor.py` measures the pavement joints, tile corners and diagonals and the viewer's position in tiles (about 10 seconds; it reads the vanishing point from `measurements.json`). `python analysis/perspective/check_ceiling.py` measures the ceiling of the Virgin's room (a few seconds; it reads the output of the first two). `python analysis/perspective/draw.py` redraws the five diagrams from the output of all three. Run them in that order. All need Python 3 with numpy, scipy and Pillow.
+- `python analysis/floorplan/plan.py` places the points of `survey.json` with the camera of Task I and redraws `floor_plan.jpg` and `survey_overlay.jpg` (a few seconds). It needs numpy and Pillow.
 
 ## Housekeeping
 

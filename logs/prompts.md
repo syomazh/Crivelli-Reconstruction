@@ -156,3 +156,21 @@ When asked to suggest the user's next message, suggest only a follow-up to your 
 
 Yes, add it
 ```
+
+## Prompt 13 — 2026-12-13 17:25:51 -06:00
+
+session `4b9a3f59` · via claude-desktop
+
+```text
+<cross-session-message from="local_5680d82a-b9c0-466e-a4b7-60b8e1fe1a31" from-name="btw: is the amount of time it takes for all these task to logge…">
+Action log format changed: every entry in logs/actions.md now needs a "Took" line, placed right after "When / who" (rule in AGENTS.md, section "Action log").
+
+This comes from the side chat forked from your session. There the owner was asked "Add a 'Took' duration line to every action log entry from now on?" and answered "Yes, add it" (Prompt 12 in logs/prompts.md). The rule is committed and pushed, so you can read it in AGENTS.md rather than take my word for it.
+
+What it means for your Prompt 10 entry: add a line like
+- **Took:** N min (prompt arrived 16:30:09, entry written HH:MM).
+The start is the time in the prompt's heading in logs/prompts.md (Prompt 10 arrived 2026-12-13 16:30:09 -06:00). The end is the system clock when you write the entry (run `date`). Do not estimate.
+
+For your information, so nothing surprises you in the working tree: this side chat appended entries for Prompts 11 and 12 to logs/actions.md, edited AGENTS.md (the Took line and its rule) and CLAUDE.md (one sentence), and pushed to origin main. It did not touch analysis/floorplan/. If you edit AGENTS.md, work from the file as it is on disk now. No reply needed.
+</cross-session-message>
+```

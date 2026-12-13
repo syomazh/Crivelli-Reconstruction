@@ -1,0 +1,3858 @@
+{
+ "camera": {
+  "V": [
+   791.1,
+   2291.0
+  ],
+  "focal_px": 2269.0,
+  "eye_height_tiles": 4.19,
+  "eye_to_row0_tiles": 5.953,
+  "picture_plane_Zr": -0.28
+ },
+ "people": [
+  {
+   "number": 1,
+   "id": "angel",
+   "name": "Kneeling angel",
+   "X": -0.6,
+   "Zr": 1.45,
+   "floor_H": 0.0,
+   "confidence": "medium",
+   "alt_Zr": null,
+   "note": "Genuflects facing the house (+X): rear foot X -2.0, knee -0.86, forward shoe +0.5 to +0.7. Head top H 3.28, eye 2.95. Wings reach left past X -2.5."
+  },
+  {
+   "number": 2,
+   "id": "bishop",
+   "name": "Kneeling bishop saint with the model of a town",
+   "X": 0.55,
+   "Zr": 2.2,
+   "floor_H": 0.0,
+   "confidence": "medium",
+   "alt_Zr": null,
+   "note": "Kneels beside and behind the angel, turned to him and to the viewer. Mitre top H 3.26."
+  },
+  {
+   "number": 3,
+   "id": "virgin",
+   "name": "The Virgin kneeling at the desk",
+   "X": 4.35,
+   "Zr": 1.1,
+   "floor_H": 0.1,
+   "confidence": "medium",
+   "alt_Zr": null,
+   "note": "Kneels on the carpet right of the desk, facing left. Depth of the body 1.1 +/- 0.4 (knees hidden). Head top H 3.26."
+  },
+  {
+   "number": 4,
+   "id": "child",
+   "name": "Child looking round the parapet pier",
+   "X": -3.24,
+   "Zr": 5.05,
+   "floor_H": 4.99,
+   "confidence": "medium",
+   "alt_Zr": null,
+   "note": "On the landing, H 4.99, at the edge of the top step. 1.75 to 1.8 tall."
+  },
+  {
+   "number": 5,
+   "id": "monk_front",
+   "name": "Monk in a light habit, hands on the pier",
+   "X": -3.63,
+   "Zr": 5.55,
+   "floor_H": 4.99,
+   "confidence": "medium",
+   "alt_Zr": null,
+   "note": "Feet hidden (the landing is above eye level). Placed by his contact with the pier; eye 4.0 above the landing."
+  },
+  {
+   "number": 6,
+   "id": "man_red",
+   "name": "Man in a red gown leaning on the parapet",
+   "X": -3.3,
+   "Zr": 6.2,
+   "floor_H": 4.99,
+   "confidence": "low",
+   "alt_Zr": null,
+   "note": "Feet hidden. Placed by a normal eye height; drawn too large for the space (his shoulder passes the parapet)."
+  },
+  {
+   "number": 7,
+   "id": "monk_back",
+   "name": "Second monk, behind the other two",
+   "X": -3.75,
+   "Zr": 6.6,
+   "floor_H": 4.99,
+   "confidence": "low",
+   "alt_Zr": null,
+   "note": "Only a face is seen. Placed behind both others (Zr 5.8 to 6.6)."
+  },
+  {
+   "number": 8,
+   "id": "man_far_pavement",
+   "name": "Man in a brown gown and red cap on the far pavement",
+   "X": -4.12,
+   "Zr": 20.38,
+   "floor_H": 0.0,
+   "confidence": "high",
+   "alt_Zr": null,
+   "note": "His eye is at H 4.14, the viewer's eye height (4.19). 4.6 tall with the cap."
+  },
+  {
+   "number": 9,
+   "id": "man_platform",
+   "name": "Man in a gold robe shading his eyes, on the platform",
+   "X": 2.13,
+   "Zr": 31.04,
+   "floor_H": 1.5,
+   "confidence": "medium",
+   "alt_Zr": null,
+   "note": "Depth 29.6 to 32.7 (toes to heels). His eye comes out 5.04 above his floor: about a fifth too tall for that depth."
+  },
+  {
+   "number": 10,
+   "id": "man_terrace_black",
+   "name": "Man in black reading, on the terrace over the gate",
+   "X": -2.58,
+   "Zr": 32.8,
+   "floor_H": 18.2,
+   "confidence": "low",
+   "alt_Zr": null,
+   "note": ""
+  },
+  {
+   "number": 11,
+   "id": "man_terrace_brown",
+   "name": "Bare-headed man beside him on the terrace",
+   "X": -0.62,
+   "Zr": 32.8,
+   "floor_H": 18.2,
+   "confidence": "low",
+   "alt_Zr": null,
+   "note": ""
+  },
+  {
+   "number": 12,
+   "id": "woman_blue",
+   "name": "Woman in blue behind the gate",
+   "X": -4.09,
+   "Zr": 65.85,
+   "floor_H": 1.5,
+   "confidence": "low",
+   "alt_Zr": 53.3,
+   "note": "Level-ground rule: Zr 66. By her size (a figure about 4.4 tall): Zr 53."
+  },
+  {
+   "number": 13,
+   "id": "figure_red_hood",
+   "name": "Figure in a red hood beside her",
+   "X": -5.49,
+   "Zr": 71.31,
+   "floor_H": 1.5,
+   "confidence": "low",
+   "alt_Zr": 57.0,
+   "note": "Level-ground rule: Zr 71. By size: Zr 57."
+  },
+  {
+   "number": 14,
+   "id": "man_green",
+   "name": "Man in a green tunic and red hose",
+   "X": -2.95,
+   "Zr": 109.21,
+   "floor_H": 1.5,
+   "confidence": "low",
+   "alt_Zr": 78.0,
+   "note": "Level-ground rule: Zr 109. By size: Zr 78."
+  },
+  {
+   "number": 15,
+   "id": "man_cloak",
+   "name": "Man in a brown cloak and red cap",
+   "X": -1.17,
+   "Zr": 109.21,
+   "floor_H": 1.5,
+   "confidence": "low",
+   "alt_Zr": 79.0,
+   "note": "Level-ground rule: Zr 109. By size: Zr 79."
+  },
+  {
+   "number": 16,
+   "id": "woman_vessel",
+   "name": "Woman carrying a vessel on her head",
+   "X": -17.49,
+   "Zr": 86.53,
+   "floor_H": 1.5,
+   "confidence": "low",
+   "alt_Zr": 58.0,
+   "note": "Far to the left behind the side arch. Level-ground rule: Zr 87, X -17.5. By size: Zr 50 to 65, X -11 to -13."
+  }
+ ],
+ "distances": [
+  [
+   "Eye to the picture plane (front of the ledge)",
+   5.67
+  ],
+  [
+   "Eye to the first joint of the tiles (row 0)",
+   5.953
+  ],
+  [
+   "Street width, brick face to house wall",
+   4.84
+  ],
+  [
+   "House wall along the street (row 0 to its far corner)",
+   11.2
+  ],
+  [
+   "Doorway of the room: width / wall thickness",
+   "2.24 / 0.45"
+  ],
+  [
+   "Room: inner face of the front wall to the back wall",
+   6.95
+  ],
+  [
+   "Angel to bishop",
+   1.37
+  ],
+  [
+   "Angel to the Virgin",
+   4.96
+  ],
+  [
+   "Bishop to the Virgin",
+   3.96
+  ],
+  [
+   "Apple to gourd (centres)",
+   0.71
+  ],
+  [
+   "Angel to the man on the far pavement (8)",
+   19.25
+  ],
+  [
+   "Row 0 to the foot of the far steps",
+   22.3
+  ],
+  [
+   "Foot of the far steps to the front of the gate",
+   9.5
+  ],
+  [
+   "Gate: clear width of the arch",
+   8.1
+  ],
+  [
+   "Gate: length of the passage",
+   14.8
+  ],
+  [
+   "Eye to the front of the gate",
+   37.8
+  ]
+ ],
+ "light": {
+  "daylight": {
+   "azimuth_deg": 35,
+   "azimuth_range": [
+    31,
+    50
+   ],
+   "elevation_deg": 28,
+   "elevation_range": [
+    25,
+    33
+   ],
+   "how": "Shadow edges on the sill (31 deg), under the apple (about 35 to 50) and beside the kneeling figures (about 45): the light travels to the right and into depth. Elevation from the apple's shadow length."
+  },
+  "shadow_directions_deg": {
+   "shadow_sill": 31.3,
+   "shadow_apple": 48.0,
+   "shadow_figures": 47.1
+  },
+  "ring_of_cloud_if_the_ray_is_straight": {
+   "X": -0.06,
+   "Zr": 3.14,
+   "H": 10.41,
+   "H_on_sight_line": 10.42,
+   "width": 1.11,
+   "height": 0.67,
+   "ray_direction": [
+    1.95,
+    -1.0,
+    -3.5
+   ],
+   "ray_plan_azimuth_deg": -27.0,
+   "ray_descent_deg": 58.0
+  },
+  "ring_for_head_depth_0.7_and_1.5": [
+   {
+    "X": -0.06,
+    "Zr": 3.76,
+    "H": 10.83,
+    "H_on_sight_line": 10.84,
+    "width": 1.19,
+    "height": 0.71,
+    "ray_direction": [
+     1.73,
+     -1.4,
+     -3.44
+    ],
+    "ray_plan_azimuth_deg": -38.9,
+    "ray_descent_deg": 57.2
+   },
+   {
+    "X": -0.05,
+    "Zr": 2.66,
+    "H": 10.08,
+    "H_on_sight_line": 10.08,
+    "width": 1.05,
+    "height": 0.63,
+    "ray_direction": [
+     2.17,
+     -0.6,
+     -3.55
+    ],
+    "ray_plan_azimuth_deg": -15.3,
+    "ray_descent_deg": 57.6
+   }
+  ],
+  "ring_line_of_sight": "X = -0.0063 * (Zr + 5.953), H = 4.19 + 0.6842 * (Zr + 5.953)"
+ },
+ "points": {
+  "pavement": {
+   "name": "Pavement of the street (tiles 1 x 1)",
+   "confidence": "high",
+   "points": [
+    {
+     "label": "a",
+     "x": -344.8,
+     "y": 3966.9,
+     "on": "derived",
+     "seen": false,
+     "X": -2.84,
+     "Zr": -0.28,
+     "H": 0
+    },
+    {
+     "label": "b",
+     "x": 1591.0,
+     "y": 3966.9,
+     "on": "derived",
+     "seen": false,
+     "X": 2.0,
+     "Zr": -0.28,
+     "H": 0
+    },
+    {
+     "label": "c",
+     "x": 1055.7,
+     "y": 2845.3,
+     "on": "derived",
+     "seen": false,
+     "X": 2.0,
+     "Zr": 11.2,
+     "H": 0
+    },
+    {
+     "label": "d",
+     "x": 1055.7,
+     "y": 2627.0,
+     "on": "derived",
+     "seen": false,
+     "X": 3.3,
+     "Zr": 22.34,
+     "H": 0
+    },
+    {
+     "label": "e",
+     "x": 346.8,
+     "y": 2627.0,
+     "on": "derived",
+     "seen": false,
+     "X": -5.54,
+     "Zr": 22.34,
+     "H": 0
+    },
+    {
+     "label": "f",
+     "x": 346.5,
+     "y": 2734.6,
+     "on": "derived",
+     "seen": false,
+     "X": -4.2,
+     "Zr": 15.48,
+     "H": 0
+    },
+    {
+     "label": "g",
+     "x": 63.8,
+     "y": 3016.6,
+     "on": "derived",
+     "seen": false,
+     "X": -4.2,
+     "Zr": 7.15,
+     "H": 0
+    },
+    {
+     "label": "h",
+     "x": 299.3,
+     "y": 3016.6,
+     "on": "derived",
+     "seen": false,
+     "X": -2.84,
+     "Zr": 7.15,
+     "H": 0
+    }
+   ]
+  },
+  "ledge_front": {
+   "name": "Front edge of the ledge (picture plane)",
+   "confidence": "high",
+   "points": [
+    {
+     "label": "left",
+     "x": 29.5,
+     "y": 3973,
+     "on": "pavement",
+     "seen": true,
+     "X": -1.897,
+     "Zr": -0.301,
+     "H": 0.0
+    },
+    {
+     "label": "centre",
+     "x": 800,
+     "y": 3969,
+     "on": "pavement",
+     "seen": true,
+     "X": 0.022,
+     "Zr": -0.287,
+     "H": 0.0
+    },
+    {
+     "label": "right",
+     "x": 1500,
+     "y": 3968,
+     "on": "pavement",
+     "seen": true,
+     "X": 1.771,
+     "Zr": -0.284,
+     "H": 0.0
+    }
+   ]
+  },
+  "far_joints": {
+   "name": "Transverse joints of the far strip",
+   "confidence": "medium",
+   "points": [
+    {
+     "label": "j1",
+     "x": 791,
+     "y": 2784,
+     "on": "pavement",
+     "seen": true,
+     "X": -0.001,
+     "Zr": 13.331,
+     "H": 0.0
+    },
+    {
+     "label": "j2",
+     "x": 791,
+     "y": 2757.5,
+     "on": "pavement",
+     "seen": true,
+     "X": -0.001,
+     "Zr": 14.427,
+     "H": 0.0
+    },
+    {
+     "label": "j3",
+     "x": 791,
+     "y": 2736,
+     "on": "pavement",
+     "seen": true,
+     "X": -0.001,
+     "Zr": 15.411,
+     "H": 0.0
+    },
+    {
+     "label": "j4",
+     "x": 791,
+     "y": 2715.6,
+     "on": "pavement",
+     "seen": true,
+     "X": -0.001,
+     "Zr": 16.438,
+     "H": 0.0
+    },
+    {
+     "label": "j5",
+     "x": 791,
+     "y": 2696,
+     "on": "pavement",
+     "seen": true,
+     "X": -0.001,
+     "Zr": 17.521,
+     "H": 0.0
+    },
+    {
+     "label": "j6",
+     "x": 791,
+     "y": 2677,
+     "on": "pavement",
+     "seen": true,
+     "X": -0.001,
+     "Zr": 18.677,
+     "H": 0.0
+    },
+    {
+     "label": "j7",
+     "x": 791,
+     "y": 2660,
+     "on": "pavement",
+     "seen": true,
+     "X": -0.001,
+     "Zr": 19.812,
+     "H": 0.0
+    },
+    {
+     "label": "j8",
+     "x": 791,
+     "y": 2643,
+     "on": "pavement",
+     "seen": true,
+     "X": -0.001,
+     "Zr": 21.056,
+     "H": 0.0
+    }
+   ]
+  },
+  "house_body": {
+   "name": "House on the right",
+   "confidence": "medium",
+   "points": [
+    {
+     "label": "a",
+     "x": 1553.4,
+     "y": 3888.0,
+     "on": "derived",
+     "seen": false,
+     "X": 2.0,
+     "Zr": 0.0,
+     "H": 0
+    },
+    {
+     "label": "b",
+     "x": 6127.2,
+     "y": 3888.0,
+     "on": "derived",
+     "seen": false,
+     "X": 14.0,
+     "Zr": 0.0,
+     "H": 0
+    },
+    {
+     "label": "c",
+     "x": 2643.0,
+     "y": 2845.3,
+     "on": "derived",
+     "seen": false,
+     "X": 14.0,
+     "Zr": 11.2,
+     "H": 0
+    },
+    {
+     "label": "d",
+     "x": 1055.7,
+     "y": 2845.3,
+     "on": "derived",
+     "seen": false,
+     "X": 2.0,
+     "Zr": 11.2,
+     "H": 0
+    }
+   ]
+  },
+  "house_street_wall": {
+   "name": "House: wall along the street",
+   "confidence": "high",
+   "points": [
+    {
+     "label": "front corner foot",
+     "x": 1549.5,
+     "y": 3888,
+     "on": "pavement",
+     "seen": true,
+     "X": 1.99,
+     "Zr": 0.0,
+     "H": 0.0
+    },
+    {
+     "label": "foot at row 4",
+     "x": 1246,
+     "y": 3240,
+     "on": "pavement",
+     "seen": true,
+     "X": 2.008,
+     "Zr": 4.065,
+     "H": 0.0
+    },
+    {
+     "label": "foot at row 8",
+     "x": 1113,
+     "y": 2971,
+     "on": "pavement",
+     "seen": true,
+     "X": 1.983,
+     "Zr": 8.028,
+     "H": 0.0
+    },
+    {
+     "label": "far corner",
+     "x": 1056,
+     "y": 2795,
+     "on": "house_wall",
+     "seen": true,
+     "X": 2.0,
+     "Zr": 11.178,
+     "H": 0.385
+    }
+   ]
+  },
+  "house_far_end": {
+   "name": "House: far end (never seen)",
+   "confidence": "low",
+   "points": [
+    {
+     "label": "a",
+     "x": 1055.7,
+     "y": 2845.3,
+     "on": "derived",
+     "seen": false,
+     "X": 2.0,
+     "Zr": 11.2,
+     "H": 0
+    },
+    {
+     "label": "b",
+     "x": 2643.0,
+     "y": 2845.3,
+     "on": "derived",
+     "seen": false,
+     "X": 14.0,
+     "Zr": 11.2,
+     "H": 0
+    }
+   ]
+  },
+  "room_floor": {
+   "name": "Room of the Virgin: floor",
+   "confidence": "medium",
+   "points": [
+    {
+     "label": "a",
+     "x": 1659.3,
+     "y": 3742.1,
+     "on": "derived",
+     "seen": false,
+     "X": 2.45,
+     "Zr": 0.45,
+     "H": 0.095
+    },
+    {
+     "label": "b",
+     "x": 4582.8,
+     "y": 3742.1,
+     "on": "derived",
+     "seen": false,
+     "X": 10.7,
+     "Zr": 0.45,
+     "H": 0.095
+    },
+    {
+     "label": "c",
+     "x": 2609.3,
+     "y": 2986.8,
+     "on": "derived",
+     "seen": false,
+     "X": 10.7,
+     "Zr": 7.4,
+     "H": 0.095
+    },
+    {
+     "label": "d",
+     "x": 1207.4,
+     "y": 2986.8,
+     "on": "derived",
+     "seen": false,
+     "X": 2.45,
+     "Zr": 7.4,
+     "H": 0.095
+    }
+   ]
+  },
+  "front_wall_left": {
+   "name": "House front wall, left of the doorway",
+   "confidence": "high",
+   "points": [
+    {
+     "label": "corner",
+     "x": 1549.5,
+     "y": 3888,
+     "on": "pavement",
+     "seen": true,
+     "X": 1.99,
+     "Zr": 0.0,
+     "H": 0.0
+    },
+    {
+     "label": "jamb",
+     "x": 1837.6,
+     "y": 3855.5,
+     "on": "house_front",
+     "seen": true,
+     "X": 2.746,
+     "Zr": 0.0,
+     "H": 0.085
+    },
+    {
+     "label": "jamb inner",
+     "x": 1765.6,
+     "y": 3742.1,
+     "on": "derived",
+     "seen": false,
+     "X": 2.75,
+     "Zr": 0.45,
+     "H": 0.095
+    },
+    {
+     "label": "inner",
+     "x": 1499.8,
+     "y": 3742.1,
+     "on": "derived",
+     "seen": false,
+     "X": 2.0,
+     "Zr": 0.45,
+     "H": 0.095
+    }
+   ]
+  },
+  "front_wall_right": {
+   "name": "House front wall, right of the doorway",
+   "confidence": "high",
+   "points": [
+    {
+     "label": "jamb",
+     "x": 2693.3,
+     "y": 3857,
+     "on": "house_front",
+     "seen": true,
+     "X": 4.991,
+     "Zr": 0.0,
+     "H": 0.081
+    },
+    {
+     "label": "at the picture's edge",
+     "x": 2983,
+     "y": 3700,
+     "on": "house_front",
+     "seen": true,
+     "X": 5.751,
+     "Zr": 0.0,
+     "H": 0.493
+    },
+    {
+     "label": "_inner",
+     "x": 2559.3,
+     "y": 3745,
+     "on": "jamb_right",
+     "seen": true,
+     "X": 4.99,
+     "Zr": 0.45,
+     "H": 0.087
+    },
+    {
+     "label": "edge inner",
+     "x": 2828.7,
+     "y": 3742.1,
+     "on": "derived",
+     "seen": false,
+     "X": 5.75,
+     "Zr": 0.45,
+     "H": 0.095
+    }
+   ]
+  },
+  "front_wall_beyond": {
+   "name": "House front wall beyond the picture's edge",
+   "confidence": "low",
+   "points": [
+    {
+     "label": "a",
+     "x": 2982.7,
+     "y": 3888.0,
+     "on": "derived",
+     "seen": false,
+     "X": 5.75,
+     "Zr": 0.0,
+     "H": 0
+    },
+    {
+     "label": "b",
+     "x": 6127.2,
+     "y": 3888.0,
+     "on": "derived",
+     "seen": false,
+     "X": 14.0,
+     "Zr": 0.0,
+     "H": 0
+    }
+   ]
+  },
+  "front_wall_all": {
+   "name": "House front wall",
+   "confidence": "high",
+   "points": [
+    {
+     "label": "a",
+     "x": 1553.4,
+     "y": 3888.0,
+     "on": "derived",
+     "seen": false,
+     "X": 2.0,
+     "Zr": 0.0,
+     "H": 0
+    },
+    {
+     "label": "b",
+     "x": 1839.3,
+     "y": 3888.0,
+     "on": "derived",
+     "seen": false,
+     "X": 2.75,
+     "Zr": 0.0,
+     "H": 0
+    }
+   ]
+  },
+  "front_wall_all2": {
+   "name": "House front wall",
+   "confidence": "high",
+   "points": [
+    {
+     "label": "a",
+     "x": 2693.1,
+     "y": 3888.0,
+     "on": "derived",
+     "seen": false,
+     "X": 4.99,
+     "Zr": 0.0,
+     "H": 0
+    },
+    {
+     "label": "b",
+     "x": 2982.7,
+     "y": 3888.0,
+     "on": "derived",
+     "seen": false,
+     "X": 5.75,
+     "Zr": 0.0,
+     "H": 0
+    }
+   ]
+  },
+  "room_left_wall": {
+   "name": "Room: left wall, inner face (assumed)",
+   "confidence": "low",
+   "points": [
+    {
+     "label": "a",
+     "x": 1659.3,
+     "y": 3742.1,
+     "on": "derived",
+     "seen": false,
+     "X": 2.45,
+     "Zr": 0.45,
+     "H": 0.095
+    },
+    {
+     "label": "b",
+     "x": 1207.4,
+     "y": 2986.8,
+     "on": "derived",
+     "seen": false,
+     "X": 2.45,
+     "Zr": 7.4,
+     "H": 0.095
+    }
+   ]
+  },
+  "room_right": {
+   "name": "Room: right side (not seen)",
+   "confidence": "low",
+   "points": [
+    {
+     "label": "a",
+     "x": 4582.8,
+     "y": 3742.1,
+     "on": "derived",
+     "seen": false,
+     "X": 10.7,
+     "Zr": 0.45,
+     "H": 0.095
+    },
+    {
+     "label": "b",
+     "x": 2609.3,
+     "y": 2986.8,
+     "on": "derived",
+     "seen": false,
+     "X": 10.7,
+     "Zr": 7.4,
+     "H": 0.095
+    }
+   ]
+  },
+  "room_back_wall": {
+   "name": "Room: back wall (wood panelling)",
+   "confidence": "medium",
+   "points": [
+    {
+     "label": "leftmost seen",
+     "x": 1830,
+     "y": 1932,
+     "on": "back_wall",
+     "seen": true,
+     "X": 6.114,
+     "Zr": 7.4,
+     "H": 6.303
+    },
+    {
+     "label": "rightmost seen",
+     "x": 2540,
+     "y": 2390,
+     "on": "back_wall",
+     "seen": true,
+     "X": 10.292,
+     "Zr": 7.4,
+     "H": 3.607
+    }
+   ]
+  },
+  "room_back_wall_rest": {
+   "name": "Room: back wall, part not seen",
+   "confidence": "low",
+   "points": [
+    {
+     "label": "a",
+     "x": 1207.4,
+     "y": 2986.8,
+     "on": "derived",
+     "seen": false,
+     "X": 2.45,
+     "Zr": 7.4,
+     "H": 0.095
+    },
+    {
+     "label": "b",
+     "x": 1827.6,
+     "y": 2986.8,
+     "on": "derived",
+     "seen": false,
+     "X": 6.1,
+     "Zr": 7.4,
+     "H": 0.095
+    }
+   ]
+  },
+  "pilaster_left": {
+   "name": "Left pilaster (plinth on the ledge)",
+   "confidence": "high",
+   "points": [
+    {
+     "label": "plinth front left",
+     "x": 1566.4,
+     "y": 3926.3,
+     "on": "pavement",
+     "seen": true,
+     "X": 1.986,
+     "Zr": -0.139,
+     "H": 0.0
+    },
+    {
+     "label": "plinth front right",
+     "x": 1847.6,
+     "y": 3926.3,
+     "on": "pavement",
+     "seen": true,
+     "X": 2.707,
+     "Zr": -0.139,
+     "H": 0.0
+    },
+    {
+     "label": "back right",
+     "x": 1824.0,
+     "y": 3888.0,
+     "on": "derived",
+     "seen": false,
+     "X": 2.71,
+     "Zr": 0.0,
+     "H": 0
+    },
+    {
+     "label": "back left",
+     "x": 1549.6,
+     "y": 3888.0,
+     "on": "derived",
+     "seen": false,
+     "X": 1.99,
+     "Zr": 0.0,
+     "H": 0
+    }
+   ]
+  },
+  "pilaster_right": {
+   "name": "Right pilaster (cut by the picture's edge)",
+   "confidence": "high",
+   "points": [
+    {
+     "label": "plinth front left",
+     "x": 2729.6,
+     "y": 3926.5,
+     "on": "pavement",
+     "seen": true,
+     "X": 4.966,
+     "Zr": -0.14,
+     "H": 0.0
+    },
+    {
+     "label": "front right",
+     "x": 3012.1,
+     "y": 3926.5,
+     "on": "derived",
+     "seen": false,
+     "X": 5.69,
+     "Zr": -0.14,
+     "H": 0
+    },
+    {
+     "label": "back right",
+     "x": 2959.9,
+     "y": 3888.0,
+     "on": "derived",
+     "seen": false,
+     "X": 5.69,
+     "Zr": 0.0,
+     "H": 0
+    },
+    {
+     "label": "back left",
+     "x": 2685.4,
+     "y": 3888.0,
+     "on": "derived",
+     "seen": false,
+     "X": 4.97,
+     "Zr": 0.0,
+     "H": 0
+    }
+   ]
+  },
+  "sill": {
+   "name": "Doorway: marble sill (one step up, H 0.095)",
+   "confidence": "high",
+   "points": [
+    {
+     "label": "front left",
+     "x": 1837.6,
+     "y": 3855.5,
+     "on": "house_front",
+     "seen": true,
+     "X": 2.746,
+     "Zr": 0.0,
+     "H": 0.085
+    },
+    {
+     "label": "front right",
+     "x": 2693.3,
+     "y": 3857,
+     "on": "house_front",
+     "seen": true,
+     "X": 4.991,
+     "Zr": 0.0,
+     "H": 0.081
+    },
+    {
+     "label": "inner right",
+     "x": 2559.3,
+     "y": 3745,
+     "on": "jamb_right",
+     "seen": true,
+     "X": 4.99,
+     "Zr": 0.45,
+     "H": 0.087
+    },
+    {
+     "label": "inner left",
+     "x": 1765.6,
+     "y": 3742.1,
+     "on": "derived",
+     "seen": false,
+     "X": 2.75,
+     "Zr": 0.45,
+     "H": 0.095
+    }
+   ]
+  },
+  "desk": {
+   "name": "Reading desk",
+   "confidence": "medium",
+   "points": [
+    {
+     "label": "base front left",
+     "x": 1902,
+     "y": 3731,
+     "on": "room_floor",
+     "seen": true,
+     "X": 3.159,
+     "Zr": 0.499,
+     "H": 0.095
+    },
+    {
+     "label": "base front right",
+     "x": 2125,
+     "y": 3733,
+     "on": "room_floor",
+     "seen": true,
+     "X": 3.788,
+     "Zr": 0.491,
+     "H": 0.095
+    },
+    {
+     "label": "back right",
+     "x": 1952.7,
+     "y": 3546.1,
+     "on": "derived",
+     "seen": false,
+     "X": 3.79,
+     "Zr": 1.45,
+     "H": 0.095
+    },
+    {
+     "label": "back left",
+     "x": 1759.6,
+     "y": 3546.1,
+     "on": "derived",
+     "seen": false,
+     "X": 3.16,
+     "Zr": 1.45,
+     "H": 0.095
+    }
+   ]
+  },
+  "carpet_room": {
+   "name": "Carpet in the room",
+   "confidence": "medium",
+   "points": [
+    {
+     "label": "near left",
+     "x": 2135,
+     "y": 3742,
+     "on": "room_floor",
+     "seen": true,
+     "X": 3.793,
+     "Zr": 0.451,
+     "H": 0.095
+    },
+    {
+     "label": "near edge at the reveal",
+     "x": 2555,
+     "y": 3745,
+     "on": "room_floor",
+     "seen": true,
+     "X": 4.968,
+     "Zr": 0.437,
+     "H": 0.095
+    },
+    {
+     "label": "far edge at the reveal",
+     "x": 2553,
+     "y": 3316,
+     "on": "room_floor",
+     "seen": true,
+     "X": 7.039,
+     "Zr": 3.112,
+     "H": 0.095
+    },
+    {
+     "label": "far edge",
+     "x": 2500,
+     "y": 3320,
+     "on": "room_floor",
+     "seen": true,
+     "X": 6.801,
+     "Zr": 3.077,
+     "H": 0.095
+    },
+    {
+     "label": "far left (hidden)",
+     "x": 1742.1,
+     "y": 3318.5,
+     "on": "derived",
+     "seen": false,
+     "X": 3.79,
+     "Zr": 3.09,
+     "H": 0.095
+    }
+   ]
+  },
+  "bed": {
+   "name": "Bed",
+   "confidence": "medium",
+   "points": [
+    {
+     "label": "front at the left jamb",
+     "x": 1829,
+     "y": 2623,
+     "on": "bed_front",
+     "seen": true,
+     "X": 4.384,
+     "Zr": 3.63,
+     "H": 2.788
+    },
+    {
+     "label": "base foot at the reveal",
+     "x": 2553,
+     "y": 3261,
+     "on": "room_floor",
+     "seen": true,
+     "X": 7.438,
+     "Zr": 3.626,
+     "H": 0.095
+    },
+    {
+     "label": "front right (hidden)",
+     "x": 3064.1,
+     "y": 3260.6,
+     "on": "derived",
+     "seen": false,
+     "X": 9.6,
+     "Zr": 3.63,
+     "H": 0.095
+    },
+    {
+     "label": "back right (hidden)",
+     "x": 2422.4,
+     "y": 2986.8,
+     "on": "derived",
+     "seen": false,
+     "X": 9.6,
+     "Zr": 7.4,
+     "H": 0.095
+    },
+    {
+     "label": "back left",
+     "x": 1535.4,
+     "y": 2986.8,
+     "on": "derived",
+     "seen": false,
+     "X": 4.38,
+     "Zr": 7.4,
+     "H": 0.095
+    }
+   ]
+  },
+  "shelf": {
+   "name": "Wall shelf with candlestick, jar, plates, flask, books",
+   "confidence": "medium",
+   "points": [
+    {
+     "label": "left end seen",
+     "x": 1830,
+     "y": 2256,
+     "on": "shelf_front",
+     "seen": true,
+     "X": 5.729,
+     "Zr": 6.56,
+     "H": 4.383
+    },
+    {
+     "label": "right end seen",
+     "x": 2405,
+     "y": 2256,
+     "on": "shelf_front",
+     "seen": true,
+     "X": 8.9,
+     "Zr": 6.56,
+     "H": 4.383
+    }
+   ]
+  },
+  "window_sill": {
+   "name": "Street window: sill and iron grille, potted plant",
+   "confidence": "high",
+   "points": [
+    {
+     "label": "near inner",
+     "x": 1454,
+     "y": 2919,
+     "on": "house_wall",
+     "seen": true,
+     "X": 2.0,
+     "Zr": 0.893,
+     "H": 2.295
+    },
+    {
+     "label": "far outer",
+     "x": 1201,
+     "y": 2772,
+     "on": "sill_top",
+     "seen": true,
+     "X": 1.611,
+     "Zr": 2.963,
+     "H": 2.3
+    },
+    {
+     "label": "near outer",
+     "x": 1324.9,
+     "y": 2917.7,
+     "on": "derived",
+     "seen": false,
+     "X": 1.61,
+     "Zr": 0.89,
+     "H": 2.3
+    },
+    {
+     "label": "far inner",
+     "x": 1300.2,
+     "y": 2772.1,
+     "on": "derived",
+     "seen": false,
+     "X": 2.0,
+     "Zr": 2.96,
+     "H": 2.3
+    }
+   ]
+  },
+  "street_window": {
+   "name": "Street window: opening behind the grille",
+   "confidence": "high",
+   "points": [
+    {
+     "label": "near jamb",
+     "x": 1398,
+     "y": 2862,
+     "on": "house_wall",
+     "seen": true,
+     "X": 2.0,
+     "Zr": 1.524,
+     "H": 2.308
+    },
+    {
+     "label": "far jamb",
+     "x": 1325,
+     "y": 2400,
+     "on": "house_wall",
+     "seen": true,
+     "X": 2.0,
+     "Zr": 2.547,
+     "H": 3.782
+    }
+   ]
+  },
+  "street_door": {
+   "name": "Doorway in the street wall",
+   "confidence": "medium",
+   "points": [
+    {
+     "label": "near jamb",
+     "x": 1137,
+     "y": 2900,
+     "on": "house_wall",
+     "seen": true,
+     "X": 2.0,
+     "Zr": 7.166,
+     "H": 0.669
+    },
+    {
+     "label": "far jamb",
+     "x": 1110,
+     "y": 2940,
+     "on": "house_wall",
+     "seen": true,
+     "X": 2.0,
+     "Zr": 8.277,
+     "H": 0.12
+    }
+   ]
+  },
+  "left_building": {
+   "name": "Left building (stone front)",
+   "confidence": "medium",
+   "points": [
+    {
+     "label": "a",
+     "x": -925.1,
+     "y": 4003.1,
+     "on": "derived",
+     "seen": false,
+     "X": -4.2,
+     "Zr": -0.4,
+     "H": 0
+    },
+    {
+     "label": "b",
+     "x": 346.5,
+     "y": 2734.6,
+     "on": "derived",
+     "seen": false,
+     "X": -4.2,
+     "Zr": 15.48,
+     "H": 0
+    },
+    {
+     "label": "c",
+     "x": -691.0,
+     "y": 2734.6,
+     "on": "derived",
+     "seen": false,
+     "X": -14.0,
+     "Zr": 15.48,
+     "H": 0
+    },
+    {
+     "label": "d",
+     "x": -4929.4,
+     "y": 4003.1,
+     "on": "derived",
+     "seen": false,
+     "X": -14.0,
+     "Zr": -0.4,
+     "H": 0
+    }
+   ]
+  },
+  "left_facade": {
+   "name": "Left building: stone front along the street",
+   "confidence": "medium",
+   "points": [
+    {
+     "label": "at the picture's edge",
+     "x": 28,
+     "y": 1200,
+     "on": "left_facade",
+     "seen": true,
+     "X": -4.2,
+     "Zr": 6.535,
+     "H": 10.195
+    },
+    {
+     "label": "far corner",
+     "x": 346,
+     "y": 2697,
+     "on": "left_facade",
+     "seen": true,
+     "X": -4.2,
+     "Zr": 15.457,
+     "H": 0.359
+    }
+   ]
+  },
+  "left_facade_near": {
+   "name": "Left building: stone front beside the stair (outside the picture)",
+   "confidence": "low",
+   "points": [
+    {
+     "label": "a",
+     "x": -925.1,
+     "y": 4003.1,
+     "on": "derived",
+     "seen": false,
+     "X": -4.2,
+     "Zr": -0.4,
+     "H": 0
+    },
+    {
+     "label": "b",
+     "x": 28.3,
+     "y": 3052.0,
+     "on": "derived",
+     "seen": false,
+     "X": -4.2,
+     "Zr": 6.54,
+     "H": 0
+    }
+   ]
+  },
+  "left_far_end": {
+   "name": "Left building: far end (never seen)",
+   "confidence": "low",
+   "points": [
+    {
+     "label": "a",
+     "x": 346.5,
+     "y": 2734.6,
+     "on": "derived",
+     "seen": false,
+     "X": -4.2,
+     "Zr": 15.48,
+     "H": 0
+    },
+    {
+     "label": "b",
+     "x": -691.0,
+     "y": 2734.6,
+     "on": "derived",
+     "seen": false,
+     "X": -14.0,
+     "Zr": 15.48,
+     "H": 0
+    }
+   ]
+  },
+  "stair_block": {
+   "name": "Brick stair block in front of the left building",
+   "confidence": "high",
+   "points": [
+    {
+     "label": "a",
+     "x": -369.3,
+     "y": 4003.1,
+     "on": "derived",
+     "seen": false,
+     "X": -2.84,
+     "Zr": -0.4,
+     "H": 0
+    },
+    {
+     "label": "b",
+     "x": 299.3,
+     "y": 3016.6,
+     "on": "derived",
+     "seen": false,
+     "X": -2.84,
+     "Zr": 7.15,
+     "H": 0
+    },
+    {
+     "label": "c",
+     "x": 63.8,
+     "y": 3016.6,
+     "on": "derived",
+     "seen": false,
+     "X": -4.2,
+     "Zr": 7.15,
+     "H": 0
+    },
+    {
+     "label": "d",
+     "x": -925.1,
+     "y": 4003.1,
+     "on": "derived",
+     "seen": false,
+     "X": -4.2,
+     "Zr": -0.4,
+     "H": 0
+    }
+   ]
+  },
+  "stair_face_a": {
+   "name": "Stair block: brick face, near stretch",
+   "confidence": "high",
+   "points": [
+    {
+     "label": "foot at the picture's edge",
+     "x": 32,
+     "y": 3410,
+     "on": "pavement",
+     "seen": true,
+     "X": -2.842,
+     "Zr": 2.543,
+     "H": 0.0
+    },
+    {
+     "label": "foot at row 3",
+     "x": 72,
+     "y": 3356,
+     "on": "pavement",
+     "seen": true,
+     "X": -2.829,
+     "Zr": 2.974,
+     "H": 0.0
+    },
+    {
+     "label": "near jamb of the opening",
+     "x": 117,
+     "y": 3289,
+     "on": "pavement",
+     "seen": true,
+     "X": -2.83,
+     "Zr": 3.573,
+     "H": 0.0
+    }
+   ]
+  },
+  "stair_face_b": {
+   "name": "Stair block: brick face beyond the opening",
+   "confidence": "high",
+   "points": [
+    {
+     "label": "far jamb of the opening",
+     "x": 213,
+     "y": 3141,
+     "on": "pavement",
+     "seen": true,
+     "X": -2.85,
+     "Zr": 5.232,
+     "H": 0.0
+    },
+    {
+     "label": "foot mid",
+     "x": 239.5,
+     "y": 3105.5,
+     "on": "pavement",
+     "seen": true,
+     "X": -2.838,
+     "Zr": 5.719,
+     "H": 0.0
+    },
+    {
+     "label": "far end",
+     "x": 300,
+     "y": 3018,
+     "on": "pavement",
+     "seen": true,
+     "X": -2.83,
+     "Zr": 7.124,
+     "H": 0.0
+    }
+   ]
+  },
+  "stair_face_out": {
+   "name": "Stair block: brick face outside the picture (assumed)",
+   "confidence": "low",
+   "points": [
+    {
+     "label": "a",
+     "x": -369.3,
+     "y": 4003.1,
+     "on": "derived",
+     "seen": false,
+     "X": -2.84,
+     "Zr": -0.4,
+     "H": 0
+    },
+    {
+     "label": "b",
+     "x": 32.4,
+     "y": 3410.4,
+     "on": "derived",
+     "seen": false,
+     "X": -2.84,
+     "Zr": 2.54,
+     "H": 0
+    }
+   ]
+  },
+  "stair_opening": {
+   "name": "Opening under the stair",
+   "confidence": "medium",
+   "points": [
+    {
+     "label": "near jamb",
+     "x": 117,
+     "y": 3289,
+     "on": "pavement",
+     "seen": true,
+     "X": -2.83,
+     "Zr": 3.573,
+     "H": 0.0
+    },
+    {
+     "label": "far jamb",
+     "x": 213,
+     "y": 3141,
+     "on": "pavement",
+     "seen": true,
+     "X": -2.85,
+     "Zr": 5.232,
+     "H": 0.0
+    },
+    {
+     "label": "far reveal, leftmost seen",
+     "x": 113,
+     "y": 3146,
+     "on": "pavement",
+     "seen": true,
+     "X": -3.323,
+     "Zr": 5.166,
+     "H": 0.0
+    },
+    {
+     "label": "near side (hidden)",
+     "x": 0.9,
+     "y": 3288.3,
+     "on": "derived",
+     "seen": false,
+     "X": -3.32,
+     "Zr": 3.58,
+     "H": 0
+    }
+   ]
+  },
+  "stair_risers": {
+   "name": "Outside stair: risers seen (it climbs into depth)",
+   "confidence": "high",
+   "points": [
+    {
+     "label": "step A",
+     "x": 51,
+     "y": 2572,
+     "on": "left_wall",
+     "seen": true,
+     "X": -2.84,
+     "Zr": 2.754,
+     "H": 3.112
+    },
+    {
+     "label": "step B",
+     "x": 91,
+     "y": 2550,
+     "on": "left_wall",
+     "seen": true,
+     "X": -2.84,
+     "Zr": 3.251,
+     "H": 3.139
+    },
+    {
+     "label": "step C",
+     "x": 126,
+     "y": 2445,
+     "on": "left_wall",
+     "seen": true,
+     "X": -2.84,
+     "Zr": 3.736,
+     "H": 3.532
+    },
+    {
+     "label": "step D",
+     "x": 156,
+     "y": 2357,
+     "on": "left_wall",
+     "seen": true,
+     "X": -2.84,
+     "Zr": 4.193,
+     "H": 3.895
+    },
+    {
+     "label": "step E",
+     "x": 183,
+     "y": 2276,
+     "on": "left_wall",
+     "seen": true,
+     "X": -2.84,
+     "Zr": 4.644,
+     "H": 4.26
+    },
+    {
+     "label": "top riser",
+     "x": 210,
+     "y": 2200,
+     "on": "left_wall",
+     "seen": true,
+     "X": -2.84,
+     "Zr": 5.136,
+     "H": 4.635
+    }
+   ]
+  },
+  "stair_risers_out": {
+   "name": "Outside stair: lower risers (extrapolated)",
+   "confidence": "low",
+   "points": [
+    {
+     "label": "r7",
+     "x": 10.3,
+     "y": 2700.6,
+     "on": "derived",
+     "seen": false,
+     "X": -2.84,
+     "Zr": 2.3,
+     "H": 2.7
+    },
+    {
+     "label": "r6",
+     "x": -34.7,
+     "y": 2840.6,
+     "on": "derived",
+     "seen": false,
+     "X": -2.84,
+     "Zr": 1.85,
+     "H": 2.3
+    },
+    {
+     "label": "r5",
+     "x": -86.5,
+     "y": 2998.6,
+     "on": "derived",
+     "seen": false,
+     "X": -2.84,
+     "Zr": 1.39,
+     "H": 1.9
+    },
+    {
+     "label": "r4",
+     "x": -143.8,
+     "y": 3176.5,
+     "on": "derived",
+     "seen": false,
+     "X": -2.84,
+     "Zr": 0.94,
+     "H": 1.5
+    },
+    {
+     "label": "r3",
+     "x": -209.0,
+     "y": 3361.6,
+     "on": "derived",
+     "seen": false,
+     "X": -2.84,
+     "Zr": 0.49,
+     "H": 1.15
+    },
+    {
+     "label": "r2",
+     "x": -285.9,
+     "y": 3588.0,
+     "on": "derived",
+     "seen": false,
+     "X": -2.84,
+     "Zr": 0.03,
+     "H": 0.77
+    },
+    {
+     "label": "r1",
+     "x": -373.5,
+     "y": 3853.4,
+     "on": "derived",
+     "seen": false,
+     "X": -2.84,
+     "Zr": -0.42,
+     "H": 0.38
+    }
+   ]
+  },
+  "landing": {
+   "name": "Landing at the head of the stair (H 4.99)",
+   "confidence": "medium",
+   "points": [
+    {
+     "label": "front right",
+     "x": 210,
+     "y": 2128,
+     "on": "left_wall",
+     "seen": true,
+     "X": -2.84,
+     "Zr": 5.136,
+     "H": 4.987
+    },
+    {
+     "label": "far right",
+     "x": 298,
+     "y": 2151,
+     "on": "left_wall",
+     "seen": true,
+     "X": -2.84,
+     "Zr": 7.115,
+     "H": 4.996
+    },
+    {
+     "label": "far left",
+     "x": 63.8,
+     "y": 2152.5,
+     "on": "derived",
+     "seen": false,
+     "X": -4.2,
+     "Zr": 7.15,
+     "H": 4.99
+    },
+    {
+     "label": "front left",
+     "x": -68.0,
+     "y": 2127.4,
+     "on": "derived",
+     "seen": false,
+     "X": -4.2,
+     "Zr": 5.14,
+     "H": 4.99
+    }
+   ]
+  },
+  "parapet": {
+   "name": "Parapet of the landing",
+   "confidence": "high",
+   "points": [
+    {
+     "label": "pier front left",
+     "x": 162,
+     "y": 2128,
+     "on": "landing_front",
+     "seen": true,
+     "X": -3.076,
+     "Zr": 5.14,
+     "H": 4.987
+    },
+    {
+     "label": "pier front right",
+     "x": 208,
+     "y": 2128,
+     "on": "landing_front",
+     "seen": true,
+     "X": -2.851,
+     "Zr": 5.14,
+     "H": 4.987
+    },
+    {
+     "label": "far end",
+     "x": 298,
+     "y": 2151,
+     "on": "left_wall",
+     "seen": true,
+     "X": -2.84,
+     "Zr": 7.115,
+     "H": 4.996
+    },
+    {
+     "label": "far end inner",
+     "x": 258.3,
+     "y": 2152.1,
+     "on": "derived",
+     "seen": false,
+     "X": -3.07,
+     "Zr": 7.12,
+     "H": 4.99
+    }
+   ]
+  },
+  "recess": {
+   "name": "Open pavement behind the stair block",
+   "confidence": "medium",
+   "points": [
+    {
+     "label": "joint X=-3 seen",
+     "x": 304,
+     "y": 2973.5,
+     "on": "pavement",
+     "seen": true,
+     "X": -2.99,
+     "Zr": 7.977,
+     "H": 0.0
+    },
+    {
+     "label": "joint X=-3 seen, far",
+     "x": 331,
+     "y": 2932,
+     "on": "pavement",
+     "seen": true,
+     "X": -3.008,
+     "Zr": 8.879,
+     "H": 0.0
+    }
+   ]
+  },
+  "dovecote_poles": {
+   "name": "Three poles with doves on the left building (H 20 to 24)",
+   "confidence": "medium",
+   "points": [
+    {
+     "label": "pole 1 fixing",
+     "x": 314,
+     "y": 78,
+     "on": "left_facade",
+     "seen": true,
+     "X": -4.2,
+     "Zr": 14.021,
+     "H": 23.671
+    },
+    {
+     "label": "pole 1 tip",
+     "x": 548,
+     "y": 76,
+     "on": "pole1",
+     "seen": true,
+     "X": -2.14,
+     "Zr": 14.02,
+     "H": 23.688
+    }
+   ]
+  },
+  "dovecote_pole2": {
+   "name": "Dovecote pole 2",
+   "confidence": "medium",
+   "points": [
+    {
+     "label": "fixing",
+     "x": 279,
+     "y": 311,
+     "on": "left_facade",
+     "seen": true,
+     "X": -4.2,
+     "Zr": 12.656,
+     "H": 20.429
+    },
+    {
+     "label": "tip",
+     "x": 626,
+     "y": 315,
+     "on": "pole2",
+     "seen": true,
+     "X": -1.354,
+     "Zr": 12.66,
+     "H": 20.399
+    }
+   ]
+  },
+  "dovecote_pole3": {
+   "name": "Dovecote pole 3",
+   "confidence": "medium",
+   "points": [
+    {
+     "label": "fixing",
+     "x": 334,
+     "y": 533,
+     "on": "left_facade",
+     "seen": true,
+     "X": -4.2,
+     "Zr": 14.895,
+     "H": 20.343
+    },
+    {
+     "label": "tip",
+     "x": 641,
+     "y": 538,
+     "on": "pole3",
+     "seen": true,
+     "X": -1.379,
+     "Zr": 14.9,
+     "H": 20.301
+    }
+   ]
+  },
+  "ribbon": {
+   "name": "Ribbon with tassels on the pavement (the angel's)",
+   "confidence": "medium",
+   "points": [
+    {
+     "label": "left tassel",
+     "x": 205,
+     "y": 3180,
+     "on": "pavement",
+     "seen": true,
+     "X": -2.762,
+     "Zr": 4.741,
+     "H": 0.0
+    },
+    {
+     "label": "right tassel",
+     "x": 285,
+     "y": 3195,
+     "on": "pavement",
+     "seen": true,
+     "X": -2.346,
+     "Zr": 4.564,
+     "H": 0.0
+    },
+    {
+     "label": "loop",
+     "x": 232,
+     "y": 3250,
+     "on": "pavement",
+     "seen": true,
+     "X": -2.443,
+     "Zr": 3.961,
+     "H": 0.0
+    }
+   ]
+  },
+  "gourd": {
+   "name": "Gourd on the ledge",
+   "confidence": "medium",
+   "points": [
+    {
+     "label": "near tip",
+     "x": 1027,
+     "y": 3987,
+     "on": "pavement",
+     "seen": true,
+     "X": 0.583,
+     "Zr": -0.347,
+     "H": 0.0
+    },
+    {
+     "label": "far tip",
+     "x": 1200,
+     "y": 3812,
+     "on": "pavement",
+     "seen": true,
+     "X": 1.126,
+     "Zr": 0.298,
+     "H": 0.0
+    },
+    {
+     "label": "_centre",
+     "x": 1117.9,
+     "y": 3895.4,
+     "on": "derived",
+     "seen": false,
+     "X": 0.83,
+     "Zr": -0.19,
+     "H": 0.115
+    }
+   ]
+  },
+  "apple": {
+   "name": "Apple on the ledge",
+   "confidence": "high",
+   "points": [
+    {
+     "label": "contact with the floor",
+     "x": 1384,
+     "y": 3914,
+     "on": "pavement",
+     "seen": true,
+     "X": 1.531,
+     "Zr": -0.095,
+     "H": 0.0
+    }
+   ]
+  },
+  "angel": {
+   "name": "Kneeling angel",
+   "confidence": "medium",
+   "points": [
+    {
+     "label": "kneeling knee",
+     "x": 525,
+     "y": 3595,
+     "on": "pavement",
+     "seen": true,
+     "X": -0.855,
+     "Zr": 1.338,
+     "H": 0.0
+    },
+    {
+     "label": "forward shoe",
+     "x": 952,
+     "y": 3558,
+     "on": "pavement",
+     "seen": true,
+     "X": 0.532,
+     "Zr": 1.551,
+     "H": 0.0
+    },
+    {
+     "label": "_crown of head",
+     "x": 648,
+     "y": 2571,
+     "on": "angel_plane",
+     "seen": true,
+     "X": -0.467,
+     "Zr": 1.45,
+     "H": 3.276
+    },
+    {
+     "label": "_eye",
+     "x": 705,
+     "y": 2670,
+     "on": "angel_plane",
+     "seen": true,
+     "X": -0.281,
+     "Zr": 1.45,
+     "H": 2.953
+    },
+    {
+     "label": "_body centre",
+     "x": 607.2,
+     "y": 3575.2,
+     "on": "derived",
+     "seen": false,
+     "X": -0.6,
+     "Zr": 1.45,
+     "H": 0
+    }
+   ]
+  },
+  "angel_cloth": {
+   "name": "Angel: hem of mantle and train on the pavement",
+   "confidence": "medium",
+   "points": [
+    {
+     "label": "train tip",
+     "x": 82,
+     "y": 3510,
+     "on": "pavement",
+     "seen": true,
+     "X": -2.437,
+     "Zr": 1.846,
+     "H": 0.0
+    },
+    {
+     "label": "hem 1",
+     "x": 183,
+     "y": 3563,
+     "on": "pavement",
+     "seen": true,
+     "X": -2.003,
+     "Zr": 1.521,
+     "H": 0.0
+    },
+    {
+     "label": "hem 2",
+     "x": 260,
+     "y": 3593,
+     "on": "pavement",
+     "seen": true,
+     "X": -1.709,
+     "Zr": 1.349,
+     "H": 0.0
+    },
+    {
+     "label": "hem 3",
+     "x": 340,
+     "y": 3640,
+     "on": "pavement",
+     "seen": true,
+     "X": -1.401,
+     "Zr": 1.095,
+     "H": 0.0
+    },
+    {
+     "label": "hem 4",
+     "x": 440,
+     "y": 3658,
+     "on": "pavement",
+     "seen": true,
+     "X": -1.076,
+     "Zr": 1.002,
+     "H": 0.0
+    },
+    {
+     "label": "hem 5",
+     "x": 572,
+     "y": 3684,
+     "on": "pavement",
+     "seen": true,
+     "X": -0.659,
+     "Zr": 0.872,
+     "H": 0.0
+    },
+    {
+     "label": "front tip",
+     "x": 671,
+     "y": 3723,
+     "on": "pavement",
+     "seen": true,
+     "X": -0.351,
+     "Zr": 0.686,
+     "H": 0.0
+    },
+    {
+     "label": "lining",
+     "x": 780,
+     "y": 3638,
+     "on": "pavement",
+     "seen": true,
+     "X": -0.035,
+     "Zr": 1.105,
+     "H": 0.0
+    },
+    {
+     "label": "fold right",
+     "x": 1013,
+     "y": 3628,
+     "on": "pavement",
+     "seen": true,
+     "X": 0.695,
+     "Zr": 1.158,
+     "H": 0.0
+    },
+    {
+     "label": "right tip",
+     "x": 1030,
+     "y": 3595,
+     "on": "pavement",
+     "seen": true,
+     "X": 0.768,
+     "Zr": 1.338,
+     "H": 0.0
+    },
+    {
+     "label": "shoe toe",
+     "x": 993,
+     "y": 3541,
+     "on": "pavement",
+     "seen": true,
+     "X": 0.677,
+     "Zr": 1.653,
+     "H": 0.0
+    }
+   ]
+  },
+  "bishop": {
+   "name": "Kneeling bishop saint with the model of a town",
+   "confidence": "medium",
+   "points": [
+    {
+     "label": "alb hem",
+     "x": 966,
+     "y": 3494,
+     "on": "pavement",
+     "seen": true,
+     "X": 0.609,
+     "Zr": 1.95,
+     "H": 0.0
+    },
+    {
+     "label": "shoe",
+     "x": 1095,
+     "y": 3472,
+     "on": "pavement",
+     "seen": true,
+     "X": 1.078,
+     "Zr": 2.097,
+     "H": 0.0
+    },
+    {
+     "label": "_mitre top",
+     "x": 1054,
+     "y": 2551,
+     "on": "bishop_plane",
+     "seen": true,
+     "X": 0.945,
+     "Zr": 2.2,
+     "H": 3.256
+    },
+    {
+     "label": "_eye",
+     "x": 885,
+     "y": 2681.5,
+     "on": "bishop_plane",
+     "seen": true,
+     "X": 0.337,
+     "Zr": 2.2,
+     "H": 2.787
+    },
+    {
+     "label": "_body centre",
+     "x": 944.2,
+     "y": 3457.1,
+     "on": "derived",
+     "seen": false,
+     "X": 0.55,
+     "Zr": 2.2,
+     "H": 0
+    }
+   ]
+  },
+  "town_model": {
+   "name": "Model of a town held by the bishop (H 1.2 to 2.0)",
+   "confidence": "low",
+   "points": [
+    {
+     "label": "left end",
+     "x": 849.9,
+     "y": 3094.7,
+     "on": "derived",
+     "seen": false,
+     "X": 0.21,
+     "Zr": 2.15,
+     "H": 1.32
+    },
+    {
+     "label": "right end",
+     "x": 1281.1,
+     "y": 3075.1,
+     "on": "derived",
+     "seen": false,
+     "X": 1.75,
+     "Zr": 2.15,
+     "H": 1.39
+    }
+   ]
+  },
+  "virgin": {
+   "name": "The Virgin kneeling at the desk",
+   "confidence": "medium",
+   "points": [
+    {
+     "label": "_top of head",
+     "x": 2112,
+     "y": 2590,
+     "on": "figure_plane",
+     "seen": true,
+     "X": 4.106,
+     "Zr": 1.1,
+     "H": 3.261
+    },
+    {
+     "label": "_eye",
+     "x": 2085,
+     "y": 2722,
+     "on": "figure_plane",
+     "seen": true,
+     "X": 4.022,
+     "Zr": 1.1,
+     "H": 2.85
+    },
+    {
+     "label": "knees (under the mantle)",
+     "x": 2285,
+     "y": 3620,
+     "on": "room_floor",
+     "seen": false,
+     "X": 4.603,
+     "Zr": 1.038,
+     "H": 0.095
+    },
+    {
+     "label": "mantle hem, nearest",
+     "x": 2180,
+     "y": 3738,
+     "on": "room_floor",
+     "seen": true,
+     "X": 3.931,
+     "Zr": 0.468,
+     "H": 0.095
+    }
+   ]
+  },
+  "dove": {
+   "name": "White dove on the golden ray (H 3.7)",
+   "confidence": "low",
+   "points": [
+    {
+     "label": "body",
+     "x": 1958.2,
+     "y": 2448.7,
+     "on": "derived",
+     "seen": false,
+     "X": 3.7,
+     "Zr": 1.24,
+     "H": 3.69
+    }
+   ]
+  },
+  "child": {
+   "name": "Child looking round the parapet pier",
+   "confidence": "medium",
+   "points": [
+    {
+     "label": "soles",
+     "x": 122,
+     "y": 2126,
+     "on": "landing",
+     "seen": true,
+     "X": -3.244,
+     "Zr": 5.048,
+     "H": 4.99
+    }
+   ]
+  },
+  "monk_front": {
+   "name": "Monk in a light habit, hands on the pier",
+   "confidence": "medium",
+   "points": [
+    {
+     "label": "standing point",
+     "x": 75.1,
+     "y": 2133.2,
+     "on": "derived",
+     "seen": false,
+     "X": -3.63,
+     "Zr": 5.55,
+     "H": 4.99
+    }
+   ]
+  },
+  "man_red": {
+   "name": "Man in a red gown leaning on the parapet",
+   "confidence": "low",
+   "points": [
+    {
+     "label": "standing point",
+     "x": 175.0,
+     "y": 2141.6,
+     "on": "derived",
+     "seen": false,
+     "X": -3.3,
+     "Zr": 6.2,
+     "H": 4.99
+    }
+   ]
+  },
+  "monk_back": {
+   "name": "Second monk, behind the other two",
+   "confidence": "low",
+   "points": [
+    {
+     "label": "standing point",
+     "x": 113.3,
+     "y": 2146.4,
+     "on": "derived",
+     "seen": false,
+     "X": -3.75,
+     "Zr": 6.6,
+     "H": 4.99
+    }
+   ]
+  },
+  "step1": {
+   "name": "Far step 1 (H 0.59)",
+   "confidence": "medium",
+   "points": [
+    {
+     "label": "riser foot, left end seen",
+     "x": 347,
+     "y": 2627,
+     "on": "pavement",
+     "seen": true,
+     "X": -5.538,
+     "Zr": 22.342,
+     "H": 0.0
+    },
+    {
+     "label": "riser foot, right end seen",
+     "x": 1047,
+     "y": 2627,
+     "on": "pavement",
+     "seen": true,
+     "X": 3.191,
+     "Zr": 22.342,
+     "H": 0.0
+    },
+    {
+     "label": "back right",
+     "x": 1049.8,
+     "y": 2549.7,
+     "on": "derived",
+     "seen": false,
+     "X": 3.6,
+     "Zr": 25.62,
+     "H": 0.59
+    },
+    {
+     "label": "back left",
+     "x": 352.7,
+     "y": 2549.7,
+     "on": "derived",
+     "seen": false,
+     "X": -6.1,
+     "Zr": 25.62,
+     "H": 0.59
+    }
+   ]
+  },
+  "step2": {
+   "name": "Far step 2 (H 1.07)",
+   "confidence": "medium",
+   "points": [
+    {
+     "label": "riser foot (centre)",
+     "x": 791,
+     "y": 2550,
+     "on": "tread1",
+     "seen": true,
+     "X": -0.001,
+     "Zr": 25.585,
+     "H": 0.59
+    },
+    {
+     "label": "front left",
+     "x": 352.7,
+     "y": 2549.7,
+     "on": "derived",
+     "seen": false,
+     "X": -6.1,
+     "Zr": 25.62,
+     "H": 0.59
+    },
+    {
+     "label": "front right",
+     "x": 1049.8,
+     "y": 2549.7,
+     "on": "derived",
+     "seen": false,
+     "X": 3.6,
+     "Zr": 25.62,
+     "H": 0.59
+    },
+    {
+     "label": "back right",
+     "x": 1050.4,
+     "y": 2493.2,
+     "on": "derived",
+     "seen": false,
+     "X": 4.0,
+     "Zr": 29.05,
+     "H": 1.07
+    },
+    {
+     "label": "back left",
+     "x": 347.1,
+     "y": 2493.2,
+     "on": "derived",
+     "seen": false,
+     "X": -6.85,
+     "Zr": 29.05,
+     "H": 1.07
+    }
+   ]
+  },
+  "platform": {
+   "name": "Platform under the gate (H 1.50)",
+   "confidence": "medium",
+   "points": [
+    {
+     "label": "front edge, left end seen",
+     "x": 347,
+     "y": 2465.5,
+     "on": "platform",
+     "seen": true,
+     "X": -6.846,
+     "Zr": 29.025,
+     "H": 1.5
+    },
+    {
+     "label": "front edge, right end seen",
+     "x": 1050,
+     "y": 2466.5,
+     "on": "platform",
+     "seen": true,
+     "X": 3.968,
+     "Zr": 28.825,
+     "H": 1.5
+    },
+    {
+     "label": "c",
+     "x": 1035.7,
+     "y": 2452.7,
+     "on": "derived",
+     "seen": false,
+     "X": 4.07,
+     "Zr": 31.8,
+     "H": 1.5
+    },
+    {
+     "label": "d",
+     "x": 956.7,
+     "y": 2400.5,
+     "on": "derived",
+     "seen": false,
+     "X": 4.07,
+     "Zr": 49.8,
+     "H": 1.5
+    },
+    {
+     "label": "e",
+     "x": 627.1,
+     "y": 2400.5,
+     "on": "derived",
+     "seen": false,
+     "X": -4.03,
+     "Zr": 49.8,
+     "H": 1.5
+    },
+    {
+     "label": "f",
+     "x": 548.9,
+     "y": 2452.7,
+     "on": "derived",
+     "seen": false,
+     "X": -4.03,
+     "Zr": 31.8,
+     "H": 1.5
+    },
+    {
+     "label": "g",
+     "x": 379.4,
+     "y": 2452.7,
+     "on": "derived",
+     "seen": false,
+     "X": -6.85,
+     "Zr": 31.8,
+     "H": 1.5
+    }
+   ]
+  },
+  "platform_bands": {
+   "name": "Platform: bands of its paving",
+   "confidence": "medium",
+   "points": [
+    {
+     "label": "white border / brown field",
+     "x": 791,
+     "y": 2447.5,
+     "on": "platform",
+     "seen": true,
+     "X": -0.002,
+     "Zr": 33.048,
+     "H": 1.5
+    },
+    {
+     "label": "brown field / white strip",
+     "x": 791,
+     "y": 2410.5,
+     "on": "platform",
+     "seen": true,
+     "X": -0.002,
+     "Zr": 45.123,
+     "H": 1.5
+    },
+    {
+     "label": "back edge of the white strip",
+     "x": 791,
+     "y": 2400.5,
+     "on": "platform",
+     "seen": true,
+     "X": -0.002,
+     "Zr": 49.788,
+     "H": 1.5
+    }
+   ]
+  },
+  "pier_left": {
+   "name": "Gate: left pier with marble panel",
+   "confidence": "medium",
+   "points": [
+    {
+     "label": "outer front",
+     "x": 399,
+     "y": 2422,
+     "on": "gate_front",
+     "seen": true,
+     "X": -6.524,
+     "Zr": 31.8,
+     "H": 2.01
+    },
+    {
+     "label": "inner front",
+     "x": 549,
+     "y": 2425,
+     "on": "gate_front",
+     "seen": true,
+     "X": -4.028,
+     "Zr": 31.8,
+     "H": 1.96
+    },
+    {
+     "label": "inner back",
+     "x": 617,
+     "y": 2389,
+     "on": "passage_L",
+     "seen": true,
+     "X": -4.03,
+     "Zr": 46.569,
+     "H": 1.922
+    },
+    {
+     "label": "outer back",
+     "x": 509.6,
+     "y": 2387.3,
+     "on": "derived",
+     "seen": false,
+     "X": -6.52,
+     "Zr": 46.6,
+     "H": 1.96
+    }
+   ]
+  },
+  "pier_right": {
+   "name": "Gate: right pier (only its edge is seen)",
+   "confidence": "low",
+   "points": [
+    {
+     "label": "inner front",
+     "x": 1036,
+     "y": 2425,
+     "on": "gate_front",
+     "seen": true,
+     "X": 4.075,
+     "Zr": 31.8,
+     "H": 1.96
+    },
+    {
+     "label": "inner back",
+     "x": 967,
+     "y": 2389,
+     "on": "passage_R",
+     "seen": true,
+     "X": 4.07,
+     "Zr": 46.547,
+     "H": 1.922
+    },
+    {
+     "label": "outer back",
+     "x": 1072.6,
+     "y": 2387.3,
+     "on": "derived",
+     "seen": false,
+     "X": 6.52,
+     "Zr": 46.6,
+     "H": 1.96
+    },
+    {
+     "label": "outer front",
+     "x": 1183.0,
+     "y": 2425.0,
+     "on": "derived",
+     "seen": false,
+     "X": 6.52,
+     "Zr": 31.8,
+     "H": 1.96
+    }
+   ]
+  },
+  "gate_arch": {
+   "name": "Gate: main arch over the street",
+   "confidence": "medium",
+   "points": [
+    {
+     "label": "left springing",
+     "x": 549.4,
+     "y": 1848.9,
+     "on": "gate_front",
+     "seen": true,
+     "X": -4.022,
+     "Zr": 31.8,
+     "H": 11.546
+    },
+    {
+     "label": "apex",
+     "x": 792.1,
+     "y": 1606.2,
+     "on": "gate_front",
+     "seen": true,
+     "X": 0.017,
+     "Zr": 31.8,
+     "H": 15.584
+    },
+    {
+     "label": "right springing",
+     "x": 1034.5,
+     "y": 1848.7,
+     "on": "derived",
+     "seen": false,
+     "X": 4.05,
+     "Zr": 31.8,
+     "H": 11.55
+    }
+   ]
+  },
+  "gate_back": {
+   "name": "Gate: back opening of the passage",
+   "confidence": "medium",
+   "points": [
+    {
+     "label": "left",
+     "x": 618,
+     "y": 1963.6,
+     "on": "gate_back",
+     "seen": true,
+     "X": -4.009,
+     "Zr": 46.6,
+     "H": 11.773
+    },
+    {
+     "label": "right",
+     "x": 965.6,
+     "y": 1963.6,
+     "on": "gate_back",
+     "seen": true,
+     "X": 4.042,
+     "Zr": 46.6,
+     "H": 11.773
+    }
+   ]
+  },
+  "side_arch": {
+   "name": "Gate: side arch on the left",
+   "confidence": "low",
+   "points": [
+    {
+     "label": "pilaster at its right",
+     "x": 378,
+     "y": 2422,
+     "on": "gate_front",
+     "seen": true,
+     "X": -6.873,
+     "Zr": 31.8,
+     "H": 2.01
+    },
+    {
+     "label": "left springing",
+     "x": 172.1,
+     "y": 2111.9,
+     "on": "derived",
+     "seen": false,
+     "X": -10.3,
+     "Zr": 31.8,
+     "H": 7.17
+    }
+   ]
+  },
+  "terrace_parapet": {
+   "name": "Terrace over the gate: parapet (coping H 20.6)",
+   "confidence": "medium",
+   "points": [
+    {
+     "label": "left end seen",
+     "x": 347,
+     "y": 1304,
+     "on": "gate_front",
+     "seen": true,
+     "X": -7.389,
+     "Zr": 31.8,
+     "H": 20.612
+    },
+    {
+     "label": "right end seen",
+     "x": 1047,
+     "y": 1304,
+     "on": "gate_front",
+     "seen": true,
+     "X": 4.258,
+     "Zr": 31.8,
+     "H": 20.612
+    }
+   ]
+  },
+  "terrace_carpet": {
+   "name": "Carpet with a book over the terrace parapet",
+   "confidence": "medium",
+   "points": [
+    {
+     "label": "left",
+     "x": 456,
+     "y": 1304,
+     "on": "gate_front",
+     "seen": true,
+     "X": -5.576,
+     "Zr": 31.8,
+     "H": 20.612
+    },
+    {
+     "label": "right",
+     "x": 681,
+     "y": 1304,
+     "on": "gate_front",
+     "seen": true,
+     "X": -1.832,
+     "Zr": 31.8,
+     "H": 20.612
+    }
+   ]
+  },
+  "terrace_cage": {
+   "name": "Cage on the terrace parapet",
+   "confidence": "medium",
+   "points": [
+    {
+     "label": "left",
+     "x": 845,
+     "y": 1303,
+     "on": "gate_front",
+     "seen": true,
+     "X": 0.897,
+     "Zr": 31.8,
+     "H": 20.629
+    },
+    {
+     "label": "right",
+     "x": 910,
+     "y": 1303,
+     "on": "gate_front",
+     "seen": true,
+     "X": 1.978,
+     "Zr": 31.8,
+     "H": 20.629
+    }
+   ]
+  },
+  "terrace_bush": {
+   "name": "Potted bush on the terrace parapet",
+   "confidence": "medium",
+   "points": [
+    {
+     "label": "rim left",
+     "x": 928,
+     "y": 1262,
+     "on": "gate_front",
+     "seen": true,
+     "X": 2.278,
+     "Zr": 31.8,
+     "H": 21.311
+    },
+    {
+     "label": "rim right",
+     "x": 1012,
+     "y": 1262,
+     "on": "gate_front",
+     "seen": true,
+     "X": 3.675,
+     "Zr": 31.8,
+     "H": 21.311
+    }
+   ]
+  },
+  "tower": {
+   "name": "Brick tower above the left part of the gate",
+   "confidence": "low",
+   "points": [
+    {
+     "label": "front corner",
+     "x": 446.5,
+     "y": 1304,
+     "on": "gate_front",
+     "seen": true,
+     "X": -5.734,
+     "Zr": 31.8,
+     "H": 20.612
+    },
+    {
+     "label": "back",
+     "x": 541.4,
+     "y": 1578.4,
+     "on": "derived",
+     "seen": false,
+     "X": -5.75,
+     "Zr": 46.3,
+     "H": 20.6
+    }
+   ]
+  },
+  "man_far_pavement": {
+   "name": "Man in a brown gown and red cap on the far pavement",
+   "confidence": "high",
+   "points": [
+    {
+     "label": "footprint centre",
+     "x": 436,
+     "y": 2652,
+     "on": "pavement",
+     "seen": true,
+     "X": -4.122,
+     "Zr": 20.382,
+     "H": 0.0
+    }
+   ]
+  },
+  "man_platform": {
+   "name": "Man in a gold robe shading his eyes, on the platform",
+   "confidence": "medium",
+   "points": [
+    {
+     "label": "footprint centre",
+     "x": 922,
+     "y": 2456,
+     "on": "platform",
+     "seen": true,
+     "X": 2.134,
+     "Zr": 31.039,
+     "H": 1.5
+    }
+   ]
+  },
+  "man_terrace_black": {
+   "name": "Man in black reading, on the terrace over the gate",
+   "confidence": "low",
+   "points": [
+    {
+     "label": "_eye",
+     "x": 640,
+     "y": 1192,
+     "on": "terrace_men",
+     "seen": true,
+     "X": -2.581,
+     "Zr": 32.8,
+     "H": 22.96
+    },
+    {
+     "label": "feet (hidden)",
+     "x": 640.0,
+     "y": 1470.7,
+     "on": "derived",
+     "seen": false,
+     "X": -2.58,
+     "Zr": 32.8,
+     "H": 18.2
+    }
+   ]
+  },
+  "man_terrace_brown": {
+   "name": "Bare-headed man beside him on the terrace",
+   "confidence": "low",
+   "points": [
+    {
+     "label": "_eye",
+     "x": 742,
+     "y": 1235,
+     "on": "terrace_men",
+     "seen": true,
+     "X": -0.839,
+     "Zr": 32.8,
+     "H": 22.226
+    },
+    {
+     "label": "feet (hidden)",
+     "x": 754.8,
+     "y": 1470.7,
+     "on": "derived",
+     "seen": false,
+     "X": -0.62,
+     "Zr": 32.8,
+     "H": 18.2
+    }
+   ]
+  },
+  "woman_blue": {
+   "name": "Woman in blue behind the gate",
+   "confidence": "low",
+   "points": [
+    {
+     "label": "hem",
+     "x": 662,
+     "y": 2376,
+     "on": "ground_behind",
+     "seen": true,
+     "X": -4.086,
+     "Zr": 65.854,
+     "H": 1.5
+    }
+   ]
+  },
+  "figure_red_hood": {
+   "name": "Figure in a red hood beside her",
+   "confidence": "low",
+   "points": [
+    {
+     "label": "feet (estimated)",
+     "x": 630,
+     "y": 2370,
+     "on": "ground_behind",
+     "seen": false,
+     "X": -5.486,
+     "Zr": 71.308,
+     "H": 1.5
+    }
+   ]
+  },
+  "man_green": {
+   "name": "Man in a green tunic and red hose",
+   "confidence": "low",
+   "points": [
+    {
+     "label": "feet",
+     "x": 733,
+     "y": 2344,
+     "on": "ground_behind",
+     "seen": true,
+     "X": -2.949,
+     "Zr": 109.209,
+     "H": 1.5
+    }
+   ]
+  },
+  "man_cloak": {
+   "name": "Man in a brown cloak and red cap",
+   "confidence": "low",
+   "points": [
+    {
+     "label": "feet",
+     "x": 768,
+     "y": 2344,
+     "on": "ground_behind",
+     "seen": true,
+     "X": -1.172,
+     "Zr": 109.209,
+     "H": 1.5
+    }
+   ]
+  },
+  "woman_vessel": {
+   "name": "Woman carrying a vessel on her head",
+   "confidence": "low",
+   "points": [
+    {
+     "label": "feet",
+     "x": 362,
+     "y": 2357,
+     "on": "ground_behind",
+     "seen": true,
+     "X": -17.489,
+     "Zr": 86.526,
+     "H": 1.5
+    }
+   ]
+  },
+  "far_wall": {
+   "name": "Wall with a barred window and merlons",
+   "confidence": "low",
+   "points": [
+    {
+     "label": "left end seen",
+     "x": 618,
+     "y": 2330.5,
+     "on": "far_wall",
+     "seen": true,
+     "X": -11.798,
+     "Zr": 148.7,
+     "H": 1.498
+    },
+    {
+     "label": "right end seen",
+     "x": 967,
+     "y": 2330.5,
+     "on": "far_wall",
+     "seen": true,
+     "X": 11.989,
+     "Zr": 148.7,
+     "H": 1.498
+    }
+   ]
+  },
+  "trees": {
+   "name": "Three trees behind the far wall",
+   "confidence": "low",
+   "points": [
+    {
+     "label": "left tree",
+     "x": 695,
+     "y": 2060,
+     "on": "far_wall",
+     "seen": true,
+     "X": -6.55,
+     "Zr": 148.7,
+     "H": 19.935
+    },
+    {
+     "label": "middle tree",
+     "x": 815,
+     "y": 1868,
+     "on": "far_wall",
+     "seen": true,
+     "X": 1.629,
+     "Zr": 148.7,
+     "H": 33.021
+    },
+    {
+     "label": "right tree",
+     "x": 925,
+     "y": 1955,
+     "on": "far_wall",
+     "seen": true,
+     "X": 9.127,
+     "Zr": 148.7,
+     "H": 27.091
+    }
+   ]
+  },
+  "up_house_corner": {
+   "name": "House corner (walls below)",
+   "confidence": "high",
+   "points": [
+    {
+     "label": "far",
+     "x": 1146.9,
+     "y": 3036.5,
+     "on": "derived",
+     "seen": false,
+     "X": 2.0,
+     "Zr": 6.8,
+     "H": 0
+    },
+    {
+     "label": "corner",
+     "x": 1553.4,
+     "y": 3888.0,
+     "on": "derived",
+     "seen": false,
+     "X": 2.0,
+     "Zr": 0.0,
+     "H": 0
+    },
+    {
+     "label": "right",
+     "x": 4069.0,
+     "y": 3888.0,
+     "on": "derived",
+     "seen": false,
+     "X": 8.6,
+     "Zr": 0.0,
+     "H": 0
+    }
+   ]
+  },
+  "up_cornice": {
+   "name": "Main cornice: edge (H 7.25), about 0.5 out",
+   "confidence": "medium",
+   "points": [
+    {
+     "label": "corner",
+     "x": 1340,
+     "y": 1016,
+     "on": "cornice_edge",
+     "seen": true,
+     "X": 1.319,
+     "Zr": -0.5,
+     "H": 7.254
+    },
+    {
+     "label": "far",
+     "x": 1058.0,
+     "y": 1746.6,
+     "on": "derived",
+     "seen": false,
+     "X": 1.5,
+     "Zr": 6.8,
+     "H": 7.25
+    },
+    {
+     "label": "right",
+     "x": 4369.6,
+     "y": 1017.7,
+     "on": "derived",
+     "seen": false,
+     "X": 8.6,
+     "Zr": -0.5,
+     "H": 7.25
+    }
+   ]
+  },
+  "up_pier1": {
+   "name": "Loggia pier 1",
+   "confidence": "high",
+   "points": [
+    {
+     "label": "front left",
+     "x": 1520,
+     "y": 300,
+     "on": "house_front",
+     "seen": true,
+     "X": 1.912,
+     "Zr": 0.0,
+     "H": 9.414
+    },
+    {
+     "label": "front right",
+     "x": 1670,
+     "y": 300,
+     "on": "house_front",
+     "seen": true,
+     "X": 2.306,
+     "Zr": 0.0,
+     "H": 9.414
+    },
+    {
+     "label": "back right",
+     "x": 1632.0,
+     "y": 394.4,
+     "on": "derived",
+     "seen": false,
+     "X": 2.31,
+     "Zr": 0.28,
+     "H": 9.4
+    },
+    {
+     "label": "back left",
+     "x": 1486.4,
+     "y": 394.4,
+     "on": "derived",
+     "seen": false,
+     "X": 1.91,
+     "Zr": 0.28,
+     "H": 9.4
+    }
+   ]
+  },
+  "up_pier2": {
+   "name": "Loggia pier 2",
+   "confidence": "high",
+   "points": [
+    {
+     "label": "front left",
+     "x": 2165,
+     "y": 300,
+     "on": "house_front",
+     "seen": true,
+     "X": 3.605,
+     "Zr": 0.0,
+     "H": 9.414
+    },
+    {
+     "label": "front right",
+     "x": 2318,
+     "y": 300,
+     "on": "house_front",
+     "seen": true,
+     "X": 4.006,
+     "Zr": 0.0,
+     "H": 9.414
+    },
+    {
+     "label": "back right",
+     "x": 2250.9,
+     "y": 394.4,
+     "on": "derived",
+     "seen": false,
+     "X": 4.01,
+     "Zr": 0.28,
+     "H": 9.4
+    },
+    {
+     "label": "back left",
+     "x": 2101.6,
+     "y": 394.4,
+     "on": "derived",
+     "seen": false,
+     "X": 3.6,
+     "Zr": 0.28,
+     "H": 9.4
+    }
+   ]
+  },
+  "up_pier3": {
+   "name": "Loggia pier 3",
+   "confidence": "high",
+   "points": [
+    {
+     "label": "front left",
+     "x": 2811,
+     "y": 300,
+     "on": "house_front",
+     "seen": true,
+     "X": 5.299,
+     "Zr": 0.0,
+     "H": 9.414
+    },
+    {
+     "label": "front right",
+     "x": 2962,
+     "y": 300,
+     "on": "house_front",
+     "seen": true,
+     "X": 5.696,
+     "Zr": 0.0,
+     "H": 9.414
+    },
+    {
+     "label": "back right",
+     "x": 2866.1,
+     "y": 394.4,
+     "on": "derived",
+     "seen": false,
+     "X": 5.7,
+     "Zr": 0.28,
+     "H": 9.4
+    },
+    {
+     "label": "back left",
+     "x": 2720.5,
+     "y": 394.4,
+     "on": "derived",
+     "seen": false,
+     "X": 5.3,
+     "Zr": 0.28,
+     "H": 9.4
+    }
+   ]
+  },
+  "up_anta": {
+   "name": "Second pier on the street side of the loggia",
+   "confidence": "medium",
+   "points": [
+    {
+     "label": "front left",
+     "x": 1393,
+     "y": 600,
+     "on": "anta_front",
+     "seen": true,
+     "X": 1.884,
+     "Zr": 1.15,
+     "H": 9.484
+    },
+    {
+     "label": "right limit seen",
+     "x": 1487,
+     "y": 600,
+     "on": "anta_front",
+     "seen": true,
+     "X": 2.178,
+     "Zr": 1.15,
+     "H": 9.484
+    }
+   ]
+  },
+  "up_pole": {
+   "name": "Bamboo pole on three iron brackets (H 9.5)",
+   "confidence": "medium",
+   "points": [
+    {
+     "label": "left end",
+     "x": 1322,
+     "y": 210,
+     "on": "pole_plane",
+     "seen": true,
+     "X": 1.346,
+     "Zr": -0.2,
+     "H": 9.466
+    },
+    {
+     "label": "right end",
+     "x": 2958,
+     "y": 210,
+     "on": "pole_plane",
+     "seen": true,
+     "X": 5.494,
+     "Zr": -0.2,
+     "H": 9.466
+    }
+   ]
+  },
+  "up_street_pole": {
+   "name": "Long pole along the street wall on three brackets (H 10)",
+   "confidence": "high",
+   "points": [
+    {
+     "label": "near end",
+     "x": 1299.5,
+     "y": 543.3,
+     "on": "derived",
+     "seen": false,
+     "X": 1.69,
+     "Zr": 1.59,
+     "H": 10.0
+    },
+    {
+     "label": "far end",
+     "x": 1016.0,
+     "y": 1517.9,
+     "on": "derived",
+     "seen": false,
+     "X": 1.69,
+     "Zr": 11.1,
+     "H": 10.0
+    }
+   ]
+  },
+  "up_dove": {
+   "name": "Dove on the pole",
+   "confidence": "medium",
+   "points": [
+    {
+     "label": "feet",
+     "x": 1960,
+     "y": 198,
+     "on": "pole_plane",
+     "seen": true,
+     "X": 2.964,
+     "Zr": -0.2,
+     "H": 9.497
+    }
+   ]
+  },
+  "up_cage": {
+   "name": "Cage hanging from the pole",
+   "confidence": "medium",
+   "points": [
+    {
+     "label": "cord on the pole",
+     "x": 1688,
+     "y": 222,
+     "on": "pole_plane",
+     "seen": true,
+     "X": 2.274,
+     "Zr": -0.2,
+     "H": 9.436
+    }
+   ]
+  },
+  "up_carpet": {
+   "name": "Carpet over the loggia parapet",
+   "confidence": "medium",
+   "points": [
+    {
+     "label": "left at the coping",
+     "x": 1668,
+     "y": 690,
+     "on": "coping_face",
+     "seen": true,
+     "X": 2.243,
+     "Zr": -0.15,
+     "H": 8.285
+    },
+    {
+     "label": "right at the coping",
+     "x": 2190,
+     "y": 690,
+     "on": "coping_face",
+     "seen": true,
+     "X": 3.578,
+     "Zr": -0.15,
+     "H": 8.285
+    },
+    {
+     "label": "right back",
+     "x": 2094.3,
+     "y": 794.8,
+     "on": "derived",
+     "seen": false,
+     "X": 3.58,
+     "Zr": 0.28,
+     "H": 8.3
+    },
+    {
+     "label": "left back",
+     "x": 1606.5,
+     "y": 794.8,
+     "on": "derived",
+     "seen": false,
+     "X": 2.24,
+     "Zr": 0.28,
+     "H": 8.3
+    }
+   ]
+  },
+  "up_bowl": {
+   "name": "Bowl with a spiky plant",
+   "confidence": "medium",
+   "points": [
+    {
+     "label": "base centre",
+     "x": 1995,
+     "y": 688,
+     "on": "house_front",
+     "seen": true,
+     "X": 3.159,
+     "Zr": 0.0,
+     "H": 8.396
+    }
+   ]
+  },
+  "up_peacock": {
+   "name": "Peacock on the cornice ledge",
+   "confidence": "medium",
+   "points": [
+    {
+     "label": "foot on the ledge",
+     "x": 2538,
+     "y": 1008,
+     "on": "cornice_edge",
+     "seen": true,
+     "X": 4.198,
+     "Zr": -0.5,
+     "H": 7.273
+    }
+   ]
+  },
+  "up_jug": {
+   "name": "Clay jug with a small tree",
+   "confidence": "medium",
+   "points": [
+    {
+     "label": "base centre",
+     "x": 2692,
+     "y": 680,
+     "on": "house_front",
+     "seen": true,
+     "X": 4.987,
+     "Zr": 0.0,
+     "H": 8.417
+    }
+   ]
+  },
+  "up_back_wall": {
+   "name": "Loggia: back wall as drawn",
+   "confidence": "low",
+   "points": [
+    {
+     "label": "left seen",
+     "x": 1760,
+     "y": 588,
+     "on": "loggia_back",
+     "seen": true,
+     "X": 4.096,
+     "Zr": 3.64,
+     "H": 11.39
+    },
+    {
+     "label": "corner with the right wall",
+     "x": 2521,
+     "y": 588,
+     "on": "loggia_back",
+     "seen": true,
+     "X": 7.314,
+     "Zr": 3.64,
+     "H": 11.39
+    }
+   ]
+  },
+  "up_right_wall": {
+   "name": "Loggia: right side wall",
+   "confidence": "low",
+   "points": [
+    {
+     "label": "corner",
+     "x": 2521,
+     "y": 588,
+     "on": "loggia_back",
+     "seen": true,
+     "X": 7.314,
+     "Zr": 3.64,
+     "H": 11.39
+    },
+    {
+     "label": "forward",
+     "x": 2600,
+     "y": 505,
+     "on": "loggia_ceiling",
+     "seen": true,
+     "X": 7.292,
+     "Zr": 3.194,
+     "H": 11.39
+    },
+    {
+     "label": "front",
+     "x": 3452.2,
+     "y": -330.0,
+     "on": "derived",
+     "seen": false,
+     "X": 7.31,
+     "Zr": 0.28,
+     "H": 11.39
+    }
+   ]
+  },
+  "up_hole": {
+   "name": "Hole in the entablature where the golden ray enters (H 6.8)",
+   "confidence": "medium",
+   "points": [
+    {
+     "label": "hole",
+     "x": 1355,
+     "y": 1578,
+     "on": "house_wall",
+     "seen": true,
+     "X": 2.0,
+     "Zr": 2.095,
+     "H": 6.719
+    }
+   ]
+  },
+  "golden_ray": {
+   "name": "Golden ray",
+   "confidence": "low",
+   "points": [
+    {
+     "label": "hole in the wall",
+     "x": 1355,
+     "y": 1578,
+     "on": "house_wall",
+     "seen": true,
+     "X": 2.0,
+     "Zr": 2.095,
+     "H": 6.719
+    },
+    {
+     "label": "end at the Virgin's brow",
+     "x": 2062,
+     "y": 2603,
+     "on": "figure_plane",
+     "seen": true,
+     "X": 3.95,
+     "Zr": 1.1,
+     "H": 3.22
+    }
+   ]
+  },
+  "shadow_sill": {
+   "name": "Shadow of the left jamb and pilaster on the sill",
+   "confidence": "medium",
+   "points": [
+    {
+     "label": "start",
+     "x": 1901,
+     "y": 3854,
+     "on": "room_floor",
+     "seen": true,
+     "X": 2.908,
+     "Zr": -0.008,
+     "H": 0.095
+    },
+    {
+     "label": "end",
+     "x": 2082,
+     "y": 3746,
+     "on": "room_floor",
+     "seen": true,
+     "X": 3.633,
+     "Zr": 0.433,
+     "H": 0.095
+    }
+   ]
+  },
+  "shadow_apple": {
+   "name": "Shadow of the apple and its stem",
+   "confidence": "medium",
+   "points": [
+    {
+     "label": "apple",
+     "x": 1384,
+     "y": 3914,
+     "on": "pavement",
+     "seen": true,
+     "X": 1.531,
+     "Zr": -0.095,
+     "H": 0.0
+    },
+    {
+     "label": "tip of the stem's shadow",
+     "x": 1490.8,
+     "y": 3794,
+     "on": "pavement",
+     "seen": true,
+     "X": 1.951,
+     "Zr": 0.372,
+     "H": 0.0
+    }
+   ]
+  },
+  "shadow_figures": {
+   "name": "Near edge of the kneeling figures' shadow",
+   "confidence": "low",
+   "points": [
+    {
+     "label": "start",
+     "x": 1110,
+     "y": 3600,
+     "on": "pavement",
+     "seen": true,
+     "X": 1.021,
+     "Zr": 1.31,
+     "H": 0.0
+    },
+    {
+     "label": "at the house wall",
+     "x": 1340,
+     "y": 3432,
+     "on": "pavement",
+     "seen": true,
+     "X": 2.016,
+     "Zr": 2.379,
+     "H": 0.0
+    }
+   ]
+  }
+ }
+}
