@@ -1,0 +1,243 @@
+{
+ "checks": [
+  {
+   "item": "Q1 Far steps: riser feet (depth) and tread heights",
+   "my_value": "Riser 1 foot Zr 22.34; tread 1 H 0.59; riser 2 foot Zr 25.75; tread 2 H 1.07; riser 3 foot Zr 29.30; top H 1.49. Risers 0.59 / 0.48 / 0.42, treads 3.4 / 3.55",
+   "my_pixels": "column x 780-800: (790,2627) foot 1, (790,2579.5) top 1, (790,2548.5-2550.5) foot 2, (790,2514.5) top 2, (790,2492-2493.5) foot 3, (790,2465) top 3. Same rows at x 520, 620, 1000, 1030 within 1.5 px",
+   "plan_value": "22.34 / 0.59 / 25.62 / 1.07 / 29.05 / 1.50 (risers 0.59, 0.48, 0.43; treads 3.3, 3.4)",
+   "difference": "0.00 / 0.00 / 0.13 / 0.00 / 0.25 tile / 0.01",
+   "verdict": "agree",
+   "note": "Chained measurement, each foot placed on the tread below. Beyond Zr 25 the tolerance is 5 % of eye distance (about 1.7 tiles), so 0.25 is well inside. The plan's own remark that these are not a possible stair (risers shrink, treads 3.4 deep) is confirmed."
+  },
+  {
+   "item": "Q2 Platform bands behind the top step (white / red-brown / back white strip)",
+   "my_value": "White front band Zr 29.3 to 33.2; red-brown field to 45.6; back white strip 45.8 to 50.1; earth beyond",
+   "my_pixels": "x 790: y 2465 (front edge), 2447.5 (white to brown), 2410 / 2409.5 (brown to white), 2400.5 (back edge)",
+   "plan_value": "33.05 / 45.12 / 49.79",
+   "difference": "0.2 / 0.5 / 0.3 tile at eye distance 39 to 56",
+   "verdict": "agree",
+   "note": "All assume the bands lie flat at H 1.5. The back white strip (9 px) could equally be a low riser about 0.2 tile high; the image cannot settle that."
+  },
+  {
+   "item": "Q3a Gate front plane (depth)",
+   "my_value": "Plinth fascia foot Zr 31.5 to 31.7; pier face itself behind the splayed plinth at about Zr 32.25 (plinth projects about 0.57)",
+   "my_pixels": "plinth foot (580,2454) and (520,2454.5); hip line of the splayed plinth (549,2421) to (580,2447)",
+   "plan_value": "gate_front Zr 31.8 (range 31.5 to 34.1), drawn at y 2452.7",
+   "difference": "0.1 to 0.3 (plinth foot); 0.45 if the pier face is meant",
+   "verdict": "agree",
+   "note": "The plan's plane is the plinth-foot plane. It puts the pier-face and arch points (399,2422), (549,2425), (549.4,1848.9) on that same plane, though the face stands about 0.5 tile deeper; effect on widths and heights about 1 %."
+  },
+  {
+   "item": "Q3b Gate passage inner faces and clear width",
+   "my_value": "Inner faces X -4.01 to -4.07 and +4.02 to +4.09; clear width of the arch 8.04 to 8.16",
+   "my_pixels": "left arris x 549.5; right arris x 1030 to 1034.1 (arc fit)",
+   "plan_value": "-4.03 / +4.07, width 8.1",
+   "difference": "under 0.1",
+   "verdict": "agree",
+   "note": "At floor level the splayed plinths narrow the clear floor to about 7.0 (plinth feet at X about -3.5 and +3.5); the plan does not draw the plinths."
+  },
+  {
+   "item": "Q3c Gate back plane (depth) and passage length",
+   "my_value": "Zr 46.2 to 47.4 (ratio of back to front arch half-width 174.5-175.5 / 242.3 gives 46.2 to 47.1; pier back edge x 618 gives 47.4; plinth end (641,2408) gives 46.5). Passage about 14.5 to 15.5 long",
+   "my_pixels": "back arc (thin grey line) at (950.6,1890.6), (959.5,1912), (964.2,1929.7), (967.2,1948.5); left jamb x 617-618; plinth end (641,2408)",
+   "plan_value": "46.6 (range 45.1 to 49.8), passage 14.8",
+   "difference": "0 to 0.8 tile at eye distance 52",
+   "verdict": "agree",
+   "note": "My first automatic circle fit of the back opening (R 180.4 px) was 3 to 4 % too large: it had caught the outer edge of a pale band on the right. Re-read by eye in an enlarged crop, the thin grey arc lies within 1 to 2 px of the plan's circle."
+  },
+  {
+   "item": "Q4 Main arch of the gate: centre, clear width, springing, crown",
+   "my_value": "Centre X 0.01; width 8.04 (plane 31.7) to 8.16 (plane 32.25); springing H 11.53 to 11.64; crown H 15.55 to 15.72. Impost top at H about 11.2, so the arch is stilted about 0.4",
+   "my_pixels": "circle fit of the intrados: centre (791.8,1848.6), R 242.3 px, rms 0.28 px; crown (791.8,1606.3); left (549.5,1848.6); right (1034.1,1848.6); impost top y 1872",
+   "plan_value": "X 0.02, width 8.08, springing 11.55, crown 15.58; pixels (549.4,1848.9) and (792.1,1606.2)",
+   "difference": "pixels within 0.3 px; values within 0.15",
+   "verdict": "agree"
+  },
+  {
+   "item": "Q5 Man in brown gown on the far pavement",
+   "my_value": "X -4.13, Zr 20.46, eye H 4.14, cap top H 4.57",
+   "my_pixels": "feet (395,2654) and (478,2648), centre (436,2651); eye (449,2295); cap top y 2258",
+   "plan_value": "X -4.12, Zr 20.38, eye 4.14, 4.6 tall",
+   "difference": "0.01 / 0.08 / 0.00",
+   "verdict": "agree"
+  },
+  {
+   "item": "Q6 Man in gold robe on the platform",
+   "my_value": "X 2.17, Zr 31.45 (shoes 29.9 to 33.1); eye 5.10 above his floor; total height 5.39",
+   "my_pixels": "shoes (878-900,2445-2462) and (940-978,2445-2463), centre (923,2455); eye (900.5,2145.5); head top y 2128",
+   "plan_value": "X 2.13, Zr 31.04 (29.6 to 32.7), eye 5.04, 'about a fifth too tall'",
+   "difference": "0.04 / 0.41 tile (1.1 % of eye distance) / 0.06",
+   "verdict": "agree",
+   "note": "He stands on the white threshold band, half in front of and half behind the gate-front plane."
+  },
+  {
+   "item": "Q7 Far corner of the left building's stone front (x 346.5)",
+   "my_value": "Foot not visible: the edge is still running at y 2697 where the angel's wing covers it. Bound from the far zone: foot below y 2697, so corner Zr < 17.5 and X0 > -4.59. With X0 = -4.2 the corner is at Zr 15.48, foot at y 2734.5 (hidden)",
+   "my_pixels": "corner edge x 346.5 down to (346,2697); pavement beside it at (347,2700) = X -4.55; joint X = -4 at (400,2699) to (383,2715)",
+   "plan_value": "X -4.2 chosen (bounds -3.9 to -4.65), corner Zr 15.48 (13.9 to 17.5)",
+   "difference": "0 for the chosen value and for the -4.6 bound",
+   "verdict": "agree",
+   "note": "The upper bound (-3.9) cannot be checked from the far zone; it comes from the near part. The stone courses fan toward the vanishing point (slopes -0.475 to -0.756, predicted -0.485 to -0.79), so the face is a receding wall as the plan takes it. X0 is a choice, as the plan says."
+  },
+  {
+   "item": "Q8 Left pier of the gate: outer edge, inner arris, attached pilaster",
+   "my_value": "Outer edge X -6.51 to -6.61, inner arris -4.01 to -4.07; pier 2.5 wide. Fluted pilaster of the side arch at x 382-397 (capital 372-398, y 2118-2140)",
+   "my_pixels": "outer edge x 398.5, inner arris x 549.5 (both read above the man's head)",
+   "plan_value": "-6.52 / -4.03; pilaster at x 378 (X -6.87)",
+   "difference": "under 0.1",
+   "verdict": "agree",
+   "note": "See other findings: the plan's two points at y 2422 are flagged 'seen' but lie on the brown man's gown."
+  },
+  {
+   "item": "Q9a Figures behind the gate: depth on level ground (H 1.5)",
+   "my_value": "Woman in blue 66.7; red hood 71 (feet estimated at y 2370; visible bottom y 2356 would give 88); two men 107; woman with vessel 89",
+   "my_pixels": "hem (660,2375); red hood bottom (622,2356); men's feet y about 2345; vessel woman's foot (368,2355)",
+   "plan_value": "65.85 / 71.3 / 109.2 / 109.2 / 86.5",
+   "difference": "1 to 3 %",
+   "verdict": "agree",
+   "note": "Rests wholly on the assumed level ground; 1 px is 1 to 3 tiles here."
+  },
+  {
+   "item": "Q9b Figures behind the gate: alternative depth 'by size (a figure of normal height, about 4.4 tiles)'",
+   "my_value": "A 4.4-tile figure (eye about 4.14) gives: woman in blue 42 to 43; red hood 45 to 49; the two men 59 to 60; woman with vessel 51",
+   "my_pixels": "woman in blue: hem y 2376, eye y 2184, head top y 2166 (210 px); men: feet y 2345, cap tops y 2191-2195 (152 px); vessel woman: foot y 2355, head top y 2180 (176 px)",
+   "plan_value": "53.3 / 57 / 78 / 79 / 58, labelled 'normal height (about 4.4 tiles)'; 'the two disagree by 20 to 40 %'",
+   "difference": "10 to 20 tiles (20 to 25 % of eye distance); the label and the numbers do not belong together",
+   "verdict": "disagree",
+   "note": "The plan's bracketed depths are scaled to the gold-robed man (eye 5.04): at Zr 53.3 the woman in blue is 210 px x 59.25 / 2269 = 5.5 tiles tall with her eye at 5.0, and the men at Zr 78 are 5.7 tall. So these are not 'normal height' positions. With a true 4.4-tile figure the two rules differ by 50 to 85 %, not 20 to 40 %. Moreover the 4.4-tile place of the woman in blue (Zr 42 to 43) is inside the passage, while her hem (y 2376) is above the platform's back edge (y 2400.5), so she stands beyond Zr 49.8: no 'normal height' position exists for her; she is at least 5.2 tiles tall wherever she is put. The honest statement is that every figure behind the gate is oversized, like the gold-robed man."
+  },
+  {
+   "item": "Q9c Alternative depth of the far wall 'if the figures are of normal size: 85 to 110'",
+   "my_value": "If the ground is a level plane on which the men stand, the wall is 1.354 times as far from the eye as the men: 83 for 4.4-tile men, 108 for men on the gold-robed man's scale",
+   "my_pixels": "men's feet y 2344.5, wall foot y 2330.5 (53.5 px and 39.5 px below the horizon)",
+   "plan_value": "85 to 110",
+   "difference": "2 tiles at each end",
+   "verdict": "agree",
+   "note": "Only the lower end (85) belongs to figures of normal height; 110 belongs to the oversized scale. Either way the ground would have to lie at H 2.2 to 2.6, about 0.7 to 1.1 above the platform."
+  },
+  {
+   "item": "Q10 Merlon wall behind the gate (depth)",
+   "my_value": "Foot of the grey dado y 2330.5, Zr 148.6 at H 1.5",
+   "my_pixels": "(790,2330.5); string course y 2293-2295",
+   "plan_value": "148.7",
+   "difference": "0.1",
+   "verdict": "agree",
+   "note": "One pixel is about 4 tiles here and the level ground is assumed; the figure is nominal."
+  },
+  {
+   "item": "Q11 Terrace over the gate: coping height and things on it",
+   "my_value": "Coping top H 20.56 (plane 31.7) to 20.8 (plane 32.25). Carpet X -5.5 to -1.85; reading man X about -2.7; bare-headed man about -0.6; cage 0.92 to 2.04; bush 2.25 to 3.72",
+   "my_pixels": "coping top y 1304; carpet x 462-681; cage x 846-912; bush x 925-1012; men's faces about (640,1192) and (742-755,1235)",
+   "plan_value": "coping 20.61; carpet -5.58 to -1.83; cage 0.90 to 1.98; bush 2.28 to 3.67; men -2.58 and -0.62 at assumed Zr 32.8, deck H 18.2",
+   "difference": "under 0.1 in X; 0 to 0.2 in H",
+   "verdict": "agree",
+   "note": "The men's depth and the deck height are assumptions in the plan and cannot be measured: the deck is hidden behind the parapet."
+  },
+  {
+   "item": "Q12a Daylight, plan direction: jamb shadow on the doorway sill",
+   "my_value": "31 degrees (26 to 36; the edge is curved)",
+   "my_pixels": "edge (1903,3852) to (2085,3747)",
+   "plan_value": "31",
+   "difference": "0",
+   "verdict": "agree"
+  },
+  {
+   "item": "Q12b Daylight, plan direction: pilaster plinth shadow on the ledge",
+   "my_value": "30 to 32 degrees",
+   "my_pixels": "edge from the plinth corner (1851,3927) to the wall foot (1903,3897)",
+   "plan_value": "35",
+   "difference": "3 to 5",
+   "verdict": "agree",
+   "note": "At the edge of the 5 degree tolerance."
+  },
+  {
+   "item": "Q12c Daylight: apple stem (direction and height of the sun)",
+   "my_value": "Azimuth 50, elevation 30",
+   "my_pixels": "stem tip (1394,3781), shadow tip (1490,3795); apple centre about (1384,3856), r 60 px",
+   "plan_value": "48 and 29",
+   "difference": "2 and 1",
+   "verdict": "agree"
+  },
+  {
+   "item": "Q12d Daylight, plan direction: front edge of the kneeling figures' shadow",
+   "my_value": "About 42 degrees (the edge curves between 28 and 48)",
+   "my_pixels": "(1105,3632) to (1355,3481). Along the house-wall foot the pavement is dark up to y about 3450 and turns light at y 3455-3490, so the edge meets the wall near y 3470-3485",
+   "plan_value": "47, from (1110,3600) to (1340,3432)",
+   "difference": "5 degrees; end point about 50 px lower than the plan's",
+   "verdict": "cannot tell",
+   "note": "Soft, curved edge; my reading is at the limit of the tolerance and I would not defend either figure to better than 8 degrees."
+  },
+  {
+   "item": "Q12e Daylight: bracket of the loggia pole (direction 27, sun height 23)",
+   "my_value": "Not determined by the picture. With the plan's own standoff of 0.2 I get the shadow 0.18 lower and 0.21 to 0.30 to the right: azimuth 34 to 44, elevation 27 to 32. With a standoff of 0.3: azimuth 40 to 47, elevation 11 to 12",
+   "my_pixels": "middle pier: pole axis y 208 at the ring x 2320; fixing on the wall (2240,296.5); strut shadow (2238,297) to (2319,328), slope 0.33 on the panel and 0.50 on the pier; pole shadow band y 337-366 on the pier front x 2270-2318",
+   "plan_value": "27 degrees; elevation 23 ('0.2 in front of the piers, shadow 0.19 lower and 0.4 to the right')",
+   "difference": "the drop (0.18 against 0.19) agrees; the 0.4 sideways shift I cannot reproduce",
+   "verdict": "cannot tell",
+   "note": "The strut is a diagonal bar, not a horizontal one, and the shadow of the ring itself falls beyond the right edge of the pier (about x 2349-2383), so the sideways shift has to be extrapolated; the pole's distance from the pier is assumed. Both the lower end of the plan's azimuth range (27) and the lower end of its elevation range (23) rest on this one reading. My own first pass (28 to 29 degrees, elevation 14 to 16) assumed a horizontal strut and I withdraw it."
+  },
+  {
+   "item": "Q12f Daylight overall: sense, central direction, do the shadows agree",
+   "my_value": "All shadows say the light travels to the right and into depth (sun behind the viewer's left shoulder). Readings do not agree within 5 degrees: 30-32 (sill, ledge), 42 (kneeling figures, passage floor), 48-50 (apple), 48-60 (grille bars on the window sill). Centre about 36 to 40; elevation 30 from the one firm reading (apple)",
+   "my_pixels": "grille bar foot (1326.8,2884.9) to its shadow end (1396.5,2857.9) = 48 degrees, two further bars 57 and 60; sunlit strip on the passage floor, edge (650,2447), (730,2440), (840,2436) = about 42 +/- 12",
+   "plan_value": "35 (27 to 48), elevation 27 (23 to 33); 'the shadows do not agree on one sun'",
+   "difference": "centre 1 to 5 degrees; elevation 3",
+   "verdict": "agree",
+   "note": "Two shadows are not in the plan: the grille bars on the window sill (48 to 60, not parallel to each other) and the shadow edge on the passage floor of the gate. The spread is at least as wide as the plan says and probably wider at the top."
+  },
+  {
+   "item": "Q12g Lit and shaded faces",
+   "my_value": "Lit: house street wall (faces left), house front, gate front, right pier's inner face (x 962-1030), loggia piers' left faces. Shaded: left pier's inner face, left building's stone front (faces right), arch soffit. Exception: the risers of the far steps face the viewer but are painted grey",
+   "plan_value": "'Faces that look toward the viewer or to the left are lit and faces that look to the right are in shade'",
+   "verdict": "agree",
+   "note": "The grey risers are a tonal convention rather than evidence against the light direction."
+  },
+  {
+   "item": "Q13a Golden ray: one straight line in the picture",
+   "my_value": "Outside the house (33 points, y 790-1530): x = 0.69255 y + 265.51, rms 0.54 px. Inside the room (y 2268-2574): x = 0.67915 y + 293.78, rms 0.46 px. The inside part lies 1.8 px (at entry) to 5.5 px (at the head) off the outside line; angle between the two 0.5 degree",
+   "my_pixels": "ray axis at (776.9,738.5), (1349,1565), dove (1958,2449), brow jewel about (2064,2607)",
+   "plan_value": "straight; 'fit rms 2.7 px outside, the part inside on the same line within 1 to 5 px'",
+   "difference": "same conclusion; my fit is tighter",
+   "verdict": "agree",
+   "note": "There is a very slight kink (0.5 degree) at the wall, far below anything that matters at plan scale."
+  },
+  {
+   "item": "Q13b Ring of cloud and hole in the picture",
+   "my_value": "Ring: outer cloud x 640-918, y 660-832, centre (779,746), 278 x 172 px; the ray's axis passes (776.9,738.5). Hole: dark opening about (1344-1368, 1533-1592); on the wall X = 2 it is at Zr 2.1, H 6.7 to 6.8",
+   "my_pixels": "as given",
+   "plan_value": "ring centre (776.7,738.5), 277 x 167 px; hole (1355,1578) = X 2.0, Zr 2.10, H 6.72",
+   "difference": "2 to 8 px; 0.05 tile",
+   "verdict": "agree"
+  },
+  {
+   "item": "Q13c Place of the ring if the ray is straight in space",
+   "my_value": "Head depth 1.1: X 0.0, Zr 3.18, H 10.36, width 1.12. Head depth 0.7: Zr 3.77, H 10.76. Head depth 1.5: Zr 2.71, H 10.05. Ray descends at about 58 degrees",
+   "plan_value": "X -0.06, Zr 3.14, H 10.41, width 1.11; 3.76 / 10.83 and 2.66 / 10.08; 58 degrees",
+   "difference": "under 0.1",
+   "verdict": "agree",
+   "note": "Computed independently from the linearity of 1/depth along the image of a straight line."
+  },
+  {
+   "item": "Q13d A ring far off in the sky cannot send a straight ray to the Virgin",
+   "my_value": "Confirmed. With the ring at infinity, the straight line through the hole meets the brow's line of sight only at Zr -2.4 (in front of the picture plane), not in the room",
+   "plan_value": "'A ring far off in the sky would need a ray that bends at the wall'",
+   "verdict": "agree",
+   "note": "Which of the two the painter meant the image cannot fully settle, but see other findings: the cloud is cut by the house cornice, which speaks for a far ring and so for a ray that is straight only on the picture surface."
+  }
+ ],
+ "other_findings": [
+  "Plan panel D and README table of people (lines 86-92): the bracketed depths 53 / 57 / 78 / 79 / 58 are described as 'figure of normal height (about 4.4 tiles)', but they are scaled to the oversized gold-robed man (eye 5.04). Pixel evidence: woman in blue hem y 2376, eye y 2184, head top y 2166; at Zr 53.3 (eye distance 59.25) that is 210 x 59.25 / 2269 = 5.5 tiles tall. A 4.4-tile figure would stand at Zr 42 to 43, inside the passage, yet her hem is above the platform's back edge (y 2400.5, Zr 49.8). The label, the '20 to 40 %' and the phrase 'normal height' need correcting; the numbers themselves are a fair 'same scale as the man on the platform' alternative.",
+  "Overlay, left building: the solid yellow line from (28,1200) to (346,2697) joins two readings of the stone front at different heights (H 10.2 and H 0.36). It runs obliquely across the wall and sits on no painted edge, although the caption says yellow lines are outlines 'projected back at floor level'. The dashed vertical at x 346 does sit on the painted corner (x 346.5). The hollow dot (346.5,2734.6) for the foot is on the angel's wing, as it must be.",
+  "Overlay, gate passage: the yellow floor lines of the passage walls, (548.9,2452.7) to (627.1,2400.5) on the left and (1035.7,2452.7) to (956.7,2400.5) on the right, do not lie on anything painted. The painted wall feet are the feet of the splayed plinths, about (580,2454) to (641,2408) on the left and from about (1005-1012,2452) on the right, 30 px (front) to 14 px (back) inside the yellow lines. The plan draws the floor 8.1 wide; the clear floor between the plinths is about 7.0. The plinths (projection about 0.5 tile) are not in the plan.",
+  "Overlay, points flagged 'seen' that are hidden: (a) pier_left 'outer front' (399,2422) and side_arch 'pilaster' (378,2422) both lie on the brown man's gown, which covers x 372-468 at that height; the x values are right (edges read above his head: 398.5 and 382-397) but the H of 2.01 is nominal. (b) gate_back 'right' (965.6,1963.6) lies on the house cornice, whose edge is at x about 962 at that height; the arc is last seen at (967.2,1948.5) and extrapolates to x 968-969, 3 px from the plan.",
+  "Overlay, everything else in the far zone sits on the painting within 2 px: step lines at y 2627, 2549.7, 2493.2, 2465.5 (painted 2627, 2548.5-2550.5, 2492-2493.5, 2465); platform back edge y 2400.5; arch dots (549.4,1848.9) and (792.1,1606.2) on the intrados; back-arch dashes on the thin grey arc; coping dashes at y 1304; far wall line at y 2330.5; feet dots of figures 8, 9, 12, 14, 15, 16. The carpet's left dot (456,1304) is about 5 px left of the carpet's edge (461). The tower's dashed line (446.5,1304) to (541.4,1578.4) is a hidden line and cannot be checked, but the tower's side face does recede (brick courses at x 450-540 slope at about 3.5 to 4, as predicted for that height).",
+  "Overlay: the ring of cloud and the fitted ray line are not drawn on the overlay at all (only the hole, the dove and the brow have dots), so the overlay offers no check of the light source. The hole dot (1355,1578) is 3 px left of the ray's axis (1358.4 at that y).",
+  "Overlay, cyan tile grid: beyond row 12 it does not sit on the painted joints. Painted joints on the axis at y 2784, 2757.5, 2736, 2715.6, 2696, 2677, 2660, 2643 (Zr 13.33 to 21.06) against cyan rows at y 2792.6, 2767.5, 2744.8, 2724.1, 2705.2, 2687.9, 2672.0, 2657.3, 2643.8: up to half a tile off. The README states this (far joints 1.0 to 1.25 apart). Consequence for the far zone: 'in units of one tile' is ambiguous by about 1 to 1.3 tiles at the foot of the steps (22.3 by the camera, about 21 by counting painted rows) and for everything behind.",
+  "Golden ray, evidence not in the plan: the right rim of the cloud ring ends against the straight edge of the house's top cornice at x 917-921, y 680-760 (cornice end about (922,752), eye distance about 19, H about 17). A ring at Zr 3, H 10.4 would be in front of that cornice and should overlap it; instead the cloud is cut by it. This favours a far ring, hence a ray that is straight only in the picture. Moderate confidence: tangency by chance is possible.",
+  "Daylight, readings missing from the plan: (a) the grille bars of the street window throw shadows on the sill top at 48, 57 and 60 degrees, e.g. bar foot (1326.8,2884.9) to (1396.5,2857.9); (b) a sunlit strip on the red floor of the passage, edge (650,2447), (690,2442), (730,2440), (770,2438.5), (840,2436), reads as the left jamb's shadow at about 42 +/- 12 degrees; (c) the loggia pole's shadow on the side faces of the piers runs parallel to the orthogonals (slope -1.38 against -1.41 at the middle pier), which no sun at 23 to 33 degrees would give. The plan's range should read at least 30 to 60 with the bracket reading (27, elevation 23) marked as assumption-dependent.",
+  "Gate front: the plan puts the pier face, the arch and the terrace coping on the plinth-foot plane (Zr 31.8). The mitred plinth, hip line (549,2421) to (580,2447), puts the pier face about 0.5 tile deeper (Zr about 32.25). Effect about 1.2 % on all widths and heights of the gate front (arch width 8.16 instead of 8.08, crown 15.7 instead of 15.6, coping 20.8 instead of 20.6): inside tolerance but systematic.",
+  "Side arch, low confidence: under it, between the stone corner (x 347) and the man's gown (x 372), a white band at y 2398-2408 lies at the same height in the picture as the back white strip of the main passage (y 2400.5-2409.5), with ochre above and below and the pink plinth fascia at y 2445-2453. It may be the same strip seen through a side passage of the same depth; the image cannot settle whether it is a floor band, a step or a low dado. The vessel woman's shoes are at (366-372, 2352-2362), just above it.",
+  "Read-only was kept: nothing under the repository was changed. My blind values, written before the plan's data were opened, are in <scratch>\\verify\\audit-far-light\\blind_values.json; crops and scripts are in the same folder."
+ ],
+ "summary": "Far zone and light, checked blind and then against the plan, using the image only. The geometry of the far zone holds: steps, platform bands, gate front and back, passage width, main arch, the two men, the left pier, the terrace, the merlon wall and the ring/hole/ray figures all agree with my own readings inside the tolerance (most within 0.1 tile or 1 to 2 px), and the overlay's far-zone lines sit on the painted edges with the exceptions listed.\n\nOne real disagreement: the alternative depths 'by size' of the five figures behind the gate (53 / 57 / 78 / 79 / 58) are labelled as a figure of normal height, about 4.4 tiles, but they are scaled to the oversized gold-robed man (eye 5.04). A 4.4-tile figure gives about 42 / 45-49 / 59 / 59 / 51, and for the woman in blue that place is inside the passage although her hem is beyond the platform's back edge, so no 'normal height' position exists. The label, the '20 to 40 %' and README lines 86-92 should be reworded; the wall's alternative '85 to 110' survives (85 is the normal-height end).\n\nLight: sense and central value agree (to the right and into depth, about 35 to 40 degrees in plan, about 30 degrees high from the apple). The shadows do not agree on one sun, as the plan says, and the spread is wider than stated: grille-bar shadows of 48 to 60 degrees and a shadow edge on the passage floor are not in the plan. Two readings I could not confirm: the kneeling figures' edge (my 42 against 47, end point about 50 px lower) and the loggia bracket (27 degrees, elevation 23), which depends on an assumed standoff and a sideways shift I cannot reproduce; the lower ends of both of the plan's ranges rest on that bracket alone.\n\nOverlay faults: the left facade's yellow line is an oblique line on the wall, not a foot; the passage's floor lines run inside the painted plinths (clear floor about 7.0, not 8.1; plinths missing from the plan); three points flagged 'seen' are hidden (two under the brown man's gown, one behind the house cornice); the ring of cloud and the ray are not drawn on the overlay. One piece of evidence the plan does not use: the cloud ring is cut by the house's top cornice at x 917-921, which favours a far ring and a ray that is straight only in the picture.\n\nWhat the image cannot settle: the ground level behind the gate and so every depth there, X of the left building's stone front (only bounded: corner Zr < 17.5, X > -4.59 from this zone), the depth of the men on the terrace, whether the back white strip is flat, and the depth of the ring."
+}

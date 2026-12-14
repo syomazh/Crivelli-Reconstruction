@@ -6,8 +6,8 @@ placed in space with the camera found in Task I (analysis/perspective), and the 
 from those positions.
 
 Writes
-  plan_data.json      every surveyed point with its position in space, and a table of distances
-  floor_plan.jpg      the plan: whole scene at the left, the near part enlarged at the right
+  plan_data.json      every surveyed point with its position in space, the people, a table of distances, the light
+  floor_plan.jpg      the plan: A whole scene, B near part enlarged, C upper storey, D beyond the gate
   survey_overlay.jpg  the surveyed points drawn on the painting, with the plan's main outlines
                       projected back onto it (a check that plan and picture agree)
 
@@ -21,6 +21,7 @@ Usage: python plan.py [folder]
 import json
 import math
 import sys
+import textwrap
 from pathlib import Path
 
 import numpy as np
@@ -137,11 +138,6 @@ def pt(feature, label):
     raise KeyError(f"{feature['id']}: {label}")
 
 
-def centre(feature):
-    w = [p for p in feature["world"] if not p["label"].startswith("_")]
-    return float(np.mean([p["X"] for p in w])), float(np.mean([p["Zr"] for p in w]))
-
-
 # ---------- drawing
 
 class Panel:
@@ -253,13 +249,24 @@ class Panel:
             self.d.ellipse([q[0] - rr, q[1] - rr, q[0] + rr, q[1] + rr], fill=colour + (255,), outline=(255, 255, 255, 255))
             self.d.text(q, str(number), font=fnt, fill=(255, 255, 255), anchor="mm")
 
+    def marker(self, X, Zr, number, fnt, side="r", ring=False, colour=RED):
+        """A person at small scale: a small disc (or a ring) with the number beside it."""
+        q, r = self.P(X, Zr), 5
+        if ring:
+            self.d.ellipse([q[0] - r, q[1] - r, q[0] + r, q[1] + r], fill=(255, 255, 255, 255), outline=colour + (255,), width=2)
+        else:
+            self.d.ellipse([q[0] - r, q[1] - r, q[0] + r, q[1] + r], fill=colour + (255,), outline=(255, 255, 255, 255))
+        self.d.text((q[0] + (r + 3 if side == "r" else -r - 3), q[1]), str(number), font=fnt, fill=colour,
+                    anchor="lm" if side == "r" else "rm")
+
 
 # ---------- the survey drawn back on the painting
 
 def overlay(folder, s, scale=0.75):
-    """Painting with (1) the tile grid carried over the whole pavement, (2) the outline of every
-    wall and block of the plan projected back at the level of its floor, (3) the surveyed points.
-    If plan and picture agree, the projected outlines lie on the painted feet of the walls."""
+    """Painting with (1) the tile grid of the near pavement and the joints measured beyond it, (2) the
+    outline of every wall and block of the plan projected back at the level of its floor, (3) the
+    surveyed points, (4) the ring of cloud and the golden ray. If plan and picture agree, the
+    projected outlines lie on the painted feet of the walls."""
     im = Image.open(IMAGE).convert("RGB")
     W, H = im.size
     im = im.resize((int(W * scale), int(H * scale)), Image.LANCZOS)
@@ -291,6 +298,9 @@ def overlay(folder, s, scale=0.75):
     for f in s["features"]:
         dr = f.get("draw", {})
         kind = dr.get("type")
+        if kind == "rungs" and dr.get("overlay_rungs"):   # joints that were measured one by one
+            for p in f["world"]:
+                seg3((dr["x_from"], p["Zr"], p["H"]), (dr["x_to"], p["Zr"], p["H"]), (0, 190, 230, 200), 1)
         if kind not in ("mass", "wall", "edge", "floor", "upper", "raised") or dr.get("no_overlay"):
             continue
         w = [pt(f, l) for l in dr["order"]] if dr.get("order") else [p for p in f["world"] if not p["label"].startswith("_")]
@@ -300,7 +310,7 @@ def overlay(folder, s, scale=0.75):
             pts = pts + [pts[0]]
         colour = (255, 235, 0, 235) if kind != "upper" else (200, 120, 255, 235)
         for a, b in zip(pts[:-1], pts[1:]):
-            seg3(a, b, colour, 2, dash=(8, 5) if kind == "upper" else None)
+            seg3(a, b, colour, 2, dash=(8, 5) if kind == "upper" or dr.get("overlay_dash") else None)
         for top in dr.get("verticals", []):               # [label, height]: a vertical edge to check
             p = pt(f, top[0])
             seg3((p["X"], p["Zr"], p["H"]), (p["X"], p["Zr"], top[1]), (255, 235, 0, 235), 2, dash=(4, 4))
@@ -325,14 +335,29 @@ def overlay(folder, s, scale=0.75):
         w = [p for p in f["world"] if p["label"].startswith("_")] or f["world"]      # heads, where they were read
         x = float(np.mean([p["x"] for p in w])) * scale
         y = float(np.min([p["y"] for p in w])) * scale
+        if f["draw"].get("overlay_number_at"):              # a head that was not surveyed: number set by hand
+            x, y = (v * scale for v in f["draw"]["overlay_number_at"])
         tag(d, (x + 9, y - 9), str(n), f_mid, RED, anchor="ld", pad=2)
+
+    ray = next(f for f in s["features"] if f["id"] == "golden_ray")        # the light in the sky and its ray
+    cx, cy = (v * scale for v in ray["draw"]["ring_px"])
+    rx, ry = (v * scale / 2 for v in ray["draw"]["ring_size_px"])
+    gold = (255, 190, 0, 255)
+    d.ellipse([cx - rx, cy - ry, cx + rx, cy + ry], outline=gold, width=3)
+    path = [(cx, cy)] + [(p["x"] * scale, p["y"] * scale) for p in ray["world"]]
+    d.line(path, fill=gold, width=2)
+    tag(d, (cx - rx - 8, cy), "ring of cloud:\nthe light in the sky", f_small, (150, 100, 0), anchor="rm", pad=2)
+    tag(d, (cx + rx + 30, cy - ry - 6), "its right rim is cut by the end of the\nhouse's roof cornice: the ring is behind it", f_small, (150, 100, 0), anchor="ld", pad=2)
+    d.line([(cx + rx + 30, cy - ry - 6), (919 * scale, 700 * scale)], fill=gold, width=1)
 
     pad = 16
     lines = ["Check of the plan against the painting",
-             "cyan: pavement tile grid from the camera (1 tile squares), carried over the whole street",
-             "yellow: walls and blocks of the plan, projected back at floor level; violet dashes: things above head height",
+             "cyan: tile grid of the near pavement from the camera (rows 0 to 12), then the eight far joints as they were measured",
+             "yellow: walls and blocks of the plan, projected back at floor level (dashed: the chosen stone front on the left, its foot hidden);",
+             "at the gate the yellow lines follow the faces of the piers, the painted plinths stand about half a tile inside them",
+             "violet dashes: things above head height. gold: the ring of cloud and the golden ray (ring, hole in the wall, the Virgin's brow)",
              "dots: surveyed points. blue = on a floor, orange = on a receding wall, green = on a frontal plane;",
-             "hollow = hidden or derived position. red numbers: people and things as in floor_plan.jpg"]
+             "hollow = hidden or derived position. red numbers: people as in floor_plan.jpg"]
     box_h = 30 + 22 * (len(lines) - 1) + 2 * pad
     out = Image.new("RGB", (im.size[0], im.size[1] + box_h), (255, 255, 255))
     out.paste(im, (0, 0))
@@ -356,8 +381,14 @@ STYLE = {                       # draw type -> (fill, outline, line width)
     "upper": (None, UPPER + (255,), 2),
 }
 ORDER = ["floor", "raised", "mass", "rungs", "assumed", "edge", "wall", "upper", "stroke", "shadow", "ray", "trees", "object", "person"]
-LEFT_EDGE, RIGHT_EDGE = (0 - VX) / D, (2996 - VX) / D        # X / eye-distance at the picture's two edges
+PAINTED_LEFT, PAINTED_RIGHT = 31, 2970                       # the image file has a border; the painted surface is x 31 ... 2970
+LEFT_EDGE, RIGHT_EDGE = (PAINTED_LEFT - VX) / D, (PAINTED_RIGHT - VX) / D   # X / eye-distance at the picture's two edges
 PICTURE_PLANE = -0.28                                        # front face of the ledge (Task I)
+
+
+def r1(v):
+    """One decimal, with halves rounded up (1.45 -> 1.5), for printing."""
+    return math.floor(v * 10 + 0.5) / 10
 
 
 def xy(feature):
@@ -383,10 +414,32 @@ def along_sight(X, Zr, new_zr):
     return X * (new_zr + Z0) / (Zr + Z0), new_zr
 
 
-def ring_of_cloud(s, head_depth=None):
-    """Where the ring of cloud is IF the golden ray is a straight line in space: the line from the
-    Virgin's brow through the hole in the wall, produced upward until it meets the ring's line of sight."""
-    f = next(f for f in s["features"] if f["id"] == "golden_ray")
+# ---------- the light
+
+def ray_feature(s):
+    return next(f for f in s["features"] if f["id"] == "golden_ray")
+
+
+def ring_sight(s):
+    """Line of sight of the centre of the ring of cloud: X = a * Ze, H = EYE_H + b * Ze."""
+    px = ray_feature(s)["draw"]["ring_px"]
+    return (px[0] - VX) / D, (VY - px[1]) / D
+
+
+def ring_on_sight(s, zr):
+    """The ring of cloud at depth zr. The picture fixes its line of sight, not its depth."""
+    a, b = ring_sight(s)
+    size = ray_feature(s)["draw"]["ring_size_px"]
+    ze = zr + Z0
+    return {"X": round(a * ze, 2), "Zr": zr, "H": round(EYE_H + b * ze, 1),
+            "width": round(size[0] * ze / D, 1), "height": round(size[1] * ze / D, 1)}
+
+
+def ring_if_straight(s, head_depth=None):
+    """Where the ring of cloud would have to be IF the golden ray were a straight line in space: the line from the
+    Virgin's brow through the hole in the wall, produced upward until it meets the ring's line of sight.
+    The picture rules this place out (the roof cornice of the house is painted in front of the ring)."""
+    f = ray_feature(s)
     hole = pt(f, "hole in the wall")
     head = pt(f, "end at the Virgin's brow")
     hx, hz, hh = hole["X"], hole["Zr"], hole["H"]
@@ -394,8 +447,7 @@ def ring_of_cloud(s, head_depth=None):
         ex, ez, eh = head["X"], head["Zr"], head["H"]
     else:
         ex, ez, eh = on_frontal(head["x"], head["y"], head_depth)
-    a = (f["draw"]["ring_px"][0] - VX) / D
-    b = (VY - f["draw"]["ring_px"][1]) / D
+    a, b = ring_sight(s)
     dx, dz, dh = hx - ex, hz - ez, hh - eh
     t = (a * (hz + Z0) - hx) / (dx - a * dz)
     X, Zr, H = hx + t * dx, hz + t * dz, hh + t * dh
@@ -407,8 +459,24 @@ def ring_of_cloud(s, head_depth=None):
             "ray_descent_deg": round(math.degrees(math.atan2(dh, math.hypot(dx, dz))), 1)}
 
 
+def ray_bend(s, zr=None):
+    """Angle in degrees by which the ray turns at the hole, for a ring at depth zr on its line of sight
+    (zr None: a ring infinitely far away)."""
+    f = ray_feature(s)
+    hole, head = pt(f, "hole in the wall"), pt(f, "end at the Virgin's brow")
+    inside = np.array([head["X"] - hole["X"], head["Zr"] - hole["Zr"], head["H"] - hole["H"]])
+    a, b = ring_sight(s)
+    if zr is None:
+        outside = -np.array([a, 1.0, b])
+    else:
+        ze = zr + Z0
+        outside = np.array([hole["X"] - a * ze, hole["Zr"] - zr, hole["H"] - (EYE_H + b * ze)])
+    c = float(inside @ outside / (np.linalg.norm(inside) * np.linalg.norm(outside)))
+    return int(round(math.degrees(math.acos(c))))
+
+
 def shadows(s):
-    """Plan direction of each surveyed shadow edge, in degrees from +X toward depth."""
+    """Plan direction of each surveyed shadow, in degrees from +X toward depth."""
     out = {}
     for f in s["features"]:
         if f.get("draw", {}).get("type") == "shadow":
@@ -417,107 +485,153 @@ def shadows(s):
     return out
 
 
-def draw_plan(panel, s, fonts, which):
-    """Draw every feature whose draw spec lists this panel (`which`: all, near, far or upper)."""
+def daylight(s):
+    """Direction of the daylight in plan: median and spread of the surveyed shadows. Elevation as stated in the survey."""
+    v = sorted(shadows(s).values())
+    L = dict(s["light"])
+    L["azimuth_deg"] = int(math.floor(float(np.median(v)) + 0.5))
+    L["azimuth_range"] = [int(math.floor(v[0] + 0.5)), int(math.floor(v[-1] + 0.5))]
+    L["shadows_surveyed"] = len(v)
+    return L
+
+
+# ---------- drawing the plan
+
+def draw_plan(panel, s, fonts, which, part="all"):
+    """Draw every feature whose draw spec lists this panel (`which`: all, near, far or upper).
+    part: 'fills' (floors and masses), 'lines' (everything else), 'labels' (labels and dimensions), or 'all'."""
     f_lab, f_num, f_small = fonts
     feats = [f for f in s["features"] if which in f.get("draw", {}).get("panels", [])]
     thin = which != "near" and which != "upper"
-    for f in feats:
-        dr = f["draw"]
-        if dr["type"] in ("floor", "raised", "mass"):
-            fill, outline, width = STYLE[dr["type"]]
-            if dr.get("fill"):
-                fill = tuple(dr["fill"]) + (255,)
-            panel.poly(xy(f), fill=fill, outline=outline, width=width)
-    for kind in ORDER[3:]:
+    if part in ("all", "fills"):
         for f in feats:
             dr = f["draw"]
-            if dr["type"] != kind:
+            if dr["type"] in ("floor", "raised", "mass"):
+                fill, outline, width = STYLE[dr["type"]]
+                if dr.get("fill"):
+                    fill = tuple(dr["fill"]) + (255,)
+                panel.poly(xy(f), fill=fill, outline=outline, width=width)
+    if part in ("all", "lines"):
+        for kind in ORDER[3:]:
+            for f in feats:
+                dr = f["draw"]
+                if dr["type"] != kind:
+                    continue
+                pts = xy(f)
+                colour = tuple(dr["colour"]) if dr.get("colour") else None
+                if kind == "rungs":                              # level lines across a stair or a floor
+                    for p in pts:
+                        panel.line([(dr["x_from"], p[1]), (dr["x_to"], p[1])], fill=(colour or GREY) + (255,),
+                                   width=dr.get("width", 1), dash=(5, 4) if dr.get("dash") else None)
+                elif kind in ("wall", "edge"):
+                    _, outline, width = STYLE[kind]
+                    panel.line(pts, fill=outline, width=max(2, width - 3) if thin else width)
+                    if dr.get("alt_zr"):                           # the same wall at its other possible depth
+                        alt = [along_sight(p[0], p[1], dr["alt_zr"]) for p in pts]
+                        panel.line(alt, fill=outline, width=2, dash=(7, 5))
+                elif kind == "assumed":
+                    panel.line(pts, fill=STYLE[kind][1], width=2, dash=(8, 6))
+                elif kind == "upper":
+                    closed = pts + [pts[0]] if dr.get("closed") else pts
+                    panel.line(closed, fill=STYLE[kind][1], width=2, dash=(10, 6))
+                elif kind == "stroke":
+                    panel.line(pts, fill=(colour or INK) + (255,), width=dr.get("width", 2))
+                elif kind == "shadow":
+                    panel.line([pts[0], pts[-1]], fill=(70, 70, 70, 255), width=2, dash=(6, 4))
+                    panel.arrow(pts[0], pts[-1], (70, 70, 70), width=1, head=10)
+                elif kind == "ray":
+                    draw_ray(panel, s, pts[0], pts[-1], which == "near")
+                elif kind == "trees":
+                    for p in pts:
+                        panel.disc(p[0], p[1], 2.6, fill=(120, 170, 110, 255), outline=GREEN + (255,), width=1)
+                elif kind == "object":
+                    X, Z = where(f)
+                    if dr.get("radius"):
+                        panel.disc(X, Z, dr["radius"], fill=(colour or GREEN) + (255,), outline=(255, 255, 255, 255))
+                    else:
+                        panel.dot(X, Z, r=6, fill=(colour or GREEN) + (255,))
+                elif kind == "person":
+                    X, Z = where(f)
+                    if which == "far":                             # small scale: small marks, number beside
+                        side = dr.get("num_side", "r")
+                        if dr.get("alt_zr"):                       # second possible depth, on the same line of sight
+                            Xa, Za = along_sight(X, Z, dr["alt_zr"])
+                            panel.line([(X, Z), (Xa, Za)], fill=RED + (150,), width=1)
+                            panel.marker(Xa, Za, dr["number"], f_num, side, ring=True)
+                        panel.marker(X, Z, dr["number"], f_num, side)
+                    else:
+                        panel.figure(X, Z, dr["number"], f_num, colour=tuple(dr.get("colour", RED)),
+                                     facing=dr.get("facing"), ring=dr.get("ring", False),
+                                     r=dr.get("r", 0.36) if which == "near" else 0.0)
+    if part in ("all", "labels"):                             # labels last, on top of everything
+        for f in feats:
+            dr = f["draw"]
+            lab = dr.get("label_" + which, dr.get("label") if len(dr["panels"]) == 1 else None)
+            if not lab:
                 continue
             pts = xy(f)
-            colour = tuple(dr["colour"]) if dr.get("colour") else None
-            if kind == "rungs":                              # level lines across a stair or a floor
-                for p in pts:
-                    panel.line([(dr["x_from"], p[1]), (dr["x_to"], p[1])], fill=(colour or GREY) + (255,),
-                               width=dr.get("width", 1), dash=(5, 4) if dr.get("dash") else None)
-            elif kind in ("wall", "edge"):
-                _, outline, width = STYLE[kind]
-                panel.line(pts, fill=outline, width=max(2, width - 3) if thin else width)
-                if dr.get("alt_zr"):                           # the same wall at its other possible depth
-                    alt = [along_sight(p[0], p[1], dr["alt_zr"]) for p in pts]
-                    panel.line(alt, fill=outline, width=2, dash=(7, 5))
-            elif kind == "assumed":
-                panel.line(pts, fill=STYLE[kind][1], width=2, dash=(8, 6))
-            elif kind == "upper":
-                closed = pts + [pts[0]] if dr.get("closed") else pts
-                panel.line(closed, fill=STYLE[kind][1], width=2, dash=(10, 6))
-            elif kind == "stroke":
-                panel.line(pts, fill=(colour or INK) + (255,), width=dr.get("width", 2))
-            elif kind == "shadow":
-                panel.line([pts[0], pts[-1]], fill=(70, 70, 70, 255), width=2, dash=(6, 4))
-                panel.arrow(pts[0], pts[-1], (70, 70, 70), width=1, head=10)
-            elif kind == "ray":
-                ring = s["ring"]
-                hole, head = pts[0], pts[-1]
-                if which == "near":
-                    panel.line([(ring["X"], ring["Zr"]), hole], fill=GOLD + (255,), width=4)
-                    panel.arrow(hole, head, GOLD, width=4, head=16)
-                    q, rx, ry = panel.P(ring["X"], ring["Zr"]), ring["width"] / 2 * panel.s, ring["width"] / 2 * panel.s * 0.6
-                    panel.d.ellipse([q[0] - rx, q[1] - ry, q[0] + rx, q[1] + ry], outline=GOLD + (255,), width=5)
-                    panel.d.ellipse([q[0] - rx * 0.45, q[1] - ry * 0.45, q[0] + rx * 0.45, q[1] + ry * 0.45], fill=(255, 215, 60, 255))
-                    panel.dot(hole[0], hole[1], r=6, fill=GOLD + (255,))
-                else:
-                    lo, hi = max(ring["Zr"], panel.z0), panel.z1
-                    panel.line([(LEFT_EDGE * 0 + (s["ring_sight"]) * (lo + Z0), lo), (s["ring_sight"] * (hi + Z0), hi)],
-                               fill=GOLD + (255,), width=2, dash=(4, 6))
-                    panel.disc(ring["X"], ring["Zr"], 0.55, fill=(255, 215, 60, 255), outline=GOLD + (255,), width=2)
-            elif kind == "trees":
-                for p in pts:
-                    panel.disc(p[0], p[1], 2.6, fill=(120, 170, 110, 255), outline=GREEN + (255,), width=1)
-            elif kind == "object":
-                X, Z = where(f)
-                if dr.get("radius"):
-                    panel.disc(X, Z, dr["radius"], fill=(colour or GREEN) + (255,), outline=(255, 255, 255, 255))
-                else:
-                    panel.dot(X, Z, r=6, fill=(colour or GREEN) + (255,))
-            elif kind == "person":
-                X, Z = where(f)
-                if dr.get("alt_zr"):                           # second possible depth, on the same line of sight
-                    Xa, Za = along_sight(X, Z, dr["alt_zr"])
-                    panel.line([(X, Z), (Xa, Za)], fill=RED + (150,), width=1)
-                    panel.figure(Xa, Za, dr["number"], f_num, ring=True, r=0.0)
-                panel.figure(X, Z, dr["number"], f_num, colour=tuple(dr.get("colour", RED)),
-                             facing=dr.get("facing"), ring=dr.get("ring", False),
-                             r=dr.get("r", 0.36) if which == "near" else 0.0)
-    for f in feats:                                       # labels last, on top of everything
-        dr = f["draw"]
-        lab = dr.get("label_" + which, dr.get("label") if len(dr["panels"]) == 1 else None)
-        if not lab:
-            continue
-        pts = xy(f)
-        at = lab.get("at") or [float(np.mean([p[0] for p in pts])), float(np.mean([p[1] for p in pts]))]
-        colour = tuple(lab.get("colour", INK))
-        fnt = f_small if lab.get("small") else f_lab
-        if lab.get("leader"):
-            panel.leader(at[0], at[1], lab["text"], fnt, lab["leader"][0], lab["leader"][1], fill=colour)
-        else:
-            panel.text(at[0], at[1], lab["text"], fnt, fill=colour, anchor=lab.get("anchor", "mm"),
-                       dx=lab.get("dx", 0), dy=lab.get("dy", 0), back=None if lab.get("bare") else (255, 255, 255, 215))
-    for dm in s.get("dimensions", []):
-        if which not in dm.get("panels", []):
-            continue
-        a, b = dm["from"], dm["to"]
-        length = math.hypot(b[0] - a[0], b[1] - a[1])
-        panel.dim(a, b, dm.get("text", "{:.1f}").format(length), f_small, fill=tuple(dm.get("colour", BLUE)),
-                  off=tuple(dm.get("off", (0, 0))), anchor=dm.get("anchor", "mm"))
+            at = lab.get("at") or [float(np.mean([p[0] for p in pts])), float(np.mean([p[1] for p in pts]))]
+            colour = tuple(lab.get("colour", INK))
+            fnt = f_small if lab.get("small") else f_lab
+            if lab.get("leader"):
+                panel.leader(at[0], at[1], lab["text"], fnt, lab["leader"][0], lab["leader"][1], fill=colour)
+            else:
+                panel.text(at[0], at[1], lab["text"], fnt, fill=colour, anchor=lab.get("anchor", "mm"),
+                           dx=lab.get("dx", 0), dy=lab.get("dy", 0), back=None if lab.get("bare") else (255, 255, 255, 215))
+        for dm in s.get("dimensions", []):
+            if which not in dm.get("panels", []):
+                continue
+            a, b = dm["from"], dm["to"]
+            length = math.hypot(b[0] - a[0], b[1] - a[1])
+            panel.dim(a, b, dm.get("text", "{:.1f}").format(length), f_small, fill=tuple(dm.get("colour", BLUE)),
+                      off=tuple(dm.get("off", (0, 0))), anchor=dm.get("anchor", "mm"))
 
 
-def tiles(panel, x_range, z_range, fill=TILE + (110,)):
-    """Joints of the pavement, one tile apart."""
-    for X in range(x_range[0], x_range[1] + 1):
-        panel.line([(X, z_range[0]), (X, z_range[1])], fill=fill, width=1)
-    for Z in range(z_range[0], z_range[1] + 1):
-        panel.line([(x_range[0], Z), (x_range[1], Z)], fill=fill, width=1)
+def draw_ray(panel, s, hole, head, full):
+    """The golden ray and the ring of cloud it comes from. The ring is drawn at its nearest possible place
+    (just beyond the far end of the house), with its line of sight running on from there."""
+    a, _ = ring_sight(s)
+    near, straight = s["ring_min"], s["ring_straight"]
+    top = panel.z1 + 1
+    panel.line([(a * (near["Zr"] + Z0), near["Zr"]), (a * (top + Z0), top)], fill=GOLD + (255,), width=2, dash=(4, 6))
+    panel.line([(near["X"], near["Zr"]), hole], fill=GOLD + (255,), width=3 if full else 2)
+    q = panel.P(near["X"], near["Zr"])
+    rx = near["width"] / 2 * panel.s
+    ry = rx * 0.6
+    panel.d.ellipse([q[0] - rx, q[1] - ry, q[0] + rx, q[1] + ry], outline=GOLD + (255,), width=5 if full else 3)
+    panel.d.ellipse([q[0] - rx * 0.45, q[1] - ry * 0.45, q[0] + rx * 0.45, q[1] + ry * 0.45], fill=(255, 215, 60, 255))
+    panel.arrow(hole, head, GOLD, width=4 if full else 2, head=16 if full else 8)
+    panel.dot(hole[0], hole[1], r=6 if full else 3, fill=GOLD + (255,))
+    if full:                                              # the place a straight ray would need: ruled out
+        panel.line([hole, (straight["X"], straight["Zr"])], fill=GOLD + (200,), width=1, dash=(5, 5))
+        q = panel.P(straight["X"], straight["Zr"])
+        rx = straight["width"] / 2 * panel.s
+        ry = rx * 0.6
+        for k in range(0, 360, 30):
+            panel.d.arc([q[0] - rx, q[1] - ry, q[0] + rx, q[1] + ry], k, k + 18, fill=GOLD + (255,), width=2)
+        for sx in (1, -1):
+            panel.d.line([(q[0] - rx * 0.4, q[1] - sx * ry * 0.4), (q[0] + rx * 0.4, q[1] + sx * ry * 0.4)], fill=GOLD + (255,), width=2)
+
+
+def tiles(panel, s, rows=12, fill=TILE + (110,)):
+    """Joints of the near pavement, one tile apart, drawn only where there is pavement: between the brick face and
+    the house, inside the opening under the stair, and behind the stair block as far as the stone front."""
+    f = {x["id"]: x for x in s["features"]}
+    lw, lf, hw = (s["surfaces"][k]["value"] for k in ("left_wall", "left_facade", "house_wall"))
+    end = pt(f["stair_block"], "b")["Zr"]
+    op = f["stair_opening"]
+    o0, o1, ox = pt(op, "near jamb")["Zr"], pt(op, "far jamb")["Zr"], pt(op, "near side (hidden)")["X"]
+    for X in range(math.ceil(lw), int(hw) + 1):
+        panel.line([(X, 0), (X, rows)], fill=fill, width=1)
+    for X in range(math.ceil(lf), math.ceil(lw)):
+        panel.line([(X, end), (X, rows)], fill=fill, width=1)
+        if X > ox:
+            panel.line([(X, o0), (X, o1)], fill=fill, width=1)
+    for Z in range(0, rows + 1):
+        left = lw if Z < end else lf
+        if o0 < Z < o1:
+            left = ox
+        panel.line([(left, Z), (hw, Z)], fill=fill, width=1)
 
 
 def viewer(panel, fnt, s, full):
@@ -533,11 +647,14 @@ def viewer(panel, fnt, s, full):
     panel.d.polygon([(q[0] - 13, q[1]), (q[0], q[1] - 8), (q[0] + 13, q[1]), (q[0], q[1] + 8)], fill=(255, 255, 255, 255), outline=BLUE + (255,))
     panel.d.ellipse([q[0] - 5, q[1] - 5, q[0] + 5, q[1] + 5], fill=BLUE + (255,))
     if full:
-        panel.text(0.25, -Z0 - 0.12, "EYE of the viewer: 4.19 above the pavement,\n5.95 in front of the first joint (row 0),\n5.67 from the picture plane", fnt, fill=BLUE, anchor="la", back=None)
-        panel.text(RIGHT_EDGE * (PICTURE_PLANE + Z0) + 0.1, PICTURE_PLANE - 0.3, "picture plane = front of the ledge,\n5.67 from the eye", fnt, fill=BLUE, anchor="la", back=None)
+        panel.text(0.25, -Z0 - 0.12, "EYE of the viewer: {} above the pavement,\n{:.2f} in front of the first joint (row 0),\n{:.2f} from the picture plane".format(
+            EYE_H, Z0, Z0 + PICTURE_PLANE), fnt, fill=BLUE, anchor="la", back=None)
+        panel.text(RIGHT_EDGE * (PICTURE_PLANE + Z0) + 0.1, PICTURE_PLANE - 0.3,
+                   "picture plane = front of the ledge,\n{:.2f} from the eye; the picture is\n{:.2f} tiles wide there".format(
+                       Z0 + PICTURE_PLANE, (RIGHT_EDGE - LEFT_EDGE) * (PICTURE_PLANE + Z0)), fnt, fill=BLUE, anchor="la", back=None)
         panel.text(LEFT_EDGE * 3.2 - 0.08, -Z0 + 3.2, "left edge\nof the picture", fnt, fill=GREY, anchor="rm", back=None)
         panel.text(RIGHT_EDGE * 2.6 + 0.12, -Z0 + 2.6, "right edge of the picture", fnt, fill=GREY, anchor="lm", back=None)
-        panel.text(0.1, 11.35, "eye's axis\n(joint 2)", fnt, fill=BLUE, anchor="lm", back=None)
+        panel.text(-0.1, 9.3, "eye's axis\n(joint 2)", fnt, fill=BLUE, anchor="rm", back=None)
     else:
         panel.text(0.4, -Z0, "eye", fnt, fill=BLUE, anchor="lm", back=None)
         panel.text(RIGHT_EDGE * (PICTURE_PLANE + Z0) + 0.2, PICTURE_PLANE - 1.2, "picture plane", fnt, fill=BLUE, anchor="la", back=None)
@@ -545,7 +662,7 @@ def viewer(panel, fnt, s, full):
 
 def sun(panel, fnt, s, at, length, full):
     """Direction of the daylight in plan, from the cast shadows; the spread of the readings as a fan."""
-    L = s["light"]
+    L = s["daylight"]
     q = panel.P(*at)
     r = 17
     for k in range(12):
@@ -559,8 +676,8 @@ def sun(panel, fnt, s, at, length, full):
     panel.arrow((at[0] + math.cos(a) * 0.35, at[1] + math.sin(a) * 0.35), (at[0] + math.cos(a) * length, at[1] + math.sin(a) * length), ORANGE, width=5, head=20)
     if full:
         panel.text(at[0] - 0.3, at[1] - 0.45,
-                   "DAYLIGHT (sun, far away): from the front left.\nIn plan it travels {}-{} deg off the picture plane,\nfalling at about {}-{} deg to the ground\n(from five cast shadows; dashed grey arrows)".format(
-                       L["azimuth_range"][0], L["azimuth_range"][1], L["elevation_range"][0], L["elevation_range"][1]),
+                   "DAYLIGHT (sun, far away): from the front left.\nIn plan it travels about {} deg off the picture plane\n({} to {} by the {} cast shadows drawn as grey arrows),\nfalling at about {} deg to the ground".format(
+                       L["azimuth_deg"], L["azimuth_range"][0], L["azimuth_range"][1], L["shadows_surveyed"], L["elevation_deg"]),
                    fnt, fill=(170, 80, 0), anchor="la", back=None)
 
 
@@ -576,6 +693,14 @@ def people(s):
     return sorted(rows, key=lambda r: r["number"])
 
 
+def person_row(r):
+    weak = "; weak" if r["confidence"] == "low" else ""
+    if r["alt_Zr"]:
+        return "{:>2}  {}  (X {:+.0f}, Zr {:.0f} or {:.0f}{})".format(r["number"], r["name"], r["X"], r["Zr"], r["alt_Zr"], weak)
+    floor = ", floor H {:.1f}".format(r1(r["floor_H"])) if r["floor_H"] > 0.2 else ""
+    return "{:>2}  {}  (X {:+.1f}, Zr {:.1f}{}{})".format(r["number"], r["name"], r1(r["X"]), r1(r["Zr"]), floor, weak)
+
+
 def distances(s, ppl):
     P = {r["id"]: (r["X"], r["Zr"]) for r in ppl}
     f = {x["id"]: x for x in s["features"]}
@@ -588,24 +713,29 @@ def distances(s, ppl):
     corner = pt(f["house_street_wall"], "far corner")["Zr"]
     lw, hw = s["surfaces"]["left_wall"]["value"], s["surfaces"]["house_wall"]["value"]
     pl, pr = s["surfaces"]["passage_L"]["value"], s["surfaces"]["passage_R"]["value"]
-    apple, gourd = where(f["apple"]), (0.83, -0.19)
+    wall = s["surfaces"]["front_inner"]["value"] - s["surfaces"]["house_front"]["value"]
+    door = pt(f["sill"], "front right")["X"] - pt(f["sill"], "front left")["X"]
+    apple, gourd = where(f["apple"]), pt(f["gourd"], "_centre")
+    ring = s["ring_min"]
     return [
         ["Eye to the picture plane (front of the ledge)", round(Z0 + PICTURE_PLANE, 2)],
         ["Eye to the first joint of the tiles (row 0)", Z0],
+        ["Width of the picture at the picture plane", round((RIGHT_EDGE - LEFT_EDGE) * (PICTURE_PLANE + Z0), 2)],
         ["Street width, brick face to house wall", round(hw - lw, 2)],
         ["House wall along the street (row 0 to its far corner)", round(corner, 1)],
-        ["Doorway of the room: width / wall thickness", "2.24 / 0.45"],
-        ["Room: inner face of the front wall to the back wall", round(s["surfaces"]["back_wall"]["value"] - 0.45, 2)],
+        ["Doorway of the room: width / wall thickness", "{:.2f} / {:.2f}".format(math.floor(door * 100) / 100, wall)],
+        ["Room: inner face of the front wall to the back wall", round(s["surfaces"]["back_wall"]["value"] - wall, 2)],
         ["Angel to bishop", between("angel", "bishop")],
         ["Angel to the Virgin", between("angel", "virgin")],
         ["Bishop to the Virgin", between("bishop", "virgin")],
-        ["Apple to gourd (centres)", round(math.hypot(apple[0] - gourd[0], apple[1] - gourd[1]), 2)],
+        ["Apple to gourd (centres)", round(math.hypot(apple[0] - gourd["X"], apple[1] - gourd["Zr"]), 2)],
         ["Angel to the man on the far pavement (8)", between("angel", "man_far_pavement")],
         ["Row 0 to the foot of the far steps", round(step, 1)],
         ["Foot of the far steps to the front of the gate", round(gate - step, 1)],
         ["Gate: clear width of the arch", round(pr - pl, 2)],
         ["Gate: length of the passage", round(back - gate, 1)],
         ["Eye to the front of the gate", round(gate + Z0, 1)],
+        ["Ring of cloud: nearest possible depth Zr / its height there", "{} / {}".format(ring["Zr"], ring["H"])],
     ]
 
 
@@ -624,9 +754,11 @@ def legend(d, x, y, f_head, f_row):
         ("floor", "floor that is seen or implied; cyan: tile joints"),
         ("upper", "above head height (upper storeys, terrace, poles)"),
         ("person", "person on the street or room floor; tick = facing"),
-        ("ring", "person on a higher floor, or (far panel) second possible depth"),
-        ("ray", "golden ray and the ring of cloud it comes from"),
-        ("shadow", "cast shadow edge (direction of the daylight)"),
+        ("ring", "person on a higher floor; in D: second possible depth"),
+        ("cloth", "cloth on the pavement (the angel's mantle); ribbon"),
+        ("ray", "golden ray; ring of cloud at its nearest possible place"),
+        ("ruled", "where a straight ray would need the ring: ruled out"),
+        ("shadow", "cast shadow (direction of the daylight)"),
         ("dim", "distance in tiles"),
     ]
     for i, (k, text) in enumerate(items):
@@ -646,8 +778,15 @@ def legend(d, x, y, f_head, f_row):
             d.ellipse([x + 12, yy - 11, x + 34, yy + 11], fill=RED)
         elif k == "ring":
             d.ellipse([x + 12, yy - 11, x + 34, yy + 11], fill=(255, 255, 255), outline=RED, width=3)
+        elif k == "cloth":
+            d.line([(x, yy + 5), (x + 14, yy - 5), (x + 30, yy + 4), (x + 46, yy - 4)], fill=RED, width=2)
         elif k == "ray":
             arrow(d, (x, yy), (x + 46, yy), GOLD, 4, 14)
+        elif k == "ruled":
+            for a in range(0, 360, 30):
+                d.arc([x + 6, yy - 10, x + 40, yy + 10], a, a + 18, fill=GOLD, width=2)
+            d.line([(x + 16, yy - 4), (x + 30, yy + 4)], fill=GOLD, width=2)
+            d.line([(x + 16, yy + 4), (x + 30, yy - 4)], fill=GOLD, width=2)
         elif k == "shadow":
             dashed(d, (x, yy), (x + 36, yy), (70, 70, 70), 2, 6, 4)
             arrow(d, (x + 30, yy), (x + 46, yy), (70, 70, 70), 1, 10)
@@ -661,39 +800,50 @@ def legend(d, x, y, f_head, f_row):
 def main():
     folder = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent
     s = load(folder)
-    ray = next(f for f in s["features"] if f["id"] == "golden_ray")
-    s["ring"] = ring_of_cloud(s)
-    s["ring_sight"] = (ray["draw"]["ring_px"][0] - VX) / D
-    ring_range = [ring_of_cloud(s, z) for z in (0.7, 1.5)]
+    feats = {f["id"]: f for f in s["features"]}
+    ray = ray_feature(s)
+    a, b = ring_sight(s)
+    zmin = ray["draw"]["ring_min_zr"]
+    gate, back = s["surfaces"]["gate_front"]["value"], s["surfaces"]["gate_back"]["value"]
+    s["ring_min"] = ring_on_sight(s, zmin)
+    s["ring_straight"] = ring_if_straight(s)
+    s["daylight"] = daylight(s)
+    ring_gate = ring_on_sight(s, gate)
+    bend = [ray_bend(s, zmin), ray_bend(s, None)]
     ppl = people(s)
     dist = distances(s, ppl)
     out = {"camera": {"V": [VX, VY], "focal_px": D, "eye_height_tiles": EYE_H, "eye_to_row0_tiles": Z0,
-                      "picture_plane_Zr": PICTURE_PLANE},
+                      "picture_plane_Zr": PICTURE_PLANE, "painted_surface_x_px": [PAINTED_LEFT, PAINTED_RIGHT]},
            "people": ppl, "distances": dist,
-           "light": {"daylight": s["light"], "shadow_directions_deg": shadows(s),
-                     "ring_of_cloud_if_the_ray_is_straight": s["ring"],
-                     "ring_for_head_depth_0.7_and_1.5": ring_range,
-                     "ring_line_of_sight": "X = {:.4f} * (Zr + {}), H = {} + {:.4f} * (Zr + {})".format(
-                         s["ring_sight"], Z0, EYE_H, (VY - ray["draw"]["ring_px"][1]) / D, Z0)},
+           "light": {"daylight": s["daylight"], "shadow_directions_deg": shadows(s),
+                     "ring_of_cloud": {
+                         "line_of_sight": "X = {:.4f} * (Zr + {}), H = {} + {:.4f} * (Zr + {})".format(a, Z0, EYE_H, b, Z0),
+                         "nearest_possible": s["ring_min"], "why": ray["draw"]["ring_min_why"],
+                         "at_the_depth_of_the_gate": ring_gate,
+                         "ray_turns_at_the_hole_deg": bend},
+                     "ring_if_the_ray_were_straight_RULED_OUT": s["ring_straight"],
+                     "same_for_head_depth_0.7_and_1.5": [ring_if_straight(s, z) for z in (0.7, 1.5)]},
            "points": {f["id"]: {"name": f["name"], "confidence": f["confidence"], "points": f["world"]} for f in s["features"]}}
     (folder / "plan_data.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
+    rm, rs, hole = s["ring_min"], s["ring_straight"], pt(ray, "hole in the wall")
+    gold = (150, 110, 0)
 
     # near part, enlarged
     fn = (font(22), font(19, True), font(17))
     near = Panel((-5.5, 11.2), (-7.0, 13.0), 104)
     near.grid(fn[2])
-    draw_plan(near, {**s, "features": [f for f in s["features"] if f["draw"]["type"] in ("floor", "raised", "mass")]}, fn, "near")
-    tiles(near, (-3, 2), (0, 13))
-    near.line([(-2.84, 0), (-3, 0)], fill=TILE + (110,), width=1)
-    draw_plan(near, {**s, "features": [f for f in s["features"] if f["draw"]["type"] not in ("floor", "raised", "mass")], "dimensions": s["dimensions"]}, fn, "near")
+    draw_plan(near, s, fn, "near", "fills")
+    tiles(near, s)
+    draw_plan(near, s, fn, "near", "lines")
     viewer(near, fn[2], s, True)
     sun(near, fn[2], s, (-4.7, -3.3), 2.6, True)
-    r = s["ring"]
-    near.leader(r["X"], r["Zr"] + r["width"] * 0.3,
-                "RING OF CLOUD with the golden light:\nhere, {:.1f} above the pavement, IF the ray\nis a straight line in space; otherwise\nanywhere farther up the eye's axis".format(r["H"]),
-                fn[2], -150, -560, fill=(150, 110, 0), anchor="md")
-    hole = pt(ray, "hole in the wall")
-    near.leader(hole["X"], hole["Zr"], "hole in the wall,\nH {:.1f}".format(hole["H"]), fn[2], 70, -170, fill=(150, 110, 0), anchor="ld")
+    draw_plan(near, s, fn, "near", "labels")
+    near.leader(rm["X"] + rm["width"] / 2, rm["Zr"],
+                "RING OF CLOUD with the golden light: the light source in the sky.\nOn the dotted line of sight, not nearer than drawn here (Zr {}, H {},\n{} wide): the far end of the house's roof cornice is painted in front\nof it. Farther off it is higher and larger (at the gate: H {:.0f}, {} wide).".format(
+                    rm["Zr"], rm["H"], rm["width"], ring_gate["H"], ring_gate["width"]),
+                fn[2], 150, -112, fill=gold, anchor="lm")
+    near.text(rs["X"] - rs["width"] / 2 - 0.08, rs["Zr"], "ruled out", fn[2], fill=gold, anchor="rm")
+    near.leader(hole["X"], hole["Zr"], "hole in the wall, H {:.1f}:\nthe ray turns here".format(hole["H"]), fn[2], 70, -170, fill=gold, anchor="ld")
     near.clip_to_frame()
     near.axis_numbers(fn[2])
 
@@ -701,33 +851,44 @@ def main():
     fa = (font(19), font(14, True), font(15))
     whole = Panel((-11.5, 9.5), (-7.0, 52.0), 35)
     whole.grid(fa[2])
-    draw_plan(whole, {**s, "features": [f for f in s["features"] if f["draw"]["type"] in ("floor", "raised", "mass")]}, fa, "all")
-    tiles(whole, (-3, 2), (0, 13))
-    draw_plan(whole, {**s, "features": [f for f in s["features"] if f["draw"]["type"] not in ("floor", "raised", "mass")], "dimensions": s["dimensions"]}, fa, "all")
+    draw_plan(whole, s, fa, "all", "fills")
+    tiles(whole, s)
+    draw_plan(whole, s, fa, "all", "lines")
     viewer(whole, fa[2], s, False)
     sun(whole, fa[2], s, (-9.0, -4.5), 4.0, False)
-    for text, at in (("street", (-0.4, 16.5)), ("cross space\n(pavement goes on\nto both sides)", (5.9, 17.5)),
-                     ("3 steps up:\nH 0.59, 1.07, 1.50", (6.9, 25.7)), ("GATE over the street\narch 8.1 wide, crown H 15.6\npassage 14.8 long", (0.0, 44.2)),
+    draw_plan(whole, s, fa, "all", "labels")
+    arch = pt(feats["gate_arch"], "apex")
+    width = s["surfaces"]["passage_R"]["value"] - s["surfaces"]["passage_L"]["value"]
+    for text, at in (("street", (-0.4, 16.5)), ("cross space\n(pavement goes on\nto both sides)", (5.9, 18.6)),
+                     ("3 steps up:\nH 0.59, 1.07, 1.50", (6.9, 25.7)),
+                     ("GATE over the street\narch {:.1f} wide, crown H {:.1f}\npassage {:.1f} long, {:.1f} wide\nbetween its plinths".format(width, arch["H"], back - gate, width - 1.1), (0.0, 44.0)),
                      ("platform H 1.5", (0.0, 30.4)), ("left\npier", (-5.3, 36.5)), ("right pier\n(assumed\nmirror)", (5.9, 43.3)),
                      ("terrace over the gate (H 18 ... 21):\nparapet with carpet, cage, bush;\nmen 10 and 11; tower above the left pier", (0.0, 36.3)),
-                     ("ground beyond the gate:\nsee panel D", (0.0, 50.6)), ("ring of cloud: on this line\nof sight, whatever its depth", (4.4, 21.0)), ("people 4 to 7 on the\nlanding of the stair block", (-7.6, 5.6))):
+                     ("ground beyond the gate:\nsee panel D", (0.0, 50.6)), ("people 4 to 7 on the\nlanding of the stair block", (-7.6, 5.6))):
         whole.text(at[0], at[1], text, fa[2], fill=INK if "terrace" not in text else UPPER, anchor="mm")
+    whole.leader(rm["X"] + rm["width"] / 2, rm["Zr"],
+                 "RING OF CLOUD\n(light in the sky):\nhere or farther along\nthe dotted line;\nH {} or higher".format(rm["H"]),
+                 fa[2], 85, -80, fill=gold, anchor="lm")
     whole.clip_to_frame()
     whole.axis_numbers(fa[2])
 
     # beyond the gate, small scale
-    ff = (font(15), font(12, True), font(14))
+    ff = (font(15), font(13, True), font(14))
     far = Panel((-23.0, 15.0), (44.0, 158.0), 7.6, margin=(52, 24, 16, 40))
     far.grid(ff[2], every=10)
-    far.poly([(-4.03, 44), (4.07, 44), (4.07, 49.8), (-4.03, 49.8)], fill=(232, 214, 200, 255))
-    far.poly([(-6.52, 44), (-4.03, 44), (-4.03, 46.6), (-6.52, 46.6)], fill=(150, 135, 125, 255))
-    far.poly([(4.07, 44), (6.52, 44), (6.52, 46.6), (4.07, 46.6)], fill=(190, 180, 172, 255))
+    pl, pr = s["surfaces"]["passage_L"]["value"], s["surfaces"]["passage_R"]["value"]
+    po = pt(feats["pier_left"], "outer front")["X"]
+    pb = pt(feats["platform"], "d")["Zr"]
+    far.poly([(pl, 44), (pr, 44), (pr, pb), (pl, pb)], fill=(232, 214, 200, 255))
+    far.poly([(po, 44), (pl, 44), (pl, back), (po, back)], fill=(150, 135, 125, 255))
+    far.poly([(pr, 44), (-po, 44), (-po, back), (pr, back)], fill=(190, 180, 172, 255))
     draw_plan(far, s, ff, "far")
-    eye = (0.0, -Z0)
     for k in (LEFT_EDGE, RIGHT_EDGE):
         far.line([(k * (44 + Z0), 44), (k * (160 + Z0), 160)], fill=GREY + (255,), width=1, dash=(3, 5))
-    for text, at, anchor in (("back of\nthe gate", (-7.2, 46.5), "rm"), ("far wall with merlons and\nbarred window; trees behind:\nZr 149 on level ground", (0.0, 153.5), "mm"),
-                             ("the same wall if the figures\nare of normal size: 85 ... 110", (0.0, 101.5), "mm")):
+    wall = s["surfaces"]["far_wall"]["value"]
+    for text, at, anchor in (("back of\nthe gate", (-7.2, 46.5), "rm"),
+                             ("far wall with merlons and\nbarred window; trees behind:\nZr {:.0f} on level ground".format(wall), (0.0, 138.5), "mm"),
+                             ("the same wall by the size of\nthe figures: 85 ... 110", (0.0, 101.5), "mm")):
         far.text(at[0], at[1], text, ff[2], anchor=anchor)
     far.clip_to_frame()
     far.axis_numbers(ff[2], every=20)
@@ -738,25 +899,28 @@ def main():
     up.grid(fu[2])
     up.poly([(2.0, 0.0), (8.7, 0.0), (8.7, 6.6), (2.0, 6.6)], fill=(246, 240, 232, 255))
     draw_plan(up, s, fu, "upper")
-    hole = pt(next(f for f in s["features"] if f["id"] == "up_hole"), "hole")
-    up.dot(hole["X"], hole["Zr"], r=7, fill=GOLD + (255,))
-    up.leader(hole["X"], hole["Zr"], "hole for the golden ray\n(in the frieze, H {:.1f})".format(hole["H"]), fu[2], -40, -70, fill=(150, 110, 0), anchor="md")
-    up.text(1.15, 5.9, "street", fu[2], fill=GREY, back=None)
+    uh = pt(feats["up_hole"], "hole")
+    up.dot(uh["X"], uh["Zr"], r=7, fill=GOLD + (255,))
+    up.leader(uh["X"], uh["Zr"], "hole for the golden ray\n(in the frieze, H {:.1f})".format(uh["H"]), fu[2], 70, -75, fill=gold, anchor="lm")
+    up.text(0.78, 5.9, "street", fu[2], fill=GREY, back=None)
     up.text(7.5, -1.0, "in front of the house", fu[2], fill=GREY, back=None)
-    up.text(5.3, 2.2, "LOGGIA (floor about H 7.25,\nceiling 11.4, three piers,\narches between them)", fu[2])
+    up.text(5.3, 2.2, "LOGGIA (floor about H 7.25,\nceiling {:.1f}, three piers,\narches between them)".format(s["surfaces"]["loggia_ceiling"]["value"]), fu[2])
+    up.text(0.8, 4.4, "cornice\nedge\n(H 7.25)", fu[2], fill=GREY, anchor="mm", back=None)
     up.clip_to_frame()
     up.axis_numbers(fu[2], every=1)
 
     # page
-    pad, top = 44, 170
+    pad, top = 44, 200
     col3 = max(up.w, far.w + 380)
-    band = 600
+    band = 610
     W = whole.w + near.w + col3 + 4 * pad
     Hh = top + max(whole.h, near.h, up.h + far.h + 110) + band
     page = Image.new("RGB", (W, Hh), (255, 255, 255))
     d = ImageDraw.Draw(page)
     d.text((pad, 26), "Floor plan of the scene, top view. Unit: one square tile of the pavement", font=font(46, True), fill=INK)
     d.text((pad, 88), "Positions are computed from the painting alone, with the viewpoint found in Task I. X: to the right of the eye's axis.  Zr: into depth from the first cross joint of the tiles.  H: height above the pavement.",
+           font=font(22), fill=INK)
+    d.text((pad, 118), "The picture holds no scale in metres. If the man standing on the far pavement (no. 8, 4.6 tiles to the top of his cap) is of ordinary height, one tile is a little under 0.4 m.",
            font=font(22), fill=INK)
     f_title = font(26, True)
     x1, x2, x3 = pad, whole.w + 2 * pad, whole.w + near.w + 3 * pad
@@ -769,44 +933,47 @@ def main():
     yf = top + up.h + 74
     d.text((x3, yf - 36), "D. Beyond the gate (small scale)", font=f_title, fill=INK)
     page.paste(far.im, (x3, yf))
-    note = ["Depths here are weak: one pixel is", "1 to 4 tiles, and the ground is not", "seen, so it is ASSUMED level with",
-            "the platform (H 1.5).", "", "Red disc: position on level ground.", "Red ring: position if the figure is of",
-            "normal height (about 4.4 tiles),", "on the same line of sight.", "The two disagree by 20 to 40 %:", "figures and floor do not match."]
-    for i, t in enumerate(note):
-        d.text((x3 + far.w + 16, yf + 14 + i * 27), t, font=font(20), fill=INK)
-    sh, r, hole = shadows(s), s["ring"], pt(ray, "hole in the wall")
-    light = ["LIGHT", "",
-             "Daylight. Five cast shadows (sill, ledge,", "apple, kneeling figures, loggia pole) run",
-             "{} to {} degrees off the picture plane,".format(*s["light"]["azimuth_range"]),
-             "to the right and into depth; the light", "falls at about {} to {} degrees. The sun".format(*s["light"]["elevation_range"]),
-             "is behind the viewer's left shoulder.", "The shadows do not agree on one sun.", "",
-             "Golden ray. One straight line in the", "picture: ring of cloud, hole in the wall",
-             "(X {:.1f}, Zr {:.1f}, H {:.1f}), dove, the".format(hole["X"], hole["Zr"], hole["H"]), "Virgin's brow. If it is straight in space",
-             "it comes down at {:.0f} degrees and the ring".format(r["ray_descent_deg"]),
-             "is at X {:.1f}, Zr {:.1f}, H {:.1f}: a ring only".format(r["X"], r["Zr"], r["H"]),
-             "{:.1f} tiles wide, over the kneeling".format(r["width"]), "figures. Whatever its depth, in plan",
-             "the ring is on the eye's axis (X 0).", "A ring far off in the sky would need", "a ray that bends at the wall."]
-    for i, t in enumerate(light):
-        d.text((x3 + far.w + 16, yf + 350 + i * 27), t, font=font(20, i == 0), fill=INK)
+    xt, f_txt, step = x3 + far.w + 16, font(19), 25
+
+    def para(y, text, bold_first=False):
+        for i, t in enumerate(textwrap.wrap(text, 41)):
+            d.text((xt, y + i * step), t, font=f_txt, fill=INK)
+        return y + (len(textwrap.wrap(text, 41)) + 1) * step
+
+    y = yf + 10
+    y = para(y, "Depths here are weak: one pixel is 1 to 4 tiles, and the ground is not seen, so it is ASSUMED level with the platform (H 1.5).")
+    y = para(y, "Red disc: position on level ground. Red ring: where the figure would stand if it were as tall as man 9 on the platform, on the same line of sight. With an ordinary height (like man 8) they would stand at Zr 42 to 60, the woman in blue inside the passage: all five are drawn too large for the floor.")
+    L, sh = s["daylight"], shadows(s)
+    d.text((xt, y + 6), "LIGHT", font=font(20, True), fill=INK)
+    y += 6 + step + 8
+    extra = s["light"]["readings_not_drawn"]["two more bars of the window grille on the sill"]
+    y = para(y, "Daylight. The {} cast shadows drawn (doorway sill {:.0f}, ledge {:.0f}, apple {:.0f}, kneeling figures {:.0f}, window grille {:.0f}) run {} to {} degrees off the picture plane, to the right and into depth; two more bars of the grille read {} and {}. The light falls at about {} degrees (apple's stem). The sun is behind the viewer's left shoulder. The shadows do not agree on one sun.".format(
+        len(sh), r1(sh["shadow_sill"]), r1(sh["shadow_ledge"]), r1(sh["shadow_apple"]), r1(sh["shadow_figures"]), r1(sh["shadow_grille"]),
+        L["azimuth_range"][0], L["azimuth_range"][1], extra[0], extra[1], L["elevation_deg"]))
+    para(y, "Golden ray. One straight line in the picture: ring of cloud, hole in the wall (X {:.1f}, Zr {:.1f}, H {:.1f}), dove, the Virgin's brow. The ring is the light source in the sky. The far end of the house's roof cornice (Zr {}) is painted in front of its rim, so the ring is at Zr {} or farther on its line of sight: H {} or higher, {} tiles wide or more. Up to the gate it stays within {:.2f} tile of the eye's axis. The ray is then not straight in space: it turns by {} to {} degrees at the hole. A straight ray would need the ring at Zr {:.1f}, H {:.1f}, in front of that cornice: ruled out.".format(
+        hole["X"], hole["Zr"], hole["H"], zmin, zmin, rm["H"], rm["width"], abs(ring_gate["X"]), bend[0], bend[1], rs["Zr"], rs["H"]))
 
     yb = top + max(whole.h, near.h, up.h + far.h + 110) + 26
     f_head, f_row = font(26, True), font(20)
-    rows = ["{:>2}  {}  (X {:+.1f}, Zr {:.1f}{})".format(r["number"], r["name"], r["X"], r["Zr"],
-                                                         ", floor H {:.1f}".format(r["floor_H"]) if r["floor_H"] > 0.2 else "") for r in ppl]
+    rows = [person_row(r) for r in ppl]
     column(d, pad, yb, "People", rows[:8], f_head, f_row)
     column(d, pad + 900, yb, " ", rows[8:], f_head, f_row)
-    column(d, pad + 1800, yb, "Distances in tiles", ["{}: {}".format(a, b) for a, b in dist], f_head, f_row)
+    d.text((pad, yb + 262), "weak: feet hidden or floor assumed.   'Zr a or b' (12 to 16): on level ground, or if the figure were as tall as man 9.", font=font(18), fill=GREY)
+    column(d, pad + 1800, yb, "Distances in tiles", ["{}: {}".format(k, v) for k, v in dist], f_head, f_row)
     legend(d, pad + 2680, yb, f_head, f_row)
-    d.text((pad, yb + 300), "Things marked on the plans", font=f_head, fill=INK)
-    things = ["Near: gourd and apple on the ledge, ribbon, town model, reading desk, carpet, bed, shelf, dove on the ray, street window with grille and plant, door or recess in the house wall.",
-              "Above: loggia with pole, cage, dove, carpet, bowl with plant, peacock, jug with tree; three poles with doves high on the left building; terrace over the gate with carpet, cage, bush.",
-              "Light: the sun's direction from the cast shadows; the golden ray from the ring of cloud through a hole in the wall to the Virgin."]
+    d.text((pad, yb + 308), "Things marked on the plans", font=f_head, fill=INK)
+    things = ["Near: gourd and apple on the ledge, the angel's ribbon (in the air), town model, reading desk, carpet, bed, shelf, dove on the ray, street window with grille and plant,",
+              "doorway in the street wall, small barred window under the landing.",
+              "Above: loggia with pole, cage, dove, carpet, bowl with plant, peacock, jug with tree; long pole along the street wall; dovecote storey with three poles on the left building;",
+              "terrace over the gate with carpet, cage, bush.",
+              "Light: the sun's direction from the cast shadows; the ring of cloud (the light in the sky) and the golden ray through a hole in the wall to the Virgin."]
     for i, t in enumerate(things):
-        d.text((pad, yb + 340 + i * 28), t, font=f_row, fill=INK)
+        d.text((pad, yb + 348 + i * 28), t, font=f_row, fill=INK)
     page.save(folder / "floor_plan.jpg", quality=90)
     print("floor_plan.jpg", page.size, "survey_overlay.jpg", overlay(folder, s))
-    print("ring of cloud if the ray is straight:", s["ring"])
-    print("shadow directions:", shadows(s))
+    print("ring of cloud, nearest possible:", s["ring_min"], "| ray turns by", bend, "degrees")
+    print("ring if the ray were straight (ruled out):", {k: rs[k] for k in ("X", "Zr", "H", "width")})
+    print("shadow directions:", shadows(s), "->", L["azimuth_deg"], L["azimuth_range"])
 
 
 if __name__ == "__main__":

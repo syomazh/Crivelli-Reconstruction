@@ -1,0 +1,303 @@
+{
+ "checks": [
+  {
+   "item": "1a. Left brick wall: X of its street face (foot line on the pavement)",
+   "my_value": "X = -2.84 (+/-0.01) from seven foot points",
+   "my_pixels": "(40,3397) (70,3355) (100,3311) (110,3296) (213,3143) (290,3030) (299.5,3015)",
+   "plan_value": "X = -2.84 (surface left_wall)",
+   "difference": "0.00 to 0.01 tile",
+   "verdict": "agree",
+   "note": "All seven points fall on one receding line through the vanishing point; overlay foot line sits on the painted foot."
+  },
+  {
+   "item": "1b. Left brick wall: where its foot enters the picture",
+   "my_value": "Zr 2.52 to 2.56 at the painted left edge",
+   "my_pixels": "(31,3413)",
+   "plan_value": "(32,3410) -> Zr 2.54",
+   "difference": "<= 0.02 tile (3 px)",
+   "verdict": "agree"
+  },
+  {
+   "item": "2a. Opening under the stair: near jamb",
+   "my_value": "Zr 3.55 (3.60 if read against the joints painted next to it)",
+   "my_pixels": "(114.5,3291)",
+   "plan_value": "(117,3289) -> Zr 3.57",
+   "difference": "0.02 tile (3 px)",
+   "verdict": "agree"
+  },
+  {
+   "item": "2b. Opening under the stair: far jamb",
+   "my_value": "Zr 5.17 to 5.20 (5.27 by the local joints); frontal face foot line y 3145.5 between x 115 and 213",
+   "my_pixels": "(213,3143), line y=3145.5",
+   "plan_value": "(213,3141) -> Zr 5.23; far reveal leftmost (113,3146), X -3.32; width 1.64",
+   "difference": "0.03 to 0.06 tile",
+   "verdict": "agree"
+  },
+  {
+   "item": "2c. Opening under the stair: does the pavement go into it",
+   "my_value": "Yes: the long joint X about -3 and cross joints of rows 4 and 5 are painted inside the opening (rows at y 3252.1 and 3167.0 near x 150-180)",
+   "my_pixels": "(150-180, 3252) (150-180, 3167)",
+   "plan_value": "\"The pavement runs into it. Passage or recess: not shown.\"",
+   "verdict": "agree",
+   "note": "Whether it is a passage or a recess cannot be settled from the image; the plan says the same."
+  },
+  {
+   "item": "3. Far end of the brick block and what is beyond",
+   "my_value": "Vertical edge x 299.5, foot y 3015 -> Zr 7.16 to 7.18. Beyond it shaded pavement is visible (a long joint near X -3 from Zr 7.2 to 8.9, cross joints at y 3027.1 and 2973.8)",
+   "my_pixels": "(299.5,3015)",
+   "plan_value": "(300,3018) -> Zr 7.12, outline 7.15; pavement in shade beyond",
+   "difference": "0.03 to 0.06 tile",
+   "verdict": "agree",
+   "note": "The width of that shaded strip (plan: 1.36) depends on the plane chosen for the stone front behind it (X -4.2, bounded -3.9 to -4.6 in the plan's own note); the foot of that front is hidden by the wing, so the image cannot settle it."
+  },
+  {
+   "item": "4a. Virgin's house: X of the street wall and the front corner",
+   "my_value": "Corner foot X 1.987, Zr -0.004; wall foot X 1.996, 2.002, 2.005 further back",
+   "my_pixels": "(1549,3889) (1295,3349) (1245,3241) (1205,3156)",
+   "plan_value": "(1549.5,3888) -> X 1.99, Zr 0.0; house_wall X 2.0",
+   "difference": "<= 0.01 tile",
+   "verdict": "agree"
+  },
+  {
+   "item": "4b. Virgin's house: far corner of the street wall",
+   "my_value": "Zr 11.18 to 11.24 low down (dark edge x 1055-1056 at y 2500-2790); 11.41 at y 2100 (x 1052.5); about 11.3 to 11.4 if the lean of the verticals is removed",
+   "my_pixels": "(1055.5,2535) (1056,2780) (1052.5,2100)",
+   "plan_value": "(1056,2795) -> Zr 11.18; note: higher up it reads 11.8 to 12.3",
+   "difference": "0.0 to 0.2 tile (tolerance 0.3 beyond Zr 8)",
+   "verdict": "agree",
+   "note": "The higher readings in the plan's note are what the lean of the house verticals produces (about 0.0065 px per px: 1056 at the foot becomes about 1047 at y 1500, which reads 11.8). They are not a second corner."
+  },
+  {
+   "item": "5a. Virgin's doorway: X of its two edges",
+   "my_value": "Left edge x 1838.5 at the sill -> X 2.75; right arris x 2695.7 at the sill -> X 5.00 (the arris leans: 2690 at y 3500, 2695.5 at y 3850)",
+   "my_pixels": "(1838.5,3855) (2695.7,3857)",
+   "plan_value": "(1837.6,3855.5) -> X 2.746; (2693.3,3857) -> X 4.991; width 2.24",
+   "difference": "<= 0.01 tile (1 to 2.5 px)",
+   "verdict": "agree"
+  },
+  {
+   "item": "5b. Virgin's doorway: thickness of the front wall",
+   "my_value": "Reveal back corner at the floor (2560.5,3744) -> Zr 0.446; thickness 0.45 to 0.46",
+   "my_pixels": "(2560.5,3744)",
+   "plan_value": "(2559.3,3745) -> 0.45",
+   "difference": "<= 0.01 tile",
+   "verdict": "agree"
+  },
+  {
+   "item": "5c. Virgin's doorway: height of the sill",
+   "my_value": "Riser 37.5 to 40.5 px (top edge y 3854.5 to 3857.5, foot y 3893 to 3897 between x 1900 and 2650) = 0.098 to 0.106 tile",
+   "my_pixels": "top (1900,3854.5) (2300,3856.5) (2650,3857.5); foot (1900,3893) (2300,3897) (2650,3895)",
+   "plan_value": "0.095",
+   "difference": "0.003 to 0.011 tile",
+   "verdict": "agree",
+   "note": "The riser foot is 5 to 9 px below the plan's Zr 0 line (y 3888), but the ledge edge and the row-0 joint bow by the same amount (see other findings), so the riser does stand in the plane of the house front."
+  },
+  {
+   "item": "6. Street-window sill: Zr range, projection into the street, height",
+   "my_value": "Near end Zr 0.91, far end 3.01; projection 0.39 (outer corner X 1.61); H 2.29 to 2.31",
+   "my_pixels": "wall line (1398,2862) (1440,2905) (1452,2917.5); near outer x 1323-1324; far outer (1200.5,2769.5)",
+   "plan_value": "Zr 0.89 to 2.96, projection 0.39, H 2.3",
+   "difference": "0.02 near end, 0.05 far end, 0.00 projection, 0.01 height",
+   "verdict": "agree",
+   "note": "Overlay: the far outer dot (1201,2772) is 2 to 3 px below the painted corner."
+  },
+  {
+   "item": "6x (extra). Street window: the opening behind the grille",
+   "my_value": "Opening = grey field x 1331/1333 (far) to 1393.5 (near) at y 2060 to 2420 -> Zr 2.42-2.45 to 1.58; frame x 1302 to 1438 -> Zr 2.93 to 1.06",
+   "my_pixels": "rows y 2060, 2150, 2260, 2330, 2420: far edge 1331, 1331, 1331.5, 1332, 1333; near edge 1393 to 1395",
+   "plan_value": "far jamb point (1325,2400) -> Zr 2.547; near jamb (1398,2862) -> 1.524; but the feature's note says 1.46 to 2.44",
+   "difference": "far jamb 0.10 to 0.12 tile (6 to 8 px); near jamb 0.06",
+   "verdict": "disagree",
+   "note": "The plan's far-jamb point lies on the vertical iron bar of the grille (bar x 1316 to 1329), not on the edge of the opening, and the row y 2400 is in the dark of the plant where no edge can be read. The note's 2.44 is right; the plotted point (2.55) is not."
+  },
+  {
+   "item": "7. Doorway further along the street wall: two jambs",
+   "my_value": "Near jamb x 1137 (y 2850-2935) -> Zr 7.17, x 1132 at y 2150 -> 7.36; far jamb x 1110.5 low -> 8.25, x 1106.5 at y 2150 -> 8.44; outer frame x 1092.5 to 1156 (Zr 9.1 to 6.5)",
+   "my_pixels": "(1137,2900) (1110.5,2935) (1132,2150) (1106.5,2150)",
+   "plan_value": "(1137,2900) -> 7.17; (1110,2940) -> 8.28",
+   "difference": "0.00 and 0.03 tile low down; 0.15 to 0.2 deeper if read high up (the lean)",
+   "verdict": "agree"
+  },
+  {
+   "item": "8a. Angel: kneeling knee on the pavement",
+   "my_value": "Knee itself hidden by drapery; the white tunic meets the floor at about (520 +/- 40, 3588) -> X -0.88, Zr 1.38",
+   "my_pixels": "(520,3588)",
+   "plan_value": "(525,3595) -> X -0.855, Zr 1.338",
+   "difference": "0.03 in X, 0.04 in Zr",
+   "verdict": "agree",
+   "note": "An estimate in both readings: the image shows cloth, not the knee. Uncertainty about +/-0.15 tile in X."
+  },
+  {
+   "item": "8b. Angel: forward foot on the pavement",
+   "my_value": "Sole lowest point (950,3552.5) -> X 0.53, Zr 1.58 to 1.61; toe (988,3537) -> X 0.66, Zr 1.68",
+   "my_pixels": "(950,3552.5) (988,3537)",
+   "plan_value": "(952,3558) -> X 0.532, Zr 1.551",
+   "difference": "0.00 in X, 0.03 to 0.06 in Zr (their y is about 5 px below the sole outline)",
+   "verdict": "agree"
+  },
+  {
+   "item": "9a. Bishop: hem on the pavement",
+   "my_value": "Lowest fold tips (975,3494) and (1000,3492) -> X 0.65 to 0.74, Zr 1.96",
+   "my_pixels": "(975,3494) (1000,3492)",
+   "plan_value": "(966,3494) -> X 0.609, Zr 1.95",
+   "difference": "0.04 to 0.13 in X (which fold is taken), 0.01 in Zr",
+   "verdict": "agree"
+  },
+  {
+   "item": "9b. Bishop: shoe on the pavement",
+   "my_value": "Sole (1095,3470) -> X 1.08, Zr 2.11",
+   "my_pixels": "(1095,3470)",
+   "plan_value": "(1095,3472) -> X 1.078, Zr 2.097",
+   "difference": "0.00 in X, 0.01 in Zr",
+   "verdict": "agree"
+  },
+  {
+   "item": "10a. Apple on the ledge",
+   "my_value": "Silhouette x 1322-1444, y 3795-3913. Lowest point (1385,3913) -> Zr -0.09; contact point of a sphere seen from above (about 0.82 r below the centre) (1383,3903) -> X 1.54, Zr -0.055",
+   "my_pixels": "(1385,3913) lowest; (1383,3903) contact",
+   "plan_value": "(1384,3914) -> X 1.531, Zr -0.095",
+   "difference": "0.01 in X, 0.04 in Zr",
+   "verdict": "agree",
+   "note": "The plan takes the lowest point of the outline as the contact; for a ball seen from above the contact is a little higher, so the apple is about 0.04 tile too near. Within tolerance."
+  },
+  {
+   "item": "10b. Gourd on the ledge: two ends",
+   "my_value": "Far tip (1200,3806), near tip (1020,3984). On the floor (H 0): (X 1.13, Zr 0.32) and (0.57, -0.34); at the height of its axis (about 0.1): (1.10, 0.17) and (0.55, -0.47). Ledge front edge y 3967 -> Zr -0.28, so the near end overhangs the edge",
+   "my_pixels": "(1200,3806) (1020,3984)",
+   "plan_value": "(1200,3812) and (1027,3987) -> (1.126, 0.298) and (0.583, -0.347); at H 0.115: (1.10, 0.13) and (0.57, -0.50)",
+   "difference": "<= 0.02 in X, <= 0.04 in Zr",
+   "verdict": "agree"
+  },
+  {
+   "item": "11. Reading desk: base front line and depth",
+   "my_value": "Base bottom line y 3732.5 to 3733 from x 1898 to 2130 -> Zr 0.49 to 0.50 on the room floor (H 0.095), front left X 3.15; marble inner edge y 3744 -> Zr 0.44 to 0.45",
+   "my_pixels": "(1898,3732.5) (2130,3733) line y 3744",
+   "plan_value": "(1902,3731) (2125,3733) -> Zr 0.50 / 0.49, X 3.16 to 3.79",
+   "difference": "<= 0.01 tile",
+   "verdict": "agree"
+  },
+  {
+   "item": "12a. Bed: where the front of the base meets the room floor",
+   "my_value": "Dark base line y 3260, floor from y 3261-3262 (columns x 2505, 2530, 2548) -> Zr 3.63",
+   "my_pixels": "(2505,3260.5) (2530,3260.5) (2548,3260.5)",
+   "plan_value": "(2553,3261) -> Zr 3.626",
+   "difference": "0.00 tile",
+   "verdict": "agree",
+   "note": "Assumes the tan strip between y 3261 and 3320 is the room floor at H 0.095; the image does not prove this."
+  },
+  {
+   "item": "12b. Bed: height of the top",
+   "my_value": "Top front edge y 2616.5 to 2626 (corner of the white sheet (2457,2622)) -> H 2.79 in the plane Zr 3.63 (2.69 above the room floor). Far edge of the top y 2527.5 to 2528.5 -> Zr 7.45",
+   "my_pixels": "(2457,2622); far edge (2100,2527.5) (2250,2528.5)",
+   "plan_value": "top H 2.79; (1829,2623) on bed_front; back at Zr 7.4",
+   "difference": "0.00 in H; 0.05 in the back edge (tolerance 0.1)",
+   "verdict": "agree",
+   "note": "Both ends of the bed are hidden by the jambs; the plan's right end at X 9.6 is a drawing choice, stated in its note."
+  },
+  {
+   "item": "13a. Outside stair: direction and depth of each riser seen",
+   "my_value": "Climbs into depth. Six step ends flush in the wall plane X -2.84: left edges x 50, 92, 125.5, 155.5, 183, 209 -> Zr 2.75, 3.27, 3.73, 4.19, 4.65, 5.12; tops H 3.15, 3.54, 3.90, 4.26, 4.62, 4.99 (rise 0.36 to 0.39, going 0.46 to 0.52)",
+   "my_pixels": "(50,2562) (92,2450) (125.5,2358) (155.5,2276) (183,2200) (209,2128)",
+   "plan_value": "risers Zr 2.754 ... 5.136; 13 risers to H 5.0",
+   "difference": "<= 0.02 tile",
+   "verdict": "agree",
+   "note": "Only the six uppermost steps are in the picture. The lower seven (drawn dashed to about Zr -0.4) are extrapolated; my rise gives 13 or 14 risers. The foot of the stair lies outside the picture and cannot be checked."
+  },
+  {
+   "item": "13b. Outside stair: height of the landing and depth of the top riser",
+   "my_value": "Landing H 4.99; top riser Zr 5.12; far end of the landing Zr 7.16",
+   "my_pixels": "(209,2128) (299.5,2151)",
+   "plan_value": "H 4.99; (210,2128) -> Zr 5.136; far right (298,2151) -> 7.115",
+   "difference": "0.00 in H, 0.02 and 0.04 in Zr",
+   "verdict": "agree"
+  },
+  {
+   "item": "14a. Child on the landing: X",
+   "my_value": "Shoes x 93 to 136 -> X -3.45 to -3.2, centre about -3.3",
+   "my_pixels": "(93 to 136, 2108 to 2126)",
+   "plan_value": "(122,2126) -> X -3.244",
+   "difference": "0.03 to 0.06 tile",
+   "verdict": "agree"
+  },
+  {
+   "item": "14b. Child on the landing: Zr",
+   "my_value": "Not measurable from the soles: Zr >= 5.14, probably 5.2 to 5.5",
+   "my_pixels": "visible bottom of the shoes y 2125-2127 = the landing edge line (y 2127.4)",
+   "plan_value": "Zr 5.048 (soles (122,2126) put on the landing surface, marked as seen)",
+   "difference": "at least 0.09 tile, more likely 0.15 to 0.45",
+   "verdict": "disagree",
+   "note": "The landing (H 4.99) is above the eye (4.19), so its surface is hidden and anything standing on it shows only what rises above the edge line. The point (122,2126) is above that line; put on the surface it lands 0.09 in front of the plan's own landing edge (5.136), in the air over the step below. On the plan drawing circle 4 is drawn across the edge line. The child must be at Zr >= 5.14; a sole at 5.5 would be hidden by only 0.026 tile, so the depth is open towards the back."
+  },
+  {
+   "item": "15a. Loggia piers: X range of each front face",
+   "my_value": "At y 300: pier 1 x 1519.3-1670, pier 2 x 2164.5-2317, pier 3 x 2812-2966 -> X 1.91-2.31, 3.60-4.00, 5.30-5.71 in the plane Zr 0",
+   "my_pixels": "(1519.3,300) (1670,300) (2164.5,300) (2317,300) (2812,300) (2966,300)",
+   "plan_value": "(1520,1670) -> 1.912-2.306; (2165,2318) -> 3.605-4.006; (2811,2962) -> 5.299-5.696",
+   "difference": "<= 0.01 tile (<= 4 px)",
+   "verdict": "agree",
+   "note": "Pier 3's right edge is at the painted edge of the picture. X depends on the depth chosen for the pier plane (check 15d)."
+  },
+  {
+   "item": "15b. Loggia piers: depth of a pier",
+   "my_value": "0.25 to 0.29 from the visible side faces (x 1486-1519, 2102-2165, 2732-2812), mean 0.265",
+   "my_pixels": "(1486,300) (2102,300) (2732,300)",
+   "plan_value": "0.28 (pier_back Zr 0.28)",
+   "difference": "0.015 tile",
+   "verdict": "agree"
+  },
+  {
+   "item": "15c. Loggia piers: do they overhang the wall below",
+   "my_value": "No measurable overhang. The lower wall corner leans from x 1549.5 at the foot to 1538.5 at y 2100 (0.0065 px per px); carried to y 300 it gives about 1527, against the pier arris at 1519.3: 7.5 px = 0.02 tile",
+   "my_pixels": "(1549.5,3800) (1538.5,2100) (1519.3,300)",
+   "plan_value": "Flush; note: read literally the piers lie 0.07 left of the wall below, because the verticals of the house lean",
+   "difference": "0.02 tile after the lean, 0.07 to 0.08 before it",
+   "verdict": "agree",
+   "note": "The piers do not stand over the pilasters below: pier centres X 2.11, 3.81, 5.51 against pilaster shaft centres about 2.36 and 5.31."
+  },
+  {
+   "item": "15d. Loggia piers: depth (Zr) of the plane of their front faces",
+   "my_value": "Not measurable: nothing ties the upper storey to the pavement except the assumption that it stands flush over the house front (Zr 0)",
+   "plan_value": "Zr 0 (house_front)",
+   "verdict": "cannot tell",
+   "note": "The image cannot settle this. If the plane were at another depth all three X ranges would scale with it."
+  },
+  {
+   "item": "16. Hole in the entablature",
+   "my_value": "Dark opening x 1340-1368, y 1533-1622, gold rim x 1328-1388, y 1505-1638; centre (1355,1575) -> on the wall X 2: Zr 2.09, H 6.73",
+   "my_pixels": "(1355,1575)",
+   "plan_value": "(1355,1578) -> Zr 2.095, H 6.719",
+   "difference": "0.00 in Zr, 0.01 in H",
+   "verdict": "agree",
+   "note": "Assumes the frieze is in the wall plane X 2. If it stands proud of the wall, or if the lean of the verticals is removed, Zr drops by up to about 0.15."
+  },
+  {
+   "item": "17a. Virgin: depth of the body",
+   "my_value": "Bounded only: in front by the inner face of the front wall (0.45) and the mantle hem on the floor (y 3710-3738 -> Zr 0.47 to 0.6), behind by the far edge of the carpet (y 3316-3325 -> 3.0 to 3.1) and the bed (3.63). Knee bulge under the mantle about (2270, 3560-3640) -> Zr 0.9 to 1.4. My best figure for the body 1.2 to 1.8",
+   "my_pixels": "hem (2180,3738); knee bulge (2270,3560-3640); carpet far edge (2500,3321)",
+   "plan_value": "figure_plane Zr 1.1 (stated +/-0.4); knees (2285,3620) -> 1.04; hem (2180,3738) -> 0.47; X 4.35",
+   "difference": "0.1 to 0.7 tile, ranges overlap",
+   "verdict": "cannot tell",
+   "note": "The image cannot settle it: knees and feet are hidden by the mantle. The plan puts the body at almost the same depth as the knees (1.04 against 1.1); a kneeling body sits behind its knees, so I would place it 0.2 to 0.4 deeper, still inside the plan's stated range."
+  },
+  {
+   "item": "17b. Virgin: top of the head",
+   "my_value": "(2112-2120, 2590-2593) -> H 3.26 if at Zr 1.1, 3.20 if at Zr 1.5",
+   "my_pixels": "(2116,2591)",
+   "plan_value": "(2112,2590) -> H 3.261 at Zr 1.1",
+   "difference": "0.00 at the same depth; -0.06 if she is 0.4 deeper",
+   "verdict": "agree"
+  }
+ ],
+ "other_findings": [
+  "Painted horizontals are not straight pixel rows, and the camera model assumes they are. The front edge of the ledge, one line across the whole picture, reads y 3973.5 at x 60, 3970.5 at x 300, 3967.5 at x 600, 3966.5 at x 900, 3967.5 at x 1250, 3970.5 at x 1500, 3973.5 at x 2000, 3974.5 at x 2300, 3973.5 at x 2900: a bow of 7 px, highest near x 900-1250. The row-0 joint and the sill riser foot follow the same curve (3894 at x 60, 3887 at x 1250, 3889 at x 1480, 3893-3897 from x 1900 to 2650), as do rows 1 to 3 on the left (row 1: 3662 at x 60, 3654 at x 1250). On the left two thirds this looks like a slope of -0.0065 px per px. Effect on the plan: up to 0.03 tile at the front, 0.04 to 0.07 tile too near for floor points on the far left (the cyan grid rows in the overlay sit about 5 px above the painted joints inside the opening under the stair). All inside the 0.1 tolerance, but systematic.",
+  "Verticals of the house lean, x growing downward: house front corner x 1538.5 (y 2100), 1541.5 (2700), 1546.5 (3300), 1549.5 (3800) = 0.0065 px per px; far corner 1052.5 (y 2100) to 1055.5-1056 (y 2535-2780); right jamb arris 2690 (y 3500) to 2695.5 (y 3850); loggia pier arris 1518.5 (y 250) to 1524.5 (y 660) = 0.015 px per px. Any depth read on the wall X 2 depends on the height at which it is read: the far corner reads 11.2 at the foot, 11.4 at y 2100 and about 11.8 near y 1500; the far door reads 0.15 to 0.2 deeper at y 2150 than at y 2900.",
+  "Child (person 4): the plan's own data put him at Zr 5.048, in front of the landing's front edge at Zr 5.136, because a point above the edge line (122,2126) was projected onto a surface that is above eye level. On floor_plan.jpg circle 4 straddles the edge line. He should be at Zr >= 5.14. The same reasoning applies to anyone on the landing: positions there cannot come from feet.",
+  "Street window opening: the survey point 'far jamb' (1325,2400) is on the iron bar of the grille (bar x 1316-1329 at y 2060-2330); the opening's far edge is at x 1331-1333, Zr 2.42-2.45. plan_data.json gives 2.547 while the feature's note gives 2.44, so the note and the plotted point contradict each other by 0.1 tile.",
+  "Apple: the contact point is taken at the lowest point of the outline (1384,3914). For a ball seen from 4.19 tiles up the contact is about 10 px higher, (1383,3903), which moves the apple from Zr -0.095 to about -0.055.",
+  "Left stone front (the strip x 297-347, y 2130-2700 beyond the brick block): its foot is hidden by the angel's wing, so X -4.2 is a choice (the plan says -3.9 to -4.6) and its far corner (346,2697) -> Zr 15.5 moves with it. In the overlay its yellow line from (28,1200) to (346,2697) is drawn straight across the brick block and the stair, which looks like an error at first sight but is the chosen plane seen through them.",
+  "Bishop's body circle (X 0.55, Zr 2.2) projects to about (944,3457), at the left edge of his visible alb where the angel's mantle covers it. His two floor contacts are at X 0.61-0.74 and 1.08, and his alb on the ground spans x 930 to 1110 (centre X about 0.8 at that depth), while his head is at x 880-960 (X 0.4 to 0.6). The body centre is a judgement between 0.55 and 0.85; the image does not settle it.",
+  "Overlay, near zone: apart from the two items above (child, window far jamb) every yellow line and dot I inspected sits on its painted feature within 5 px. Inspected in original-pixel crops: left wall foot and opening (x 0-450, y 2850-3460), stair and landing (x 0-450, y 2040-2900), house corner, pilaster plinths, doorway reveal and desk base, street wall with sill and far door (x 1000-1500, y 2000-3000), figures' floor contacts (x 30-1400, y 3350-3800), apple and gourd, room floor, bed and carpet, the three loggia piers at y 300, the hole at (1355,1578). Small offsets seen: sill far outer dot 2-3 px below the painted corner; the Zr 0 line 5-9 px above the sill riser foot (the bow above); right reveal dot 2-3 px left of the arris.",
+  "Method note: the blind values were written to <scratch>\\verify\\audit-near\\blind_notes_frozen.txt before survey.json, plan_data.json or the drawings were opened. Three of my first eye readings were off by 3 to 6 px (bed base foot, right edges of piers 2 and 3, right jamb arris) and were corrected with pixel profiles before the comparison; in each case the profile came out on the plan's side. Only the image in the repository was used; nothing in the repository was changed."
+ ],
+ "summary": "Near zone, 17 quantities measured blind and then compared (36 checks after splitting): 31 agree within tolerance, 2 disagree, 3 cannot be settled from the image.\n\nDisagreements:\n- Child on the landing: X agrees (-3.24 against my -3.3), but the plan's Zr 5.05 is 0.09 in front of its own landing edge (5.14). The landing is above eye level, so the soles are hidden and the depth cannot come from them; he must be at 5.14 or deeper.\n- Street window opening (not one of the 17, found in the overlay): the far-jamb point sits on a grille bar and reads 2.55; the opening's edge is at 2.42 to 2.45, which is also what the plan's own note says.\n\nCannot tell: depth of the Virgin's body (plan 1.1 +/- 0.4; I would put her 0.2 to 0.4 deeper, inside that range); the depth of the loggia pier plane (assumed flush over the house front); the width of the shaded strip beyond the brick block (depends on the chosen X -4.2).\n\nEverything else matched to 0.00-0.06 tile: left wall X -2.84 and its entry at Zr 2.54; opening under the stair 3.57 to 5.2 with pavement inside; block end 7.15; house wall X 2.0, corner at Zr 0, far corner 11.2 (11.3-11.4 once the lean is removed); doorway X 2.75 to 5.00, wall 0.45, sill 0.10; window sill 0.9 to 3.0, projection 0.39, H 2.3; far door 7.17 and 8.28; angel, bishop, apple, gourd, desk, bed, stair risers and landing H 4.99, pier faces and depth 0.27, hole at Zr 2.09 H 6.73.\n\nOne systematic effect the plan does not model: painted horizontals bow by about 7 px across the width and the house verticals lean by 0.0065 to 0.015 px per px. It costs up to 0.07 tile on the far-left floor and 0.2 tile on depths read high on the street wall, and it explains both the plan's '11.8 to 12.3' note for the far corner and the apparent 0.07 overhang of the piers. The lower seven stair risers and both ends of the bed are extrapolations outside what the picture shows.\n\nWorking files are in <scratch>\\verify\\audit-near\\ (blind values in blind_notes_frozen.txt). The repository was only read."
+}

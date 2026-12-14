@@ -7,7 +7,11 @@
   "focal_px": 2269.0,
   "eye_height_tiles": 4.19,
   "eye_to_row0_tiles": 5.953,
-  "picture_plane_Zr": -0.28
+  "picture_plane_Zr": -0.28,
+  "painted_surface_x_px": [
+   31,
+   2970
+  ]
  },
  "people": [
   {
@@ -47,12 +51,12 @@
    "number": 4,
    "id": "child",
    "name": "Child looking round the parapet pier",
-   "X": -3.24,
-   "Zr": 5.05,
+   "X": -3.25,
+   "Zr": 5.25,
    "floor_H": 4.99,
    "confidence": "medium",
    "alt_Zr": null,
-   "note": "On the landing, H 4.99, at the edge of the top step. 1.75 to 1.8 tall."
+   "note": "On the landing at the edge of the top step, 1.75 to 1.8 tall. The landing is above eye level, so the soles are hidden: he is at or just behind its front edge (Zr 5.14), probably 5.2 to 5.5. An earlier version read the soles on the landing surface and got 5.05, in front of the edge; a checker found that."
   },
   {
    "number": 5,
@@ -61,31 +65,31 @@
    "X": -3.63,
    "Zr": 5.55,
    "floor_H": 4.99,
-   "confidence": "medium",
+   "confidence": "low",
    "alt_Zr": null,
-   "note": "Feet hidden (the landing is above eye level). Placed by his contact with the pier; eye 4.0 above the landing."
+   "note": "Feet hidden (the landing is above eye level). Placed by his contact with the pier; eye 4.0 above the landing. His back is cut by the picture's edge."
   },
   {
    "number": 6,
    "id": "man_red",
-   "name": "Man in a red gown leaning on the parapet",
-   "X": -3.3,
-   "Zr": 6.2,
+   "name": "Man in a red gown behind the parapet",
+   "X": -3.2,
+   "Zr": 6.8,
    "floor_H": 4.99,
    "confidence": "low",
    "alt_Zr": null,
-   "note": "Feet hidden. Placed by a normal eye height; drawn too large for the space (his shoulder passes the parapet)."
+   "note": "Feet hidden. He stands upright behind the parapet. Placed on the line of sight of the middle of his body (x 220) near the far end of the landing; his eye is then 4.3 above the landing. He does not fit the space: his right shoulder (x 299) is painted over the parapet, and to stand clear behind it he would have to be at Zr 8.2, beyond the landing's end (7.15)."
   },
   {
    "number": 7,
    "id": "monk_back",
    "name": "Second monk, behind the other two",
-   "X": -3.75,
-   "Zr": 6.6,
+   "X": -3.87,
+   "Zr": 7.1,
    "floor_H": 4.99,
    "confidence": "low",
    "alt_Zr": null,
-   "note": "Only a face is seen. Placed behind both others (Zr 5.8 to 6.6)."
+   "note": "Only a face (x 83 to 133) and a cowl are seen, overlapped by the first monk and by the man in red, so he is placed behind both, on the line of sight of his face."
   },
   {
    "number": 8,
@@ -140,7 +144,7 @@
    "floor_H": 1.5,
    "confidence": "low",
    "alt_Zr": 53.3,
-   "note": "Level-ground rule: Zr 66. By her size (a figure about 4.4 tall): Zr 53."
+   "note": "Level-ground rule: Zr 66. If she were as tall as the man on the platform (eye 5.0 above the floor): Zr 53. With an ordinary height (eye 4.14, like man 8) she would stand at Zr 42 to 43, inside the passage, though her hem is painted beyond the back edge of the platform (Zr 49.8): she is at least 5.2 tiles tall wherever she is put."
   },
   {
    "number": 13,
@@ -151,7 +155,7 @@
    "floor_H": 1.5,
    "confidence": "low",
    "alt_Zr": 57.0,
-   "note": "Level-ground rule: Zr 71. By size: Zr 57."
+   "note": "Level-ground rule: Zr 71. As tall as man 9: Zr 57. Ordinary height: Zr 45 to 49."
   },
   {
    "number": 14,
@@ -162,7 +166,7 @@
    "floor_H": 1.5,
    "confidence": "low",
    "alt_Zr": 78.0,
-   "note": "Level-ground rule: Zr 109. By size: Zr 78."
+   "note": "Level-ground rule: Zr 109. As tall as man 9: Zr 78. Ordinary height: Zr 59 to 60."
   },
   {
    "number": 15,
@@ -173,7 +177,7 @@
    "floor_H": 1.5,
    "confidence": "low",
    "alt_Zr": 79.0,
-   "note": "Level-ground rule: Zr 109. By size: Zr 79."
+   "note": "Level-ground rule: Zr 109. As tall as man 9: Zr 79. Ordinary height: Zr 59 to 60."
   },
   {
    "number": 16,
@@ -184,7 +188,7 @@
    "floor_H": 1.5,
    "confidence": "low",
    "alt_Zr": 58.0,
-   "note": "Far to the left behind the side arch. Level-ground rule: Zr 87, X -17.5. By size: Zr 50 to 65, X -11 to -13."
+   "note": "Far to the left, seen through the side arch, with a brick wall close behind her whose depth cannot be read. Level-ground rule: Zr 87, X -17.5. As tall as man 9: Zr 58, X -12. Ordinary height: Zr 51."
   }
  ],
  "distances": [
@@ -195,6 +199,10 @@
   [
    "Eye to the first joint of the tiles (row 0)",
    5.953
+  ],
+  [
+   "Width of the picture at the picture plane",
+   7.35
   ],
   [
    "Street width, brick face to house wall",
@@ -226,7 +234,7 @@
   ],
   [
    "Apple to gourd (centres)",
-   0.71
+   0.72
   ],
   [
    "Angel to the man on the far pavement (8)",
@@ -251,35 +259,69 @@
   [
    "Eye to the front of the gate",
    37.8
+  ],
+  [
+   "Ring of cloud: nearest possible depth Zr / its height there",
+   "11.2 / 15.9"
   ]
  ],
  "light": {
   "daylight": {
-   "azimuth_deg": 35,
-   "azimuth_range": [
+   "elevation_deg": 30,
+   "elevation_range": [
     27,
+    32
+   ],
+   "readings_not_drawn": {
+    "two more bars of the window grille on the sill": [
+     57,
+     60
+    ],
+    "edge of the lit strip on the floor of the gate's passage (plus or minus 12)": 42,
+    "body of the apple": 38,
+    "bracket of the loggia pole on a pier, if the pole stands 0.2 in front of the piers": [
+     34,
+     44
+    ]
+   },
+   "how": "Plan direction of each surveyed shadow, in degrees from the picture plane toward depth (the light travels to the right and into depth); plan.py takes the median and the spread. Elevation from the apple's stem (0.35 high, shadow 0.59 long: about 30 degrees); the loggia pole gives 27 to 32 if it stands 0.2 in front of the piers and 11 to 12 if 0.3, so it does not fix the elevation. An earlier version quoted 27 degrees in plan and 23 in elevation for that pole; a checker could not reproduce the reading and it was dropped.",
+   "azimuth_deg": 46,
+   "azimuth_range": [
+    31,
     48
    ],
-   "elevation_deg": 27,
-   "elevation_range": [
-    23,
-    33
-   ],
-   "readings": {
-    "shadow of the jamb on the sill": 31,
-    "shadow of the plinth on the ledge": 35,
-    "shadow of the apple's stem": 48,
-    "edge of the kneeling figures' shadow": 47,
-    "shadow of the pole's bracket on a loggia pier": 27
-   },
-   "how": "Plan direction of five cast shadows, in degrees from the picture plane toward depth: the light travels to the right and into depth. Elevation from the apple's stem (0.35 high, shadow 0.62 long: 29 degrees) and from the loggia pole (0.2 in front of the piers, shadow 0.19 lower and 0.4 to the right: 23 degrees)."
+   "shadows_surveyed": 5
   },
   "shadow_directions_deg": {
    "shadow_sill": 31.3,
-   "shadow_apple": 48.0,
-   "shadow_figures": 47.1
+   "shadow_ledge": 33.9,
+   "shadow_apple": 46.0,
+   "shadow_figures": 47.1,
+   "shadow_grille": 47.7
   },
-  "ring_of_cloud_if_the_ray_is_straight": {
+  "ring_of_cloud": {
+   "line_of_sight": "X = -0.0063 * (Zr + 5.953), H = 4.19 + 0.6842 * (Zr + 5.953)",
+   "nearest_possible": {
+    "X": -0.11,
+    "Zr": 11.2,
+    "H": 15.9,
+    "width": 2.1,
+    "height": 1.3
+   },
+   "why": "the far end of the house's roof cornice (Zr 11.2) is painted in front of the ring's right rim",
+   "at_the_depth_of_the_gate": {
+    "X": -0.24,
+    "Zr": 31.8,
+    "H": 30.0,
+    "width": 4.6,
+    "height": 2.8
+   },
+   "ray_turns_at_the_hole_deg": [
+    33,
+    47
+   ]
+  },
+  "ring_if_the_ray_were_straight_RULED_OUT": {
    "X": -0.06,
    "Zr": 3.14,
    "H": 10.41,
@@ -294,7 +336,7 @@
    "ray_plan_azimuth_deg": -27.0,
    "ray_descent_deg": 58.0
   },
-  "ring_for_head_depth_0.7_and_1.5": [
+  "same_for_head_depth_0.7_and_1.5": [
    {
     "X": -0.06,
     "Zr": 3.76,
@@ -325,8 +367,7 @@
     "ray_plan_azimuth_deg": -15.3,
     "ray_descent_deg": 57.6
    }
-  ],
-  "ring_line_of_sight": "X = -0.0063 * (Zr + 5.953), H = 4.19 + 0.6842 * (Zr + 5.953)"
+  ]
  },
  "points": {
   "pavement": {
@@ -415,6 +456,52 @@
     }
    ]
   },
+  "ledge_house": {
+   "name": "Ledge in front of the house (the pilasters stand on it)",
+   "confidence": "high",
+   "points": [
+    {
+     "label": "a",
+     "x": 1591.0,
+     "y": 3966.9,
+     "on": "derived",
+     "seen": false,
+     "X": 2.0,
+     "Zr": -0.28,
+     "H": 0
+    },
+    {
+     "label": "b",
+     "x": 3078.9,
+     "y": 3966.9,
+     "on": "derived",
+     "seen": false,
+     "X": 5.72,
+     "Zr": -0.28,
+     "H": 0
+    },
+    {
+     "label": "c",
+     "x": 2971.3,
+     "y": 3888.0,
+     "on": "derived",
+     "seen": false,
+     "X": 5.72,
+     "Zr": 0.0,
+     "H": 0
+    },
+    {
+     "label": "d",
+     "x": 1553.4,
+     "y": 3888.0,
+     "on": "derived",
+     "seen": false,
+     "X": 2.0,
+     "Zr": 0.0,
+     "H": 0
+    }
+   ]
+  },
   "ledge_front": {
    "name": "Front edge of the ledge (picture plane)",
    "confidence": "high",
@@ -447,6 +534,16 @@
      "seen": true,
      "X": 1.771,
      "Zr": -0.284,
+     "H": 0.0
+    },
+    {
+     "label": "right end",
+     "x": 2900,
+     "y": 3973.5,
+     "on": "pavement",
+     "seen": true,
+     "X": 5.252,
+     "Zr": -0.302,
      "H": 0.0
     }
    ]
@@ -763,11 +860,11 @@
     },
     {
      "label": "at the picture's edge",
-     "x": 2983,
+     "x": 2970,
      "y": 3700,
      "on": "house_front",
      "seen": true,
-     "X": 5.751,
+     "X": 5.717,
      "Zr": 0.0,
      "H": 0.493
     },
@@ -783,11 +880,11 @@
     },
     {
      "label": "edge inner",
-     "x": 2828.7,
+     "x": 2818.1,
      "y": 3742.1,
      "on": "derived",
      "seen": false,
-     "X": 5.75,
+     "X": 5.72,
      "Zr": 0.45,
      "H": 0.095
     }
@@ -799,11 +896,11 @@
    "points": [
     {
      "label": "a",
-     "x": 2982.7,
+     "x": 2971.3,
      "y": 3888.0,
      "on": "derived",
      "seen": false,
-     "X": 5.75,
+     "X": 5.72,
      "Zr": 0.0,
      "H": 0
     },
@@ -861,11 +958,11 @@
     },
     {
      "label": "b",
-     "x": 2982.7,
+     "x": 2971.3,
      "y": 3888.0,
      "on": "derived",
      "seen": false,
-     "X": 5.75,
+     "X": 5.72,
      "Zr": 0.0,
      "H": 0
     }
@@ -1349,23 +1446,23 @@
    "points": [
     {
      "label": "near jamb",
-     "x": 1398,
-     "y": 2862,
+     "x": 1394,
+     "y": 2260,
      "on": "house_wall",
      "seen": true,
      "X": 2.0,
-     "Zr": 1.524,
-     "H": 2.308
+     "Zr": 1.574,
+     "H": 4.293
     },
     {
      "label": "far jamb",
-     "x": 1325,
-     "y": 2400,
+     "x": 1332,
+     "y": 2260,
      "on": "house_wall",
      "seen": true,
      "X": 2.0,
-     "Zr": 2.547,
-     "H": 3.782
+     "Zr": 2.437,
+     "H": 4.305
     }
    ]
   },
@@ -1943,6 +2040,32 @@
     }
    ]
   },
+  "stair_window": {
+   "name": "Small barred window in the brick face under the landing",
+   "confidence": "medium",
+   "points": [
+    {
+     "label": "frame bottom near",
+     "x": 225,
+     "y": 2548,
+     "on": "left_wall",
+     "seen": true,
+     "X": -2.84,
+     "Zr": 5.43,
+     "H": 2.901
+    },
+    {
+     "label": "frame bottom far",
+     "x": 277,
+     "y": 2520,
+     "on": "left_wall",
+     "seen": true,
+     "X": -2.84,
+     "Zr": 6.581,
+     "H": 2.925
+    }
+   ]
+  },
   "recess": {
    "name": "Open pavement behind the stair block",
    "confidence": "medium",
@@ -2047,39 +2170,65 @@
     }
    ]
   },
-  "ribbon": {
-   "name": "Ribbon with tassels on the pavement (the angel's)",
+  "dovecote": {
+   "name": "Dovecote storey on top of the left building",
    "confidence": "medium",
    "points": [
     {
+     "label": "white front, leftmost seen",
+     "x": 150,
+     "y": 40,
+     "on": "attic_front",
+     "seen": true,
+     "X": -5.022,
+     "Zr": 11.82,
+     "H": 21.822
+    },
+    {
+     "label": "front corner",
+     "x": 255,
+     "y": 470,
+     "on": "left_facade",
+     "seen": true,
+     "X": -4.2,
+     "Zr": 11.823,
+     "H": 18.456
+    },
+    {
+     "label": "far corner",
+     "x": 345,
+     "y": 430,
+     "on": "left_facade",
+     "seen": true,
+     "X": -4.2,
+     "Zr": 15.409,
+     "H": 21.711
+    }
+   ]
+  },
+  "ribbon": {
+   "name": "Ribbon with tassels (flutters from the angel's mantle)",
+   "confidence": "low",
+   "points": [
+    {
+     "label": "fixed to the mantle",
+     "x": 349.5,
+     "y": 3075.1,
+     "on": "derived",
+     "seen": false,
+     "X": -1.47,
+     "Zr": 1.6,
+     "H": 1.58
+    },
+    {
      "label": "left tassel",
-     "x": 205,
-     "y": 3180,
-     "on": "pavement",
-     "seen": true,
-     "X": -2.762,
-     "Zr": 4.741,
-     "H": 0.0
-    },
-    {
-     "label": "right tassel",
-     "x": 285,
-     "y": 3195,
-     "on": "pavement",
-     "seen": true,
-     "X": -2.346,
-     "Zr": 4.564,
-     "H": 0.0
-    },
-    {
-     "label": "loop",
-     "x": 232,
-     "y": 3250,
-     "on": "pavement",
-     "seen": true,
-     "X": -2.443,
-     "Zr": 3.961,
-     "H": 0.0
+     "x": 226.3,
+     "y": 3189.2,
+     "on": "derived",
+     "seen": false,
+     "X": -1.88,
+     "Zr": 1.6,
+     "H": 1.2
     }
    ]
   },
@@ -2091,21 +2240,21 @@
      "label": "near tip",
      "x": 1027,
      "y": 3987,
-     "on": "pavement",
+     "on": "gourd_axis",
      "seen": true,
-     "X": 0.583,
-     "Zr": -0.347,
-     "H": 0.0
+     "X": 0.567,
+     "Zr": -0.501,
+     "H": 0.115
     },
     {
      "label": "far tip",
      "x": 1200,
      "y": 3812,
-     "on": "pavement",
+     "on": "gourd_axis",
      "seen": true,
-     "X": 1.126,
-     "Zr": 0.298,
-     "H": 0.0
+     "X": 1.096,
+     "Zr": 0.126,
+     "H": 0.115
     },
     {
      "label": "_centre",
@@ -2125,12 +2274,12 @@
    "points": [
     {
      "label": "contact with the floor",
-     "x": 1384,
-     "y": 3914,
+     "x": 1383,
+     "y": 3903,
      "on": "pavement",
      "seen": true,
-     "X": 1.531,
-     "Zr": -0.095,
+     "X": 1.538,
+     "Zr": -0.055,
      "H": 0.0
     }
    ]
@@ -2456,20 +2605,30 @@
    "confidence": "medium",
    "points": [
     {
-     "label": "soles",
-     "x": 122,
-     "y": 2126,
-     "on": "landing",
-     "seen": true,
-     "X": -3.244,
-     "Zr": 5.048,
+     "label": "standing point",
+     "x": 132.9,
+     "y": 2129.0,
+     "on": "derived",
+     "seen": false,
+     "X": -3.25,
+     "Zr": 5.25,
      "H": 4.99
+    },
+    {
+     "label": "_top of head",
+     "x": 132.9,
+     "y": 1766.4,
+     "on": "derived",
+     "seen": false,
+     "X": -3.25,
+     "Zr": 5.25,
+     "H": 6.78
     }
    ]
   },
   "monk_front": {
    "name": "Monk in a light habit, hands on the pier",
-   "confidence": "medium",
+   "confidence": "low",
    "points": [
     {
      "label": "standing point",
@@ -2480,22 +2639,42 @@
      "X": -3.63,
      "Zr": 5.55,
      "H": 4.99
+    },
+    {
+     "label": "_top of cowl",
+     "x": 75.1,
+     "y": 1283.0,
+     "on": "derived",
+     "seen": false,
+     "X": -3.63,
+     "Zr": 5.55,
+     "H": 9.3
     }
    ]
   },
   "man_red": {
-   "name": "Man in a red gown leaning on the parapet",
+   "name": "Man in a red gown behind the parapet",
    "confidence": "low",
    "points": [
     {
      "label": "standing point",
-     "x": 175.0,
-     "y": 2141.6,
+     "x": 221.8,
+     "y": 2148.7,
      "on": "derived",
      "seen": false,
-     "X": -3.3,
-     "Zr": 6.2,
+     "X": -3.2,
+     "Zr": 6.8,
      "H": 4.99
+    },
+    {
+     "label": "_top of cap",
+     "x": 221.8,
+     "y": 1317.8,
+     "on": "derived",
+     "seen": false,
+     "X": -3.2,
+     "Zr": 6.8,
+     "H": 9.66
     }
    ]
   },
@@ -2505,13 +2684,23 @@
    "points": [
     {
      "label": "standing point",
-     "x": 113.3,
-     "y": 2146.4,
+     "x": 118.4,
+     "y": 2151.9,
      "on": "derived",
      "seen": false,
-     "X": -3.75,
-     "Zr": 6.6,
+     "X": -3.87,
+     "Zr": 7.1,
      "H": 4.99
+    },
+    {
+     "label": "_top of head",
+     "x": 118.4,
+     "y": 1340.2,
+     "on": "derived",
+     "seen": false,
+     "X": -3.87,
+     "Zr": 7.1,
+     "H": 9.66
     }
    ]
   },
@@ -2738,7 +2927,7 @@
      "x": 399,
      "y": 2422,
      "on": "gate_front",
-     "seen": true,
+     "seen": false,
      "X": -6.524,
      "Zr": 31.8,
      "H": 2.01
@@ -2876,7 +3065,7 @@
      "x": 965.6,
      "y": 1963.6,
      "on": "gate_back",
-     "seen": true,
+     "seen": false,
      "X": 4.042,
      "Zr": 46.6,
      "H": 11.773
@@ -2892,7 +3081,7 @@
      "x": 378,
      "y": 2422,
      "on": "gate_front",
-     "seen": true,
+     "seen": false,
      "X": -6.873,
      "Zr": 31.8,
      "H": 2.01
@@ -3029,11 +3218,11 @@
     },
     {
      "label": "back",
-     "x": 541.4,
+     "x": 542.7,
      "y": 1578.4,
      "on": "derived",
      "seen": false,
-     "X": -5.75,
+     "X": -5.72,
      "Zr": 46.3,
      "H": 20.6
     }
@@ -3230,11 +3419,21 @@
    ]
   },
   "trees": {
-   "name": "Three trees behind the far wall",
+   "name": "Trees behind the far wall (four trunks)",
    "confidence": "low",
    "points": [
     {
-     "label": "left tree",
+     "label": "left tree, first trunk",
+     "x": 658,
+     "y": 2060,
+     "on": "far_wall",
+     "seen": true,
+     "X": -9.072,
+     "Zr": 148.7,
+     "H": 19.935
+    },
+    {
+     "label": "left tree, second trunk",
      "x": 695,
      "y": 2060,
      "on": "far_wall",
@@ -3302,7 +3501,7 @@
    ]
   },
   "up_cornice": {
-   "name": "Main cornice: edge (H 7.25), about 0.5 out",
+   "name": "Main cornice: edge (H 7.25), about 0.5 out in front and 0.7 on the street side",
    "confidence": "medium",
    "points": [
     {
@@ -3317,11 +3516,11 @@
     },
     {
      "label": "far",
-     "x": 1058.0,
+     "x": 1026.0,
      "y": 1746.6,
      "on": "derived",
      "seen": false,
-     "X": 1.5,
+     "X": 1.32,
      "Zr": 6.8,
      "H": 7.25
     },
@@ -3533,23 +3732,23 @@
    "points": [
     {
      "label": "near end",
-     "x": 1299.5,
-     "y": 543.3,
+     "x": 1285.7,
+     "y": 576.0,
      "on": "derived",
      "seen": false,
      "X": 1.69,
-     "Zr": 1.59,
-     "H": 10.0
+     "Zr": 1.8,
+     "H": 10.05
     },
     {
      "label": "far end",
      "x": 1016.0,
-     "y": 1517.9,
+     "y": 1511.3,
      "on": "derived",
      "seen": false,
      "X": 1.69,
      "Zr": 11.1,
-     "H": 10.0
+     "H": 10.05
     }
    ]
   },
@@ -3742,7 +3941,7 @@
    ]
   },
   "up_hole": {
-   "name": "Hole in the entablature where the golden ray enters (H 6.8)",
+   "name": "Hole in the entablature where the golden ray enters (H 6.7)",
    "confidence": "medium",
    "points": [
     {
@@ -3759,7 +3958,7 @@
   },
   "golden_ray": {
    "name": "Golden ray",
-   "confidence": "low",
+   "confidence": "medium",
    "points": [
     {
      "label": "hole in the wall",
@@ -3809,18 +4008,44 @@
     }
    ]
   },
-  "shadow_apple": {
-   "name": "Shadow of the apple and its stem",
+  "shadow_ledge": {
+   "name": "Shadow of the left pilaster's plinth on the ledge",
    "confidence": "medium",
    "points": [
     {
-     "label": "apple",
-     "x": 1384,
-     "y": 3914,
+     "label": "start at the plinth corner",
+     "x": 1849,
+     "y": 3925,
      "on": "pavement",
      "seen": true,
-     "X": 1.531,
-     "Zr": -0.095,
+     "X": 2.713,
+     "Zr": -0.135,
+     "H": 0.0
+    },
+    {
+     "label": "at the riser",
+     "x": 1890,
+     "y": 3896,
+     "on": "pavement",
+     "seen": true,
+     "X": 2.869,
+     "Zr": -0.03,
+     "H": 0.0
+    }
+   ]
+  },
+  "shadow_apple": {
+   "name": "Shadow of the apple's stem",
+   "confidence": "medium",
+   "points": [
+    {
+     "label": "under the stem (apple's contact)",
+     "x": 1383,
+     "y": 3903,
+     "on": "pavement",
+     "seen": true,
+     "X": 1.538,
+     "Zr": -0.055,
      "H": 0.0
     },
     {
@@ -3858,6 +4083,32 @@
      "X": 2.016,
      "Zr": 2.379,
      "H": 0.0
+    }
+   ]
+  },
+  "shadow_grille": {
+   "name": "Shadow of the nearest bar of the window grille on the sill",
+   "confidence": "medium",
+   "points": [
+    {
+     "label": "foot of the bar",
+     "x": 1326.8,
+     "y": 2884.9,
+     "on": "sill_top",
+     "seen": true,
+     "X": 1.705,
+     "Zr": 1.268,
+     "H": 2.3
+    },
+    {
+     "label": "end at the wall",
+     "x": 1396.5,
+     "y": 2857.9,
+     "on": "sill_top",
+     "seen": true,
+     "X": 2.018,
+     "Zr": 1.612,
+     "H": 2.3
     }
    ]
   }

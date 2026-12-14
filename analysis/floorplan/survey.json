@@ -50,7 +50,7 @@
   "left_wall": {
    "kind": "receding_wall",
    "value": -2.84,
-   "how": "brick street face of the stair block; foot read at five points"
+   "how": "brick street face of the stair block; foot read at five points, and again by a checker"
   },
   "left_facade": {
    "kind": "receding_wall",
@@ -196,6 +196,16 @@
    "kind": "floor",
    "value": 2.3,
    "how": "top of the window sill on the street wall"
+  },
+  "gourd_axis": {
+   "kind": "floor",
+   "value": 0.115,
+   "how": "level of the gourd's axis (its radius above the ledge)"
+  },
+  "attic_front": {
+   "kind": "frontal_plane",
+   "value": 11.82,
+   "how": "white front of the dovecote storey, from its corner on the chosen stone front"
   }
  },
  "overlay": {
@@ -205,28 +215,28 @@
   ],
   "grid_z": [
    0,
-   22
+   12
   ]
  },
  "light": {
-  "azimuth_deg": 35,
-  "azimuth_range": [
-   27,
-   48
-  ],
-  "elevation_deg": 27,
+  "elevation_deg": 30,
   "elevation_range": [
-   23,
-   33
+   27,
+   32
   ],
-  "readings": {
-   "shadow of the jamb on the sill": 31,
-   "shadow of the plinth on the ledge": 35,
-   "shadow of the apple's stem": 48,
-   "edge of the kneeling figures' shadow": 47,
-   "shadow of the pole's bracket on a loggia pier": 27
+  "readings_not_drawn": {
+   "two more bars of the window grille on the sill": [
+    57,
+    60
+   ],
+   "edge of the lit strip on the floor of the gate's passage (plus or minus 12)": 42,
+   "body of the apple": 38,
+   "bracket of the loggia pole on a pier, if the pole stands 0.2 in front of the piers": [
+    34,
+    44
+   ]
   },
-  "how": "Plan direction of five cast shadows, in degrees from the picture plane toward depth: the light travels to the right and into depth. Elevation from the apple's stem (0.35 high, shadow 0.62 long: 29 degrees) and from the loggia pole (0.2 in front of the piers, shadow 0.19 lower and 0.4 to the right: 23 degrees)."
+  "how": "Plan direction of each surveyed shadow, in degrees from the picture plane toward depth (the light travels to the right and into depth); plan.py takes the median and the spread. Elevation from the apple's stem (0.35 high, shadow 0.59 long: about 30 degrees); the loggia pole gives 27 to 32 if it stands 0.2 in front of the piers and 11 to 12 if 0.3, so it does not fix the elevation. An earlier version quoted 27 degrees in plan and 23 in elevation for that pole; a checker could not reproduce the reading and it was dropped."
  },
  "dimensions": [
   {
@@ -284,7 +294,7 @@
     -2.84,
     8.3
    ],
-   "text": "{:.2f}",
+   "text": "{:.2f} (1.1 ... 1.8)",
    "panels": [
     "near"
    ]
@@ -354,7 +364,7 @@
     -5.0,
     15.48
    ],
-   "text": "{:.1f}",
+   "text": "{:.1f}\n(13.9 ...\n17.5)",
    "panels": [
     "all"
    ]
@@ -427,6 +437,47 @@
    }
   },
   {
+   "id": "ledge_house",
+   "name": "Ledge in front of the house (the pilasters stand on it)",
+   "kind": "ground",
+   "confidence": "high",
+   "given": [
+    [
+     "a",
+     2.0,
+     -0.28,
+     0
+    ],
+    [
+     "b",
+     5.72,
+     -0.28,
+     0
+    ],
+    [
+     "c",
+     5.72,
+     0.0,
+     0
+    ],
+    [
+     "d",
+     2.0,
+     0.0,
+     0
+    ]
+   ],
+   "note": "The plain ledge runs across the whole picture, 0.28 deep in front of row 0. The plinths of the two pilasters stand on it and the riser of the sill rises from it.",
+   "draw": {
+    "type": "floor",
+    "no_overlay": 1,
+    "panels": [
+     "all",
+     "near"
+    ]
+   }
+  },
+  {
    "id": "ledge_front",
    "name": "Front edge of the ledge (picture plane)",
    "kind": "ground",
@@ -452,9 +503,16 @@
      3968,
      "pavement",
      1
+    ],
+    [
+     "right end",
+     2900,
+     3973.5,
+     "pavement",
+     1
     ]
    ],
-   "note": "Plain band 0.28 deep in front of row 0. Task I puts the picture plane at its front face.",
+   "note": "Plain band 0.28 deep in front of row 0. Task I puts the picture plane at its front face. The edge bows by about 7 px across the picture (3966.5 near x 900, 3973.5 at both ends).",
    "draw": {
     "type": "none",
     "panels": [
@@ -530,7 +588,7 @@
    "draw": {
     "type": "rungs",
     "x_from": -4.2,
-    "x_to": 2.6,
+    "x_to": 2.2,
     "colour": [
      0,
      150,
@@ -539,7 +597,8 @@
     "width": 1,
     "panels": [
      "all"
-    ]
+    ],
+    "overlay_rungs": 1
    }
   },
   {
@@ -573,7 +632,7 @@
      0
     ]
    ],
-   "note": "Only the street wall (X = 2, Zr 0 to 11.2) and the front wall (Zr 0, seen to X 5.75) are seen. How far the house goes to the right is not shown.",
+   "note": "Only the street wall (X = 2, Zr 0 to 11.2) and the front wall (Zr 0, seen to X 5.72) are seen. How far the house goes to the right is not shown.",
    "draw": {
     "type": "mass",
     "no_overlay": 1,
@@ -787,7 +846,7 @@
     ],
     [
      "at the picture's edge",
-     2983,
+     2970,
      3700,
      "house_front",
      1
@@ -803,7 +862,7 @@
    "given": [
     [
      "edge inner",
-     5.75,
+     5.72,
      0.45,
      0.095
     ]
@@ -835,7 +894,7 @@
    "given": [
     [
      "a",
-     5.75,
+     5.72,
      0.0,
      0
     ],
@@ -894,7 +953,7 @@
     ],
     [
      "b",
-     5.75,
+     5.72,
      0.0,
      0
     ]
@@ -995,13 +1054,14 @@
    "note": "Zr 7.4 if the bed stands against it (a lower bound). If the ceiling is level with the doorway's lintel the whole interior shrinks: back wall 4.2, bed front 1.4.",
    "draw": {
     "type": "wall",
+    "no_overlay": 1,
     "panels": [
      "near"
     ],
     "label": {
-     "text": "back wall of the room, Zr 7.4 (7.25 ... 7.55)",
+     "text": "back wall of the room, Zr 7.4 (7.25 ... 7.55); 4.2 if the ceiling is level with the lintel",
      "at": [
-      6.4,
+      6.6,
       7.75
      ],
      "small": 1
@@ -1356,7 +1416,7 @@
      "back left"
     ],
     "label": {
-     "text": "bed (top H 2.8)\nfront at Zr 3.63",
+     "text": "bed (top H 2.8)\nfront at Zr 3.63\n(both ends hidden)",
      "at": [
       7.0,
       5.5
@@ -1481,20 +1541,20 @@
    "pts": [
     [
      "near jamb",
-     1398,
-     2862,
+     1394,
+     2260,
      "house_wall",
      1
     ],
     [
      "far jamb",
-     1325,
-     2400,
+     1332,
+     2260,
      "house_wall",
      1
     ]
    ],
-   "note": "Opening 0.98 wide (Zr 1.46 to 2.44), H 2.32 to 5.24, in a stone frame Zr 1.00 to 2.97.",
+   "note": "Opening Zr 1.57 to 2.44 read at mid-height (1.46 to 2.44 in the survey report, which removes the lean of the verticals), H 2.32 to 5.24, in a stone frame Zr 1.00 to 2.97. An earlier far-jamb point lay on a bar of the grille; a checker found it.",
    "draw": {
     "type": "stroke",
     "colour": [
@@ -1529,7 +1589,7 @@
      1
     ]
    ],
-   "note": "Opening about 1.05 wide (Zr 7.14 to 8.2) and 5.1 high over a low threshold, in a frame Zr 6.33 to 8.86. Seen very obliquely: door or narrow passage.",
+   "note": "Opening about 1.1 wide (Zr 7.17 to 8.28 at its foot) and 5.1 high over a low threshold, in a frame Zr 6.33 to 8.86. Seen very obliquely: door or narrow passage.",
    "draw": {
     "type": "stroke",
     "colour": [
@@ -1542,7 +1602,7 @@
      "near"
     ],
     "label": {
-     "text": "doorway\n(Zr 7.1 ... 8.2)",
+     "text": "doorway\n(Zr 7.2 ... 8.3)",
      "at": [
       1.85,
       7.7
@@ -1602,7 +1662,7 @@
      "text": "LEFT\nBUILDING",
      "at": [
       -4.85,
-      11.3
+      8.95
      ],
      "small": 1
     }
@@ -1641,7 +1701,33 @@
       "far corner",
       11.5
      ]
-    ]
+    ],
+    "level": 0.0,
+    "overlay_dash": 1,
+    "label_near": {
+     "text": "stone front, X -4.2\nCHOSEN (-3.9 ... -4.6)",
+     "at": [
+      -4.2,
+      10.3
+     ],
+     "leader": [
+      95,
+      10
+     ],
+     "small": 1
+    },
+    "label_all": {
+     "text": "stone front: X -4.2\nchosen (-3.9 ... -4.6)",
+     "at": [
+      -4.2,
+      15.2
+     ],
+     "leader": [
+      -50,
+      -42
+     ],
+     "small": 1
+    }
    }
   },
   {
@@ -1885,7 +1971,7 @@
      0
     ]
    ],
-   "note": "1.64 wide (Zr 3.58 to 5.21), about 2.1 high, at least 0.5 deep. The pavement runs into it. Passage or recess: not shown.",
+   "note": "1.66 wide (Zr 3.57 to 5.23), about 2.1 high, at least 0.5 deep. The pavement runs into it. Passage or recess: not shown.",
    "draw": {
     "type": "floor",
     "no_overlay": 1,
@@ -1955,7 +2041,7 @@
      1
     ]
    ],
-   "note": "Rise 0.37, going 0.46, about 39 degrees. Thirteen risers if uniform; the first would stand near Zr -0.3, outside the picture.",
+   "note": "Rise 0.37, going 0.48, about 38 degrees. Thirteen risers if uniform; the first would stand near Zr -0.4, outside the picture. Step A is cut by the picture's edge and its height is not reliable.",
    "draw": {
     "type": "rungs",
     "x_from": -2.84,
@@ -2155,6 +2241,53 @@
    }
   },
   {
+   "id": "stair_window",
+   "name": "Small barred window in the brick face under the landing",
+   "kind": "architecture",
+   "confidence": "medium",
+   "pts": [
+    [
+     "frame bottom near",
+     225,
+     2548,
+     "left_wall",
+     1
+    ],
+    [
+     "frame bottom far",
+     277,
+     2520,
+     "left_wall",
+     1
+    ]
+   ],
+   "note": "Zr 5.4 to 6.6, H 2.9 to 3.6: there is a space under the landing.",
+   "draw": {
+    "type": "stroke",
+    "colour": [
+     235,
+     235,
+     235
+    ],
+    "width": 4,
+    "panels": [
+     "near"
+    ],
+    "label": {
+     "text": "small barred window\n(H 2.9 ... 3.6)",
+     "at": [
+      -2.84,
+      6.0
+     ],
+     "leader": [
+      85,
+      50
+     ],
+     "small": 1
+    }
+   }
+  },
+  {
    "id": "recess",
    "name": "Open pavement behind the stair block",
    "kind": "ground",
@@ -2251,8 +2384,8 @@
     "label_near": {
      "text": "3 poles with doves,\nhigh on the left building\n(H 20 ... 24)",
      "at": [
-      -1.3,
-      12.3
+      -4.05,
+      12.55
      ],
      "small": 1,
      "colour": [
@@ -2260,7 +2393,7 @@
       110,
       170
      ],
-     "anchor": "lm"
+     "anchor": "la"
     },
     "label_all": {
      "text": "poles with doves\n(H 20 ... 24)",
@@ -2308,33 +2441,89 @@
    }
   },
   {
-   "id": "ribbon",
-   "name": "Ribbon with tassels on the pavement (the angel's)",
-   "kind": "object",
+   "id": "dovecote",
+   "name": "Dovecote storey on top of the left building",
+   "kind": "building",
    "confidence": "medium",
    "pts": [
     [
-     "left tassel",
-     205,
-     3180,
-     "pavement",
+     "white front, leftmost seen",
+     150,
+     40,
+     "attic_front",
      1
     ],
     [
-     "right tassel",
-     285,
-     3195,
-     "pavement",
+     "front corner",
+     255,
+     470,
+     "left_facade",
      1
     ],
     [
-     "loop",
-     232,
-     3250,
-     "pavement",
+     "far corner",
+     345,
+     430,
+     "left_facade",
      1
     ]
    ],
+   "note": "Top storey set back from the street end of the building: a white front facing the viewer at Zr 11.8 with a pigeon hole, and a side along the stone front to its far corner. It rises from H 18.5 to above H 24 (cut by the frame). Its depth hangs on the chosen X -4.2.",
+   "draw": {
+    "type": "upper",
+    "panels": [
+     "all",
+     "near"
+    ],
+    "level": 18.46,
+    "label_near": {
+     "text": "dovecote\nstorey above,\nH 18.5 to 24+",
+     "at": [
+      -4.85,
+      12.42
+     ],
+     "small": 1,
+     "colour": [
+      150,
+      110,
+      170
+     ]
+    },
+    "label_all": {
+     "text": "dovecote storey\n(above H 18.5)",
+     "at": [
+      -7.6,
+      14.2
+     ],
+     "small": 1,
+     "colour": [
+      150,
+      110,
+      170
+     ]
+    }
+   }
+  },
+  {
+   "id": "ribbon",
+   "name": "Ribbon with tassels (flutters from the angel's mantle)",
+   "kind": "object",
+   "confidence": "low",
+   "given": [
+    [
+     "fixed to the mantle",
+     -1.47,
+     1.6,
+     1.58
+    ],
+    [
+     "left tassel",
+     -1.88,
+     1.6,
+     1.2
+    ]
+   ],
+   "note": "In the air: it touches nothing and throws no shadow, so the floor rule does not apply. Drawn at the depth of the angel's back (Zr 1.6, assumed): X -1.5 to -1.9, H 1.0 to 1.6. Pixels (350, 3075) and (225, 3190). An earlier version put it on the pavement at Zr 4 to 4.7; a checker found that.",
    "draw": {
     "type": "stroke",
     "colour": [
@@ -2345,7 +2534,24 @@
     "width": 2,
     "panels": [
      "near"
-    ]
+    ],
+    "label": {
+     "text": "ribbon (in the air)",
+     "at": [
+      -1.88,
+      1.6
+     ],
+     "leader": [
+      -75,
+      62
+     ],
+     "small": 1,
+     "colour": [
+      200,
+      30,
+      30
+     ]
+    }
    }
   },
   {
@@ -2358,14 +2564,14 @@
      "near tip",
      1027,
      3987,
-     "pavement",
+     "gourd_axis",
      1
     ],
     [
      "far tip",
      1200,
      3812,
-     "pavement",
+     "gourd_axis",
      1
     ]
    ],
@@ -2377,7 +2583,7 @@
      0.115
     ]
    ],
-   "note": "0.82 long; overhangs the front edge of the ledge by about 0.2. Tips placed at the level of its axis (H 0.115): (0.57, -0.50) and (1.10, 0.13).",
+   "note": "0.82 long; overhangs the front edge of the ledge by about 0.2. Tips read at the level of its axis (H 0.115).",
    "draw": {
     "type": "stroke",
     "colour": [
@@ -2386,16 +2592,6 @@
      60
     ],
     "width": 9,
-    "at_given": [
-     [
-      0.57,
-      -0.5
-     ],
-     [
-      1.1,
-      0.13
-     ]
-    ],
     "panels": [
      "near"
     ],
@@ -2422,12 +2618,13 @@
    "pts": [
     [
      "contact with the floor",
-     1384,
-     3914,
+     1383,
+     3903,
      "pavement",
      1
     ]
    ],
+   "note": "0.32 across. The contact point is taken 11 px above the lowest point of the outline (1384, 3914), as for a ball seen from above.",
    "draw": {
     "type": "object",
     "radius": 0.16,
@@ -2442,8 +2639,8 @@
     "label": {
      "text": "apple",
      "at": [
-      1.53,
-      -0.62
+      1.54,
+      -0.6
      ],
      "small": 1,
      "colour": [
@@ -2821,16 +3018,21 @@
    "name": "Child looking round the parapet pier",
    "kind": "person",
    "confidence": "medium",
-   "pts": [
+   "given": [
     [
-     "soles",
-     122,
-     2126,
-     "landing",
-     1
+     "standing point",
+     -3.25,
+     5.25,
+     4.99
+    ],
+    [
+     "_top of head",
+     -3.25,
+     5.25,
+     6.78
     ]
    ],
-   "note": "On the landing, H 4.99, at the edge of the top step. 1.75 to 1.8 tall.",
+   "note": "On the landing at the edge of the top step, 1.75 to 1.8 tall. The landing is above eye level, so the soles are hidden: he is at or just behind its front edge (Zr 5.14), probably 5.2 to 5.5. An earlier version read the soles on the landing surface and got 5.05, in front of the edge; a checker found that.",
    "draw": {
     "type": "person",
     "number": 4,
@@ -2849,16 +3051,22 @@
    "id": "monk_front",
    "name": "Monk in a light habit, hands on the pier",
    "kind": "person",
-   "confidence": "medium",
+   "confidence": "low",
    "given": [
     [
      "standing point",
      -3.63,
      5.55,
      4.99
+    ],
+    [
+     "_top of cowl",
+     -3.63,
+     5.55,
+     9.3
     ]
    ],
-   "note": "Feet hidden (the landing is above eye level). Placed by his contact with the pier; eye 4.0 above the landing.",
+   "note": "Feet hidden (the landing is above eye level). Placed by his contact with the pier; eye 4.0 above the landing. His back is cut by the picture's edge.",
    "draw": {
     "type": "person",
     "number": 5,
@@ -2875,18 +3083,24 @@
   },
   {
    "id": "man_red",
-   "name": "Man in a red gown leaning on the parapet",
+   "name": "Man in a red gown behind the parapet",
    "kind": "person",
    "confidence": "low",
    "given": [
     [
      "standing point",
-     -3.3,
-     6.2,
+     -3.2,
+     6.8,
      4.99
+    ],
+    [
+     "_top of cap",
+     -3.2,
+     6.8,
+     9.66
     ]
    ],
-   "note": "Feet hidden. Placed by a normal eye height; drawn too large for the space (his shoulder passes the parapet).",
+   "note": "Feet hidden. He stands upright behind the parapet. Placed on the line of sight of the middle of his body (x 220) near the far end of the landing; his eye is then 4.3 above the landing. He does not fit the space: his right shoulder (x 299) is painted over the parapet, and to stand clear behind it he would have to be at Zr 8.2, beyond the landing's end (7.15).",
    "draw": {
     "type": "person",
     "number": 6,
@@ -2909,12 +3123,18 @@
    "given": [
     [
      "standing point",
-     -3.75,
-     6.6,
+     -3.87,
+     7.1,
      4.99
+    ],
+    [
+     "_top of head",
+     -3.87,
+     7.1,
+     9.66
     ]
    ],
-   "note": "Only a face is seen. Placed behind both others (Zr 5.8 to 6.6).",
+   "note": "Only a face (x 83 to 133) and a cowl are seen, overlapped by the first monk and by the man in red, so he is placed behind both, on the line of sight of his face.",
    "draw": {
     "type": "person",
     "number": 7,
@@ -3154,7 +3374,7 @@
      399,
      2422,
      "gate_front",
-     1
+     0
     ],
     [
      "inner front",
@@ -3179,7 +3399,7 @@
      1.96
     ]
    ],
-   "note": "2.5 wide (X -6.52 to -4.03); the passage wall is 14.8 long.",
+   "note": "2.5 wide (X -6.52 to -4.03); the passage wall is 14.8 long. Its plinth stands about 0.5 out from these faces, so the clear floor of the passage is about 7.0 wide between the plinths. The face itself may stand about 0.5 behind the plinth's foot, which would make every width and height of the gate front about 1 per cent larger.",
    "draw": {
     "type": "mass",
     "panels": [
@@ -3305,7 +3525,7 @@
      965.6,
      1963.6,
      "gate_back",
-     1
+     0
     ]
    ],
    "draw": {
@@ -3327,7 +3547,7 @@
      378,
      2422,
      "gate_front",
-     1
+     0
     ]
    ],
    "given": [
@@ -3506,7 +3726,7 @@
    "given": [
     [
      "back",
-     -5.75,
+     -5.72,
      46.3,
      20.6
     ]
@@ -3540,6 +3760,10 @@
     "facing": [
      1,
      0
+    ],
+    "overlay_number_at": [
+     430,
+     2262
     ],
     "panels": [
      "all"
@@ -3657,11 +3881,12 @@
      1
     ]
    ],
-   "note": "Level-ground rule: Zr 66. By her size (a figure about 4.4 tall): Zr 53.",
+   "note": "Level-ground rule: Zr 66. If she were as tall as the man on the platform (eye 5.0 above the floor): Zr 53. With an ordinary height (eye 4.14, like man 8) she would stand at Zr 42 to 43, inside the passage, though her hem is painted beyond the back edge of the platform (Zr 49.8): she is at least 5.2 tiles tall wherever she is put.",
    "draw": {
     "type": "person",
     "number": 12,
     "alt_zr": 53.3,
+    "num_side": "r",
     "panels": [
      "far"
     ]
@@ -3681,11 +3906,12 @@
      0
     ]
    ],
-   "note": "Level-ground rule: Zr 71. By size: Zr 57.",
+   "note": "Level-ground rule: Zr 71. As tall as man 9: Zr 57. Ordinary height: Zr 45 to 49.",
    "draw": {
     "type": "person",
     "number": 13,
     "alt_zr": 57.0,
+    "num_side": "l",
     "panels": [
      "far"
     ]
@@ -3705,11 +3931,12 @@
      1
     ]
    ],
-   "note": "Level-ground rule: Zr 109. By size: Zr 78.",
+   "note": "Level-ground rule: Zr 109. As tall as man 9: Zr 78. Ordinary height: Zr 59 to 60.",
    "draw": {
     "type": "person",
     "number": 14,
     "alt_zr": 78.0,
+    "num_side": "l",
     "panels": [
      "far"
     ]
@@ -3729,11 +3956,12 @@
      1
     ]
    ],
-   "note": "Level-ground rule: Zr 109. By size: Zr 79.",
+   "note": "Level-ground rule: Zr 109. As tall as man 9: Zr 79. Ordinary height: Zr 59 to 60.",
    "draw": {
     "type": "person",
     "number": 15,
     "alt_zr": 79.0,
+    "num_side": "r",
     "panels": [
      "far"
     ]
@@ -3753,11 +3981,16 @@
      1
     ]
    ],
-   "note": "Far to the left behind the side arch. Level-ground rule: Zr 87, X -17.5. By size: Zr 50 to 65, X -11 to -13.",
+   "note": "Far to the left, seen through the side arch, with a brick wall close behind her whose depth cannot be read. Level-ground rule: Zr 87, X -17.5. As tall as man 9: Zr 58, X -12. Ordinary height: Zr 51.",
    "draw": {
     "type": "person",
     "number": 16,
     "alt_zr": 58.0,
+    "num_side": "r",
+    "overlay_number_at": [
+     345,
+     2150
+    ],
     "panels": [
      "far"
     ]
@@ -3784,7 +4017,7 @@
      1
     ]
    ],
-   "note": "Foot on the assumed level ground: Zr 149 (1 px = 4 tiles there). If the figures in front of it are of normal size: 85 to 110.",
+   "note": "Foot on the assumed level ground: Zr 149 (1 px = 4 tiles there). By the size of the figures in front of it: 85 to 110.",
    "draw": {
     "type": "wall",
     "panels": [
@@ -3795,12 +4028,19 @@
   },
   {
    "id": "trees",
-   "name": "Three trees behind the far wall",
+   "name": "Trees behind the far wall (four trunks)",
    "kind": "object",
    "confidence": "low",
    "pts": [
     [
-     "left tree",
+     "left tree, first trunk",
+     658,
+     2060,
+     "far_wall",
+     1
+    ],
+    [
+     "left tree, second trunk",
      695,
      2060,
      "far_wall",
@@ -3821,7 +4061,7 @@
      1
     ]
    ],
-   "note": "Behind the wall; no depth of their own. Drawn at the wall.",
+   "note": "Behind the wall; no depth of their own. Drawn at the wall. The two left trunks may be one forked tree.",
    "draw": {
     "type": "trees",
     "panels": [
@@ -3863,7 +4103,7 @@
   },
   {
    "id": "up_cornice",
-   "name": "Main cornice: edge (H 7.25), about 0.5 out",
+   "name": "Main cornice: edge (H 7.25), about 0.5 out in front and 0.7 on the street side",
    "kind": "architecture",
    "confidence": "medium",
    "pts": [
@@ -3878,7 +4118,7 @@
    "given": [
     [
      "far",
-     1.5,
+     1.32,
      6.8,
      7.25
     ],
@@ -4140,17 +4380,17 @@
     [
      "near end",
      1.69,
-     1.59,
-     10.0
+     1.8,
+     10.05
     ],
     [
      "far end",
      1.69,
      11.1,
-     10.0
+     10.05
     ]
    ],
-   "note": "Pixels (1283, 573) to the far corner. One level pole 0.31 out from the wall, 9.5 long.",
+   "note": "Cut end at pixel (1288, 567), then to the far corner. One level pole 0.31 out from the wall, 9.3 long.",
    "draw": {
     "type": "stroke",
     "colour": [
@@ -4163,7 +4403,7 @@
      "upper"
     ],
     "label": {
-     "text": "long pole along the street wall\n(H 10, from Zr 1.6 to 11.1)",
+     "text": "long pole along the street wall\n(H 10, from Zr 1.8 to 11.1)",
      "at": [
       1.69,
       5.3
@@ -4514,7 +4754,7 @@
   },
   {
    "id": "up_hole",
-   "name": "Hole in the entablature where the golden ray enters (H 6.8)",
+   "name": "Hole in the entablature where the golden ray enters (H 6.7)",
    "kind": "light",
    "confidence": "medium",
    "pts": [
@@ -4537,7 +4777,7 @@
    "id": "golden_ray",
    "name": "Golden ray",
    "kind": "light",
-   "confidence": "low",
+   "confidence": "medium",
    "pts": [
     [
      "hole in the wall",
@@ -4554,7 +4794,7 @@
      1
     ]
    ],
-   "note": "One straight line in the picture from the ring of cloud to the Virgin's brow (fit rms 2.7 px outside, 6.5 px inside).",
+   "note": "One straight line in the picture from the ring of cloud to the Virgin's brow (fit rms 2.7 px outside, 6.5 px inside). The ring of cloud is the light source in the sky. Its right rim and its halo are cut along the edge of the far end of the house's roof cornice (x 917 to 921, y 650 to 760) and the cloud shows again under the cornice end, so the cornice is in front of it: the ring is beyond the far end of the house (Zr 11.2) on its line of sight. The hole is taken in the plane of the wall (X 2.0); it is in the frieze of the entablature, and 0.1 tile out from that plane would move the straight-ray position of the ring 0.9 tile nearer.",
    "draw": {
     "type": "ray",
     "ring_px": [
@@ -4565,6 +4805,8 @@
      277,
      167
     ],
+    "ring_min_zr": 11.2,
+    "ring_min_why": "the far end of the house's roof cornice (Zr 11.2) is painted in front of the ring's right rim",
     "panels": [
      "all",
      "near"
@@ -4600,15 +4842,44 @@
    }
   },
   {
-   "id": "shadow_apple",
-   "name": "Shadow of the apple and its stem",
+   "id": "shadow_ledge",
+   "name": "Shadow of the left pilaster's plinth on the ledge",
    "kind": "light",
    "confidence": "medium",
    "pts": [
     [
-     "apple",
-     1384,
-     3914,
+     "start at the plinth corner",
+     1849,
+     3925,
+     "pavement",
+     1
+    ],
+    [
+     "at the riser",
+     1890,
+     3896,
+     "pavement",
+     1
+    ]
+   ],
+   "note": "Only 0.19 long.",
+   "draw": {
+    "type": "shadow",
+    "panels": [
+     "near"
+    ]
+   }
+  },
+  {
+   "id": "shadow_apple",
+   "name": "Shadow of the apple's stem",
+   "kind": "light",
+   "confidence": "medium",
+   "pts": [
+    [
+     "under the stem (apple's contact)",
+     1383,
+     3903,
      "pavement",
      1
     ],
@@ -4620,6 +4891,7 @@
      1
     ]
    ],
+   "note": "The stem's tip is 0.35 above the ledge and its shadow 0.59 from the point below it: the light falls at about 30 degrees.",
    "draw": {
     "type": "shadow",
     "panels": [
@@ -4648,6 +4920,36 @@
      1
     ]
    ],
+   "note": "A soft, curved edge: 28 to 48 degrees along it. A checker read 42 with other end points.",
+   "draw": {
+    "type": "shadow",
+    "panels": [
+     "near"
+    ]
+   }
+  },
+  {
+   "id": "shadow_grille",
+   "name": "Shadow of the nearest bar of the window grille on the sill",
+   "kind": "light",
+   "confidence": "medium",
+   "pts": [
+    [
+     "foot of the bar",
+     1326.8,
+     2884.9,
+     "sill_top",
+     1
+    ],
+    [
+     "end at the wall",
+     1396.5,
+     2857.9,
+     "sill_top",
+     1
+    ]
+   ],
+   "note": "Read by a checker. The two other bars that throw a clear shadow read 57 and 60 degrees.",
    "draw": {
     "type": "shadow",
     "panels": [

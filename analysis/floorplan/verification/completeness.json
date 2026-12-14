@@ -1,0 +1,181 @@
+{
+ "people_seen": [
+  {
+   "description": "Angel kneeling on the pavement, profile to the right (toward the house)",
+   "pixel": "head (690,2680), knee (525,3595)",
+   "in_plan": true,
+   "plan_number": "1",
+   "remark": "Position and facing agree. Drawing prints Zr 1.4, plan_data has 1.45."
+  },
+  {
+   "description": "Bishop saint with the town model, kneeling beside the angel, head turned left to him",
+   "pixel": "head (880,2700), shoe (1095,3472)",
+   "in_plan": true,
+   "plan_number": "2",
+   "remark": "Agrees."
+  },
+  {
+   "description": "The Virgin kneeling at the reading desk in the room, facing left and down",
+   "pixel": "head (2110,2700)",
+   "in_plan": true,
+   "plan_number": "3",
+   "remark": "Agrees."
+  },
+  {
+   "description": "Child peeking round the parapet pier at the head of the outside stair, facing right",
+   "pixel": "head (150,1810), feet (165,2115)",
+   "in_plan": true,
+   "plan_number": "4",
+   "remark": "Agrees."
+  },
+  {
+   "description": "Friar in a pale habit with a rosary, front of the group on the landing, profile to the right, forearms on the pier cap",
+   "pixel": "head (120,1365)",
+   "in_plan": true,
+   "plan_number": "5",
+   "remark": "Agrees. Drawing prints Zr 5.5, plan_data has 5.55."
+  },
+  {
+   "description": "Man in a red gown, red cap and black stole on the landing, profile to the LEFT (toward the friars)",
+   "pixel": "head (325,1385), body x 150-290",
+   "in_plan": true,
+   "plan_number": "6",
+   "remark": "Facing tick is right. He is not leaning on the parapet: he stands upright behind it (see wrong list)."
+  },
+  {
+   "description": "Second, older friar between the other two; only head and collar seen, turned right",
+   "pixel": "head (215,1385)",
+   "in_plan": true,
+   "plan_number": "7",
+   "remark": "Agrees. The plan's standing point projects to x 113, about 100 px left of his face; low confidence in the plan too."
+  },
+  {
+   "description": "Man in a brown gown and red cap standing on the pavement at the foot of the far steps, profile to the right",
+   "pixel": "head (425,2300), feet (436,2652)",
+   "in_plan": true,
+   "plan_number": "8",
+   "remark": "Agrees. His left hand at (480,2435) hangs in front of the gate pier's plinth; this is overlap, not contact."
+  },
+  {
+   "description": "Man in a gold-brown gown shading his eyes and looking up, on the top step in front of the gate",
+   "pixel": "head (905,2140), feet (922,2456)",
+   "in_plan": true,
+   "plan_number": "9",
+   "remark": "Agrees."
+  },
+  {
+   "description": "Man in black with a black cap reading a sheet, on the terrace over the gate, turned right",
+   "pixel": "head (625,1195)",
+   "in_plan": true,
+   "plan_number": "10",
+   "remark": "Agrees."
+  },
+  {
+   "description": "Bare-headed man in brown holding his cap, on the terrace, turned left to the reader",
+   "pixel": "head (745,1230)",
+   "in_plan": true,
+   "plan_number": "11",
+   "remark": "Agrees."
+  },
+  {
+   "description": "Woman in a blue dress and white headdress behind the gate, profile to the right",
+   "pixel": "head (672,2180), hem (662,2376)",
+   "in_plan": true,
+   "plan_number": "12",
+   "remark": "Agrees."
+  },
+  {
+   "description": "Figure in a red hooded cloak behind and left of the woman in blue, mostly hidden by her and by the gate pier",
+   "pixel": "face (643,2185), cloak x 612-640, y 2170-2340",
+   "in_plan": true,
+   "plan_number": "13",
+   "remark": "Agrees. A face is visible, so it is a separate person."
+  },
+  {
+   "description": "Man in a green tunic, red hose and red cap in front of the barred window, face toward the viewer and to the right",
+   "pixel": "head (742,2205), feet (733,2344)",
+   "in_plan": true,
+   "plan_number": "14",
+   "remark": "Agrees."
+  },
+  {
+   "description": "Man in a brown cloak and red cap seen from behind, turned to no. 14",
+   "pixel": "head (775,2200), feet (768,2344)",
+   "in_plan": true,
+   "plan_number": "15",
+   "remark": "Agrees."
+  },
+  {
+   "description": "Woman with a pail on her head and a distaff, seen through the low side arch left of the gate, half hidden by the stone corner",
+   "pixel": "head (355,2190), feet (362,2357)",
+   "in_plan": true,
+   "plan_number": "16",
+   "remark": "Agrees. A yellow brick wall stands right behind her (see missing list)."
+  }
+ ],
+ "missing": [
+  {
+   "what": "The dovecote tower as a building volume. The plan draws only its three poles as dashed lines on the left building.",
+   "pixel": "front face (150-250, 40-420) with a pigeonhole and dove at (205,80); street face (250-345, 60-600) with holes and a window at (290-310, 350-580)",
+   "importance": "medium",
+   "why_it_matters": "It is a separate tall block, higher than H 24. Its white front faces the viewer, so the block is set back. If its street face is the X = -4.2 facade, the corner at x 250 puts the front at Zr 11.7 and the far edge at x 340-345 at Zr 15.2-15.5, the building's far corner. A top view should outline it. The dove in the pigeonhole and the flying dove at (530,395) are also unmarked."
+  },
+  {
+   "what": "A scale in real units. Every length is in tiles and the drawing gives no conversion, not even as a labelled assumption.",
+   "pixel": "man 8, head (425,2300) to feet (436,2652)",
+   "importance": "medium",
+   "why_it_matters": "The request asks for true measurements. The image holds no absolute scale; a figure height must be assumed. The README has the estimate (a tile a little under 0.4 m from the 4.6-tile man) but the plan does not carry it."
+  },
+  {
+   "what": "Small barred window in the brick face of the stair block",
+   "pixel": "(220-285, 2390-2540)",
+   "importance": "low",
+   "why_it_matters": "On the X = -2.84 face it lies at Zr 5.4 to 6.8, H 2.9 to 3.6, under the landing. It shows a space under the landing. The house's street window is marked; this one is not."
+  },
+  {
+   "what": "Bed curtain on a rod, and three cushions at the head end of the bed",
+   "pixel": "rod y 1775 from x 1830 to 2545; curtain (2180-2545, 1790-2450); cushions (2330-2545, 2400-2585)",
+   "importance": "low",
+   "why_it_matters": "A fixed element of the room. If the rod is in the plane of the bed front (Zr 3.63) it sits at H 6.4, at the ceiling, and the curtain is drawn back over X 5.9 to 7.4."
+  },
+  {
+   "what": "Brick wall directly behind the woman with the pail, under the side arch",
+   "pixel": "(350-385, 2050-2340); arch soffit (347-400, 2040-2130)",
+   "importance": "low",
+   "why_it_matters": "Panel D shows her alone on open ground at X -17.5. The picture shows a wall close behind her. Its depth cannot be read from the image."
+  }
+ ],
+ "wrong": [
+  {
+   "what": "Position of the light source in the sky (ring of cloud). The yellow disc is drawn over the kneeling figures in panels A and B.",
+   "plan_says": "Ring at X -0.1, Zr 3.1, H 10.4, 1.1 tiles wide, if the ray is straight in space; otherwise farther up the eye's axis.",
+   "image_shows": "The far end of the house's roof cornice covers the ring. The cloud and its halo rays are cut cleanly along the cornice edge and reappear under the cornice end. That cornice end is at the house's far corner: pixel (917,757) gives Ze 17.2, Zr 11.2, H 15.8, X 0.95. A ring at Zr 3.1 would lie in front of it and cover it. So the ring is beyond Zr 11, higher than about H 15.5 to 16 on its line of sight, and at least 2 tiles wide. The straight-ray position is ruled out by the picture. X = 0 stands.",
+   "pixel": "cut edge x 917, y 650-760; cloud and rays under the cornice end (920-950, 765-795)"
+  },
+  {
+   "what": "Ribbon with tassels placed on the pavement",
+   "plan_says": "Ribbon on the pavement at X -2.5 to -2.8, Zr 4 to 4.7, in front of the opening under the stair, about 3 tiles behind the angel.",
+   "image_shows": "The ribbon curls in the air in an S-loop and is attached to the angel's garment. The tassels touch nothing and cast no shadow, so the floor rule does not apply. At the angel's depth (Zr 1.5 to 2) it would be at X -1.7 to -2.0, about 1.1 to 1.2 above the pavement.",
+   "pixel": "attachment (348,3062); tassels (225,3190) and (285,3210)"
+  },
+  {
+   "what": "Count of trees behind the far wall",
+   "plan_says": "Three trees (three points in plan_data, three green discs in panel D).",
+   "image_shows": "Four trunks. The left clump has two trunks, each with its own fan of branches, then the middle tree and the small right one. One forked tree cannot be excluded.",
+   "pixel": "trunks (660,2025) and (697,2045); middle tree about x 825; right tree about x 925"
+  },
+  {
+   "what": "Posture and depth of the man in red on the landing (no. 6)",
+   "plan_says": "\"Man in a red gown leaning on the parapet\" at X -3.3, Zr 6.2.",
+   "image_shows": "He stands upright behind the parapet. The coping line covers his torso and his gown runs down behind the pier. No arm or hand is on the parapet. Where the coping crosses him at x 280 he must be deeper than Zr 6.7 to 7.7. At Zr 6.2 his right shoulder (x 290) would be outside the parapet. The README already notes he does not fit.",
+   "pixel": "coping from (215,1605) to (305,1725); gown behind the pier (150-165, 1640-2000)"
+  },
+  {
+   "what": "Small number mismatches between the drawing and the data",
+   "plan_says": "Drawing: angel Zr 1.4, monk no. 5 Zr 5.5. The name of feature up_hole says H 6.8.",
+   "image_shows": "Not an image matter. plan_data.json has angel Zr 1.45 and monk Zr 5.55 (README prints 1.45 and 5.6). The computed hole height is 6.72, and the drawing labels it 6.7. All other numbers I checked on the drawing match plan_data.json.",
+   "pixel": "n/a"
+  }
+ ],
+ "summary": "The plan has every person: I counted 16 blind and all 16 are in the plan, one to one, on the right side and floor and with the right facing. I used only the image in the repository.\n\nChecked and found right: three far steps, three loggia piers, three brackets on each pole, three dovecote poles, no door leaf at the room (the decorated strip at x 2550-2694 is the right reveal), the level pole along the street wall, the daylight from the front left, and the distances on the drawing against plan_data.json.\n\nReal findings:\n1. **Light source.** The ring of cloud is drawn at Zr 3.1, H 10.4. The picture rules that out: the house's roof cornice (Zr about 11) overlaps the ring at x 917, y 650-760. The ring is beyond Zr 11 and above about H 15.5; it stays on the eye's axis.\n2. **Ribbon.** The angel's ribbon is drawn lying on the pavement at Zr 4 to 4.7. It floats in the air, attached to the angel.\n3. **Trees.** Four trunks are visible behind the far wall, not three.\n4. **Man in red (no. 6).** He is upright behind the parapet, not leaning on it, and sits deeper than Zr 6.2.\n5. **Missing.** The dovecote tower is not outlined as a block. There is no scale in real units. Minor: the small barred window in the stair block, the bed curtain and cushions, and the brick wall behind woman 16.\n\nThe image cannot settle: how far behind Zr 11 the ring is, whether the left tree clump is two trees or one forked tree, the depth of the wall behind woman 16, and the size of a tile in metres.\n\nWorking files are in <scratch>\\verify\\completeness\\ (inventory_blind.txt, comparison_notes.txt, and the crops). Nothing in the repository was changed."
+}

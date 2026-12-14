@@ -1,0 +1,170 @@
+{
+ "findings": [
+  {
+   "severity": "high",
+   "where": "floor_plan.jpg panel B sun label and LIGHT column; survey.json 'light' block; plan.py shadows() and sun()",
+   "problem": "The figure says the daylight comes 'from five cast shadows; dashed grey arrows' and lists five (sill, ledge, apple, kneeling figures, loggia pole). Only three shadows are surveyed, computed and drawn. The other two readings (plinth on the ledge 35, pole bracket on a loggia pier 27) are numbers typed into the 'light' block with no points behind them, yet they set the lower end of the printed range (27) and the main arrow (35).",
+   "evidence": "plan_data.json shadow_directions_deg has three entries: shadow_sill 31.3, shadow_apple 48.0, shadow_figures 47.1 (I recomputed 31.32, 48.08, 47.07). Panel B shows three dashed grey arrows; panel C shows none. sun() draws the arrow and fan from survey['light'], not from shadows(). From the three reproducible shadows alone the range is 31 to 48, not 27 to 48.",
+   "suggested_fix": "Add the plinth shadow and the pole-bracket shadow as surveyed 'shadow' features (the bracket one in panel C), or say 'three shadows drawn, two more read by hand'. Derive the range and main arrow from shadows() so they cannot drift from the data."
+  },
+  {
+   "severity": "high",
+   "where": "survey.json monk_back (7) and man_red (6); floor_plan.jpg panel B and People list",
+   "problem": "The stated standing points of people 7 and 6 do not project back onto the painted figures. Person 7 is placed almost on monk 5's line of sight, so on the plan he would be hidden behind monk 5, while in the painting his face is fully seen between 5 and 6.",
+   "evidence": "Projecting the given points with the camera: 7 at (-3.75, 6.6) gives x = 113; his face in the painting is at x about 150 to 205 (eye about (185, 1378)). His line of sight at Zr 6.6 is X = -3.35, at Zr 5.8 X = -3.14. 6 at (-3.3, 6.2) gives x = 175; his head is at x about 230 to 300 (eye about (262, 1383)), which at Zr 6.2 is X = -2.83. Monk 5 projects to x = 75 against a head at 60 to 165, which is acceptable. survey_overlay.jpg shows hollow dots 6 and 7 under the child and the pier, not under their figures. The note for 6 admits he does not fit; the note for 7 says nothing.",
+   "suggested_fix": "Move 7 onto his own line of sight (about X -3.1 to -3.35 for Zr 5.8 to 6.6). For 6 either put him on his line of sight at the parapet (X about -2.85) or keep -3.3 and say on the plan that his position is forced by the parapet. Mark 5 to 7 as low-confidence in the People list."
+  },
+  {
+   "severity": "medium",
+   "where": "plan.py LEFT_EDGE, RIGHT_EDGE (line 359), viewer(); floor_plan.jpg picture-edge lines and picture plane in panels A, B, D",
+   "problem": "The edge lines use x = 0 and x = 2996, the edges of the image file. The file has a border: the painted surface starts at x about 28 to 30 and ends at x about 2973. The survey itself treats x 28 to 32 as 'the picture's edge', so the drawn left-edge line contradicts the survey's own points.",
+   "evidence": "Pixel samples and crops: x < 28 is a brown-gold streaky strip at every height, x > 2973 is a dark brown strip. Survey points 'foot at the picture's edge' (32, 3410) and 'at the picture's edge' (28, 1200). With x = 0 the left edge crosses the brick face at Zr 2.19 and the stone front at Zr 6.09; the plan draws those walls as seen only from Zr 2.54 and 6.54, which is where an edge at x = 28 to 30 crosses (2.49 to 2.51, 6.54 to 6.57). At the picture plane the edges are at X -1.98 and +5.51 instead of -1.91 and +5.46. The Task I README notes joint 0 meets the front edge at x = 27.1.",
+   "suggested_fix": "Use the painted edges, about (29 - 791.1)/2269 and (2973 - 791.1)/2269, after measuring them properly, or state that the lines are the edges of the image file including its border."
+  },
+  {
+   "severity": "medium",
+   "where": "survey.json golden_ray / up_hole; plan.py ring_of_cloud(); floor_plan.jpg ring labels and LIGHT column",
+   "problem": "The ring's 'straight ray' position is printed as one point (X -0.1, Zr 3.1, H 10.4) with no range. It is very sensitive to two choices: the Virgin's head depth (range computed in plan_data but not shown) and the plane the hole is put on. The hole is an oval in the frieze of the entablature, but it is placed on the plane of the wall's foot, X = 2.0. An entablature rarely lies exactly in that plane, and the survey notes that the house's verticals lean.",
+   "evidence": "My own derivation reproduces the script exactly: hole (2.0, 2.095, 6.719), ring (-0.058, 3.144, 10.41), descent 57.96 deg, width 1.11. Head depth 0.7 / 1.5 gives ring Zr 3.76 / 2.66 (as in plan_data). Moving the hole's plane out by 0.1 tile (X0 = 1.9) gives ring Zr 2.26, H 9.8; by 0.2 (X0 = 1.8) gives Zr 1.45, H 9.25, directly over the angel. Combined range is roughly Zr 1.1 to 3.8.",
+   "suggested_fix": "Print a range on the figure, and state the assumption that the frieze face is in the wall plane. Measure the frieze plane from the entablature's corner if possible."
+  },
+  {
+   "severity": "medium",
+   "where": "floor_plan.jpg ring of cloud in panels A and B, LIGHT column; painting at x 900 to 935, y 640 to 790",
+   "problem": "The plan leaves open whether the ray is straight, but the painting may settle it. The right end of the cloud ring meets the far end of the house's top cornice, and the cornice appears to hide a sliver of the cloud. If so the ring is behind the far end of the house (Zr greater than about 11), and the drawn position at Zr 3.1 is impossible. The plan does not mention this.",
+   "evidence": "Enlarged crops: beside the cornice (y 680 to 760) the cloud stops on a straight vertical line at x about 917, the cornice's edge; below the cornice's underside (y 765 to 790) cloud-rim colour continues to x about 929 (mean RGB 131,143,126 against 160,156,122 for the sky just right of it). The cornice's outer edge runs through V (from (979, 0) to (917, 760)), and its far end sits about 128 px left of the upper wall's far corner, so it is at the depth of the house's far end, Ze about 17 to 18. I am not certain: the cloud could simply be painted up to the edge, and JPEG noise limits the reading.",
+   "suggested_fix": "Have a measuring checker look at this overlap. If confirmed, say on the plan that the ring is beyond the house's far end (at least 2.1 tiles wide, H at least 16) and that the ray therefore bends at the hole; drop or grey out the Zr 3.1 position."
+  },
+  {
+   "severity": "medium",
+   "where": "survey.json pavement outline (point b), ledge_front; floor_plan.jpg panels A and B in front of the house",
+   "problem": "The ledge is drawn as floor only in front of the street (X -2.84 to 2.0). In the painting it runs the full width, under both pilaster plinths and in front of the sill. On the plan the plinths and the picture-plane line sit over white, as if there were no floor in front of the house.",
+   "evidence": "Bottom strip of the painting: the light ledge top (y about 3893 to 3968) and its front edge at y about 3968 continue from x 1560 to the right edge; the plinths stand on it and the sill's pink riser (3857 to 3893) rises from it. ledge_front has points only at x 29.5, 800 and 1500. Panel B crop: between Zr -0.28 and 0, right of X = 2, only the two grey plinths are drawn.",
+   "suggested_fix": "Extend the pavement/ledge polygon to the picture's right edge at Zr -0.28 to 0 (X up to about 5.5) and add a ledge_front point at the right."
+  },
+  {
+   "severity": "medium",
+   "where": "survey.json left_facade and dimensions; floor_plan.jpg panels A and B",
+   "problem": "The stone front of the left building is drawn as a thick solid line, which the key defines as 'wall or face read on the painting'. Its position is chosen, not read: the foot is hidden and X is only bounded. The dimensions that hang on it ('15.5' and '1.36', and 'landing ... 1.36 wide') are printed like measurements.",
+   "evidence": "Surface note: 'CHOSEN ... foot hidden, bounded to -3.9 ... -4.6'. Feature note: 'The far corner moves with it: Zr 13.9 to 17.5' (I confirm 13.93 and 17.50). The plan prints 15.5 and 1.36 in blue with no range.",
+   "suggested_fix": "Draw the stone front in a 'chosen' style or label it 'X -4.2 chosen (-3.9 to -4.6)', and print the far corner as 15.5 (13.9 to 17.5)."
+  },
+  {
+   "severity": "medium",
+   "where": "survey.json up_street_pole; floor_plan.jpg panel C label 'long pole ... from Zr 1.6 to 11.1'",
+   "problem": "The given near end does not project to the pixels its own note states, and not to the painted end of the pole either.",
+   "evidence": "project(1.69, 1.59, 10.0) = (1299.5, 543.3). The note says (1283, 573); in the painting the cut end of the pole is centred at about (1288, 567). With X = 1.69 those pixels give Zr 1.84 / 1.76 and H 10.09 / 10.05. So the near end is about 0.2 tile too near, and the length is about 9.3, not 9.5. The far end projects to (1016, 1518), which is plausible.",
+   "suggested_fix": "Set the near end to about (1.69, 1.8, 10.05) and correct the label and the note."
+  },
+  {
+   "severity": "medium",
+   "where": "survey.json gourd; plan_data.json points.gourd",
+   "problem": "The gourd's two tips are recorded as lying on the surface 'pavement' (H 0), but the note and the drawing place them at the level of its axis, H 0.115. plan_data.json therefore holds tip positions that contradict the drawn ones.",
+   "evidence": "plan_data: near tip (0.583, -0.347), far tip (1.126, 0.298). Drawn (at_given) and note: (0.57, -0.50) and (1.10, 0.13); I confirm these for H 0.115. Difference 0.15 to 0.17 tile in depth. The overhang past the ledge's front is 0.22 by the drawn tip but only 0.07 by the data.",
+   "suggested_fix": "Add a surface at H 0.115 for the tips, or make them 'given' points, and drop at_given."
+  },
+  {
+   "severity": "medium",
+   "where": "floor_plan.jpg panel D; plan.py Panel.figure (minimum radius 11 px)",
+   "problem": "People 14 and 15 overlap at both of their positions, so the number 14 cannot be read at either.",
+   "evidence": "They are 1.78 tiles apart at Zr 109 (13.5 px at 7.6 px per tile) and the discs have 11 px radius. The crop shows '1(15' for the discs and a ring hidden under ring 15 at Zr 78/79.",
+   "suggested_fix": "Offset the numbers with leaders, shrink the far-panel discs, or label them '14, 15' together."
+  },
+  {
+   "severity": "medium",
+   "where": "floor_plan.jpg panel A label 'ring of cloud: on this line of sight, whatever its depth'; yellow disc at Zr 3.1",
+   "problem": "The label sits about 4.5 tiles right of the dotted gold line it refers to, with no leader, and next to another dashed line (the sight line that bounds the pavement). The yellow disc at Zr 3.1 in panel A has no label at all.",
+   "evidence": "Label at (4.4, 21.0); the ring's sight line is at X = -0.17 there. In the crop the nearest line to the text is the pavement's right boundary.",
+   "suggested_fix": "Put the label on the line with a leader, and label the disc 'ring if the ray is straight'."
+  },
+  {
+   "severity": "low",
+   "where": "floor_plan.jpg panel B and key",
+   "problem": "Several drawn things have no label and no key entry: the red outlines (the angel's hem and train, and the ribbon, which 'Things marked on the plans' lists), the platform's paving bands and the tower line in panel A, the dashed cornice outline in panel C, the pale strokes for the window and doorway openings, the stair risers. The town model (H 1.2 to 2.0) is drawn in the violet that the key reserves for 'above head height'.",
+   "evidence": "Crops of panels A, B, C; key has ten entries, none for these. Ribbon computed at (-2.76, 4.74), (-2.35, 4.56), (-2.44, 3.96): the red V beside the opening under the stair.",
+   "suggested_fix": "Label ribbon, hem, bands and cornice; give the town model its own colour."
+  },
+  {
+   "severity": "low",
+   "where": "survey.json notes versus computed positions",
+   "problem": "Small contradictions between notes or names and the points. (1) street_window note 'Zr 1.46 to 2.44, 0.98 wide'; the points give 1.52 to 2.55, 1.02 wide. (2) street_door note and plan label 'Zr 7.1 ... 8.2'; the points give 7.17 to 8.28. (3) up_hole name 'H 6.8'; computed 6.72, and the labels print 6.7. (4) stair_risers note 'first would stand near Zr -0.3'; given r1 is at -0.42, and the measured going is 0.476, not 0.46. (5) stair step A and step B come out at almost the same height (3.11 and 3.14) while the others rise 0.36 to 0.39, so A and B were not read on the same part of a step. (6) step1 'back left' -6.1 against -6.19 by the sight line used for the other corners. (7) sill front edge H 0.081 to 0.085 against the surface value 0.095.",
+   "evidence": "Own recomputation of every point (script recheck.py in my scratch folder).",
+   "suggested_fix": "Correct the notes or the points so they agree."
+  },
+  {
+   "severity": "low",
+   "where": "survey.json 'light' block; floor_plan.jpg 'falling at about 23-33 deg'",
+   "problem": "The upper end of the elevation range, 33, has no source. The 'how' text gives two elevation readings only, 29 (apple stem) and 23 (loggia pole).",
+   "evidence": "I confirm both: atan(0.35 / 0.629) = 29.1 deg with the computed shadow length 0.629; atan(0.19 / hypot(0.4, 0.2)) = 23.0 deg, azimuth atan(0.2 / 0.4) = 26.6.",
+   "suggested_fix": "Give the source of 33 or print 23 to 29."
+  },
+  {
+   "severity": "low",
+   "where": "survey.json up_cornice; floor_plan.jpg panel C",
+   "problem": "The cornice edge along the street is drawn out of parallel with the wall: X 1.32 at the corner, 1.5 at the far end. The corner read in the plane Zr -0.5 implies 0.68 out on the street side, not 0.5.",
+   "evidence": "Corner (1340, 1016) on cornice_edge gives X 1.319, H 7.254; given 'far' is (1.5, 6.8). Equal projection on both sides would be 0.74.",
+   "suggested_fix": "Use one projection for both sides, or state the two values."
+  },
+  {
+   "severity": "low",
+   "where": "floor_plan.jpg LIGHT column and panel B ring label",
+   "problem": "Loose statements about the ring. 'Over the kneeling figures': the ring at (-0.06, 3.14) is 0.9 tile behind the bishop and 1.7 behind the angel in plan. 'On the eye's axis (X 0)': it is on a sight line 14 px left of V, X = -0.0063 x (Zr + 5.95), which is -0.24 at the gate and -1.0 at the far wall. 'Anywhere farther up': if the ray is not straight the ring could also be nearer along the same sight line unless something rules that out.",
+   "evidence": "plan_data ring_line_of_sight; positions of people 1 and 2.",
+   "suggested_fix": "Say 'behind the kneeling figures' and 'on a line of sight just left of the eye's axis'."
+  },
+  {
+   "severity": "low",
+   "where": "floor_plan.jpg People list; plan.py rows formatting",
+   "problem": "The list prints far figures to 0.1 tile (Zr 109.2, 86.5, 65.8) where one pixel is 1 to 4 tiles and the floor is assumed, with no confidence and no alternative depth. One-decimal formatting also turns 1.45 into 1.4, 4.35 into 4.3 and 5.55 into 5.5.",
+   "evidence": "plan_data people: angel Zr 1.45, Virgin X 4.35, monk Zr 5.55; Python gives '1.4', '4.3', '5.5'. Panel D note itself says depths there are weak.",
+   "suggested_fix": "Round far depths to whole tiles with 'about', add the alternative depth, and mark given or low-confidence positions."
+  },
+  {
+   "severity": "low",
+   "where": "floor_plan.jpg panels A and B, tile grid",
+   "problem": "Tile joints are drawn where there is no pavement or no measurement. The joint X = -3 runs from Zr 0 to 13 through the stair block and landing (it is seen only in the recess, Zr 8 to 8.9). The regular grid is carried to row 13 although the measured far joints start at 13.33 and are 0.98 to 1.24 apart, which makes a double line at 13 and 13.33. The far joints overshoot the pavement fill on the right.",
+   "evidence": "plan.py tiles(near, (-3, 2), (0, 13)); far joints computed at 13.33, 14.43, 15.41, 16.44, 17.52, 18.68, 19.81, 21.06.",
+   "suggested_fix": "Start the X = -3 joint at Zr 7.15, stop the regular grid where the joints stop being seen, and clip the far joints to the pavement."
+  },
+  {
+   "severity": "low",
+   "where": "floor_plan.jpg, drawing order and label placement",
+   "problem": "Lines cross labels: the eye's axis runs through 'poles with doves (H 20 ... 24)' and other panel A labels drawn before viewer(); the tile joint Zr 5 runs through 'opening under the stair' (labels of floor and mass features are drawn before tiles()); the ring label's leader runs through 'window with iron grille'. 'landing', 'outside stair' and 'people 4 to 7' sit on the left building with no leader. '3 poles with doves' in panel B stands beside the only pole inside that panel (the others are at Zr 14.0 and 14.9, above its top edge). In panel D the trees are drawn over the far wall and the wall's label box covers the tree tops; the 1-tile grid at 7.6 px is very dense.",
+   "evidence": "Full-size crops of each panel.",
+   "suggested_fix": "Draw all labels in a last pass after tiles() and viewer(); add leaders."
+  },
+  {
+   "severity": "low",
+   "where": "survey.json room, bed, desk, gate, terrace men",
+   "problem": "Assumed or weak values shown without qualifiers. Room back wall is printed as 7.4 (7.25 ... 7.55) while the survey note records an alternative of 4.2 from the ceiling. The bed's ends are solid polygon edges at X 4.38 and 9.6 though both are hidden. The gate numbers (front 31.8, passage 14.8 long) carry no range although the surfaces say 31.5 to 34.1 and 45.1 to 49.8; the platform is drawn to 49.8, 3.2 tiles past the gate's back, without a label. The two terrace men share one depth and one floor, which gives eye heights of 4.76 and 4.03 above that floor; man 11's feet are given at X -0.62 while his eye reads -0.84.",
+   "evidence": "Surface and feature notes in survey.json; computed eye heights 22.96 and 22.23 against floor 18.2; platform_bands computed at Zr 33.05, 45.12, 49.79.",
+   "suggested_fix": "Add ranges or 'assumed' to these labels; draw hidden ends dashed."
+  },
+  {
+   "severity": "low",
+   "where": "plan.py",
+   "problem": "Maintainability. Numbers are typed into strings and polygons instead of being read from the survey: 'Doorway ... 2.24 / 0.45', gourd centre (0.83, -0.19), wall thickness 0.45, the eye text (4.19, 5.95, 5.67), gate, steps, terrace and loggia labels, the far-panel gate polygons, ring disc radius 0.55. All agree with the data today. Dead code: centre() is never called, 'LEFT_EDGE * 0 +', unused 'eye' in the far panel, unused 'steps' argument. The dimensions are drawn twice in panels A and B because {**s} carries them into the first pass. Surfaces bed_top, desk_side, front_inner, pier_back and tread2 are never used by a point.",
+   "evidence": "Reading of plan.py; set difference of surfaces used.",
+   "suggested_fix": "Compute the label numbers from the survey; remove the dead code."
+  }
+ ],
+ "verified_ok": [
+  "Camera functions: on_floor, on_wall, on_frontal and project match the stated formulas and cam.py; round trip of all 292 points returns the input pixels to within 5e-13 px.",
+  "All 292 points of plan_data.json (pts and given) recomputed with my own script: no mismatch, largest difference 0.0005 tile (rounding). Every 'given' point's stored pixel equals its projection.",
+  "Running plan.py on a copy of survey.json reproduces plan_data.json, floor_plan.jpg and survey_overlay.jpg byte for byte. Nothing was written to the repository.",
+  "ring_of_cloud(): derived independently. Hole (2.0, 2.095, 6.719); ring X -0.058, Zr 3.144, H 10.41, H on the sight line 10.414, width 1.111, height 0.670, descent 57.96 deg, plan azimuth -27.0 deg. The values for head depth 0.7 and 1.5 also agree (Zr 3.76 and 2.66). Ring, hole and brow are collinear in the image (slopes 1.4517 and 1.4498).",
+  "shadows(): 31.3, 48.0, 47.1 confirmed. The sill shadow line passes through the pilaster's front right corner, as it should.",
+  "people(): positions, floor heights and alternative depths confirmed for all 16. along_sight() is correct (far people's second depths recomputed).",
+  "distances(): all 16 rows recomputed and agree (5.67, 5.953, 4.84, 11.2, 2.24 / 0.45, 6.95, 1.37, 4.96, 3.96, 0.71, 19.25, 22.3, 9.5, 8.1, 14.8, 37.8).",
+  "Picture plane: ledge front edge at y 3967 to 3973 gives Zr -0.280 to -0.301; -0.28 and 5.67 agree with the Task I README and floor_check.json. LEFT_EDGE and RIGHT_EDGE are arithmetically right for x = 0 and 2996 (see the finding about the border).",
+  "'Given' points with stated pixels: town model ends project to (849.9, 3094.7) and (1281.1, 3075.1) against (851, 3095) and (1281, 3075); dove projects to (1958.2, 2448.7) against (1958, 2449) and lies on the hole-to-brow line. Only the street pole fails.",
+  "Pavement outline corners d and e lie on the sight lines past the two far corners (3.30 and -5.54 at Zr 22.34).",
+  "Notes that agree with the points: house wall 11.2 long; doorway 2.24 wide, wall 0.45; desk seen back to 0.98 (jamb sight line); carpet 2.65 deep; bed top H 2.79, front 3.63, 3.77 deep; shelf H 4.38; window sill 0.89 to 2.96 at H 2.3; left facade range 13.9 to 17.5; stair opening 3.57 to 5.23; landing H 4.99, 2.0 deep; angel knee -0.86, shoe 0.53 to 0.68, head 3.28, eye 2.95; bishop mitre 3.26 (mitre tip really is at (1054, 2551)); Virgin head 3.26; steps 0.59, 0.48, 0.43 with treads 3.3 and 3.4; left pier -6.52 to -4.03; arch centre X 0.02, springing 11.55, crown 15.58; far people Zr 66, 71, 109, 109, 87; far wall 149 at 3.9 tiles per px; loggia piers 0.40 wide with bays 1.30; loggia back wall 3.64, right wall 7.3; far joints 0.98 to 1.24 apart.",
+  "Surfaces named by the points make sense for their features, except the gourd tips and the open question of the hole's plane.",
+  "Printed numbers on the figure agree with plan_data.json in all four panels, the People list, the Distances list and the LIGHT column, apart from the items listed as findings.",
+  "Facing ticks of people 4 to 7 agree with the painting (monk 5 looks right, man in red looks left, second monk and child look right and down).",
+  "Page layout: no text is cut off at the page or panel edges; the bottom lists do not collide; no spelling errors found.",
+  "Panel D statement 'the two disagree by 20 to 40 %' holds (18 to 31 % one way, 21 to 45 % the other). Light direction, 'front left' and 'behind the viewer's left shoulder' are consistent with the arrows."
+ ],
+ "summary": "The script's arithmetic is sound. The camera functions, all 292 points, the ring of cloud, the shadows, the people table and the distance table all check out against my own recomputation, and a run on a copy reproduces the three outputs byte for byte. The problems are in what the survey feeds in and what the figure says.\n\nTwo findings I rate high:\n- **Daylight:** the figure claims five cast shadows drawn as dashed grey arrows. Only three are surveyed, computed and drawn; the other two are typed-in numbers that set the range's lower end (27) and the main arrow (35).\n- **People 6 and 7 on the landing:** their plan positions do not project back onto the painted figures (about 0.4 to 0.5 tile off). Person 7 sits on monk 5's line of sight, so the plan would hide him.\n\nThe main medium findings:\n- **Picture edges:** the edge lines use the image file's full 2996 px, but the file has a border of about 28 px on the left and 23 px on the right. The survey's own \"at the picture's edge\" points are at x 28 to 32.\n- **Ring of cloud, sensitivity:** the single printed position hides a large range. Putting the hole 0.1 tile out from the wall plane moves the ring 0.9 tile nearer; the hole is in the entablature's frieze, not the wall face.\n- **Ring of cloud, overlap:** the house's top cornice appears to hide a sliver of the cloud's right end. If confirmed, the ring is beyond the house's far end and the drawn position at Zr 3.1 is impossible. I am not certain of this reading; it needs a measuring checker.\n- **Ledge:** it is missing as floor in front of the house, though it runs the full width in the painting.\n- **Left stone front:** its position is chosen, but it is drawn and dimensioned as measured.\n- **Street pole:** the given near end does not project to its stated pixels (about 0.2 tile too near).\n- **Gourd:** plan_data.json holds tip positions that contradict the drawn ones.\n- **Panel D:** numbers 14 and 15 overlap and 14 cannot be read.\n\nThe rest are low: small note-versus-point mismatches, unlabelled items, lines crossing labels, tile joints drawn through the stair block, false precision in the People list, and hard-coded numbers in the script.\n\n`analysis/floorplan/README.md` appeared in the repository during my run; I did not review it. My working files are in `<scratch>\\verify\\script-and-figure\\` (`recheck.py` is the independent recomputation; `run\\` holds the reproduced outputs)."
+}
