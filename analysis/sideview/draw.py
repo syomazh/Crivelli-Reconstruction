@@ -398,7 +398,7 @@ def elevation(data, z, h, s, fonts, layer="main", margin=(70, 30, 30, 50), weigh
     of it replaced, what is not seen hatched, the measured parts on top, then dimensions and labels."""
     f_dim, f_lab = fonts
     panel = Panel(z, h, s, margin, mirror=CAM["mirror"])
-    if traced:
+    if traced and data.get("traced", True):     # "traced": false in the data gives a plain structural drawing
         panel.paste(trace(face_texture(data, z, h, min(s, 220)), radius=max(2.0, min(s, 220) / 45)))
         blank_outside(panel, data["silhouette"])
         for r in data["false_regions"]:                      # where the straightened painting shows a displaced part
@@ -427,7 +427,7 @@ def section(data, sc, fonts):
     sec = [q for q in sc.get("profile", data.get("section", []))]
     o = CAM["out"]
     pmax = max(p for p, H in sec if h[0] <= H <= h[1]) + 0.25
-    panel = Panel((-pmax, 0.6) if o < 0 else (-0.6, pmax), tuple(h), s, margin=(46, 12, 16, 34))
+    panel = Panel((-pmax, 0.6) if o < 0 else (-0.6, pmax), tuple(h), s, margin=(46, 12, 16 if o < 0 else 50, 34))
     pts = [(o * p, H) for p, H in sec]
     panel.poly(pts + [(-o * 0.45, sec[-1][1]), (-o * 0.45, sec[0][1])], fill=(226, 221, 211), outline=None)
     panel.line(pts, INK, 2)
@@ -517,7 +517,7 @@ def overlay(data, crop, scale, fnt, title=None):
             continue
         X = e["plane_X"]
         colour = {"bar": (0, 220, 255), "bracket": (0, 220, 255), "pole": (0, 220, 255), "relief": (255, 60, 255), "object": (255, 150, 0),
-                  "person": (255, 150, 0), "opening": (255, 255, 0), "moulding": (0, 255, 120), "band": (0, 255, 120), "step": (0, 255, 120)}.get(e["kind"], (255, 40, 40))
+                  "person": (255, 150, 0), "roof": (200, 130, 40), "opening": (255, 255, 0), "moulding": (0, 255, 120), "band": (0, 255, 120), "step": (0, 255, 120)}.get(e["kind"], (255, 40, 40))
         pts = [tuple(p) for p in e["zh"]]
         if e["shape"] == "rect":
             (a, b), (c, dd) = pts

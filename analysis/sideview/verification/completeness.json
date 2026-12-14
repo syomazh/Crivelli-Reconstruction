@@ -1,0 +1,210 @@
+{
+ "summary": "Completeness and faithfulness check of the side view (Task III), made against the sheets as they stand at commit 41fd85c (the flipped, street-viewpoint version; elevation.json measurements are unchanged by the flip, side_view_overlay.jpg is unchanged). Nothing in the repository was touched; scratch work is in <scratch>\\p15\\verify\\complete\\ (helpers ov.py and meas.py, snapshot of the checked files in snap\\, crops q_*.jpg, p_*.jpg, o_*.jpg, pair_*.jpg, n_*.jpg, m_*.jpg).\n\nMethod: every element of elevation.json was projected back onto the painting with elev.project on its own plane and compared with painted edges, both by eye on 2.4-6x enlargements and by sub-pixel edge scans along rows and columns of the painting; the street wall was also rectified and searched from pavement to roof for anything not drawn.\n\nResult: no high-severity issue. No stated headline dimension changes and no clearly visible element of the street wall itself is omitted. The main elements (corners and quoins, plinth, window, sill, grille, jar, door, all entablature members, slab, string course, loggia corner, both upper windows, pole and three brackets, three winged heads, roof cornice) sit within about 1-4 px of the paint (0.01-0.03 tile; roof lines 0.02-0.1 tile because they run almost along the line of sight). No rings, hooks, vents, lamps, ropes, inscriptions or cracks exist on the street wall; cast shadows are not drawn but the README says so. Over 60 dimension figures on the sheet agree with elevation.json; 14 were re-read on the painting and agree within the stated ranges except the small points listed.\n\nIssues found (4 medium, 9 low): (1) the parapet relief is drawn as a 0.08 x 0.18 box but is painted about 0.5 tile long and is cut off by the slab; (2) the pole across the house FRONT, whose end overhangs the street about 0.6 tile past the corner, is missing from the near-end silhouette; (3) the foot of the door (near jamb foot and threshold, Zr 6.29 to about 8.0) is hidden by the town model in the painting but drawn solid; (4) the red-brown sill course is drawn to Zr 2.82 while the paint runs to about 3.12 (known in elevation.json, not shown on the sheet). Low: parapet corner strip 0.21 drawn vs 0.28 painted; lower part of the parapet panel hidden behind the slab but drawn as seen; rim of the hole 0.04 high; grille returns not noted on the sheet; solid wall lines inside the not-painted zone; top-of-picture cut at the loggia about 25 px (0.08 tile) below the real edge; three pairs of inconsistent figures (0.64/0.63, 1.09/1.08, 6.60/6.59, plus 0.30/0.29 and 0.35/0.34); label collisions introduced by the flip; two ranges that are tighter than the paint supports (door heights +-0.01, roof height +-0.1).",
+ "findings": [
+  {
+   "id": "F01",
+   "subject": "Parapet band: relief figure on the pink panel (detail C)",
+   "verdict": "wrong",
+   "severity": "medium",
+   "detail": "Drawn as a plain box 0.08 x 0.18 tile at Zr 0.33-0.41, H 7.79-7.97 (plane X 1.95), without a label. The painting shows a pale relief of a creature (head up, body running down, a shell- or wing-like form at its lower end) that fills most of the visible triangle of the panel and is cut off by the top edge of the slab. Read on X 1.95: head top at painting (1475, 932) = Zr 0.36, H 7.97; right side at (1488, 1013) = Zr 0.24, H 7.68; far tip of the shell form at (1435, 1002) = Zr 0.76, H 7.99. So the visible part spans Zr 0.24-0.76 and H 7.67-7.99: about 0.5 tile long instead of 0.08, and its lower part is hidden behind the slab (not a complete small figure). Error: about 0.1 tile at the near side, 0.35 tile at the far side.",
+   "evidence": "<scratch>\\p15\\verify\\complete\\q_parapet.jpg (red = box as drawn, green = my reading, cyan = panel, yellow = corner strip); sheet crop n_C.jpg in the same folder",
+   "suggestion": "Replace the box by the outline of the visible part, e.g. polygon (0.24,7.68) (0.24,7.87) (0.36,7.97) (0.42,7.93) (0.76,7.99) and back along the visibility cut H = 4.19 + 0.561*(Zr + 5.953); dash the cut edge and label it 'relief, lower part hidden by the slab'. Show it on the main layer too or say in the label that it is only in detail C."
+  },
+  {
+   "id": "F02",
+   "subject": "Pole across the house front: its end and bracket in the near-end silhouette",
+   "verdict": "missing",
+   "severity": "medium",
+   "detail": "The painting shows a second pole, on the FRONT of the house at loggia level: axis at painting y about 222, about 25 px thick (about 0.065 tile), carried by an iron hook bracket with a trefoil head on the front of the corner pier (x about 1634-1659). Its hollow left end is painted at x about 1322, about 210 px left of the house corner (x about 1530-1536), so the pole overhangs the street by about 0.55-0.62 tile past the wall plane X 2.0. In a true side view from the street it is seen end-on in front of the house front: a circle about 0.07 in diameter at Zr about -0.3 and H about 9.35 (9.25-9.45 for a standoff of 0.4-0.2 tile; the standoff is not settled by the image; the street pole stands 0.28 out), with its bracket in profile. The drawn near-end silhouette (outline_near) has pilaster, entablature, slab, rail and pier but not this pole. The bird cage hanging from it and the carpet on the rail are objects, not architecture, and need not be drawn.",
+   "evidence": "<scratch>\\p15\\verify\\complete\\q_loggia.jpg (painting x 1180-1720, y 20-660 at 2.4x; cyan = house corner, red = street pole)",
+   "suggestion": "Add an end-on circle (diameter about 0.07) at about Zr -0.3, H 9.35 with a short bracket profile to the main panel and detail D, dashed or marked 'position in front of the wall assumed', and a label 'pole on the front, end-on'. Note in the README that its height differs from the street pole (9.93) by about 0.5-0.6 tile if it stands as far out."
+  },
+  {
+   "id": "F03",
+   "subject": "Foot of the street door behind the town model (main panel, detail B)",
+   "verdict": "unmarked-assumption",
+   "severity": "medium",
+   "detail": "The dashed 'hidden by the model of the town' outline (hid_model) stops at Zr 6.275. In the painting the towers of the model also hide the foot of the door: the near jamb is visible only above H about 0.2-0.5 between Zr 6.29 and 7.15 (tower top at painting (1161, 2976) = H 0.49; gap between towers at (1140, 2992) = H 0.2), and the foot of the opening with the threshold is hidden from Zr 6.29 to about 7.9-8.0. The threshold top is seen only from Zr about 8.0 to 8.87 (edge at (1114.1, 2950) = Zr 8.09, H 0.111). The frame foot (H 0) and the threshold line (H 0.13) are nevertheless drawn solid across the whole width 6.29-8.87, and elevation.json has door_threshold 'seen: all'. The stated door heights rest on the far 0.9 tile only.",
+   "evidence": "<scratch>\\p15\\verify\\complete\\q_doorfoot.jpg (red = frame, cyan = opening, yellow = threshold H 0.13, magenta = H 0)",
+   "suggestion": "Extend the hidden outline to about Zr 8.0 (roughly (6.29,0.47) (6.6,0.5) (7.15,0.2) (7.9,0.3) (8.0,0)) or dash the frame foot and threshold line between Zr 6.29 and 8.0; set door_threshold to 'seen: part'."
+  },
+  {
+   "id": "F04",
+   "subject": "Red-brown course under the window sill: far end (detail A, main panel)",
+   "verdict": "misplaced",
+   "severity": "medium",
+   "detail": "Drawn symmetric, Zr 1.01-2.82 (plane X 1.704). The painted brown strip under the slab edge runs on to painting about (1215-1218, 2806), which is Zr 3.12 on X 1.704 (2.93 if read on the ovolo plane X 1.66): about 15 px on the overlay, 0.30 tile (0.11 on the other plane) beyond the drawn end. elevation.json already carries the note 'painted to Zr 3.12 at the far end', but the sheet shows a clean symmetric end with no mark, and the 2.09 slab chain suggests the course is centred. The near end (1.01) and the height 1.937-2.154 are consistent with the painted scrolled end face.",
+   "evidence": "<scratch>\\p15\\verify\\complete\\q_sill.jpg (red = course as drawn, green = 2.82-3.12, cyan = slab)",
+   "suggestion": "Draw the far end as painted (to about 3.1) or dash the stretch 2.82-3.12 and add the note 'painted to 3.12' on detail A; mention the plane ambiguity (2.93-3.12) in the README."
+  },
+  {
+   "id": "F05",
+   "subject": "Parapet band: white corner strip (detail C, main panel)",
+   "verdict": "misplaced",
+   "severity": "low",
+   "detail": "Drawn Zr -0.05 to 0.16 (0.21 wide) on X 1.95, projecting to painting x 1522.9 and 1497.7. Painted edges, scanned on five rows y 900-1005: x 1527.3-1528.4 and 1493.3-1494.9, i.e. 4-5 px outside the drawn strip on each side. On X 1.95 that is Zr -0.09 to +0.19, width 0.28 (0.07 more than drawn); on X 1.97 it is -0.03 to +0.26, which lines up with the corner pier of the loggia above (0-0.29). The element has confidence 'low' in elevation.json but is drawn as a firm outline.",
+   "evidence": "<scratch>\\p15\\verify\\complete\\q_parapet.jpg; row scans in meas.py output (painting rows 900, 930, 960, 990, 1005)",
+   "suggestion": "Widen the strip to about 0.28 (Zr -0.09..0.19 on X 1.95, or 0..0.28 on X 1.97 under the pier) and start the pink panel at 0.19; or keep it and state the plane ambiguity."
+  },
+  {
+   "id": "F06",
+   "subject": "Parapet panel and corner strip: part hidden behind the slab is drawn as seen",
+   "verdict": "unmarked-assumption",
+   "severity": "low",
+   "detail": "The pink panel is drawn as a full rectangle Zr 0.16-1.0, H 7.15-8.095 with solid outline and fill, and hatching starts only beyond Zr 1.0. In the painting the projecting slab hides everything below a sloping line: only the triangle above H = 4.19 + 0.561*(Zr + 5.953) is seen, i.e. from H about 7.64 at Zr 0.19 to H 8.09 at Zr 1.0 (checked: the relief is cut by the slab edge at H 7.67-7.69 at Zr 0.23). About 60 percent of the drawn panel and the corner strip below H about 7.5-7.6 are therefore not shown by the picture, yet carry no hatching.",
+   "evidence": "<scratch>\\p15\\verify\\complete\\q_parapet.jpg and n_C.jpg",
+   "suggestion": "Hatch the panel and strip below the visibility line (0.19,7.64)-(1.0,8.09) in detail C, or change the label to 'parapet band (seen only above the slab's edge, to Zr 1.0)'."
+  },
+  {
+   "id": "F07",
+   "subject": "Hole of the golden ray: rim and opening top",
+   "verdict": "misplaced",
+   "severity": "low",
+   "detail": "Centre and sides agree within about 2.5 px. The top of the dark opening is painted at about (1354, 1533) against (1359, 1527) from the model: about 7 px, 0.02 tile in H (inside the stated +-0.02). The top of the golden rim is painted about 11 px lower than the drawn ellipse top H 6.848, i.e. at about H 6.81 (0.04 tile); the rim is then nearer 0.53 than 0.57 high, the lower part being hidden either way.",
+   "evidence": "<scratch>\\p15\\verify\\complete\\pair_hole.jpg",
+   "suggestion": "Lower the rim top to about 6.81 (or give the rim height as 0.53-0.57) in elevation.json and the README."
+  },
+  {
+   "id": "F08",
+   "subject": "Iron grille: returns to the wall not shown or noted on the sheet",
+   "verdict": "missing",
+   "severity": "low",
+   "detail": "The grille is a cage: each of the 9 horizontal bars returns to the wall at both ends (near returns clearly painted, about 0.30-0.32 long) and the 5 uprights bend back into the lintel at the top. In a side view these returns are end-on, so the drawing shows free-ended uprights (H 2.31-5.434) and bars. The README explains this, but detail A and the main panel carry no note or end-on mark, and the label only says '5 uprights, 9 bars 0.31 apart'.",
+   "evidence": "<scratch>\\p15\\verify\\complete\\q_sill.jpg, n_A.jpg",
+   "suggestion": "Add to the detail A label 'bars return 0.30 to the wall at both ends, uprights turn into the lintel (end-on here)', or draw small end-on dots at the outer uprights."
+  },
+  {
+   "id": "F09",
+   "subject": "Solid wall lines inside the zone above the picture's top edge",
+   "verdict": "unmarked-assumption",
+   "severity": "low",
+   "detail": "The upper wall rectangle (0,8.155)-(11.2,14.75) is outlined solid, so the near corner line from about H 10.15 to 14.75 and the wall top at H 14.75 for Zr 0 to about 4.55 run as heavy solid lines through the hatched not-painted area, while the roof cornice lines next to them are correctly dashed there. In detail D the corner line continues solid to the top of the panel.",
+   "evidence": "<scratch>\\p15\\verify\\complete\\m_tr.jpg, n_D.jpg",
+   "suggestion": "Split the outline as was done for the roof lines: dash the corner line above the cut and the wall top for Zr below 4.55."
+  },
+  {
+   "id": "F10",
+   "subject": "Top-of-picture cut at the loggia; band above the corner impost",
+   "verdict": "misplaced",
+   "severity": "low",
+   "detail": "The top of the side-opening polygon, (1.19,11.269)-(0.29,10.367), projects to painting y about 42-46, but the painted surface starts at y 17: a strip about 25-29 px (0.08 tile in H) that the painting does show is inside the hatched zone. That strip holds the start of the curve of the arch on both jambs (far jamb upright to H about 11.2-11.35, then curving; near jamb upright to H about 10.4 at the edge). The band above the corner impost is cut level at H 10.13, while the painting shows it up to the sloping edge, H 10.16 at Zr 0 to 10.45 at Zr 0.29 (up to 0.3 tile more at its inner edge). The roof lines use y 17 for the same cut, so the sheet is not uniform.",
+   "evidence": "<scratch>\\p15\\verify\\complete\\q_arch.jpg (red = opening as drawn, green = pier, yellow = far band)",
+   "suggestion": "Move the cut to the true edge: opening top (1.19,11.35)-(0.29,10.45), corner_above top from (0,10.16) to (0.29,10.45), and show the first curve of both jambs."
+  },
+  {
+   "id": "F11",
+   "subject": "Inconsistent figures on the sheet",
+   "verdict": "label",
+   "severity": "low",
+   "detail": "Detail B: the far jamb is labelled 'jamb 0.64' inside the drawing and '0.63' in the chain below (value 0.635); the subtitle says 'opening 1.09 x 5.17' while the chain and the table say 1.08 (value 1.085; the README text also has 1.09). Main panel: the vertical chain shows 6.60 for the upper wall, the table 6.59 (value 6.595). Detail A subtitle 'grille 0.30 out' against the table 'Grille, projection 0.29' (0.295). Detail C label 'string course, 0.35 out' against the section mark 0.34 (0.345/0.335). All are rounding of half-values in two places of the script.",
+   "evidence": "<scratch>\\p15\\verify\\complete\\n_B.jpg, n_A.jpg, n_C.jpg, n_tab1.jpg",
+   "suggestion": "Round once (one helper for labels, chains and tables) or store the values to two decimals in elevation.json; correct 1.09 in the README."
+  },
+  {
+   "id": "F12",
+   "subject": "Label collisions on the flipped main panel",
+   "verdict": "label",
+   "severity": "low",
+   "detail": "After the flip several labels collide: 'hole of the golden ray ... H 6.57' and 'loggia: open to the street, 0.98 wide; head not painted' run over the right frame line of the panel; 'beyond the corner: the archway over the street' sits on the H-axis tick '3'; 'hidden in the painting by the model of the town' lies on the bottom dimension chain and covers its tick at Zr 6.29; 'hidden by the mitre' overprints the near quoin outline; the leader of 'window, iron grille' crosses the figure 3.25. All remain legible but the 6.29 tick is lost. The header, details A-D, G and both tables are readable.",
+   "evidence": "<scratch>\\p15\\verify\\complete\\m_bl.jpg, m_br.jpg, m_ml.jpg, m_mr.jpg, m_tr.jpg",
+   "suggestion": "Shift these label anchors in elevation.json (labels section) for the mirrored layout; move the 'hidden by the model' text above H 1.2."
+  },
+  {
+   "id": "F13",
+   "subject": "Two ranges tighter than the paint supports",
+   "verdict": "label",
+   "severity": "low",
+   "detail": "Door: the frame top reads H 5.560, 5.563 and 5.569 on three columns (Zr 6.6, 7.6, 8.4) against 5.55; the threshold top reads H 0.111-0.115 (Zr 8.1 and 8.4) against 0.13; the opening head reads 5.304. The opening height is then 5.18-5.19 against '5.17 +-0.01' and the frame height 5.56-5.57 against '5.55 +-0.01'; +-0.02 would cover both. Roof: the top edge of the crowning fascia is within 2.5 px of the drawn line everywhere, but there one pixel is about 0.08 tile of height; held at the drawn projection the painted edge gives H 16.77 at Zr 10.9, 16.71 at 9.6, 16.62 at 8.4 and 16.59 at 7.4, so '16.78 +-0.1' holds only at the far end (or the projection varies by 0.015). The first fascia of the roof cornice reads 0.05 higher (14.81) on all five rows.",
+   "evidence": "edge scans with <scratch>\\p15\\verify\\complete\\meas.py (columns x 1146, 1120, 1101; rows y 150-750 for the roof lines)",
+   "suggestion": "Give the door heights as +-0.02 and the roof height as 16.6-16.8 (or +-0.2), and say that the roof edge is read where it is nearest square-on (far end)."
+  },
+  {
+   "id": "K01",
+   "subject": "Near and far corners, both quoin chains, length 11.20",
+   "verdict": "ok",
+   "severity": "none",
+   "detail": "Near corner line and the 19 near quoin blocks (inner edges 0.327/0.505) match the paint within 2.5 px. Far corner: the dark corner line is painted at x 1047.7-1057.1 on rows y 2300-2700, i.e. Zr 11.0-11.5 with its centre at 11.1-11.3; the drawn 11.20 and the stated range 11.03-11.27 are fair. Far quoins (9.945/10.28) match within 2 px and are drawn long as painted, which the README states.",
+   "evidence": "pair_far1.jpg, pair_far2.jpg, p_lowA.jpg in the scratch folder"
+  },
+  {
+   "id": "K02",
+   "subject": "Street window: frame, opening, lintel, top course",
+   "verdict": "ok",
+   "severity": "none",
+   "detail": "Row y 2350: painted edges at x 1436.8, 1395.5, 1332.4, 1302.8 against 1437.1, 1393.9, 1332.7, 1301.5 from the drawing (at most 1.6 px, 0.02 tile). Columns x 1420 and 1360: frame top H 5.557-5.558 (drawn 5.558-5.559), opening head and lintel joint 5.239-5.242 (5.239), wall top 5.699-5.702 (5.696). Stated 0.99 / 1.84 / 0.84 / 3.25 / 2.93 / 0.32 confirmed.",
+   "evidence": "o_win.jpg; meas.py scans"
+  },
+  {
+   "id": "K03",
+   "subject": "Sill slab, grille, jar and plant",
+   "verdict": "ok",
+   "severity": "none",
+   "detail": "Slab ends (Zr 0.856 and 2.95 on X 1.613) match the painted corners; the brown course near end (1.01) and its scrolled section agree with the painted end face. Five uprights and nine bars counted on the painting; spacings 0.51/0.42/0.31/0.21 are as painted and disclosed. Jar: axis Zr 1.78, H 2.31-2.97, diameter 0.29, yellow band 2.72-2.79 all agree. The plant head is a schematic 12-gon (painted foliage H 3.07-3.75, 0.47-0.56 wide); acceptable and labelled.",
+   "evidence": "q_sill.jpg, o_sill.jpg, n_A.jpg"
+  },
+  {
+   "id": "K04",
+   "subject": "Street door: frame, opening, lintel joint, widths",
+   "verdict": "ok",
+   "severity": "none",
+   "detail": "Rows y 2300, 2500, 2700: frame edges at Zr 6.24-6.35 and 8.81-8.96 (drawn 6.29, 8.87), opening edges at 7.10-7.23 and 8.25-8.26 (7.15, 8.235). Lintel joint H 5.29-5.31 (5.295). Unequal jambs 0.86/0.635 are as painted and labelled. Widths 2.58 and 1.08-1.09 confirmed. See F03 and F13 for the foot.",
+   "evidence": "p_door.jpg, p_doorhead.jpg, q_doorfoot.jpg; meas.py scans"
+  },
+  {
+   "id": "K05",
+   "subject": "Plinth and wall foot",
+   "verdict": "ok",
+   "severity": "none",
+   "detail": "Plinth top reads H 0.40-0.41 at Zr 0.9 and 2.95 and 0.41 on the far part (drawn 0.391; 1-2 px). Wall foot reads H 0.00-0.02 at Zr 0.9-3.0 and 0.00-0.04 at Zr 8.2-9.5 (the dark foot line is about 3 px wide and centred about 1.5 px above H 0; 0.05 at Zr 10). 'One straight foot on X 2.0' holds within about 0.05 tile.",
+   "evidence": "meas.py column scans x 1450, 1350, 1300 and row scans y 2880-2965"
+  },
+  {
+   "id": "K06",
+   "subject": "Entablature members, slab, string course",
+   "verdict": "ok",
+   "severity": "none",
+   "detail": "Nine drawn lines (5.696, 5.824, 6.008, 6.167, 6.917, 7.093, 7.150, 8.095, 8.155) were followed on rows y 1250-1950 (Zr 0-9.3): the nearest painted edge is 0.0-2.9 px away, at most 0.017 tile in H. Mitres at the near corner and the stop of the bed moulding 0.2 short of the corner agree with the paint. The main frieze foot is correctly dashed and hatched as unseen. All eight figures of the detail C chain (0.13 / 0.18 / 0.16 / 0.18 / 0.57 / 0.23 / 0.95 / 0.06, total 1.45) agree with elevation.json.",
+   "evidence": "o_entnear.jpg, o_entfar.jpg, o_entwide.jpg, n_C.jpg; meas.py scans"
+  },
+  {
+   "id": "K07",
+   "subject": "Loggia corner: pier, side opening, wall-end band, imposts",
+   "verdict": "ok",
+   "severity": "none",
+   "detail": "Pier 0-0.29, opening 0.29-1.27 (0.98), band 1.27-1.52 with its fanned joints and the first curve at H 11.2-11.6 agree with the paint. Corner impost reads 9.80-9.95 and the wall-end impost 9.97-10.11 on their own planes against 9.84-9.95 and 9.95-10.06 drawn (within 0.05). 'Head not painted' is correct: only the first curve of each jamb is inside the picture (see F10). The upper-wall masonry is regular coursed ashlar; the lattice look in the painting is perspective only.",
+   "evidence": "q_loggia.jpg, q_arch.jpg, q_rect_upper.jpg, n_D.jpg"
+  },
+  {
+   "id": "K08",
+   "subject": "Upper windows, pole, brackets, winged heads",
+   "verdict": "ok",
+   "severity": "none",
+   "detail": "Both recesses, openings and lintel joints match within 2-3 px; the far window is 1.22 times the near one as painted and the table says so. Pole: painted at H 9.90-9.99 on X 1.72 at Zr 2.2, 4.2 and 7.2 (drawn 9.89-9.97); ends at 1.71 and 11.18 match the paint. Brackets at 2.43, 5.87, 9.64 match (bracket 1 meets the wall at (1317.5, 737) against (1316.3, 737.4)). The three winged heads coincide with the painted reliefs; they are schematic outlines.",
+   "evidence": "o_up1.jpg, o_up2.jpg, pair_w1.jpg, pair_polefar.jpg; meas.py row scans y 700, 1000, 1300"
+  },
+  {
+   "id": "K09",
+   "subject": "Roof cornice",
+   "verdict": "ok",
+   "severity": "none",
+   "detail": "All six drawn edges were followed on rows y 150-750 (Zr 5.2-11.1): the painted edge is 0.2-4.0 px from the drawn line everywhere. Because these edges run almost along the line of sight, that is 0.01-0.19 tile if put on the height (see F13). The far-end profile and the H 16.78 top at the far corner agree with the paint; the near part above the picture is dashed.",
+   "evidence": "pair_roof1.jpg, pair_roof2.jpg, pair_rooftop.jpg; meas.py scans"
+  },
+  {
+   "id": "K10",
+   "subject": "Nothing else on the street wall; assumed parts marked",
+   "verdict": "ok",
+   "severity": "none",
+   "detail": "The rectified wall between window and door and between door and far corner shows plain coursed masonry only: no rings, hooks, vents, lamps, ropes, inscriptions, cracks or birds on the street side. Cast shadows (pole, grille, model) are not drawn, which the README states. Hatching or dashing is present for the zone above the picture, the frieze foot, the parapet beyond Zr 1.0, the foot of the upper wall, the near part of the roof cornice and the parts hidden by the model, mitre and cope; rule-continued masonry is light grey and explained in the header. Exceptions are F03, F06 and F09.",
+   "evidence": "q_rect_mid.jpg, q_rect_upper.jpg, m_*.jpg"
+  },
+  {
+   "id": "K11",
+   "subject": "Dimension figures and tables",
+   "verdict": "ok",
+   "severity": "none",
+   "detail": "Checked against elevation.json and found correct: main chain 0.99 / 1.84 / 3.46 / 2.58 / 2.33 / 11.20; upper chain 0.98 / 1.48 / 2.40 / 1.16 / 2.92 / 1.97; vertical chains 5.70 / 1.45 / 1.00 / 2.03 / 16.78 and 1.78 / 1.88 / 0.89 / 2.05; detail A 0.21 / 0.31 / 0.42 / 0.51, 0.32, 2.93, 0.37, 0.51 / 0.84 / 0.50, 2.09, 3.12; detail B 0.86, 2.58, 0.25 / 5.17 / 0.13; detail D 0.61 / 0.92 / 0.87 / 1.23 / 0.25 / 0.98 / 0.29, 3.44, 1.69, 0.11; both tables (42 dimensions, 12 proportions). Re-read on the painting and inside the stated ranges: 0.99, 1.84, 0.84, 3.25 (5.558 minus 2.31), 2.58, 1.08-1.09, 5.70, 0.39 plinth (0.40-0.41), slab 7.08-7.14, string course 8.10-8.15, pole 9.90-9.99, 11.20, 0.98, 16.78 at the far end. Exceptions are in F11 and F13.",
+   "evidence": "n_tab1.jpg, n_tab2.jpg, n_A.jpg, n_B.jpg, n_C.jpg, n_D.jpg; snap\\elevation.json and snap\\side_view_data.json in the scratch folder"
+  }
+ ]
+}

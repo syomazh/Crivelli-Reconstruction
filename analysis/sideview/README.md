@@ -40,7 +40,7 @@ Coordinates are those of Tasks I and II, in tiles (one tile is one square of the
 4. **Straightening the painting.** `elev.py` redraws any plane X of the painting as a true side view at a chosen number of pixels per tile. Parts in that plane come out in their true shape. Parts in front of it come out displaced and stretched, so each projecting part is measured in its own plane. How far a moulding stands out is found in two ways: from its mitre at the near corner, where it turns from the front onto the street side (taking the same projection on both faces), and from its cut end at the far corner. The two ways agree within 0.01 to 0.03 tile for the main cornice.
 5. **Survey.** Five subagents, one per zone, measured the parts on straightened views and on enlargements of the painting: masonry, openings, entablature, upper storey, roof cornice and near end. Their reports are in `survey_reports/` (192 measured parts). I compared the reports with each other and with my own readings and decided the cases where they disagreed (listed under "Choices"). `build_elevation.py` holds those decisions and writes `elevation.json`.
 6. **Drawing.** `draw.py` draws the sheets from `elevation.json`. Outlines, frames, bars, mouldings and dimensions are drawn from the measured numbers. The joints of the masonry and the carved ornament are traced from the straightened painting by a filter, so they sit where the painting has them. Where the straightened painting shows something that is not the wall there (the grille, the sill, the pole, the brackets, the golden ray, the model of the town, each seen in front of the wall), the place is blanked and the courses are continued by rule from the measured joints, in a lighter grey. What the picture does not show at all is hatched or dashed.
-7. **Check.** `side_view_overlay.jpg` projects the measured outlines back onto the painting. Four subagents then checked the result independently; see "Independent check".
+7. **Check.** `side_view_overlay.jpg` projects the measured outlines back onto the painting. An independent check by four subagents was started and stopped half way; see "Independent check".
 
 ## The street side, part by part
 
@@ -200,7 +200,7 @@ The simple ratios in the last column are what the numbers happen to be close to.
 
 ## Independent check
 
-Four subagents are checking the drawing independently (a blind re-measurement, completeness against the painting, the code and data, and the inconsistency claims). Their results will be added here.
+**Not finished.** Four subagents were set to check the drawing independently (a blind re-measurement, completeness against the painting, the code and data, and the inconsistency claims). The owner then asked to keep the work cheap (Prompt 18) and the check was stopped. Two of the four had reported: `verification/code-data.json` and `verification/completeness.json`. Their reports are saved as they came. Nothing from them has been examined or folded into the drawing, the data or this text. By their own account no finding changes a headline dimension; the findings they rank highest, and the two checks that never reported, are listed in [`TODO.md`](../../TODO.md).
 
 ## Files
 
@@ -216,6 +216,6 @@ Four subagents are checking the drawing independently (a blind re-measurement, c
 | `elev.py` | The camera with the lean of the house; converts between painting pixels and tiles on a plane; redraws a plane of the painting as a side view. |
 | `check_lean.py`, `lean_check.json` | How far painted verticals lean. |
 | `survey_reports/` | The five zone reports of the survey subagents. |
-| `verification/` | The four reports of the independent check. |
+| `verification/` | The two reports of the independent check that were finished (`code-data.json`, `completeness.json`); not yet folded in. |
 
 To redraw: `python analysis/sideview/build_elevation.py`, then `python analysis/sideview/draw.py` (under a minute; Python 3 with numpy, scipy and Pillow).

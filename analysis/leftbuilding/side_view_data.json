@@ -1,0 +1,247 @@
+{
+ "unit": "one pavement tile",
+ "camera_as_is": "the same painted points read without taking the lean of the house out",
+ "dimensions": [
+  {
+   "what": "Brick block: length seen (picture's edge to its far end)",
+   "tiles": 4.59,
+   "range": "+-0.05",
+   "group": "stair block"
+  },
+  {
+   "what": "Brick block: depth of its far end",
+   "tiles": 7.12,
+   "range": "7.10 ... 7.15",
+   "group": "stair block"
+  },
+  {
+   "what": "Landing: height above the pavement",
+   "tiles": 5.0,
+   "range": "+-0.03",
+   "group": "stair block"
+  },
+  {
+   "what": "Landing: length (top riser to the far end)",
+   "tiles": 1.92,
+   "range": "+-0.08",
+   "group": "stair block"
+  },
+  {
+   "what": "Stair: rise of one step",
+   "tiles": 0.38,
+   "range": "0.36 ... 0.39",
+   "group": "stair block"
+  },
+  {
+   "what": "Stair: going of one step",
+   "tiles": 0.49,
+   "range": "0.43 ... 0.57 between steps",
+   "group": "stair block"
+  },
+  {
+   "what": "Stair: risers from the pavement to the landing (6 seen)",
+   "tiles": 13.0,
+   "range": "13 or 14",
+   "group": "stair block"
+  },
+  {
+   "what": "Stair: depth of the first riser (outside the picture)",
+   "tiles": -0.68,
+   "range": "-0.4 ... -1.1",
+   "group": "stair block"
+  },
+  {
+   "what": "Parapet: height above the landing, with coping",
+   "tiles": 2.72,
+   "range": "+-0.05",
+   "group": "stair block"
+  },
+  {
+   "what": "Parapet: top above the pavement",
+   "tiles": 7.72,
+   "range": "+-0.05",
+   "group": "stair block"
+  },
+  {
+   "what": "Parapet: length",
+   "tiles": 1.97,
+   "range": "+-0.05",
+   "group": "stair block"
+  },
+  {
+   "what": "Small window: width of the frame",
+   "tiles": 1.18,
+   "range": "+-0.04",
+   "group": "stair block"
+  },
+  {
+   "what": "Small window: height of the frame",
+   "tiles": 0.71,
+   "range": "+-0.04",
+   "group": "stair block"
+  },
+  {
+   "what": "Small window: foot of the frame above the pavement",
+   "tiles": 2.87,
+   "range": "+-0.04",
+   "group": "stair block"
+  },
+  {
+   "what": "Opening under the stair: width",
+   "tiles": 1.63,
+   "range": "+-0.08",
+   "group": "stair block"
+  },
+  {
+   "what": "Opening under the stair: height",
+   "tiles": 2.1,
+   "range": "head hidden; Task II",
+   "group": "stair block"
+  },
+  {
+   "what": "Brick face in front of the stone front",
+   "tiles": 1.36,
+   "range": "1.1 ... 1.8 with the plane",
+   "group": "planes"
+  },
+  {
+   "what": "Stone front: depth of the far corner",
+   "tiles": 15.48,
+   "range": "13.9 ... 17.5 with the plane",
+   "group": "stone front"
+  },
+  {
+   "what": "Stone front: length seen (picture's edge to the far corner)",
+   "tiles": 8.89,
+   "range": "scales with the plane",
+   "group": "stone front"
+  },
+  {
+   "what": "Lower storey: pavement to the lower cornice",
+   "tiles": 11.67,
+   "range": "+-0.1",
+   "group": "stone front"
+  },
+  {
+   "what": "Lower cornice: height of what is seen",
+   "tiles": 0.18,
+   "range": "+-0.05",
+   "group": "stone front"
+  },
+  {
+   "what": "Lower cornice: stands out",
+   "tiles": 0.4,
+   "range": "+-0.05",
+   "group": "stone front"
+  },
+  {
+   "what": "Upper storey: lower cornice to the main cornice",
+   "tiles": 4.88,
+   "range": "+-0.1",
+   "group": "stone front"
+  },
+  {
+   "what": "Main cornice: height of what is seen",
+   "tiles": 0.35,
+   "range": "+-0.05",
+   "group": "stone front"
+  },
+  {
+   "what": "Main cornice: stands out",
+   "tiles": 0.6,
+   "range": "+-0.05",
+   "group": "stone front"
+  },
+  {
+   "what": "Main cornice: front top edge above the pavement",
+   "tiles": 16.9,
+   "range": "+-0.1",
+   "group": "stone front"
+  },
+  {
+   "what": "Upper storey: width of bay 1",
+   "tiles": 2.11,
+   "range": "+-0.1",
+   "group": "stone front"
+  },
+  {
+   "what": "Upper storey: width of the pier between the bays",
+   "tiles": 1.56,
+   "range": "+-0.1",
+   "group": "stone front"
+  },
+  {
+   "what": "Upper storey: width of bay 2 (to the side of the far pier)",
+   "tiles": 2.63,
+   "range": "+-0.1; 3.09 to the pier's face",
+   "group": "stone front"
+  },
+  {
+   "what": "Upper storey: width of the far pier's face",
+   "tiles": 1.85,
+   "range": "+-0.1",
+   "group": "stone front"
+  },
+  {
+   "what": "Dovecote storey: length",
+   "tiles": 3.6,
+   "range": "+-0.1",
+   "group": "dovecote"
+  },
+  {
+   "what": "Dovecote storey: depth of its near end",
+   "tiles": 11.82,
+   "range": "+-0.1",
+   "group": "dovecote"
+  },
+  {
+   "what": "Dovecote storey: seen from this height up",
+   "tiles": 19.02,
+   "range": "its foot is hidden",
+   "group": "dovecote"
+  },
+  {
+   "what": "Dovecote storey: cut by the picture's top edge at (far end)",
+   "tiles": 25.61,
+   "range": "",
+   "group": "dovecote"
+  }
+ ],
+ "proportions": [
+  {
+   "what": "Stair: going to rise",
+   "a": 0.49,
+   "b": 0.38,
+   "ratio": 1.307,
+   "close_to": "4 : 3"
+  },
+  {
+   "what": "Lower storey to upper storey",
+   "a": 11.67,
+   "b": 4.88,
+   "ratio": 2.391,
+   "close_to": "12 : 5"
+  },
+  {
+   "what": "Parapet height to landing height",
+   "a": 2.72,
+   "b": 5.0,
+   "ratio": 0.544,
+   "close_to": "6 : 11"
+  },
+  {
+   "what": "Bay 2 to bay 1",
+   "a": 2.63,
+   "b": 2.11,
+   "ratio": 1.246,
+   "close_to": "5 : 4 (unequal)"
+  },
+  {
+   "what": "Main cornice out to lower cornice out",
+   "a": 0.6,
+   "b": 0.4,
+   "ratio": 1.5,
+   "close_to": "3 : 2"
+  }
+ ]
+}

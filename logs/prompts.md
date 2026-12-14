@@ -206,3 +206,11 @@ session `4b9a3f59` · via claude-desktop
 ```text
 **V.** Plan side view of building on the left. the one with thew staircase and red man. in unti floor tiles. similar to how other building was done
 ```
+
+## Prompt 18 — 2026-12-13 20:28:26 -06:00
+
+session `4b9a3f59` · via claude-desktop
+
+```text
+dont worry about ornamention for now done  just get the structure done cheaply.  write down anything that u stopped working on soemwhere. so that we can pick up on it later .
+```
