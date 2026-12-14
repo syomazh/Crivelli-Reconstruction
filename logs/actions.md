@@ -318,3 +318,23 @@ Commits carry a `Prompt: N` trailer, so `git log --grep "^Prompt: N$"` lists the
   - Decisions made for the owner: stop both background jobs rather than let them finish (cost); keep the stair's unseen foot as a dashed continuation by rule; draw the dovecote storey in the plane of the stone front without checking it; name the people on the landing instead of drawing them.
 - **Files:** `analysis/leftbuilding/build_elevation.py` (rewritten), `analysis/leftbuilding/elevation.json`, `side_view.jpg`, `side_view_painting.jpg`, `side_view_overlay.jpg`, `side_view_data.json`, `README.md`, `survey_workflow.js` (new), `analysis/sideview/draw.py` (changed), `analysis/sideview/README.md` (changed), `analysis/sideview/verification/` (new, two reports), `TODO.md` (new), `AGENTS.md` (changed).
 - **Result:** A structure-only side view of the left building in tiles: brick block 4.60 long as seen (picture's edge to depth 7.12) with a stair of rise 0.375 and going 0.49, landing at 5.00, parapet to 7.72; stone front 1.36 behind it, seen from 6.58 to the far corner at 15.48, lower cornice at 11.67, upper storey 4.88 with two sunk bays, main cornice at 16.55 to 16.90; dovecote storey from depth 11.82 to 15.42. All of it is one reading by the main session, unchecked, and the stone front's plane is still the choice of Task II. Ornament, masonry, people, poles, the survey and the checks are listed in `TODO.md`.
+
+## Prompt 19 — Finish everything in TODO.md, with thorough independent checks
+
+- **When / who:** 2026-12-13 20:42 -06:00 onward · Claude Opus 5.5 (Claude Code desktop; the owner switched the model with /model) · session `4b9a3f59`
+- **Took:** in progress (prompt arrived 20:42:18); the final figure is added at the end of this entry.
+- **Asked:** Finish the work listed in `TODO.md` and verify everything thoroughly.
+- **Did:**
+  - Read the saved briefs of the stopped checks and survey, and split the work into two workflows that run at the same time, each with its own files so they do not overwrite each other:
+    - `finish-house-side-view` (run `wf_57518343-262`, 5 subagents), Task III: one agent re-checks each of the 51 saved findings (`analysis/sideview/verification/code-data.json`, `completeness.json`) on the painting and in the code and corrects what holds, and fixes the "camera as is" column (roof top 18.11 → about 17.4); at the same time the two checks that never reported run again (blind re-measurement, the README's claims). A second agent folds those two in and brings the README in line, then a fifth agent checks all corrections adversarially.
+    - `finish-left-building` (run `wf_d569b746-497`, 8 subagents), Task V: three survey agents (stair block with the people, stone front, dovecote storey), each told the main session's structure numbers only to check them after measuring; one agent then builds the full data, drawing and README; three independent checkers (completeness against the painting, a blind re-measurement, code/data/claims); one agent folds the checks in.
+  - Every brief starts with the delegation marker, repeats the image-only rule, keeps the checkers read-only (they run the scripts on scratch copies), and forbids touching `logs/`, `TODO.md`, `AGENTS.md`, commits and pushes. `analysis/sideview/draw.py` is shared by both buildings; only the house agents may change it freely, and a left-building agent that must change it has to switch the change on by a key in the left building's data and show that the house's sheets come out the same.
+
+## Prompt 20 — Same quality as the house
+
+- **When / who:** 2026-12-13 20:45 -06:00 · Claude Opus 5.5 (Claude Code desktop) · session `4b9a3f59`
+- **Took:** in progress (prompt arrived 20:45:58, while Prompt 19 was being worked on; the two overlap).
+- **Asked:** (Sent during Prompt 19.) Make the side view of the left building of the same quality as that of the right building (the house).
+- **Did:**
+  - Wrote that standard into the briefs of the left-building workflow, which was launched after this message arrived: the survey agents are shown the house's sheet as the level of detail wanted, and the drawing agent must match it point by point (traced line work in each face's plane, masonry continued by rule where hidden, hatched unseen parts, details at large scale, sections of each moulding, plane views on the painting sheet, overlay, full tables and README). One checker judges the result against the house's sheet explicitly.
+  - The rest is the work of Prompt 19; its entry records the outcome.

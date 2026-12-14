@@ -214,3 +214,19 @@ session `4b9a3f59` · via claude-desktop
 ```text
 dont worry about ornamention for now done  just get the structure done cheaply.  write down anything that u stopped working on soemwhere. so that we can pick up on it later .
 ```
+
+## Prompt 19 — 2026-12-13 20:42:18 -06:00
+
+session `4b9a3f59` · via claude-desktop
+
+```text
+ok finish the the TODO verify everything througoughly.
+```
+
+## Prompt 20 — 2026-12-13 20:45:58 -06:00
+
+session `4b9a3f59` · via claude-desktop
+
+```text
+make it the same quality as the right building
+```
