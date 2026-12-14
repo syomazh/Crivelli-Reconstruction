@@ -20,6 +20,7 @@ Usage: python draw.py [folder with elevation.json; default: this folder]
 """
 import json
 import math
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
 import numpy as np
@@ -71,9 +72,10 @@ def dashed(d, p, q, fill, width=1, dash=8, gap=6):
 
 
 def fmt(v, nd=2):
-    """A length in tiles: two decimals, without a trailing zero pair."""
-    s = f"{v:.{nd}f}"
-    return s
+    """A length in tiles, two decimals, rounded half up (0.635 -> 0.64, 0.295 -> 0.30), so that one value prints the same in
+    labels, chains and tables (float formatting gave 0.63 for 0.635 but 0.30 for 0.295)."""
+    q = Decimal(repr(round(float(v), 6))).quantize(Decimal(1).scaleb(-nd), rounding=ROUND_HALF_UP)
+    return f"{q:.{nd}f}"
 
 
 def profile_fn(profile):
@@ -303,7 +305,7 @@ def load(folder=HERE):
 def draw_part(panel, e, weight=1.0):
     colour, width, tint = STYLE[e["kind"]]
     width = max(1, int(round(e.get("width", width) * weight)))
-    dash = (6, 5) if e.get("seen") == "none" else None
+    dash = (6, 5) if e.get("seen") == "none" or e.get("dash") else None      # "dash": seen, but drawn dashed (e.g. painted, not symmetric)
     tint = tuple(e["fill"]) if e.get("fill") else tint
     if e.get("nofill"):
         tint = None
@@ -332,9 +334,10 @@ def draw_parts(panel, data, layer, weight=1.0):
             draw_part(panel, e, weight)
 
 
-def masonry(panel, data, poly, which, colour=(165, 165, 165)):
+def masonry(panel, data, poly, which, colour=(165, 165, 165), quoins=None):
     """Joints continued by rule inside a polygon where the painting does not show the wall: the measured bed
-    joints, and upright joints after one measured course, the alternate courses half a block on."""
+    joints, and upright joints after one measured course, the alternate courses half a block on. quoins: a part
+    (polygon) of quoins inside which only the quoins' own joints are drawn (the heights of its corners)."""
     m = data["masonry"][which]
     zs, hs = [p[0] for p in poly], [p[1] for p in poly]
     z0, z1, h0, h1 = min(zs), max(zs), min(hs), max(hs)
@@ -353,6 +356,16 @@ def masonry(panel, data, poly, which, colour=(165, 165, 165)):
     mask = Image.new("L", panel.im.size, 0)
     ImageDraw.Draw(mask).polygon([panel.P(*p) for p in poly], fill=255)
     panel.im.paste(layer, (0, 0), mask)
+    if quoins:
+        qp = [tuple(p) for p in quoins["zh"]]
+        ql = Image.new("RGB", panel.im.size, (255, 255, 255))
+        qd = ImageDraw.Draw(ql)
+        for h in sorted({p[1] for p in qp}):
+            if h0 <= h <= h1:
+                qd.line([panel.P(z0, h), panel.P(z1, h)], fill=colour, width=1)
+        qm = Image.new("L", panel.im.size, 0)
+        ImageDraw.Draw(qm).polygon([panel.P(*p) for p in qp], fill=255)
+        panel.im.paste(ql, (0, 0), Image.composite(qm, Image.new("L", panel.im.size, 0), mask))
     panel.d = ImageDraw.Draw(panel.im, "RGBA")
 
 
@@ -400,13 +413,18 @@ def elevation(data, z, h, s, fonts, layer="main", margin=(70, 30, 30, 50), weigh
     panel = Panel(z, h, s, margin, mirror=CAM["mirror"])
     if traced and data.get("traced", True):     # "traced": false in the data gives a plain structural drawing
         panel.paste(trace(face_texture(data, z, h, min(s, 220)), radius=max(2.0, min(s, 220) / 45)))
-        blank_outside(panel, data["silhouette"])
+        parts = {e["id"]: e for e in data["elements"]}
         for r in data["false_regions"]:                      # where the straightened painting shows a displaced part
             panel.poly([tuple(p) for p in r["poly"]], fill=(255, 255, 255), outline=None)
             if r.get("fill"):
-                masonry(panel, data, r["poly"], r["fill"])
-    seen_limit(panel, data, f_lab, label=labels and layer == "main")
-    draw_parts(panel, data, layer, weight)
+                masonry(panel, data, r["poly"], r["fill"], quoins=parts.get(r.get("quoins")))
+        blank_outside(panel, data["silhouette"])             # after the false regions, so that their rule stops at the outline
+    if data.get("hatch_over_parts"):            # the hatch drawn over the parts, so that a filled part shows where it is not seen
+        draw_parts(panel, data, layer, weight)
+        seen_limit(panel, data, f_lab, label=labels and layer == "main")
+    else:
+        seen_limit(panel, data, f_lab, label=labels and layer == "main")
+        draw_parts(panel, data, layer, weight)
     panel.frame()
     dimensions(panel, data["dimensions"].get(layer, []), f_dim)
     if labels:
@@ -463,9 +481,9 @@ def key_drawing(data, fonts, s=34):
 
 # ---------- the painting as a side view, and the check on the painting
 
-def painting_view(data, z, h, s, fonts, outlines=True, X=None, grid=1.0, margin=(60, 20, 20, 40), only=None):
+def painting_view(data, z, h, s, fonts, outlines=True, X=None, grid=1.0, margin=(60, 20, 20, 40), only=None, tol=0.03):
     """The painting straightened into the side view, in colour. X = None takes every height in the plane of
-    the street face (the section); a number takes the single plane X = that number."""
+    the street face (the section); a number takes the single plane X = that number (parts within tol of it are outlined)."""
     f_dim, f_lab = fonts
     panel = Panel(z, h, s, margin, mirror=CAM["mirror"])
     panel.paste(face_texture(data, z, h, min(s, 220)) if X is None else texture(z, h, min(s, 220), X0=X))
@@ -482,9 +500,11 @@ def painting_view(data, z, h, s, fonts, outlines=True, X=None, grid=1.0, margin=
         for e in data["elements"]:
             if e.get("no_overlay") or e["kind"] in ("hidden", "ground", "outline", "object", "person"):
                 continue
-            if X is not None and abs(e["plane_X"] - X) > 0.03:
+            if X is not None and abs(e["plane_X"] - X) > tol + 1e-6:
                 continue
-            if X is None and abs(e["plane_X"] - face_X(data, float(np.mean([p[0] for p in e["zh"]])), float(np.mean([p[1] for p in e["zh"]])))) > 0.06:
+            zm, hm = float(np.mean([p[0] for p in e["zh"]])), float(np.mean([p[1] for p in e["zh"]]))
+            # the face just below and above too: a level line on an arris lies where the section steps (verification, code-data F06)
+            if X is None and min(abs(e["plane_X"] - face_X(data, zm, hm + dh)) for dh in (-0.005, 0.0, 0.005)) > 0.06 + 1e-6:
                 continue                       # a part that stands off the face is shown in its own plane, not here
             colour = RED if e["kind"] not in ("bar", "bracket", "pole") else (0, 200, 255)
             pts = [tuple(p) for p in e["zh"]]
@@ -608,14 +628,14 @@ def numbers(data):
            "dimensions": [], "proportions": []}
     val = {}
     for m in data["measures"]:
-        row = {"what": m["what"], "tiles": round(m["value"], 2), "range": m["sure"], "group": m["group"]}
+        row = {"what": m["what"], "tiles": float(fmt(m["value"])), "range": m["sure"], "group": m["group"]}
         if "camera_as_is" in m:
             row["camera_as_is"] = m["camera_as_is"]
         out["dimensions"].append(row)
         val[m["key"]] = m["value"]
     for p in data["proportions"]:
         a, b = val[p["a"]], val[p["b"]]
-        out["proportions"].append({"what": p["what"], "a": round(a, 2), "b": round(b, 2), "ratio": round(a / b, 3), "close_to": p["near"]})
+        out["proportions"].append({"what": p["what"], "a": float(fmt(a)), "b": float(fmt(b)), "ratio": round(a / b, 6), "close_to": p["near"]})
     return out
 
 
@@ -652,7 +672,7 @@ def sheet_drawing(data, nums):
         rows.append([r["what"], fmt(r["tiles"]), r["range"].replace("+-", "\u00b1")] + ([fmt(r["camera_as_is"]) if "camera_as_is" in r else ""] if as_is else []))
     t1 = table(rows, f_small, bold, [400, 54, 160] + ([96] if as_is else []),
                "Dimensions in tiles" + (" (last column: the same points without taking the lean out)" if as_is else ""))
-    rows = [["Proportion", "a : b", "ratio", "close to"]] + [[r["what"], f"{fmt(r['a'])} : {fmt(r['b'])}", f"{r['ratio']:.2f}", r["close_to"]] for r in nums["proportions"]]
+    rows = [["Proportion", "a : b", "ratio", "close to"]] + [[r["what"], f"{fmt(r['a'])} : {fmt(r['b'])}", fmt(r["ratio"]), r["close_to"]] for r in nums["proportions"]]
     t2 = table(rows, f_small, bold, [330, 120, 56, 110], "Proportions")
     item["dims"], item["props"] = t1, t2
     rows_left = data.get("sheet_left", [["dims", "props"]])
@@ -681,7 +701,7 @@ def sheet_painting(data):
                                 "Grey: outside the painted surface. Parts that stand off the face come out displaced here; they are at the right, each in its own plane."), fs)
     col = []
     for pv in data.get("plane_views", []):
-        p = painting_view(data, tuple(pv["z"]), tuple(pv["h"]), pv["s"], fonts, X=pv["X"], grid=pv.get("grid", 0.5))
+        p = painting_view(data, tuple(pv["z"]), tuple(pv["h"]), pv["s"], fonts, X=pv["X"], grid=pv.get("grid", 0.5), tol=pv.get("tol", 0.03))
         col.append(titled(p.im, pv["title"], fh))
     if "front_crop" in data:
         x0, y0, x1, y1 = data["front_crop"]["crop"]

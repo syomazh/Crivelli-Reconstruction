@@ -1,0 +1,468 @@
+{
+ "summary": "I re-measured the street side of the house blind, using only the painting and elev.py. I did not open the drawing, its data, its reports or the README. Wall-plane items were read on the rectified plane X=2.0 with luminance and colour profiles, sampled through elev.project. Projections were found by solving the near-corner mitre pixel for (p, H), assuming the same projection on both faces. I cross-checked them where possible at the far end (assumed Zr 11.07, the measured far corner) or with the projected height on X=2 (H2-4.19 = (H-4.19)*1.97486/(1.97486-p)).\n\nWall: the corner arris is at Zr 0.03, the far corner at 11.07, the plinth at 0.39, and the ashlar ends at 5.71.\nWindow: frame Zr 0.99-2.82, opening 1.475-2.33, sill top 2.31, opening head 5.24, frame top 5.555. The sill projects 0.385.\nGrille: it projects 0.31. It has 5 uprights and 9 horizontal bars about 0.305 apart.\nDoor: frame 6.29-8.88 (top 5.56), opening 7.15-8.22 (head 5.30).\nEntablature:\n- The most-projecting slab is a thin plate. Its top is at 7.14 and it projects 0.68; the far end gives 0.72.\n- The thin course above it is the loggia parapet's top cornice continued along the street. Its top is at 8.15 and it projects about 0.33; both ends agree.\n- The tall frieze runs from 6.35 to 6.92 and projects about 0.03.\n- The round hole is centred at Zr 1.88, H 6.53, with a diameter of about 0.54.\nUpper storey:\n- The wall top is at 14.78.\n- Window w1: outline 2.72-5.12, top 12.72; opening 3.32-4.23, head 11.59.\n- Window w2: outline 6.27-9.29, top 12.69; opening 7.05-8.21.\n- The pole is at H about 9.9 and projects about 0.27.\n- The three reliefs are centred near Zr 4.32, 5.89 and 8.15, at H about 13.2.\n- The loggia's side opening is about 1.0 wide.\n- The roof cornice's top is not visible from below. Its outer soffit edge is at about 15.7 and projects about 0.85.\n\nScratch scripts and crops are in <scratch>/ (crop.py, prof.py, corner.py, e.py and the c_*.jpg and v_*.jpg views). Nothing in the repository was created or changed.",
+ "measurements": [
+  {
+   "key": "near_corner_Zr",
+   "what": "depth of near corner arris of ground-storey street wall",
+   "value": 0.03,
+   "low": 0.01,
+   "high": 0.05,
+   "how": "X=2 colour profiles at H 0.7-4.5: orange front-face strip (R-B~100) gives way to street brick (R-B~50) behind a dark outline at Zr 0.02-0.03; mitre solve of pixel (1547,3500) gives p=0.016",
+   "plane_X": 2
+  },
+  {
+   "key": "far_corner_Zr",
+   "what": "far corner of ground-storey street wall",
+   "value": 11.07,
+   "low": 11.02,
+   "high": 11.13,
+   "how": "X=2 profiles at H 1,2,3.5,4.5,5.3: brick (L~182) falls to the dark next building between 11.01 and 11.13 (about 2 px at this depth); midpoint taken",
+   "plane_X": 2
+  },
+  {
+   "key": "ground_wall_top_H",
+   "what": "top of ashlar face under the first moulding",
+   "value": 5.71,
+   "low": 5.69,
+   "high": 5.73,
+   "how": "X=2 vertical profiles at Zr 1.2, 1.3, 2.8, 6.7, 7.6, 8.6: brick ends at 5.69-5.70, a dark line runs 5.70-5.73, and the light cove moulding starts at 5.73-5.74",
+   "plane_X": 2
+  },
+  {
+   "key": "plinth_H",
+   "what": "plain plinth course at foot of wall",
+   "value": 0.39,
+   "low": 0.38,
+   "high": 0.4,
+   "how": "X=2 vertical profiles at Zr 0.6, 1.7, 3.0, 9.6: plain band from the wall foot (0.00) to the first mortar/edge line at 0.39-0.40; brick courses above",
+   "plane_X": 2
+  },
+  {
+   "key": "win_frame_z0",
+   "what": "window stone frame near edge",
+   "value": 0.99,
+   "low": 0.97,
+   "high": 1,
+   "how": "X=2 horizontal profiles at H 2.45-5.4: dark outline at 0.98-0.99, white frame from 1.00 at every height",
+   "plane_X": 2
+  },
+  {
+   "key": "win_frame_z1",
+   "what": "window stone frame far edge",
+   "value": 2.82,
+   "low": 2.8,
+   "high": 2.84,
+   "how": "Profiles between grille bars at H 3.98, 4.32, 4.62, 5.35: white frame (L~200, R-B~22) to 2.80, dark edge 2.81-2.83, brick (R-B 50-60) after. Far jamb width 0.49 equals the near jamb's 0.485",
+   "plane_X": 2
+  },
+  {
+   "key": "win_sill_top_H",
+   "what": "top of window sill slab",
+   "value": 2.31,
+   "low": 2.29,
+   "high": 2.32,
+   "how": "Joint line between sill top and jamb at H 2.31 (profiles at Zr 1.2, 1.3). Independently, the sill's frontal near-end top edge (y=2918, from x 1324 to the wall at x 1453) solves to H 2.309 at Zr 0.86",
+   "plane_X": 2
+  },
+  {
+   "key": "win_frame_top_H",
+   "what": "top of window frame",
+   "value": 5.555,
+   "low": 5.54,
+   "high": 5.57,
+   "how": "Profiles at Zr 1.2, 1.3, 1.7, 2.0: white frame up to 5.55, brick from 5.56",
+   "plane_X": 2
+  },
+  {
+   "key": "win_open_z0",
+   "what": "window opening near edge",
+   "value": 1.475,
+   "low": 1.46,
+   "high": 1.49,
+   "how": "Dark arris line at 1.47-1.48 at H 2.45-5.0; grey opening from 1.49",
+   "plane_X": 2
+  },
+  {
+   "key": "win_open_z1",
+   "what": "window opening far edge",
+   "value": 2.33,
+   "low": 2.31,
+   "high": 2.35,
+   "how": "Inside the opening the grey darkens steadily to L~100 at 2.31 (far reveal in shade); white frame starts at 2.33-2.34. Arris taken where the white begins",
+   "plane_X": 2
+  },
+  {
+   "key": "win_open_head_H",
+   "what": "head of window opening",
+   "value": 5.24,
+   "low": 5.22,
+   "high": 5.25,
+   "how": "At Zr 1.7 and 2.0 dark lintel-soffit band 5.14-5.23, white head from 5.24; joint line at 5.24 on the jamb",
+   "plane_X": 2
+  },
+  {
+   "key": "sill_projection",
+   "what": "how far the white sill slab stands out",
+   "value": 0.385,
+   "low": 0.37,
+   "high": 0.4,
+   "how": "The sill's frontal near-end top edge runs at y=2918 from x 1453 (wall) to 1324 (outer corner). on_wall(1453,2918) gives Zr 0.856, H 2.309; on_frontal(1324,2918,0.856) gives X 1.613",
+   "plane_X": 1.615
+  },
+  {
+   "key": "grille_projection",
+   "what": "plane of iron grille out from wall",
+   "value": 0.31,
+   "low": 0.29,
+   "high": 0.33,
+   "how": "The anchors run perpendicular to the wall and are painted horizontal: from the nearest upright (x 1322) to their ends at the frame face (x 1421, y 2003 and 2103). The end gives Zr 1.14; on_frontal of the upright on that frontal plane gives X 1.69. Uprights then stand on the sill (outer edge X 1.615) and the grid is rectangular on X=1.69",
+   "plane_X": 1.69
+  },
+  {
+   "key": "grille_uprights",
+   "what": "number of upright bars",
+   "value": 5,
+   "how": "On plane X=1.69 the upright centres are at Zr 1.15, 1.65, 2.05, 2.37, 2.60 (gaps 0.50, 0.40, 0.32, 0.23, shrinking with depth). Bottoms at H 2.30 on the sill; tops bend into the wall at about 5.41"
+  },
+  {
+   "key": "grille_bars",
+   "what": "number of horizontal bars",
+   "value": 9,
+   "how": "On plane X=1.69, ringed bars at H 2.65, 2.95, 3.26, 3.57, 3.87, 4.17, 4.47, 4.78, 5.09; mean spacing 0.305. Each bar turns perpendicular into the wall at the nearest upright. Short anchor stubs run from the far upright, and the upright tops bend into the wall at about 5.41 (not counted)"
+  },
+  {
+   "key": "door_frame_z0",
+   "what": "door frame near edge",
+   "value": 6.29,
+   "low": 6.27,
+   "high": 6.32,
+   "how": "X=2 profiles at H 2.0, 3.5, 4.8: dark edge 6.26-6.30, white frame from 6.33",
+   "plane_X": 2
+  },
+  {
+   "key": "door_frame_z1",
+   "what": "door frame far edge",
+   "value": 8.88,
+   "low": 8.85,
+   "high": 8.9,
+   "how": "White frame to 8.82-8.84, dark edge 8.86-8.90, brick after",
+   "plane_X": 2
+  },
+  {
+   "key": "door_frame_top_H",
+   "what": "top of door frame",
+   "value": 5.56,
+   "low": 5.55,
+   "high": 5.575,
+   "how": "Vertical profiles at Zr 6.7, 7.6, 8.6: white/brick edge at 5.562-5.567 (same as the window frame top)",
+   "plane_X": 2
+  },
+  {
+   "key": "door_open_z0",
+   "what": "door opening near edge",
+   "value": 7.15,
+   "low": 7.12,
+   "high": 7.18,
+   "how": "Dark arris line 7.12-7.18 at H 2.0, 3.5, 4.8",
+   "plane_X": 2
+  },
+  {
+   "key": "door_open_z1",
+   "what": "door opening far edge",
+   "value": 8.22,
+   "low": 8.19,
+   "high": 8.26,
+   "how": "Grey darkens to about 8.18 (far reveal in shade), white frame from 8.24-8.28. Leaves the far jamb 0.66 wide against 0.86 for the near jamb; with symmetric jambs it would be 8.02",
+   "plane_X": 2
+  },
+  {
+   "key": "door_open_head_H",
+   "what": "head of door opening",
+   "value": 5.3,
+   "low": 5.28,
+   "high": 5.31,
+   "how": "At Zr 7.6 the dark lintel soffit ends and the white head starts at 5.30; joint line at 5.29-5.31 on both jambs",
+   "plane_X": 2
+  },
+  {
+   "key": "slab_top_H",
+   "what": "top of the most-projecting cornice slab",
+   "value": 7.14,
+   "low": 7.12,
+   "high": 7.16,
+   "how": "Mitre solve of the fascia's outer top corner (1340,1020) gives p 0.682, H 7.143; fascia bottom (1340,1044) gives 7.087. Checks: the street fascia shows on X=2 at H2 8.60-8.70, which for H 7.09-7.14 means p 0.66-0.68; the far-end section at Zr 11.07 gives outer top about 7.14 at p 0.72. The brown band under it in the painting is its underside, rising from about 7.04 at the inner edge",
+   "plane_X": 1.32
+  },
+  {
+   "key": "slab_projection",
+   "what": "how far the slab edge stands out",
+   "value": 0.68,
+   "low": 0.66,
+   "high": 0.72,
+   "how": "Near-corner mitre 0.682; projected fascia height on X=2 0.66-0.68; far-end section about 0.72"
+  },
+  {
+   "key": "string_top_H",
+   "what": "top of thin projecting course below upper wall",
+   "value": 8.15,
+   "low": 8.12,
+   "high": 8.18,
+   "how": "The course is the front parapet's top cornice turned onto the street side. Corner (1441,690) solves to p 0.345, H 8.147. Its far end (1008,1765), assumed at Zr 11.07-11.2, gives p 0.31-0.32, H 8.14-8.17. Its top shows on X=2 at H2 8.965-8.98, consistent with p about 0.34. Its projection is about 0.33. The plain band under it is mostly hidden by the slab; only a sliver at H2 8.71-8.82 shows, which implies it projects about 0.3",
+   "plane_X": 1.67
+  },
+  {
+   "key": "frieze_bottom_H",
+   "what": "bottom of tall ornamented frieze",
+   "value": 6.35,
+   "low": 6.33,
+   "high": 6.37,
+   "how": "On the front at the corner the ornament ends at y about 1460 on a small fillet with corner x 1522 (p about 0.06), giving H 6.35. On the street side the projecting cyma below (top 6.156 at p 0.327) hides the frieze below H about 6.52",
+   "plane_X": 1.97
+  },
+  {
+   "key": "frieze_top_H",
+   "what": "top of tall frieze",
+   "value": 6.92,
+   "low": 6.9,
+   "high": 6.94,
+   "how": "Front: ornament up to y 1245 at corner x 1530, giving 6.920 at p 0.03. Street side: top edge at H2 6.965 on X=2, giving 6.923 at p 0.03. The two agree",
+   "plane_X": 1.97
+  },
+  {
+   "key": "frieze_projection",
+   "what": "how far the frieze face stands out",
+   "value": 0.03,
+   "low": 0,
+   "high": 0.07,
+   "how": "The frieze background changes from tan (street side) to orange-brown (front) along a vertical line at x 1528-1535 between y 1250 and 1460; mitre solve gives p 0.015-0.05"
+  },
+  {
+   "key": "hole_Zr",
+   "what": "centre (depth) of round hole in frieze",
+   "value": 1.88,
+   "low": 1.84,
+   "high": 1.92,
+   "how": "Read on the frieze plane X=1.97. The dark opening's curved left edge reaches 1.62 at its base and its top point (6.80) is at Zr 1.88; the right side is cut by a straight vertical edge at 2.03. The gold ring around it spans 1.42-2.22",
+   "plane_X": 1.97
+  },
+  {
+   "key": "hole_H",
+   "what": "centre height of round hole",
+   "value": 6.53,
+   "low": 6.5,
+   "high": 6.62,
+   "how": "The dark opening and the gold ring are widest at their flat lower cut (H 6.52-6.53, the line where the cyma hides the frieze), so their centres lie on that line. A higher centre is possible only if the visible shape is not a circle",
+   "plane_X": 1.97
+  },
+  {
+   "key": "hole_diameter",
+   "what": "diameter of dark opening",
+   "value": 0.54,
+   "low": 0.5,
+   "high": 0.58,
+   "how": "Radius 0.26-0.28 from the left edge (1.62) to the centre (1.88), and from the cut line (6.53) to the top (6.80). The gold ring's outer diameter is about 0.80 (radius 0.40)",
+   "plane_X": 1.97
+  },
+  {
+   "key": "upper_wall_top_H",
+   "what": "where upper wall meets roof cornice",
+   "value": 14.78,
+   "low": 14.65,
+   "high": 14.8,
+   "how": "X=2 profiles at Zr 8.0, 9.5, 10.6: brick ends at 14.77-14.79. The far-corner pixel (1047,880) at Zr 11.07 gives 14.776. A thin band ending at (1037,897) solves to H 14.65 at p 0.07, hence the low bound",
+   "plane_X": 2
+  },
+  {
+   "key": "roof_top_H",
+   "what": "top of roof cornice",
+   "value": 15.7,
+   "low": 15.7,
+   "high": 16.5,
+   "how": "Not visible: we look up at the cornice's underside. Far-end section at Zr 11.07: fascia (p about 0.27) from 14.91 to 15.71, then the big soffit at H about 15.7 running out to the outer edge. 15.7 is the highest point that can be settled, so it is only a lower bound for the top"
+  },
+  {
+   "key": "roof_projection",
+   "what": "how far the roof cornice stands out at the far corner",
+   "value": 0.85,
+   "low": 0.75,
+   "high": 0.95,
+   "how": "End of the soffit at the far corner (y 752-770): outer end at x 922-945 gives X 1.08-1.25, so p 0.75-0.92; inner end at x 1008 gives p 0.28. The outer edge line runs toward V from (965,20) to (930,520), i.e. it is a horizontal edge along the wall"
+  },
+  {
+   "key": "w1_z0",
+   "what": "nearer upper window, outline near edge",
+   "value": 2.72,
+   "low": 2.68,
+   "high": 2.8,
+   "how": "X=2 profiles: dark edge at 2.69 (H 9.4), 2.71 (H 10.3), 2.79 (H 12.1). The edge slopes slightly on the rectified plane",
+   "plane_X": 2
+  },
+  {
+   "key": "w1_z1",
+   "what": "nearer upper window, outline far edge",
+   "value": 5.12,
+   "low": 4.84,
+   "high": 5.14,
+   "how": "White frame face to 4.84. A brown strip with joints then runs 4.86-5.12, with brick from 5.13. Value is the outer edge including the brown strip; low is the white face alone",
+   "plane_X": 2
+  },
+  {
+   "key": "w1_top_H",
+   "what": "nearer upper window, top of outline",
+   "value": 12.72,
+   "low": 12.46,
+   "high": 12.74,
+   "how": "White frame to 12.46, brown strip 12.47-12.71, brick from 12.73. Value includes the brown strip; low is the white face alone",
+   "plane_X": 2
+  },
+  {
+   "key": "w1_open_z0",
+   "what": "nearer upper window opening near edge",
+   "value": 3.32,
+   "low": 3.3,
+   "high": 3.56,
+   "how": "Dark arris at 3.31-3.34 on X=2. If the brown strips are reveals of a recess about 0.05 deep (see notes), the opening lies on X about 2.05 and its true depth is about 3.55",
+   "plane_X": 2
+  },
+  {
+   "key": "w1_open_z1",
+   "what": "nearer upper window opening far edge",
+   "value": 4.23,
+   "low": 4.21,
+   "high": 4.49,
+   "how": "Edge at 4.22-4.24 on X=2; about 4.49 under the recess reading",
+   "plane_X": 2
+  },
+  {
+   "key": "w1_open_head_H",
+   "what": "nearer upper window opening head",
+   "value": 11.59,
+   "low": 11.4,
+   "high": 11.61,
+   "how": "At Zr 3.8 dark below 11.58, white from 11.60; about 11.41 under the recess reading",
+   "plane_X": 2
+  },
+  {
+   "key": "w2_z0",
+   "what": "farther upper window outline near edge",
+   "value": 6.27,
+   "low": 6.24,
+   "high": 6.3,
+   "how": "X=2 dark edge at 6.25-6.28 at H 9.4, 10.3, 12.1",
+   "plane_X": 2
+  },
+  {
+   "key": "w2_z1",
+   "what": "farther upper window outline far edge",
+   "value": 9.29,
+   "low": 8.87,
+   "high": 9.31,
+   "how": "White face to 8.87-8.88, brown strip 8.89-9.29, brick from 9.30",
+   "plane_X": 2
+  },
+  {
+   "key": "w2_top_H",
+   "what": "farther upper window top of outline",
+   "value": 12.69,
+   "low": 12.45,
+   "high": 12.71,
+   "how": "White to 12.45, brown 12.46-12.68, brick from 12.69-12.70 (profiles at Zr 6.7, 7.6, 8.5)",
+   "plane_X": 2
+  },
+  {
+   "key": "w2_open_z0",
+   "what": "farther upper window opening near edge",
+   "value": 7.05,
+   "low": 7.03,
+   "high": 7.38,
+   "how": "Arris at 7.04-7.06 on X=2; about 7.38 under the recess reading. Opening head on X=2 at 11.61",
+   "plane_X": 2
+  },
+  {
+   "key": "w2_open_z1",
+   "what": "farther upper window opening far edge",
+   "value": 8.21,
+   "low": 8.18,
+   "high": 8.57,
+   "how": "Edge at 8.18-8.24 on X=2; about 8.57 under the recess reading",
+   "plane_X": 2
+  },
+  {
+   "key": "pole_H",
+   "what": "height of long wooden pole (axis)",
+   "value": 9.9,
+   "low": 9.85,
+   "high": 10,
+   "how": "On plane X=1.70 the pole's lower outline is at 9.77-9.78 and its upper at 10.01-10.03 at Zr 2.0, 4.6, 5.6, 7.0 and 9.3 (horizontal; diameter about 0.25). Hoop centres solve to 9.82-9.86. The pole runs from Zr about 1.54 to about 10.9",
+   "plane_X": 1.7
+  },
+  {
+   "key": "pole_projection",
+   "what": "how far pole stands out from wall",
+   "value": 0.27,
+   "low": 0.23,
+   "high": 0.32,
+   "how": "The bracket arms are perpendicular to the wall and painted horizontal. Near bracket: wall end (1322,740) at Zr 2.34, hoop (1240,752) gives X 1.70, p 0.30. Far bracket: wall end (1075,1455) at Zr 9.56, hoop (1040,1462) gives p 0.24"
+  },
+  {
+   "key": "relief1_Zr",
+   "what": "centre of nearest gilded relief",
+   "value": 4.32,
+   "low": 4.1,
+   "high": 4.7,
+   "how": "The relief projects about 0.2, so on X=2 it is stretched about 1.8 tiles toward the upper right. Its lower-left end (wall contact) is at about (4.05-4.1, 13.05); centre taken about 0.3 further along the radial direction. High bound is the centroid of the stretched shape",
+   "plane_X": 2
+  },
+  {
+   "key": "relief2_Zr",
+   "what": "centre of middle relief",
+   "value": 5.89,
+   "low": 5.65,
+   "high": 6.45,
+   "how": "Same method; lower-left end at about (5.6-5.65, 13.0)",
+   "plane_X": 2
+  },
+  {
+   "key": "relief3_Zr",
+   "what": "centre of farthest relief",
+   "value": 8.15,
+   "low": 7.9,
+   "high": 8.7,
+   "how": "Same method; lower-left end at about (7.85-7.9, 13.05)",
+   "plane_X": 2
+  },
+  {
+   "key": "relief_H",
+   "what": "centre height of the three reliefs",
+   "value": 13.22,
+   "low": 13.05,
+   "high": 13.65,
+   "how": "Lower-left wall contacts at H 13.0-13.05 plus about 0.18; the stretched shapes run from 13.0 to 14.3 on X=2",
+   "plane_X": 2
+  },
+  {
+   "key": "loggia_side_opening_width",
+   "what": "open side of corner loggia toward street, width in depth",
+   "value": 1,
+   "low": 0.95,
+   "high": 1.22,
+   "how": "X=2 profiles at H 9.3-11.2. The pier's street face (cream) runs 0.12-0.39. The dark interior is seen at 0.42-1.0 (cut above by the painting's top edge). The upper wall's near end shows a white strip 1.39-1.58 with brick from 1.59. Value is 0.39 to 1.39; high counts to the wall arris at 1.59. Below the opening a framed marble panel (H 9.0-10.2) and an impost moulding (about 10.0-10.4) fill the side",
+   "plane_X": 2
+  }
+ ],
+ "notes": [
+  "Grille: the five uprights are not evenly spaced in true depth (gaps 0.50, 0.40, 0.32, 0.23 on the grille plane; painted x 1236, 1250.5, 1266, 1288.5, 1321.5). Spacing on a plane parallel to the wall is unchanged by choosing another parallel plane, so this is in the painting: either the painter compressed the uprights or the grille is not parallel to the wall.",
+  "Door jambs are unequal: near jamb 0.86 wide (6.29-7.15), far jamb 0.66 (8.22-8.88). The window's jambs are equal (0.485 and 0.49). If the shaded band inside the door opening (about 7.8-8.2) were part of the far jamb, the far edge would be 8.02 and the jambs equal.",
+  "The same-projection-at-the-mitre rule works for the slab, the cyma, the sill and the course, but fails in two places. (1) The gadroon moulding over the frieze: its corners give p about 0.22-0.30 at H 6.81-7.10. Yet on the street side it shows on X=2 at H2 7.0-7.3, which at that projection would put it at H about 6.6-6.85, below the frieze top (6.92). Also, on the front its lower edge is painted at the same y as the frieze top, with no soffit between. (2) The parapet: its top cornice corner gives p 0.345 at H 8.15, but the corner of the panelled body just below gives p about 0.03 at H 8.16, above the cornice's own bottom. So the parapet body cannot project the same amount on both faces.",
+  "The tall frieze projects only about 0.03 at the corner, while the cyma below projects 0.33 and the gadroon fillet above about 0.28. Seen from below, the cyma hides the street-side frieze below H about 6.52; its true bottom (6.35) is read only on the front.",
+  "Round hole: the gold ring (outer radius about 0.40) and the dark opening (radius about 0.27) are both widest at the flat line where the cyma hides the frieze (H 6.52-6.53). So their centres lie on that line, and a full circle would reach 6.26 (opening) or 6.12 (ring), below the frieze's bottom (6.35). It is either a half-round opening sitting on that line or a circle the frieze cannot contain. The opening's far side is a straight vertical edge (Zr 2.03), not the round far rim expected for a hole through a thick frieze. The golden ray crosses the opening diagonally.",
+  "Upper windows: a brown strip with joints, 0.25-0.27 wide on the wall plane, runs along the top and the far side only, not the near side. That pattern fits the visible reveals of a shallow recess (depth from the strips 0.035-0.06), not a painted border or a projecting frame. If they are reveals, the white frames and openings lie behind the wall plane: their depths shift by about +0.2 to +0.35 and the heads by about -0.18. The wall-plane outlines (z0, z1 with the strip, top with the strip) are the same under both readings.",
+  "The upper storey's far corner is painted as an upright line (x about 1047). With the 0.006 lean model it comes out at Zr 11.12 at H 12.4 and 11.28 at H 9.4, against 11.07 for the ground storey: the lean is not carried through the upper far corner. The near edge of w1 likewise drifts from 2.69 (H 9.4) to 2.79 (H 12.1) on the rectified plane.",
+  "The 'large projecting slab' is a thin plate: a 0.056-tile fascia (7.09-7.14) projecting 0.68 over an underside that rises only slightly from the wall. The broad brown band in the painting is that underside seen from 3 tiles below, not a thick moulding.",
+  "The thin course above the plain band sits at 8.07-8.15. The upper wall visibly starts at H2 about 8.99 on X=2 only because the course's outer edge hides the wall up to there; the wall itself starts at the course top (about 8.15). The plain band (parapet height, 7.14 to 8.07) is almost entirely hidden behind the slab; the sliver at H2 8.71-8.82 implies it projects about 0.3, nearly as much as the course.",
+  "Pole: the near bracket gives a projection of 0.30 and the far bracket 0.24, so the pole is slightly closer to the wall at the far end, or the painted brackets are not identical.",
+  "Reliefs: each gilded winged relief projects about 0.2, so on any plane parallel to the wall it is stretched about 1.8 tiles toward the upper right. Its outline on the wall cannot be read directly; centres are estimated from the visible lower-left wall contact, with an uncertainty of up to about 0.4. Their spacing is uneven (about 1.57 and 2.26).",
+  "Roof cornice: the top is not visible from below. At the far end, the section reads as a fascia at p about 0.27 from 14.91 to 15.71 and a soffit at about 15.7 running out to p 0.75-0.92. The X=2 profile bands (dark 14.80-15.14, white 15.15-15.40, grey 15.41-16.52) do not fit that section if the cornice ends at Zr 11.07. Either the cornice ends at another depth or its layers are drawn inconsistently. Projection and top are therefore only roughly settled.",
+  "The window sill's near end is at Zr 0.86, so the sill runs 0.13 nearer than the frame's near edge (0.99). It rests on an orange bracket under its near end (H about 1.95-2.2)."
+ ]
+}

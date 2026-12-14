@@ -1,0 +1,452 @@
+[
+ {
+  "source": "code-data",
+  "id": "F01",
+  "subject": "wall_end_impost drawn upside down",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "analysis/sideview/build_elevation.py wall_end_impost: [(1.13, 9.95), (1.13, 9.97), (1.19, 10.01), (1.19, 10.06), ...] -> [(1.19, 9.95), (1.19, 9.97), (1.13, 10.01), (1.13, 10.06), ...]",
+  "why": "roof-profile ne_impost (corner): overhang -0.04 at the necking, -0.10 at the top; upper wall_end_capital: edge 1.34 at the necking (10.07-10.11), 1.25 at the abacus (10.22-10.275). Both grow upward; the drawn part had 1.13 below and 1.19 above."
+ },
+ {
+  "source": "code-data",
+  "id": "F02",
+  "subject": "rule masonry drawn through the far quoins",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "analysis/sideview/draw.py masonry(): new argument quoins: inside the quoin polygon only the quoins' own joints (the heights of its corners) are ruled; elevation() passes the part named by the region. analysis/sideview/build_elevation.py: the region 'the mitre is in front' gets quoins='quoins_far'.",
+  "why": "quoins_far is drawn without fill, so every bed joint of [9.3..11.2] x [1.4..2.5] and the perpend 10.5 crossed the quoins (blocks from 9.945 / 10.28, 0.27-0.31 high). Now in that band only the quoin joints 1.559, 1.86, 2.134, 2.426 are drawn there (checked on the sheet)."
+ },
+ {
+  "source": "code-data",
+  "id": "F03",
+  "subject": "frieze projection 0.062",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "analysis/sideview/build_elevation.py: FRIEZE_P 0.062 -> 0.03 (range 0.02-0.04) in the section, the level lines 6.349 / 6.917, the near outline (-0.035 -> -0.03), section E, the hatch and the false region; hole and rim re-read from the same pixels on X 1.97 (replane()): centre Zr 1.69 -> 1.82, H 6.565 -> 6.605, diameter 0.38 -> 0.39 (0.386); the frieze is seen above H 6.528 (was 6.487); ranges hole_z 1.69-1.86, hole_h 6.56-6.62, hole 0.38-0.39; new measure 'Main frieze, projection'.",
+  "why": "Medians of the frieze ground per column: the lit street face ends at x 1530.5-1531 (rows 1240-1300), 1531-1533 (1300-1360), 1532.5-1533 (1420-1460). Solving the mitred arris (X 2-p, Zr -p) through these pixels gives p 0.022-0.026. p 0.062 puts the arris at x 1521.6-1522.9, which is the corner of the fillet above the frieze. roof-profile read 0.035; 0.03 lies between. Planes 1.938-1.98 move the hole's centre 1.69-1.86 / 6.56-6.62."
+ },
+ {
+  "source": "code-data",
+  "id": "F04",
+  "subject": "parapet corner strip 0.21 deep, painted 0.28",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "analysis/sideview/build_elevation.py parapet_corner_strip: (-0.05, 7.15)-(0.16, 8.09) -> (-0.09, 7.15)-(0.19, 8.09) on X 1.95; parapet_panel starts at 0.19 (was 0.16).",
+  "why": "Rows y 900, 930, 960: the white strip runs x 1494-1527 (y 990: 1495-1528): Zr -0.087..0.185 on X 1.95, -0.026..0.249 on X 1.97, 0.27-0.28 deep either way. Kept on X 1.95, the plane in which detail C straightens the band; the X 1.97 reading is in the note."
+ },
+ {
+  "source": "code-data",
+  "id": "F05",
+  "subject": "loggia band joints: depth on X 1.97, height from X 2.0",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "analysis/sideview/build_elevation.py band_joint_0..3: H 10.51, 10.73, 10.96, 11.14 -> 10.416, 10.622, 10.843, 11.027 (computed from the arris pixels on X 1.97).",
+  "why": "elev.on_wall(1389.5, y, 1.97) for y 338, 272, 201, 142 gives 10.416, 10.622, 10.843, 11.027; on X 2.0 the same pixels give 10.512, 10.721, 10.946, 11.133, the report's values."
+ },
+ {
+  "source": "code-data",
+  "id": "F06",
+  "subject": "painting view drops arris lines and the upper window openings",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "analysis/sideview/draw.py painting_view(): in the street-face view a part is kept if it is within 0.06 (+1e-6) of the face at its mean height or 0.005 above or below; plane views take a tolerance tol (default 0.03, +1e-6). analysis/sideview/build_elevation.py: new plane view 'Edge of the sill slab' at X 1.613.",
+  "why": "Before: 2.06 - 2.0 = 0.06000000000000005 > 0.06 dropped w1/w2 openings and lintel joints; level lines on a step of the section were compared on the wrong side. Now skipped from the face view are only parts off the face (grille, sill members, poles) and ent_7.092, the corona top, which lies under the slab soffit (face 0.51 out there). The ovolo (X 1.66) is still in no plane view."
+ },
+ {
+  "source": "code-data",
+  "id": "F07",
+  "subject": "false regions run past the far corner; perpend 11.1",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "analysis/sideview/draw.py elevation(): blank_outside() moved after the false regions, so the rule stops at the outline. analysis/sideview/build_elevation.py: FAR + 0.2 -> FAR in three regions; the upper perpend 11.1 dropped (perpends < FAR - 0.15 kept).",
+  "why": "The rule continued 0.2 beyond the far corner from H 6.17 to 14.75; 11.1 is 0.1 from the corner, within the dark corner contour (11.11-11.29 by the checker; the upper report reads the corner at 11.13-11.27)."
+ },
+ {
+  "source": "code-data",
+  "id": "F08",
+  "subject": "false regions blank surface that is seen",
+  "recheck": "partly",
+  "action": "fixed",
+  "change": "analysis/sideview/build_elevation.py false_regions: (a) model rectangle [3.1..6.29] x [0.391..1.2] and the plinth rectangle -> the hid_model polygon itself (fill ground); (b) far end kept as ruled, ends at FAR, its text and the sheet's legend (subtitle2) now say 'or too blurred to trace'; (c) ray wedge -> the band 0.13 either side of the ray's centre line, plus own regions for the streaks of bracket arms 1 and 2 and of the front pole; (d) parapet rectangle from Zr -0.8 -> the hidden polygon below the slab's front edge (the seen corner triangle and its relief stay traced); (e) pole 10.80-11.16 -> 10.75-11.08.",
+  "why": "(a) The straightened wall (X 2.0, Zr 2.5-6.6) shows clean courses above-right and below-left of the model's band. (b) Rendered traced and ruled side by side at 92 px/tile: traced, Zr 9.2-11.2 is a smear, so ruling is kept but labelled. (c) The gold band on the wall plane: centre H 9.11 at Zr 5.5, 10.83 at 8.0, 11.84 at 9.5, 12.95 at 11.1, 0.05-0.14 high; the wedge also covered the bracket arms' streaks (bracket 1 reaches Zr 5.6, H 12.1). (d) See completeness F06. (e) Partly refuted: scans at Zr 4.0, 6.8, 9.0 show the pole's picture at H 10.76-11.07 (dark 10.76-10.90, lit 10.92-11.06), not 10.83-10.93; only the plain 11.08-11.16 was removed."
+ },
+ {
+  "source": "code-data",
+  "id": "F09",
+  "subject": "hatching covered by parts, missing at the loggia foot, over open air",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "analysis/sideview/draw.py elevation(): with 'hatch_over_parts' in the data the hatch is drawn after the parts (the left building is unchanged). analysis/sideview/build_elevation.py: hatch_over_parts=True; region 4 runs from Zr 0 with the sight-line limit on X 1.97 (seen_loggia: 8.39 at Zr 0, 8.92 from Zr 0.74) and 8.99 on the wall; region 1 follows the near-end outline instead of starting at Zr -0.95.",
+  "why": "Hole and rim were drawn solid below the seen limit; the loggia return was unhatched at Zr 0-1.52 although the string course's front edge (one level line at y 686.8) hides it up to 8.39-8.92; the air in front of the house front was hatched from H 9.2 to 14.75."
+ },
+ {
+  "source": "code-data",
+  "id": "F10",
+  "subject": "upper window openings: foot 9.0 on plane 2.06",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "analysis/sideview/build_elevation.py w1_opening, w2_opening: foot 9.0 -> 9.134 (SEEN_RECESS, computed); hatch added under the openings between 8.99 and 9.13.",
+  "why": "The street edge of the string course (X 1.655, H 8.15) hides the plane 2.06 below H 9.134 and the wall plane below 8.988 (hidden_below_street with the lean)."
+ },
+ {
+  "source": "code-data",
+  "id": "F11",
+  "subject": "brown course: lower edge on the wrong plane",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "analysis/sideview/build_elevation.py win_brown_course (1.01, 1.937)-(2.82, 2.154) on X 1.704 -> (1.01, 2.058)-(2.82, 2.154) on X 1.704; new win_brown_scroll (1.01, 1.937)-(2.82, 2.058) on X 1.8, no_overlay.",
+  "why": "openings report: bands 2.106-2.154 on X 1.704 and 2.058-2.106 on X 1.722; the scroll 1.937-2.058 runs back to the wall (X 1.8) and is seen only at the cut end. In the overlay the course now lies on the painted brown strip."
+ },
+ {
+  "source": "code-data",
+  "id": "F12",
+  "subject": "silhouette crosses itself at the rail",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "analysis/sideview/build_elevation.py: the rail points (-0.034, 8.142), (-0.045, 8.147), (-0.045, 8.174) of ne_silhouette are dropped.",
+  "why": "Segment test: (-0.045, 8.174)-(-0.33, 8.08) crossed (-0.35, 8.15)-(-0.02, 8.15). After: 71 points, no crossing."
+ },
+ {
+  "source": "code-data",
+  "id": "F13",
+  "subject": "ground-storey rule perpends not in the survey",
+  "recheck": "confirmed",
+  "action": "noted",
+  "change": "analysis/sideview/build_elevation.py masonry ground note: says that 6.7, 7.7, 8.7, 10.5 are schematic and the perpends of ruled areas are schematic; upper note likewise.",
+  "why": "Series vj_c07 holds 0.699-5.791 and 9.54; 6.7, 7.7, 8.7 and 10.5 are in no series."
+ },
+ {
+  "source": "code-data",
+  "id": "F14",
+  "subject": "all entablature level lines end at 11.2",
+  "recheck": "confirmed",
+  "action": "noted",
+  "change": "analysis/sideview/build_elevation.py: every entablature level line carries a note that 11.2 is a regularisation and lists the painted far ends.",
+  "why": "entablature report: main frieze 10.68, mouldings 10.83-10.91, cap 10.9-11.0, slab 11.07-11.1, lower cornice and small frieze on to 12.0-12.7."
+ },
+ {
+  "source": "code-data",
+  "id": "F22",
+  "subject": "dimension chains do not add up by 0.01",
+  "recheck": "partly",
+  "action": "fixed",
+  "change": "analysis/sideview/build_elevation.py: half-value ends taken to 0.01: window 0.988 / 1.485 / 2.325 / 2.832 -> 0.99 / 1.49 / 2.33 / 2.83; door opening 8.235 -> 8.24; door lintel 5.295 -> 5.30; string course 8.095 / 8.155 -> 8.09 / 8.15 (the roof-profile reading); 1.52 added to the chain at H 12.98. analysis/sideview/draw.py fmt(): rounds half up.",
+  "why": "Confirmed window 0.50 + 0.84 + 0.51 = 1.85 vs 1.84, door 2.57 vs 2.58, 0.95 + 0.06 vs 1.00, 1.80 vs 1.79, 4.55 vs 4.54; found also door heights 0.13 + 5.17 + 0.26 = 5.56 vs 5.55. All moves are 0.005 or less, below the stated precision (the door head reads 5.29-5.31, the opening's far edge 8.25-8.26). All 15 chains now add up (checked by script). The chain at 12.98 still crosses the unpainted zone (it is annotation)."
+ },
+ {
+  "source": "code-data",
+  "id": "F23",
+  "subject": "camera_as_is rounding; length only at the foot",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "analysis/sideview/build_elevation.py as_is() returns unrounded values, each measure rounds once; 'at the foot' added to the length; new measure 'Far corner depth at the top of the upper wall' 11.2 / as is 11.99.",
+  "why": "h_upper as is was 15.24 - 8.25 = 6.99 of rounded values; unrounded 6.984 with the old string course; 6.990 with 8.15. The far corner reads 11.994 at H 14.75 without the lean."
+ },
+ {
+  "source": "code-data",
+  "id": "F24",
+  "subject": "'close to' ratios that miss by more than 2 per cent",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "analysis/sideview/build_elevation.py proportions: 1 : 4 and 1 : 5 dropped; '1 : 1 expected' moved into the row's name '(equal expected)'; 2 : 3 for the hole kept only if within 2 per cent (now 0.680, +2.0 %, so dropped); the build asserts every remaining claim is within 2 per cent.",
+  "why": "Entablature 1.454 / 5.696 = 0.255 (+2.1 % on 1 : 4); door opening 1.09 / 5.17 = 0.211 (+5.5 % on 1 : 5); hole 0.386 / 0.568 = 0.680. Kept: 2 : 1 (-1.7 %), 3 : 2 (-0.1 %), 4 : 7 (-0.9 %), 2 : 7 (+0.4 %)."
+ },
+ {
+  "source": "code-data",
+  "id": "F25",
+  "subject": "labels and notes that state numbers",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "analysis/sideview/build_elevation.py labels / names / data and analysis/sideview/draw.py fmt(): (1) 'jamb 0.64' -> 'jamb 0.63' (chain 0.63 after 8.24); (2) door opening 1.08 -> 1.09 in table and chain; (3) grille 0.30 in table, label and subtitle (half up); (4) upper wall 6.60 in chain and table; (5) quoins 'painted 2.4 times too long' -> '2.5 to 2.8 times'; (6) front crop: 'about 381 px per tile at the wall, 383-385 on the mouldings' in both texts (sheet_sub added to the data); (7) section F mark at 14.98: 0.058 -> 0.056.",
+  "why": "(5) As drawn, far blocks 1.255 / 0.92 against near 0.505 / 0.327: 2.49 and 2.81 (2.35 / 2.63 with the report's ends 0.03 and 11.06). (6) 2269 / 5.953 = 381 px per tile at Zr 0; 383-386 at Zr -0.03 to -0.08. (7) The section is 0.056 at 14.98."
+ },
+ {
+  "source": "completeness",
+  "id": "F01",
+  "subject": "parapet relief drawn as a small box",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "analysis/sideview/build_elevation.py parapet_figure rect (0.33, 7.79)-(0.41, 7.97) -> open polygon (0.76, 7.97) (0.72, 7.99) (0.60, 7.95) (0.51, 7.92) (0.41, 7.98) (0.36, 7.97) (0.28, 7.89) (0.25, 7.84) (0.26, 7.78) (0.29, 7.70), open along the slab's edge and hatched below it; also on the main layer; label in detail C.",
+  "why": "On X 1.95: head (1474.3, 933) -> (0.36, 7.97); right side (1484-1487.5, 942-980) -> Zr 0.25-0.28; cut by the slab's front edge (y 1016.8) from x 1482.5 (Zr 0.29, H 7.70) to x 1434 (0.76, 7.97); shell end (1437.5, 1000) -> (0.72, 7.99). Seen part 0.5 long."
+ },
+ {
+  "source": "completeness",
+  "id": "F02",
+  "subject": "pole across the house front missing from the near end",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "analysis/sideview/build_elevation.py: new parts front_pole (end-on circle, diameter 0.06, at Zr -0.3, H 9.345, X 1.378) and front_pole_hook (assumed arm at H 9.46 from the pier), label '(depth assumed)' on the main panel; its picture on the wall plane (Zr 1.26-2.39, H 10.6-11.9) blanked as a false region.",
+  "why": "Hollow end painted at (1321.7, 221.7), 25 px thick; hook with a trefoil at (1645, 177) on the front of the corner pier. The depth is not settled by the picture: 0.3 assumed (0.2-0.4 gives H 9.44-9.26); at 0.3 the end overhangs the street wall by 0.62. The overlay puts the circle on the painted end."
+ },
+ {
+  "source": "completeness",
+  "id": "F03",
+  "subject": "foot of the door hidden by the model but drawn solid",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "analysis/sideview/build_elevation.py: new hidden outline hid_model_door (6.275, 0)-(6.275, 0.518)-(6.82, 0.351)-(6.826, 0.208)-(7.162, 0.103)-(7.151, 0.396)-(8.008, 0.147)-(8.0, 0) and the same false region; door_threshold now 8.0-8.87 (seen 'part') plus a dashed door_threshold_hidden 6.29-8.0; detail B subtitle says the foot is seen only beyond Zr 8.0.",
+  "why": "Tops of the model's towers at (1162, 2973), (1146, 2973), (1137, 2948), (1116, 2948) and foliage at y 2998 read on X 2.0 as above; the openings report has the threshold seen only from 8.02."
+ },
+ {
+  "source": "completeness",
+  "id": "F04",
+  "subject": "red-brown course painted on to 3.12, drawn to 2.82",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "analysis/sideview/build_elevation.py: new dashed part win_brown_far (2.82, 2.058)-(3.12, 2.154) on X 1.704 (main and detail A, part 'dash' drawn by analysis/sideview/draw.py draw_part()); label 'red-brown course, painted on to Zr 3.12'; the course itself stays symmetric (1.01-2.82).",
+  "why": "Crop x 1190-1290, y 2770-2850 at 6x: the brown strip runs to x 1213-1215 at y 2802-2808, Zr 3.1 on X 1.704 (Zr 3.12 lies at x 1214.1)."
+ },
+ {
+  "source": "completeness",
+  "id": "F05",
+  "subject": "parapet corner strip 0.21 drawn, 0.28 painted",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "see code-data F04",
+  "why": "see code-data F04"
+ },
+ {
+  "source": "completeness",
+  "id": "F06",
+  "subject": "parapet panel and strip hidden behind the slab drawn as seen",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "analysis/sideview/build_elevation.py not_seen region 3: [1.0..11.2] x [7.15..8.09] -> polygon (-0.09, 7.15) (-0.09, 7.48) (0.99, 8.09) (11.2, 8.09) (11.2, 7.15) from seen_parapet(); notes on strip and panel.",
+  "why": "The slab's front edge (Zr -0.682, H 7.15) is one level line at y 1016.8; on X 1.95 it hides everything below H 7.48 at Zr -0.09, 7.64 at 0.19, 7.81 at 0.5, 8.09 at 0.99. The relief is cut there (H 7.70 at Zr 0.29)."
+ },
+ {
+  "source": "completeness",
+  "id": "F07",
+  "subject": "rim of the hole 0.04 too high",
+  "recheck": "refuted",
+  "action": "not changed",
+  "change": "none (the rim and the hole are re-read on the new frieze plane for code-data F03, from the same pixels)",
+  "why": "Columns x 1348, 1352, 1356: the tan frieze ground (blue 100-118) gives way to gold (blue 51-82) at y 1506-1507, so the rim's top is at y 1505.5, as the report has (1352, 1505), not 11 px lower. The dark opening begins at y 1533.5 (report 1533)."
+ },
+ {
+  "source": "completeness",
+  "id": "F08",
+  "subject": "grille returns not noted on the sheet",
+  "recheck": "confirmed",
+  "action": "noted",
+  "change": "analysis/sideview/build_elevation.py detail A label: '5 uprights, 9 bars 0.31 apart; the bars return 0.30 to the wall at both ends, the uprights turn into the lintel (end-on here)'.",
+  "why": "The README already said so; the sheet did not."
+ },
+ {
+  "source": "completeness",
+  "id": "F09",
+  "subject": "solid wall lines inside the not-painted zone",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "analysis/sideview/build_elevation.py wall_upper rect -> line (0, 10.156)-(0, 8.15)-(11.2, 8.15)-(11.2, 14.75)-(4.58, 14.75) plus dashed wall_upper_unseen (4.58, 14.75)-(0, 14.75)-(0, 10.156).",
+  "why": "The picture's top edge cuts the corner at H 10.156 and the wall top at Zr 4.58 (cut line H = 10.156 + 1.0022 Zr)."
+ },
+ {
+  "source": "completeness",
+  "id": "F10",
+  "subject": "top-of-picture cut at the loggia drawn too low",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "analysis/sideview/build_elevation.py side_opening, corner_above, wall_end_band: tops cut(z) - 0.08 / - 0.02 and level 10.13 -> the cut line itself, with the first curve of both jambs; corner_above becomes a polygon up to 10.16-10.45.",
+  "why": "Columns x 1400 and 1500 are painted from y 17; the cut line H = 10.156 + 1.0022 Zr does not depend on the plane. Far jamb x 1391 at y 68, 1396 at y 32 -> (1.18, 11.29), 1402 at y 17; near jamb upright to y 45 (H 10.35), x 1478 at y 17."
+ },
+ {
+  "source": "completeness",
+  "id": "F11",
+  "subject": "inconsistent figures (0.64/0.63, 1.09/1.08, 6.60/6.59, 0.30/0.29, 0.35/0.34)",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "see code-data F22 and F25",
+  "why": "All now print one value: jamb 0.63, opening 1.09, upper wall 6.60, grille 0.30, string course 0.35."
+ },
+ {
+  "source": "completeness",
+  "id": "F12",
+  "subject": "label collisions on the flipped main panel",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "analysis/sideview/build_elevation.py labels (main): hole label at Zr 1.82 fits inside the frame; loggia label moved above the opening (leader up); 'hidden in the painting by the model of the town' in two lines above H 1.2 (the 6.29 tick is free); 'hidden by the mitre' moved to Zr 9.6 off the quoins; the archway text moved to Zr 12.87 off the H tick; the grille label's leader lowered below the figure 3.25. Detail A/B labels added in this pass placed inside their panels.",
+  "why": "Checked on crops of the redrawn sheet: no label crosses the frame, a dimension figure or a tick."
+ },
+ {
+  "source": "completeness",
+  "id": "F13",
+  "subject": "door heights and roof height ranges too tight",
+  "recheck": "partly",
+  "action": "fixed",
+  "change": "analysis/sideview/build_elevation.py measures: door frame height and door opening height +-0.01 -> +-0.02; roof height '+-0.1; rests on the lean' -> '16.6-16.9; on the lean', named '(read at the far end)'; roof cornice height range notes 2.07 with the wall top at 14.71.",
+  "why": "Door: my column scans at Zr 6.6, 7.6, 8.4 put the frame top at H 5.555-5.570 and the threshold joint at 0.12-0.135, so +-0.02 (confirmed). Roof: my column scans across the crowning fascia's top are low in contrast and gave 16.79 at Zr 7.4 and 9.6, 16.80 at 8.4, 16.90 at 10.9, so I could not confirm the checker's 16.59-16.77; the range is widened because these edges run almost along the sight lines (1 px is up to 0.08 tile)."
+ },
+ {
+  "source": "known",
+  "id": "camera_as_is",
+  "subject": "roof top 18.11 and other as-is values read on planes found with the lean",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "analysis/sideview/build_elevation.py: roof top as is 18.11 -> 17.36, read on the frontal plane at the as-is depth of the far corner at the wall top (elev.on_frontal(project(1.054, 11.2, 16.78), 11.99, lean=0)); slab top (7.25) and pole (10.14) as-is values dropped; new measure 'Far corner depth at the top of the upper wall' 11.2 / 11.99. Remaining as-is values (length 11.20 at the foot, ground storey 5.72, upper wall 6.99, window head 12.08, frame top 13.04, winged heads 13.89) are read on the wall plane or the recess 0.06 behind it and kept.",
+  "why": "as_is(11.2, 16.78, 1.054) = (13.01, 18.11) puts the roof's top 1.8 tile beyond the far corner: it holds the projection 0.946 that was found with the lean. Without the lean the far corner at H 14.75 reads Zr 11.994; the frontal plane there gives H 17.363. The window head read on 2.06 or 2.0 differs by 0.01 (12.08 / 12.09), so it is kept."
+ },
+ {
+  "source": "blind",
+  "id": "hole_diameter",
+  "subject": "Hole of the ray: diameter 0.54 (blind) against 0.39, centre H 6.53 on the cut line against 6.605",
+  "recheck": "drawing right",
+  "action": "not changed",
+  "change": "none; the README now says the painted opening also fits a round-headed opening with straight sides (Ambiguous)",
+  "why": "Rows of the painting at x 1330-1385, y 1526-1638 (dark < 95): the opening's top is at y 1534, x 1351-1356, centred at x 1353.5 = Zr 1.82 on X 1.97, midway between the straight sides at x 1340-1341 (Zr 2.01) and 1367-1368 (1.62). So the top is not at Zr 1.88 and the far side is not a cut: the shape is symmetric about 1.82 and 0.39 wide, as the blind check's own edges (1.62, 2.03) also give. Its far side narrows from x 1340 to 1343 between y 1606 and 1622, above the cut line (y 1626 there), which a shape widest at the cut would not do. A circle 0.39 across centred at 6.605 fits the outline within 2-4 px near its upper shoulders; the blind reading (centre on the cut, diameter 0.54) would need a far edge at 2.15, 9 px left of the painted one."
+ },
+ {
+  "source": "blind",
+  "id": "roof_top_H",
+  "subject": "Top of the roof cornice: 'not visible from below', 15.7 a lower bound (blind) against 16.78",
+  "recheck": "drawing right",
+  "action": "not changed",
+  "change": "none",
+  "why": "The crowning fascia is a vertical face toward the street, so it is seen from the street like the wall. Its sky edge, traced row by row (first pixel with L > 180 and low saturation), runs 1-3 px from the line H 16.78 on X 1.054 from y 20 (x 967) to y 612 (x 919), then turns into an upright edge at x 918-919 from y 624 to 684: the cut end of the fascia at the far corner. That corner, y 612-630 at x 918.5, is H 16.78-16.85 at Zr 11.2. The line (965,20)-(930,520) that the blind check took for the soffit's outer edge at 15.7 is this top edge; the soffit is the broad brown band to its right, and the crowning fascia's lower edge (15.80) is the white/brown boundary 14-17 px right of the sky edge."
+ },
+ {
+  "source": "blind",
+  "id": "grille_uprights",
+  "subject": "Grille uprights at Zr 1.15, 1.65, 2.05, 2.37, 2.60 on X 1.69 (blind) against 1.245, 1.758, 2.173, 2.479, 2.693 on X 1.705",
+  "recheck": "drawing right",
+  "action": "not changed",
+  "change": "none",
+  "why": "The same pixels read on X 1.705 instead of 1.69 lie 0.065-0.08 deeper: 1.22, 1.72, 2.12, 2.45, 2.68, within 0.01-0.05 of the drawing. The claims check found 1.21-2.674 on X 1.705 (feet 1.21, 1.746, 2.16, 2.486, 2.674; tops 0.04 nearer); the drawing has the feet."
+ },
+ {
+  "source": "blind",
+  "id": "pole_thickness",
+  "subject": "Pole about 0.25 thick (blind: outlines 9.77-9.78 and 10.01-10.03 on X 1.70) against 0.08; the same open item from the first fixer (band H 10.76-11.07 on the wall plane)",
+  "recheck": "drawing right",
+  "action": "noted",
+  "change": "analysis/sideview/build_elevation.py: comment at the pole saying why the band on a plane parallel to the wall is not its thickness",
+  "why": "Enlargement of x 1120-1260, y 820-1060: the pole is painted 19-22 px wide across its length at Zr 3.5-5.7, where one tile is 195-240 px frontal: 0.08-0.10 thick. Straightened on a plane parallel to the wall, a horizontal shift of one pixel there also changes the height by about 0.015, so a band 19 px across becomes 0.25-0.30 high. That height is the wall's grazing view, not the pole's diameter."
+ },
+ {
+  "source": "blind",
+  "id": "w1_open_head_H",
+  "subject": "Upper window opening head 11.59 on X 2.0 (blind; 'about 11.41 under the recess reading') against 11.81 on X 2.06",
+  "recheck": "drawing right",
+  "action": "not changed",
+  "change": "none",
+  "why": "The same painted point read on X 2.0 and on X 2.06: elev.on_wall(project(2.0, 3.32, 11.59), X0 2.06) = (3.60, 11.815). A plane farther back gives a greater height, not a smaller one; the blind check's -0.18 has the wrong sign. The blind openings converted to X 2.06 are 3.60-4.54 and 7.445-8.64 (head 11.82-11.84)."
+ },
+ {
+  "source": "blind",
+  "id": "w2_open_z1",
+  "subject": "Far upper window opening far edge: 8.21 on X 2.0 = 8.64 on X 2.06 (blind; the claims check 8.64) against 8.59",
+  "recheck": "blind right",
+  "action": "fixed",
+  "change": "analysis/sideview/build_elevation.py: upper window openings (WO) 3.62-4.54 -> 3.61-4.56 (0.92 -> 0.95) and 7.44-8.59 -> 7.44-8.63 (1.14 -> 1.19); ranges 0.94-0.95 and 1.18-1.21; the hatched feet, the chain in detail D and the table follow",
+  "why": "Brightness rows of the straightened X 2.06 at H 11.7, 11.5, 10.6, 10.4 (half-level of the step from the grey opening to the white frame): far window 7.425/7.43/7.44/7.44 to 8.64/8.64/8.62/8.63; near window 3.635/3.625/3.60/3.585 (the edge leans) to 4.575/4.57/4.545/4.535. Widths 0.94-0.95 and 1.18-1.21."
+ },
+ {
+  "source": "blind",
+  "id": "relief_centres",
+  "subject": "Winged heads centred at 4.32, 5.89, 8.15, H 13.22 (blind, 0.2 out) against 4.70, 6.42, 8.62, H 13.5 (0.15 out)",
+  "recheck": "undecided",
+  "action": "noted",
+  "change": "analysis/sideview/build_elevation.py relief note and README: the depths and height rest on the projection taken (0.15: 4.70 / 6.42 / 8.62 at 13.5; 0.2: about 0.35-0.45 nearer and 0.3 lower)",
+  "why": "Both read the head's nearest painted point on the plane of its front. For head 1 that point is x 1170, y 308 (enlargement of x 1140-1240, y 180-400): on X 1.86 it is Zr 4.70, H 13.5; on X 1.80 about 4.36, 13.2. The picture does not show how far the heads stand out (the wall is seen 7-10 degrees from edge-on). The gaps are uneven in every reading (1.72 / 2.20 and 1.57 / 2.26). Within both ranges, so not a difference by the rule, but recorded."
+ },
+ {
+  "source": "blind",
+  "id": "loggia_marble_panel",
+  "subject": "'Below the opening a framed marble panel (H 9.0-10.2) and an impost fill the side' (blind, loggia_side_opening_width)",
+  "recheck": "drawing right",
+  "action": "not changed",
+  "change": "none",
+  "why": "Straightened X 1.97, Zr -0.3-2.0, H 8-11: the framed yellow marble panel seen in the opening is the frontal reveal of the wall-end pier (terracotta frame, x 1388-1490, y 470-700 in the roof-profile and upper reports), facing the viewer and edge-on in a side view. It is not in the street plane, so the opening is drawn open. The width (1.0, 0.95-1.22) agrees with 0.98."
+ },
+ {
+  "source": "blind",
+  "id": "notes",
+  "subject": "Blind notes used in the README",
+  "recheck": "blind right",
+  "action": "fixed",
+  "change": "README.md: Inconsistent gets the two places where the same-projection rule at the mitre fails (the egg-and-dart over the frieze, the body of the parapet band); choice 5 gets the blind reading of the upper windows' brown strips (along the top and the far side only, as reveals of a recess); Ambiguous gets the round-headed reading of the hole",
+  "why": "Read from the blind report's notes; the mitre rule is choice 4 of the README and was taken as holding everywhere. The upper far corner's drift (11.12-11.28 with the lean) is within choice 3's 11.13-11.27 and already listed; the pole's two bracket readings (0.30, 0.24) are within the drawn 0.28 (0.27-0.30 in the survey)."
+ },
+ {
+  "source": "blind",
+  "id": "agree",
+  "subject": "Blind measurements that agree with the drawing within the two ranges (or within 0.05 where no range is given)",
+  "recheck": "drawing right",
+  "action": "not changed",
+  "change": "none",
+  "why": "near_corner_Zr (0.03; the drawing puts the arris at 0, the house front, and notes 0.01-0.05), far_corner_Zr (11.07 / 11.2: 11.02-11.13 and 11.03-11.27 overlap), ground_wall_top_H, plinth_H, win_frame_z0, win_frame_z1, win_sill_top_H, win_frame_top_H, win_open_z0, win_open_z1, win_open_head_H, sill_projection, grille_projection, grille_bars, door_frame_z0, door_frame_z1, door_frame_top_H, door_open_z0, door_open_z1 (8.22 / 8.24), door_open_head_H, slab_top_H, slab_projection, string_top_H (projection 0.33 / 0.345), frieze_bottom_H, frieze_top_H, frieze_projection, hole_Zr (1.88 / 1.82: ranges meet at 1.84-1.86), hole_H (6.53 / 6.605: ranges meet at 6.56-6.62), upper_wall_top_H, roof_projection (0.85 / 0.946: ranges meet at 0.93-0.95), w1_z0, w1_z1, w1_top_H, w1_open_z0 and w1_open_z1 (on X 2.06: 3.60, 4.54), w2_z0, w2_z1, w2_top_H, w2_open_z0 (7.445), pole_H, pole_projection, relief1_Zr, relief2_Zr, relief3_Zr, relief_H, loggia_side_opening_width, grille_uprights (count 5). 47 keys of 51; the other four have entries above (hole_diameter, roof_top_H, w1_open_head_H, w2_open_z1)."
+ },
+ {
+  "source": "claims",
+  "id": "C7",
+  "subject": "Lower entablature members run on past the far corner to 12.0-12.7 'on the wall plane'",
+  "recheck": "claims right",
+  "action": "fixed",
+  "change": "README.md Inconsistent and analysis/sideview/build_elevation.py ENT_NOTE: 'to depths of 12.0 to 12.7' -> about 12.5-12.9 (small frieze, 0.05-0.1 out) and 11.0-12.8 (lower cornice, 0.33 out), each read in its own plane; 13.5 and beyond 14 on the wall plane",
+  "why": "The figures come from the entablature report, read in each member's own plane; the claims check reproduced them only so (end pixels about (1021, 2055-2080) and (990-1012, 2052-2060)). The running-on itself is confirmed."
+ },
+ {
+  "source": "claims",
+  "id": "C9",
+  "subject": "Upper windows: recesses 2.92 / 2.40, openings 1.14 / 0.92",
+  "recheck": "partly",
+  "action": "fixed",
+  "change": "openings 0.92 -> 0.95 and 1.14 -> 1.19 (see blind w2_open_z1); README text, tables and the ratio '1.22 (1.2-1.3)'",
+  "why": "My rows on X 2.06 give the openings 0.94-0.95 and 1.18-1.21. The recess widths stay: the claims check's 2.33 for the near recess is its wall-face reading at a greater height, where the near edge has drifted to 2.80 (it leans: 2.69 at H 9.4 to 2.79 at 12.1 in the blind check); the blind check reads 2.72-5.12 (2.40) on the wall face, so the drawn 2.40 does not mix planes. Ratio 1.22 (drawing), 1.26 (both checks)."
+ },
+ {
+  "source": "claims",
+  "id": "C10",
+  "subject": "Brackets at 2.43 / 5.87 / 9.64 and winged heads at 4.70 / 6.42 / 8.62",
+  "recheck": "partly",
+  "action": "noted",
+  "change": "README: the bracket gaps also given at the feet of the stays (3.36 and 3.82); the heads' depths given with their dependence on the projection (see blind relief_centres)",
+  "why": "Enlargement of bracket 2 (x 1070-1200, y 1130-1240): the bar's root on the wall is at (1164, 1174) = Zr 5.87, H 10.01, where the drawing has it; the stay's turned-down foot is 2 px to the right, (1166, 1213-1225) = 5.78-5.80, which the claims check read (5.73-5.79). Both are painted; the drawing keeps the bar root. The heads: their face centres (claims) are not their nearest points, and the depth depends on the plane taken."
+ },
+ {
+  "source": "claims",
+  "id": "C11",
+  "subject": "Wall-end impost painted 0.1-0.2 higher than the corner impost",
+  "recheck": "partly",
+  "action": "fixed",
+  "change": "README and analysis/sideview/build_elevation.py (wall_end_impost name): '0.1 to 0.2 higher' -> 'by 0.05 to 0.16, by the edge compared and the depth taken for each face'",
+  "why": "The claims check: tops 0.16 apart, bottoms about 0.05, about 0.1 on the straightened X 1.97; the drawn imposts are 0.11 apart. Not re-measured further; the range now covers every reading."
+ },
+ {
+  "source": "claims",
+  "id": "C12",
+  "subject": "'The sill, the grille and the cornice slab cast none' (light), also R1",
+  "recheck": "claims right",
+  "action": "fixed",
+  "change": "README Inconsistent, Light: the grille's bars cast soft shadows on the near jamb of the window frame and the uprights on the sill; no shadow of the sill is painted on the wall below it; the slab was not re-checked",
+  "why": "Enlargement of x 1330-1460, y 2330-2560: under the end of each bar (x 1424) a soft grey wedge falls down and to the right on the white jamb, whose texture shows through (on_wall(1397..1437, 2425) = Zr 1.45..0.99). These are cast shadows, not the bars' returns, which are painted level."
+ },
+ {
+  "source": "claims",
+  "id": "C16",
+  "subject": "Front and street side agree in height (slab top, string course, wall top)",
+  "recheck": "partly",
+  "action": "fixed",
+  "change": "README Consistent: the agreement is stated for what was checked (the wall top 5.70-5.73 on the street, 5.67-5.77 on the front; the slab top 7.14 and the string course 8.15 at the near corner and at the far end in the blind check); Inconsistent gets the two mouldings where it fails",
+  "why": "The claims check confirmed only the wall top; the blind check's mitre and far-end solutions give the slab (7.14 at both ends) and the string course (8.15 / 8.14-8.17) and find the rule failing for the egg-and-dart over the frieze and the parapet band's body."
+ },
+ {
+  "source": "claims",
+  "id": "R2",
+  "subject": "Ground-storey blocks 'from 0.57 near the corner to 0.86 at the door'",
+  "recheck": "claims right",
+  "action": "fixed",
+  "change": "README Inconsistent: about 0.9 at the door in the low courses and 1.1-1.3 in the courses beside the door above the sill",
+  "why": "Straightened X 2.0, Zr 4.0-6.5, H 2.2-5.7 at 170 px per tile: head joints in single courses beside the door at about 4.55 / 5.85, 4.35 / 5.5, 4.65 / 5.8 (1.15-1.3); several courses show one joint only between 4.3 and the frame at 6.27."
+ },
+ {
+  "source": "claims",
+  "id": "confirmed",
+  "subject": "Claims the check confirmed",
+  "recheck": "claims right",
+  "action": "noted",
+  "change": "README figures brought to the measured ones where the check gave them: far quoins '2.5 to 2.8 times' (C3), door jambs 0.86 / 0.63 (C5), lintels 0.32 / 0.25 (C6), the rim 0.78 x 0.58 round an opening 0.39 on the frieze plane (C8), the hole 6.41-6.80 (C15)",
+  "why": "C1, C2, C3, C4, C5, C6, C8, C13, C14 and C15 confirmed; C2 is widened by R2. C8 was checked on the old frieze plane (1.938); on 1.97 the same pixels give rim 0.78 x 0.58 and opening 0.39."
+ }
+]

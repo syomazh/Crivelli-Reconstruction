@@ -1,0 +1,151 @@
+{
+ "summary": "I checked the 16 claims about the street side of the house against the painting. I worked only with copies and new scripts in <scratch> (the checker's own scratch folder) and changed nothing in the repository. I did not run draw.py or build_elevation.py. I used elev.py from the repository as the camera: I imported it read-only and called rectify, project, on_wall, on_frontal and on_level. Measurements were taken on views of the painting straightened onto a plane, on enlargements of the painting, and from brightness profiles. I did not open survey_reports/, verification/ or elevation.json.\n\nResults: 10 confirmed (C1, C2, C3, C4, C5, C6, C8, C13, C14, C15), 2 refuted (C7 as worded, C12), 4 uncertain (C9, C10, C11, C16).\n- **C12, refuted:** the grille does cast shadows on the street side. Each horizontal bar casts a grey wedge-shaped shadow on the near jamb of the window frame, which is flush with the wall (Zr 1.0 to 1.46).\n- **C7, refuted as worded:** the small frieze and the lower cornice are indeed painted running on past the far corner. But read on the wall plane, as the claim says, they end at about 13.5 and at 14.1 to 16.6, not 12.0 to 12.7. The figures 12.0 to 12.7 fit only if each member is read in its own projected plane.\n- **C9 and C10, uncertain:** the inequalities they describe hold, but some of the quoted numbers are off: the far upper-window opening is 1.21 (claim 1.14), the middle bracket is at 5.76 to 5.79 (claim 5.87), and I could not reproduce the depths of the winged heads in any plane.\n- **C11 and C16:** I could not settle these.\n\nExtra findings from the README's Summary section: R1 repeats the light bullet (C12). R2 notes that the blocks beside the door above H 2.3 are about 1.2 tiles long, not 0.86, so the summary's 0.86 holds only for the lower courses.",
+ "findings": [
+  {
+   "id": "C1",
+   "subject": "Ground-storey bed joints are level (same H at Zr ~1, ~6, ~9.5 within 0.05)",
+   "verdict": "confirmed",
+   "severity": "none",
+   "detail": "38 bed joints are found at all three depths. Taking the near band (Zr 0.6-0.95) as the reference: the door band (Zr 5.5-6.2) differs by +0.003 on average, mean |d| 0.005, max 0.021. The far band (Zr 9.3-9.85) differs by +0.004 on average, mean |d| 0.007, max 0.020. Examples of joints at H: 5.554, 5.444, 5.290, 5.109, 4.947, 4.814, ..., 0.805, 0.661 and the plinth top at 0.391 (near) / 0.397 (far). The joints at 0.39-0.55 cannot be read at the door band, where the model of the town covers the wall.",
+   "evidence": "elev.rectify on the plane X=2.0, Zr -0.3..11.7, H 0..6 at 200 px per tile. For each band: row brightness profile, minus a 15-px running mean, median across the columns, peaks with sub-pixel parabola fit. Only strong peaks (prominence >= 20) are kept and matched to the nearest joint in the other bands. Script <scratch>/c1b.py."
+  },
+  {
+   "id": "C2",
+   "subject": "Blocks get longer with depth: ~0.57 near the corner, ~0.86 near the door",
+   "verdict": "confirmed",
+   "severity": "low",
+   "detail": "Head-joint spacing in single courses near the corner (Zr 0.5-1.6, H 0.4-1.7): 0.54, 0.59, 0.56, 0.58, 0.55, 0.58 (about 0.57). Spacing grows to 0.6-0.8 by Zr 2.5-2.9. Low courses near the door (H 1.1-1.7, Zr 4.3-5.8): 0.93, 0.87, 0.90, 0.83, 0.92, 0.93 (about 0.9), which matches 0.86. But the courses beside the door above the window sill (H 2.3-5.5), where both ends of a block can be seen, give 1.14 (Zr 4.34-5.48, H 5.46-5.55), 1.22 (4.62-5.84, H 4.29-4.51) and 1.17 (4.64-5.81, H 3.18-3.33). Many upper courses show only one head joint in the 1.77-tile stretch from Zr 4.5 to the frame at 6.27. So at the door, blocks are 0.83-0.93 low down and 1.1-1.2 higher up. The growth with depth is real and, high up, larger than the claim says.",
+   "evidence": "Straightened views of X=2.0 at 300-400 px per tile with 0.1-tile ticks (<scratch>/c2_near.png, c2_low.png, c2_door2.png). Head joints read by eye on the enlargements and cross-checked with column-profile peaks for each course (<scratch>/c2b.py)."
+  },
+  {
+   "id": "C3",
+   "subject": "Far quoins about 2.4x as long as near quoins",
+   "verdict": "confirmed",
+   "severity": "none",
+   "detail": "Near quoins: short ones end at Zr 0.32-0.33, long ones at 0.49-0.51, counted from the corner line at about 0.01-0.025, so lengths about 0.31 and 0.49. Quoin height is 0.30. Far quoins: the head joints fall in two lines, at 9.94 (mean of 17 courses, 9.88-10.00) and 10.29 (mean of 15 courses, 10.23-10.32). The lit face of the wall ends at Zr 11.07-11.10, and the dark corner line is centred at 11.14-11.17, running to about 11.22. Far lengths are 1.16-1.21 and 0.81-0.86. Ratios: long 2.4-2.5, short 2.6-2.8, both together about 2.5.",
+   "evidence": "Column profiles per course on the X=2.0 straightened view (<scratch>/c2b.py). Brightness profile across the far corner at five height bands (<scratch>/c3.py). Enlargements c3_nearcorner.png and c3_farcorner.png."
+  },
+  {
+   "id": "C4",
+   "subject": "Grille uprights unevenly spaced (0.51, 0.42, 0.31, 0.21); nine bars evenly spaced ~0.31",
+   "verdict": "confirmed",
+   "severity": "none",
+   "detail": "On the plane X=1.705 the upright centres (midpoint of each upright's two dark edges) are 1.207, 1.697, 2.094, 2.413, 2.62 at H 5.2. They are 1.21, 1.746, 2.16, 2.486, 2.674 at H 2.4. Gaps: 0.49/0.40/0.32/0.21 at the top and 0.535/0.415/0.325/0.19 at the bottom, mean about 0.51/0.41/0.32/0.20. The uprights shift about 0.04 in Zr over their height. The nine bars are at H 5.09, 4.78, 4.46, 4.16, 3.84, 3.54, 3.22, 2.93, 2.62. The gaps between them are 0.30-0.32 (mean 0.309) and are the same in three Zr bands.",
+   "evidence": "elev.rectify at X0=1.705, Zr 0.8-3.4, H 2.0-5.6, 400 px per tile. Uprights found as dark runs (brightness < 95) in six height bands. Bars found as brightness minima in three Zr bands between the uprights. Scripts <scratch>/c4.py and c4b.py, view c4_grille.png."
+  },
+  {
+   "id": "C5",
+   "subject": "Door jambs unequal: near ~0.86, far ~0.64 (frame 6.29-8.87, opening 7.15-8.235)",
+   "verdict": "confirmed",
+   "severity": "none",
+   "detail": "Frame near edge: dark line at 6.25-6.27, frame face from 6.31-6.33. Opening near edge at 7.115-7.15. Opening far edge at 8.22-8.255. Frame far edge at 8.835-8.87. Near jamb 0.84-0.86, far jamb 0.62-0.65, opening 1.07-1.10. These are on the wall plane, where the far reveal of the opening is seen inside the grey opening.",
+   "evidence": "Row profiles of the X=2.0 straightened view in four height bands from 1.5 to 5.0 (<scratch>/c5.py), and the enlarged view c5_door.png (300 px per tile, 0.05 ticks)."
+  },
+  {
+   "id": "C6",
+   "subject": "Window lintel ~0.32, door lintel ~0.26, frame tops both at 5.55-5.56",
+   "verdict": "confirmed",
+   "severity": "none",
+   "detail": "Window: frame top at 5.555-5.557, lintel underside at 5.235-5.24, so the lintel is 0.32 high. Door: frame top at 5.557, lintel underside at 5.29-5.31, so the lintel is 0.25-0.27 high. Both frame tops are at the same height within 0.01.",
+   "evidence": "Column profiles over the jambs and openings of both frames on the X=2.0 straightened view (<scratch>/c6.py). Enlargements c6_win.png and c5_door.png at 300 px per tile."
+  },
+  {
+   "id": "C7",
+   "subject": "Lower entablature members run on past far corner to Zr 12.0-12.7 (wall plane); upper members end 10.7-11.1",
+   "verdict": "refuted (numbers as worded); the running-on itself is confirmed",
+   "severity": "medium",
+   "detail": "In the painting the pink small frieze and the dark-grey lower cornice clearly continue down-left past the masonry corner. They cross the white and marbled wall of the archway beyond. The grey bed moulding ends at the corner: on the wall plane at Zr 11.4-11.7, for painting px (1047.5, 2075). The main frieze relief ends at about 11.1-11.2 on the wall plane, or about 10.6 on X=1.94. Read on the wall plane X=2.0, as the claim specifies, the small frieze ends at Zr 13.4-13.5 (px about 1021, 2055-2080). The lower cornice's lower edge ends at about 14.1 and its upper fillet and tip at 14.2-16.6 (px about 990-1012, 2052-2060). Neither is 12.0-12.7. Read in its own plane at 0.33 out (X=1.67), the lower cornice's lower edge ends at about 11.0 and its upper fillet at about 12.8. The small frieze ends at 12.9 if it stands 0.05 out and 12.5 if 0.1 out. So 12.0-12.7 is an in-plane reading that rests on assumed projections. I did not measure the far ends of the slab and string course reliably, so the 10.7-11.1 for the upper members is untested.",
+   "evidence": "Enlargements of the painting at 3-8x with projected markers at Zr 11.2, 12.0, 12.7, 13.4 and H 5.7-6.45 (<scratch>/c7_paint2.png, c7_paint3.png). End pixels converted with elev.on_wall at X0=2.0 and 1.67. Straightened views c7_r2.png (X=2.0, Zr 10.4-17), c7_r167.png (X=1.67) and c7_mf.png (X=1.94).",
+   "suggestion": "Say in the README in which plane the 12.0-12.7 is read and what projection is assumed for each member. On the wall plane the figures are about 13.5 (small frieze) and 14+ (lower cornice)."
+  },
+  {
+   "id": "C8",
+   "subject": "Golden rim not of even width: ~0.77 across, 0.57 high, round a circular opening 0.38 across (X=1.938, centre 1.69/6.565)",
+   "verdict": "confirmed",
+   "severity": "low",
+   "detail": "On X=1.938 at H 6.52-6.56 the gold rim runs from Zr 1.30-1.32 to 2.06-2.08, so 0.76 across. The dark opening runs from 1.50-1.52 to 1.88-1.90, so 0.37-0.38, centre 1.70. The ray crosses inside the opening. The top of the opening is at 6.755, so with radius 0.19 the centre is at H 6.565. The top of the rim is at 6.85-6.87. The rim is 0.19 wide at the sides but only 0.11 at the top, so it is not of even width. If the rim were symmetric its height would be 0.58-0.61 (claim 0.57). Its lower part is hidden behind the lower cornice below about H 6.48, so the full height is an inference.",
+   "evidence": "elev.rectify at X0=1.938, Zr 1.1-2.3, H 6.0-7.1, 500 px per tile (<scratch>/c8_ring.png). Row and column profiles of brightness and gold (R-B) (<scratch>/c8b.py)."
+  },
+  {
+   "id": "C9",
+   "subject": "Upper windows unequal: recesses 2.92 vs 2.40 (1.22); openings 1.14 vs 0.92",
+   "verdict": "uncertain (inequality confirmed, some numbers off)",
+   "severity": "low",
+   "detail": "Recess outer edges on the wall face X=2.0: near window 2.80 to 5.13 (2.33), far window 6.29 to 9.23 (2.94). On the frame plane X=2.06 the outer lines are 3.06-5.465 (2.405) and 6.66-9.695 (3.035). The frame's far edges on X=2.06 (5.16 and 9.24-9.27) agree with the outer lines on X=2.0 (5.13 and 9.23), which fits a frame set back about 0.06. Consistent recess widths are therefore near 2.33-2.36 and far 2.94-2.97, ratio 1.25-1.27. The claim's 2.40 matches the frame-plane reading and its 2.92 the wall-face reading, so it mixes planes. Openings on X=2.06 at H 11.55-11.75: near 3.63-4.57 (0.94), far 7.425-8.64 (1.21). If the visible far reveal is left out: near 0.80, far 0.99. The far opening of 1.14 in the claim fits neither reading; the README gives it as ±0.04. The windows are clearly unequal, with a ratio of 1.25-1.29.",
+   "evidence": "Straightened views at X=2.0 and X=2.06 (<scratch>/c9_up.png, c9_near.png, c9_far.png). Row profiles across the recess edges (<scratch>/c9b.py) and the opening edges (<scratch>/c9c.py, c9d.py)."
+  },
+  {
+   "id": "C10",
+   "subject": "Brackets at 2.43/5.87/9.64 and gilded reliefs at 4.70/6.42/8.62, neither evenly spaced",
+   "verdict": "uncertain (uneven spacing confirmed; positions partly not reproduced)",
+   "severity": "low",
+   "detail": "The feet of the bracket rods on the wall plane X=2.0 are at Zr 2.38-2.42, 5.73-5.79 and 9.58-9.59, at H 9.73-9.94. Gaps are 3.36 and 3.82: uneven, but the middle bracket is about 0.1 nearer than the claimed 5.87. Winged heads, face centres in the painting: (1195,305), (1137.5,575), (1085,830). On the plane 0.15 out (X=1.85) these give Zr 4.00, 5.66, 7.73 at H 12.9-13.0 (gaps 1.66, 2.07). On X=2.0 they give 4.82, 6.61, 8.85 at H 13.6-13.7 (gaps 1.79, 2.24). Neither reproduces 4.70/6.42/8.62 at H 13.5. Projecting the claimed positions at X=1.85, H 13.5 lands at about x 1168, 1116, 1067, which is the left edge of each head, 18-27 px left of the faces. The heads are about evenly spaced in pixels (dx 57.5 and 52.5, dy 270 and 255), so in depth they are uneven whichever plane is used.",
+   "evidence": "Straightened crops at the bracket feet, X=2.0, 300 px per tile (<scratch>/c10_b.png). Painting enlargement of the heads (<scratch>/c10_paint.png). elev.on_wall at X0=1.85 and 2.0, and elev.project for the claimed positions."
+  },
+  {
+   "id": "C11",
+   "subject": "Wall-end pier impost painted 0.1-0.2 higher than the corner-pier impost",
+   "verdict": "uncertain",
+   "severity": "low",
+   "detail": "The corner-pier impost is near the top edge of the picture (px x 1437-1560, y 62-207). Its horizontal edges at y 62, 85 and 137, read on the front plane Zr 0, give H 10.04, 9.98 and 9.84. The wall-end impost (px x 1340-1487, y 404-502) has its front end read at Zr 1.27: H 10.20 (top), 10.16, 10.00-10.04 (fillet) and 9.885 (bottom of the cavetto). Its top is 0.16 higher than the corner impost's, but its bottom only about 0.05. The two profiles are also not the same height (0.20 against 0.31). Taking the front end at Zr 1.17 instead of 1.27 lowers every reading by about 0.08. On the straightened plane X=1.97 the street faces give bottoms at about 9.93 against 10.02 and tops at about 10.38 against 10.5, a difference of about 0.1. A difference of 0.05-0.16 exists, but its size depends on which edge is taken and on the assumed depth of each face.",
+   "evidence": "Painting enlargement <scratch>/c11_paint.png (2x, 10-px ticks), elev.on_frontal, and straightened view c11.png (X=1.97, Zr -0.3..1.9, H 8.6-11)."
+  },
+  {
+   "id": "C12",
+   "subject": "Model of the town casts a shadow on the street wall, but sill, grille and cornice slab cast none",
+   "verdict": "refuted",
+   "severity": "medium",
+   "detail": "Each horizontal bar of the grille casts a soft grey wedge-shaped shadow down and to the right of its end. The shadows fall on the near jamb of the stone window frame, whose face is flush with the street wall. Converted on the wall plane, the jamb strip at painting x 1397-1437 is Zr 1.00-1.46 (for example px (1415,2425) gives Zr 1.24, H 3.77). The frame's texture shows through the grey, so these are cast shadows and not iron returns. The uprights also cast clear diagonal shadows on the top of the sill, though the sill is not the wall. I did not see a cast shadow of the sill on the masonry below it, and I did not check the cornice slab. A darker patch on the wall just under the model of the town is plausible but I did not measure it.",
+   "evidence": "Painting enlargements <scratch>/c12_bar.png (px 1370-1440 x 2380-2520 at 6x), c12_sill.png and c12_model.png. Pixel to wall plane with elev.on_wall.",
+   "suggestion": "Change the Light bullet in the Summary: the grille casts shadows on the window frame. Check the sill and the slab separately."
+  },
+  {
+   "id": "C13",
+   "subject": "House verticals lean ~0.006 px/px to the left going up; panel edges and other buildings do not",
+   "verdict": "confirmed",
+   "severity": "none",
+   "detail": "The near edge of the door frame moves from x 1162 to 1156 over H 0.6-5.2 (12 samples), a slope of +0.0080 px per px, leaning left going up. The far edge gives about 0.003-0.005 (noisy). The left panel edge slopes -0.00027 and the right edge +0.00017, both upright. I did not measure the verticals of the other buildings myself.",
+   "evidence": "Darkest pixel near the predicted edge, sampled along the door edges, with a linear fit of x against y (<scratch>/c13b.py). Panel edges taken as the strongest gradient in 26 rows, outliers rejected."
+  },
+  {
+   "id": "C14",
+   "subject": "Pavement cross joints meet the foot of the street wall at whole tiles (within 0.04)",
+   "verdict": "confirmed (joints 0-4; the rest cannot be seen)",
+   "severity": "none",
+   "detail": "Next to the wall (X 1.6-1.9) the cross joints read Zr -0.003, 1.013-1.016, 2.022-2.025, 3.024-3.028 and 4.035-4.055. That is within 0.04 up to row 3, and 4.04 for row 4 (4.055 at X=1.6). From Zr about 4.5 on, the saint, the model and the angel cover the pavement next to the wall, and the readings there are noise.",
+   "evidence": "Darkest row near each predicted joint, at three X values, converted with elev.on_level at H=0 (<scratch>/c14.py)."
+  },
+  {
+   "id": "C15",
+   "subject": "Hole of the ray at H 6.38-6.75 vs ceiling of the Virgin's room",
+   "verdict": "confirmed (above the ceiling)",
+   "severity": "low",
+   "detail": "I measured the opening from H 6.375 (inferred from the circle; the bottom is hidden) to 6.755. analysis/floorplan/README.md: the room's ceiling begins at the lintel, which suggests H 5.8, but the floor puts it at 6.3, and the ray enters at H 6.7, above the ceiling. analysis/perspective/README.md gives no ceiling height, only a mismatch of grid and viewing distance. So the hole is above the ceiling in both readings: 0.08-0.45 above 6.3 and 0.58-0.95 above 5.8. With 6.3 its lowest point is only 0.08 above, and that point is hidden and inferred.",
+   "evidence": "C8 measurement. Grep of floorplan/README.md lines 150 and 188, and of perspective/README.md lines 76 and 378."
+  },
+  {
+   "id": "C16",
+   "subject": "Front and street side agree in height (slab top, string course, wall top within 0.05)",
+   "verdict": "uncertain",
+   "severity": "low",
+   "detail": "On the front plane Zr 0 (painting columns x 1600 and 1650) I found many level edges between 5.67 and 8.40. On the street side (straightened at X=2.0, 1.65 and 1.32, Zr 4.0-4.6) edges fall at 5.70/5.73, 6.20-6.23, 7.00-7.05, 8.00-8.02 and others. The wall top is consistent: 5.70-5.73 on the street against 5.67-5.77 on the front. I could not pair the slab top and the string course across the two faces reliably in the time available, because each must be read in its own projected plane on both faces.",
+   "evidence": "<scratch>/c16.py: column gradient edges, with on_frontal for the front and rectify for the street planes."
+  },
+  {
+   "id": "R1",
+   "subject": "README Summary, Inconsistent, 'Light': 'the sill, the grille and the cornice slab cast none'",
+   "verdict": "refuted",
+   "severity": "medium",
+   "detail": "Same evidence as C12: the nine bars cast visible shadows on the near jamb of the window frame, which lies in the plane of the street wall, at Zr 1.0-1.46. The Consistent bullet 'The grille is one plane' is not affected.",
+   "evidence": "<scratch>/c12_bar.png, c12_sill.png."
+  },
+  {
+   "id": "R2",
+   "subject": "README Summary, Inconsistent: 'ground-storey blocks from 0.57 near the corner to 0.86 at the door'",
+   "verdict": "partly refuted",
+   "severity": "low",
+   "detail": "0.86 holds only for the low courses (H 1.1-1.7) at Zr 4.3-5.8. The courses beside the door between H 2.3 and 5.5 have blocks of 1.14-1.23 where both ends are visible, and many show only one head joint across the 1.77 tiles before the door frame. Block length also changes with height at the same depth, so the drift is larger than stated.",
+   "evidence": "<scratch>/c2_door2.png (X=2.0, Zr 4.2-6.35, H 2.2-5.65, 360 px per tile) and c2_low.png."
+  }
+ ]
+}

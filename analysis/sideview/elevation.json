@@ -2,7 +2,7 @@
  "about": "Side view (street elevation) of the house with the Virgin's room: the measured parts. Zr (depth from the house front) across, H (height above the pavement) up, in tiles. plane_X is the plane the part lies in (the street wall is X = 2.0; smaller = further out into the street). seen: all, part or none (not shown by the picture). source names the survey report and the element it comes from.",
  "title": "Side view of the house with the Virgin's room: the street side, in units of one pavement tile",
  "subtitle": "From the painting alone, drawn as a person standing in the street sees the wall: the house front is at the right, as in the painting. Depth Zr is measured from the house front, height H from the pavement. Camera of Task I, with the lean of the house (0.006 per unit of height) taken out.",
- "subtitle2": "Black: measured outlines. Grey line work: joints and ornament traced from the painting after straightening. Light grey joints: continued by rule where the painting hides the wall. Hatched or dashed: not shown by the picture.",
+ "subtitle2": "Black: measured outlines. Grey line work: joints and ornament traced from the painting after straightening. Light grey joints: continued by rule where the painting hides the wall (or, at the far end of the upper wall, is too blurred to trace). Hatched or dashed: not shown by the picture.",
  "camera": {
   "V": [
    791.1,
@@ -14,6 +14,7 @@
   "lean": 0.006,
   "wall_X": 2.0
  },
+ "hatch_over_parts": true,
  "far_corner": 11.2,
  "section": [
   [
@@ -109,11 +110,11 @@
    6.349
   ],
   [
-   0.062,
+   0.03,
    6.349
   ],
   [
-   0.062,
+   0.03,
    6.917
   ],
   [
@@ -210,19 +211,19 @@
   ],
   [
    0.335,
-   8.095
+   8.09
   ],
   [
    0.345,
-   8.155
+   8.15
   ],
   [
    0.0,
-   8.155
+   8.15
   ],
   [
    0.0,
-   8.155
+   8.15
   ],
   [
    0.0,
@@ -756,19 +757,19 @@
   ],
   [
    6.352,
-   0.062
+   0.03
   ],
   [
    6.916,
-   0.062
+   0.03
   ],
   [
    6.92,
-   0.067
+   0.047
   ],
   [
    6.924,
-   0.073
+   0.069
   ],
   [
    6.928,
@@ -940,15 +941,15 @@
   ],
   [
    8.092,
-   0.164
-  ],
-  [
-   8.096,
    0.335
   ],
   [
-   8.1,
+   8.096,
    0.336
+  ],
+  [
+   8.1,
+   0.337
   ],
   [
    8.104,
@@ -956,23 +957,23 @@
   ],
   [
    8.108,
-   0.337
+   0.338
   ],
   [
    8.112,
-   0.338
-  ],
-  [
-   8.116,
-   0.338
-  ],
-  [
-   8.12,
    0.339
   ],
   [
-   8.124,
+   8.116,
+   0.339
+  ],
+  [
+   8.12,
    0.34
+  ],
+  [
+   8.124,
+   0.341
   ],
   [
    8.128,
@@ -980,11 +981,11 @@
   ],
   [
    8.132,
-   0.341
+   0.342
   ],
   [
    8.136,
-   0.342
+   0.343
   ],
   [
    8.14,
@@ -992,18 +993,14 @@
   ],
   [
    8.144,
-   0.343
-  ],
-  [
-   8.148,
    0.344
   ],
   [
-   8.152,
+   8.148,
    0.345
   ],
   [
-   8.156,
+   8.152,
    0.0
   ],
   [
@@ -3165,11 +3162,11 @@
    6.35
   ],
   [
-   -0.035,
+   -0.03,
    6.37
   ],
   [
-   -0.035,
+   -0.03,
    6.91
   ],
   [
@@ -3225,18 +3222,6 @@
    8.105
   ],
   [
-   -0.034,
-   8.142
-  ],
-  [
-   -0.045,
-   8.147
-  ],
-  [
-   -0.045,
-   8.174
-  ],
-  [
    -0.33,
    8.08
   ],
@@ -3278,7 +3263,7 @@
   ],
   [
    -0.02,
-   10.13
+   10.136
   ],
   [
    0.0,
@@ -3405,7 +3390,7 @@
     9.54,
     10.5
    ],
-   "note": "Bed joints as measured (35 courses). Upright joints after course 07 of the survey, the alternate courses half a block on: the painted blocks lengthen with depth."
+   "note": "Bed joints as measured (35 courses). Upright joints after course 07 of the survey (0.699-5.791 and 9.54), the alternate courses half a block on; 6.7, 7.7, 8.7 and 10.5 are schematic (not in the survey). The perpends of the ruled areas are therefore schematic: the painted blocks lengthen with depth."
   },
   "upper": {
    "joints_H": [
@@ -3455,10 +3440,9 @@
     8.4,
     9.0,
     9.74,
-    10.46,
-    11.1
+    10.46
    ],
-   "note": "Bed joints as measured in the far half. Upright joints after the course above the window heads."
+   "note": "Bed joints as measured in the far half. Upright joints after the course above the window heads (schematic elsewhere)."
   }
  },
  "elements": [
@@ -3854,7 +3838,7 @@
   },
   {
    "id": "quoins_far",
-   "name": "Quoin chain at the far corner (19 blocks, painted 2.4 times too long)",
+   "name": "Quoin chain at the far corner (19 blocks, painted 2.5 to 2.8 times too long)",
    "kind": "band",
    "shape": "polygon",
    "zh": [
@@ -4036,13 +4020,13 @@
   },
   {
    "id": "win_brown_course",
-   "name": "Window sill: red-brown course with a scrolled section",
+   "name": "Window sill: red-brown course (its two bands)",
    "kind": "sill",
    "shape": "rect",
    "zh": [
     [
      1.01,
-     1.937
+     2.058
     ],
     [
      2.82,
@@ -4052,8 +4036,8 @@
    "plane_X": 1.704,
    "seen": "all",
    "confidence": "medium",
-   "note": "Stands out 0.296; painted to Zr 3.12 at the far end.",
-   "source": "openings sill_course_*",
+   "note": "Stands out 0.296 (upper band; the lower band 0.018 less). Drawn symmetric under the slab; painted on to Zr 3.12 at the far end (2.93 if read on the ovolo's plane).",
+   "source": "openings sill_course_fillet, sill_course_face",
    "layers": [
     "main",
     "window",
@@ -4067,6 +4051,68 @@
     120,
     90
    ]
+  },
+  {
+   "id": "win_brown_scroll",
+   "name": "Window sill: scrolled underside of the brown course, back to the wall",
+   "kind": "sill",
+   "shape": "rect",
+   "zh": [
+    [
+     1.01,
+     1.937
+    ],
+    [
+     2.82,
+     2.058
+    ]
+   ],
+   "plane_X": 1.8,
+   "seen": "all",
+   "confidence": "medium",
+   "note": "Seen only as the cut end at the near side; in the square-on view it shows between H 1.937 (where it meets the wall) and 2.058.",
+   "source": "openings sill_course_scroll",
+   "layers": [
+    "main",
+    "window",
+    "door",
+    "entablature",
+    "loggia",
+    "small"
+   ],
+   "fill": [
+    150,
+    100,
+    75
+   ],
+   "no_overlay": 1
+  },
+  {
+   "id": "win_brown_far",
+   "name": "Window sill: brown course as painted beyond Zr 2.82",
+   "kind": "sill",
+   "shape": "rect",
+   "zh": [
+    [
+     2.82,
+     2.058
+    ],
+    [
+     3.12,
+     2.154
+    ]
+   ],
+   "plane_X": 1.704,
+   "seen": "all",
+   "confidence": "low",
+   "note": "The paint runs on to Zr 3.12, beyond the end of the slab (2.95): not symmetric with the near end (1.01).",
+   "source": "openings sill_course_fillet",
+   "layers": [
+    "window",
+    "main"
+   ],
+   "nofill": 1,
+   "dash": 1
   },
   {
    "id": "win_ovolo",
@@ -4154,11 +4200,11 @@
    "shape": "rect",
    "zh": [
     [
-     0.988,
+     0.99,
      2.31
     ],
     [
-     2.832,
+     2.83,
      5.559
     ]
    ],
@@ -4183,11 +4229,11 @@
    "shape": "line",
    "zh": [
     [
-     0.988,
+     0.99,
      5.239
     ],
     [
-     2.832,
+     2.83,
      5.239
     ]
    ],
@@ -4213,11 +4259,11 @@
    "shape": "rect",
    "zh": [
     [
-     1.485,
+     1.49,
      2.31
     ],
     [
-     2.325,
+     2.33,
      5.239
     ]
    ],
@@ -5079,12 +5125,12 @@
   },
   {
    "id": "door_threshold",
-   "name": "Street door: threshold stone",
+   "name": "Street door: threshold stone, where seen",
    "kind": "frame",
    "shape": "line",
    "zh": [
     [
-     6.29,
+     8.0,
      0.13
     ],
     [
@@ -5093,9 +5139,9 @@
     ]
    ],
    "plane_X": 2.0,
-   "seen": "all",
+   "seen": "part",
    "confidence": "medium",
-   "note": "",
+   "note": "Seen only from Zr 8.0 to 8.87; nearer, the towers of the model of the town hide it.",
    "source": "openings door_threshold",
    "layers": [
     "main",
@@ -5108,6 +5154,37 @@
    "width": 1
   },
   {
+   "id": "door_threshold_hidden",
+   "name": "Street door: threshold stone, hidden by the model",
+   "kind": "frame",
+   "shape": "line",
+   "zh": [
+    [
+     6.29,
+     0.13
+    ],
+    [
+     8.0,
+     0.13
+    ]
+   ],
+   "plane_X": 2.0,
+   "seen": "none",
+   "confidence": "low",
+   "note": "",
+   "source": "openings door_threshold",
+   "layers": [
+    "main",
+    "window",
+    "door",
+    "entablature",
+    "loggia",
+    "small"
+   ],
+   "width": 1,
+   "no_overlay": 1
+  },
+  {
    "id": "door_lintel_joint",
    "name": "Street door: joint under the lintel",
    "kind": "frame",
@@ -5115,11 +5192,11 @@
    "zh": [
     [
      6.29,
-     5.295
+     5.3
     ],
     [
      8.87,
-     5.295
+     5.3
     ]
    ],
    "plane_X": 2.0,
@@ -5148,8 +5225,8 @@
      0.13
     ],
     [
-     8.235,
-     5.295
+     8.24,
+     5.3
     ]
    ],
    "plane_X": 2.0,
@@ -5246,6 +5323,57 @@
    "confidence": "medium",
    "note": "",
    "source": "masonry hidden_town_model",
+   "layers": [
+    "main",
+    "door"
+   ],
+   "nofill": 1,
+   "no_overlay": 1
+  },
+  {
+   "id": "hid_model_door",
+   "name": "Hidden in the painting by the model of the town (foot of the door)",
+   "kind": "hidden",
+   "shape": "polygon",
+   "zh": [
+    [
+     6.275,
+     0.0
+    ],
+    [
+     6.275,
+     0.518
+    ],
+    [
+     6.82,
+     0.351
+    ],
+    [
+     6.826,
+     0.208
+    ],
+    [
+     7.162,
+     0.103
+    ],
+    [
+     7.151,
+     0.396
+    ],
+    [
+     8.008,
+     0.147
+    ],
+    [
+     8.0,
+     0.0
+    ]
+   ],
+   "plane_X": 2.0,
+   "seen": "none",
+   "confidence": "medium",
+   "note": "",
+   "source": "painting: tops of the model's towers",
    "layers": [
     "main",
     "door"
@@ -5367,7 +5495,7 @@
    "plane_X": 1.95,
    "seen": "all",
    "confidence": "medium",
-   "note": "Stops 0.2 short of the near corner; does not turn it.",
+   "note": "Stops 0.2 short of the near corner; does not turn it. Drawn on to the far corner (11.2), a regularisation: the painted far ends are 10.68 (main frieze), 10.83-10.91 (mouldings), 10.9-11.0 (cap), 11.07-11.1 (slab), while the small frieze and the lower cornice run on past it, to about 12.5-12.9 and 11.0-12.8 each read in its own plane (13.5 and beyond 14 read on the wall plane; verification, claims C7).",
    "source": "entablature ent_profile",
    "layers": [
     "main",
@@ -5397,7 +5525,7 @@
    "plane_X": 1.856,
    "seen": "all",
    "confidence": "medium",
-   "note": "Stops 0.2 short of the near corner; does not turn it.",
+   "note": "Stops 0.2 short of the near corner; does not turn it. Drawn on to the far corner (11.2), a regularisation: the painted far ends are 10.68 (main frieze), 10.83-10.91 (mouldings), 10.9-11.0 (cap), 11.07-11.1 (slab), while the small frieze and the lower cornice run on past it, to about 12.5-12.9 and 11.0-12.8 each read in its own plane (13.5 and beyond 14 read on the wall plane; verification, claims C7).",
    "source": "entablature ent_profile",
    "layers": [
     "main",
@@ -5427,7 +5555,7 @@
    "plane_X": 1.854,
    "seen": "all",
    "confidence": "medium",
-   "note": "Mitred round the near corner.",
+   "note": "Mitred round the near corner. Drawn on to the far corner (11.2), a regularisation: the painted far ends are 10.68 (main frieze), 10.83-10.91 (mouldings), 10.9-11.0 (cap), 11.07-11.1 (slab), while the small frieze and the lower cornice run on past it, to about 12.5-12.9 and 11.0-12.8 each read in its own plane (13.5 and beyond 14 read on the wall plane; verification, claims C7).",
    "source": "entablature ent_profile",
    "layers": [
     "main",
@@ -5457,7 +5585,7 @@
    "plane_X": 1.854,
    "seen": "all",
    "confidence": "medium",
-   "note": "Mitred round the near corner.",
+   "note": "Mitred round the near corner. Drawn on to the far corner (11.2), a regularisation: the painted far ends are 10.68 (main frieze), 10.83-10.91 (mouldings), 10.9-11.0 (cap), 11.07-11.1 (slab), while the small frieze and the lower cornice run on past it, to about 12.5-12.9 and 11.0-12.8 each read in its own plane (13.5 and beyond 14 read on the wall plane; verification, claims C7).",
    "source": "entablature ent_profile",
    "layers": [
     "main",
@@ -5487,7 +5615,7 @@
    "plane_X": 1.815,
    "seen": "all",
    "confidence": "medium",
-   "note": "Mitred round the near corner.",
+   "note": "Mitred round the near corner. Drawn on to the far corner (11.2), a regularisation: the painted far ends are 10.68 (main frieze), 10.83-10.91 (mouldings), 10.9-11.0 (cap), 11.07-11.1 (slab), while the small frieze and the lower cornice run on past it, to about 12.5-12.9 and 11.0-12.8 each read in its own plane (13.5 and beyond 14 read on the wall plane; verification, claims C7).",
    "source": "entablature ent_profile",
    "layers": [
     "main",
@@ -5517,7 +5645,7 @@
    "plane_X": 1.703,
    "seen": "all",
    "confidence": "medium",
-   "note": "Mitred round the near corner.",
+   "note": "Mitred round the near corner. Drawn on to the far corner (11.2), a regularisation: the painted far ends are 10.68 (main frieze), 10.83-10.91 (mouldings), 10.9-11.0 (cap), 11.07-11.1 (slab), while the small frieze and the lower cornice run on past it, to about 12.5-12.9 and 11.0-12.8 each read in its own plane (13.5 and beyond 14 read on the wall plane; verification, claims C7).",
    "source": "entablature ent_profile",
    "layers": [
     "main",
@@ -5547,7 +5675,7 @@
    "plane_X": 1.67,
    "seen": "all",
    "confidence": "medium",
-   "note": "Mitred round the near corner.",
+   "note": "Mitred round the near corner. Drawn on to the far corner (11.2), a regularisation: the painted far ends are 10.68 (main frieze), 10.83-10.91 (mouldings), 10.9-11.0 (cap), 11.07-11.1 (slab), while the small frieze and the lower cornice run on past it, to about 12.5-12.9 and 11.0-12.8 each read in its own plane (13.5 and beyond 14 read on the wall plane; verification, claims C7).",
    "source": "entablature ent_profile",
    "layers": [
     "main",
@@ -5566,7 +5694,7 @@
    "shape": "line",
    "zh": [
     [
-     -0.062,
+     -0.03,
      6.349
     ],
     [
@@ -5574,10 +5702,10 @@
      6.349
     ]
    ],
-   "plane_X": 1.938,
+   "plane_X": 1.97,
    "seen": "none",
    "confidence": "medium",
-   "note": "Mitred round the near corner.",
+   "note": "Mitred round the near corner. Drawn on to the far corner (11.2), a regularisation: the painted far ends are 10.68 (main frieze), 10.83-10.91 (mouldings), 10.9-11.0 (cap), 11.07-11.1 (slab), while the small frieze and the lower cornice run on past it, to about 12.5-12.9 and 11.0-12.8 each read in its own plane (13.5 and beyond 14 read on the wall plane; verification, claims C7).",
    "source": "entablature ent_profile",
    "layers": [
     "main",
@@ -5596,7 +5724,7 @@
    "shape": "line",
    "zh": [
     [
-     -0.062,
+     -0.03,
      6.917
     ],
     [
@@ -5604,10 +5732,10 @@
      6.917
     ]
    ],
-   "plane_X": 1.938,
+   "plane_X": 1.97,
    "seen": "all",
    "confidence": "medium",
-   "note": "Mitred round the near corner.",
+   "note": "Mitred round the near corner. Drawn on to the far corner (11.2), a regularisation: the painted far ends are 10.68 (main frieze), 10.83-10.91 (mouldings), 10.9-11.0 (cap), 11.07-11.1 (slab), while the small frieze and the lower cornice run on past it, to about 12.5-12.9 and 11.0-12.8 each read in its own plane (13.5 and beyond 14 read on the wall plane; verification, claims C7).",
    "source": "entablature ent_profile",
    "layers": [
     "main",
@@ -5637,7 +5765,7 @@
    "plane_X": 1.925,
    "seen": "all",
    "confidence": "medium",
-   "note": "Mitred round the near corner.",
+   "note": "Mitred round the near corner. Drawn on to the far corner (11.2), a regularisation: the painted far ends are 10.68 (main frieze), 10.83-10.91 (mouldings), 10.9-11.0 (cap), 11.07-11.1 (slab), while the small frieze and the lower cornice run on past it, to about 12.5-12.9 and 11.0-12.8 each read in its own plane (13.5 and beyond 14 read on the wall plane; verification, claims C7).",
    "source": "entablature ent_profile",
    "layers": [
     "main",
@@ -5667,7 +5795,7 @@
    "plane_X": 1.787,
    "seen": "all",
    "confidence": "medium",
-   "note": "Mitred round the near corner.",
+   "note": "Mitred round the near corner. Drawn on to the far corner (11.2), a regularisation: the painted far ends are 10.68 (main frieze), 10.83-10.91 (mouldings), 10.9-11.0 (cap), 11.07-11.1 (slab), while the small frieze and the lower cornice run on past it, to about 12.5-12.9 and 11.0-12.8 each read in its own plane (13.5 and beyond 14 read on the wall plane; verification, claims C7).",
    "source": "entablature ent_profile",
    "layers": [
     "main",
@@ -5697,7 +5825,7 @@
    "plane_X": 1.78,
    "seen": "all",
    "confidence": "medium",
-   "note": "Mitred round the near corner.",
+   "note": "Mitred round the near corner. Drawn on to the far corner (11.2), a regularisation: the painted far ends are 10.68 (main frieze), 10.83-10.91 (mouldings), 10.9-11.0 (cap), 11.07-11.1 (slab), while the small frieze and the lower cornice run on past it, to about 12.5-12.9 and 11.0-12.8 each read in its own plane (13.5 and beyond 14 read on the wall plane; verification, claims C7).",
    "source": "entablature ent_profile",
    "layers": [
     "main",
@@ -5727,7 +5855,7 @@
    "plane_X": 1.71,
    "seen": "all",
    "confidence": "medium",
-   "note": "Mitred round the near corner.",
+   "note": "Mitred round the near corner. Drawn on to the far corner (11.2), a regularisation: the painted far ends are 10.68 (main frieze), 10.83-10.91 (mouldings), 10.9-11.0 (cap), 11.07-11.1 (slab), while the small frieze and the lower cornice run on past it, to about 12.5-12.9 and 11.0-12.8 each read in its own plane (13.5 and beyond 14 read on the wall plane; verification, claims C7).",
    "source": "entablature ent_profile",
    "layers": [
     "main",
@@ -5757,7 +5885,7 @@
    "plane_X": 1.32,
    "seen": "all",
    "confidence": "medium",
-   "note": "Mitred round the near corner.",
+   "note": "Mitred round the near corner. Drawn on to the far corner (11.2), a regularisation: the painted far ends are 10.68 (main frieze), 10.83-10.91 (mouldings), 10.9-11.0 (cap), 11.07-11.1 (slab), while the small frieze and the lower cornice run on past it, to about 12.5-12.9 and 11.0-12.8 each read in its own plane (13.5 and beyond 14 read on the wall plane; verification, claims C7).",
    "source": "entablature ent_profile",
    "layers": [
     "main",
@@ -5787,7 +5915,7 @@
    "plane_X": 1.318,
    "seen": "all",
    "confidence": "medium",
-   "note": "Mitred round the near corner.",
+   "note": "Mitred round the near corner. Drawn on to the far corner (11.2), a regularisation: the painted far ends are 10.68 (main frieze), 10.83-10.91 (mouldings), 10.9-11.0 (cap), 11.07-11.1 (slab), while the small frieze and the lower cornice run on past it, to about 12.5-12.9 and 11.0-12.8 each read in its own plane (13.5 and beyond 14 read on the wall plane; verification, claims C7).",
    "source": "entablature ent_profile",
    "layers": [
     "main",
@@ -5800,24 +5928,24 @@
    "width": 2
   },
   {
-   "id": "ent_8.095",
+   "id": "ent_8.090",
    "name": "Entablature: string course, lower edge",
    "kind": "moulding",
    "shape": "line",
    "zh": [
     [
      -0.335,
-     8.095
+     8.09
     ],
     [
      11.2,
-     8.095
+     8.09
     ]
    ],
    "plane_X": 1.665,
    "seen": "all",
    "confidence": "medium",
-   "note": "Mitred round the near corner.",
+   "note": "Mitred round the near corner. Drawn on to the far corner (11.2), a regularisation: the painted far ends are 10.68 (main frieze), 10.83-10.91 (mouldings), 10.9-11.0 (cap), 11.07-11.1 (slab), while the small frieze and the lower cornice run on past it, to about 12.5-12.9 and 11.0-12.8 each read in its own plane (13.5 and beyond 14 read on the wall plane; verification, claims C7).",
    "source": "entablature ent_profile",
    "layers": [
     "main",
@@ -5830,24 +5958,24 @@
    "width": 1
   },
   {
-   "id": "ent_8.155",
+   "id": "ent_8.150",
    "name": "Entablature: string course, top",
    "kind": "moulding",
    "shape": "line",
    "zh": [
     [
      -0.345,
-     8.155
+     8.15
     ],
     [
      11.2,
-     8.155
+     8.15
     ]
    ],
    "plane_X": 1.655,
    "seen": "all",
    "confidence": "medium",
-   "note": "Mitred round the near corner.",
+   "note": "Mitred round the near corner. Drawn on to the far corner (11.2), a regularisation: the painted far ends are 10.68 (main frieze), 10.83-10.91 (mouldings), 10.9-11.0 (cap), 11.07-11.1 (slab), while the small frieze and the lower cornice run on past it, to about 12.5-12.9 and 11.0-12.8 each read in its own plane (13.5 and beyond 14 read on the wall plane; verification, claims C7).",
    "source": "entablature ent_profile",
    "layers": [
     "main",
@@ -5866,75 +5994,75 @@
    "shape": "polygon",
    "zh": [
     [
-     2.084,
-     6.565
+     2.218,
+     6.605
     ],
     [
-     2.055,
-     6.673
+     2.189,
+     6.715
     ],
     [
-     1.972,
-     6.765
+     2.105,
+     6.808
     ],
     [
-     1.847,
-     6.826
+     1.977,
+     6.87
     ],
     [
-     1.7,
-     6.848
+     1.828,
+     6.892
     ],
     [
-     1.553,
-     6.826
+     1.679,
+     6.87
     ],
     [
-     1.428,
-     6.765
+     1.551,
+     6.808
     ],
     [
-     1.345,
-     6.673
+     1.467,
+     6.715
     ],
     [
-     1.316,
-     6.565
+     1.438,
+     6.605
     ],
     [
-     1.345,
-     6.457
+     1.467,
+     6.495
     ],
     [
-     1.428,
-     6.365
+     1.551,
+     6.401
     ],
     [
-     1.553,
-     6.304
+     1.679,
+     6.339
     ],
     [
-     1.7,
-     6.282
+     1.828,
+     6.317
     ],
     [
-     1.847,
-     6.304
+     1.977,
+     6.339
     ],
     [
-     1.972,
-     6.365
+     2.105,
+     6.401
     ],
     [
-     2.055,
-     6.457
+     2.189,
+     6.495
     ]
    ],
-   "plane_X": 1.938,
+   "plane_X": 1.97,
    "seen": "part",
    "confidence": "medium",
-   "note": "0.77 across and 0.57 high as painted: not a ring of even width. Lower third hidden behind the lower cornice.",
-   "source": "entablature ent_hole_rim",
+   "note": "0.78 across and 0.58 high as painted: not a ring of even width. Below H 6.53 hidden behind the lower cornice.",
+   "source": "entablature ent_hole_rim (re-read on the frieze plane)",
    "layers": [
     "main",
     "window",
@@ -5956,75 +6084,75 @@
    "shape": "polygon",
    "zh": [
     [
-     1.88,
-     6.565
+     2.011,
+     6.605
     ],
     [
-     1.866,
-     6.638
+     1.997,
+     6.679
     ],
     [
-     1.824,
-     6.699
-    ],
-    [
-     1.763,
+     1.954,
      6.741
     ],
     [
-     1.69,
-     6.755
+     1.892,
+     6.784
     ],
     [
-     1.617,
+     1.818,
+     6.798
+    ],
+    [
+     1.744,
+     6.784
+    ],
+    [
+     1.682,
      6.741
     ],
     [
-     1.556,
-     6.699
+     1.639,
+     6.679
     ],
     [
-     1.514,
-     6.638
+     1.625,
+     6.605
     ],
     [
-     1.5,
-     6.565
+     1.639,
+     6.531
     ],
     [
-     1.514,
-     6.492
+     1.682,
+     6.468
     ],
     [
-     1.556,
-     6.431
+     1.744,
+     6.426
     ],
     [
-     1.617,
-     6.389
+     1.818,
+     6.412
     ],
     [
-     1.69,
-     6.375
+     1.892,
+     6.426
     ],
     [
-     1.763,
-     6.389
+     1.954,
+     6.468
     ],
     [
-     1.824,
-     6.431
-    ],
-    [
-     1.866,
-     6.492
+     1.997,
+     6.531
     ]
    ],
-   "plane_X": 1.938,
+   "plane_X": 1.97,
    "seen": "part",
    "confidence": "medium",
-   "note": "Circle of diameter 0.38, centre Zr 1.69, H 6.565; only the part above H 6.487 is seen.",
-   "source": "entablature ent_hole_opening",
+   "note": "Circle of diameter 0.39, centre Zr 1.82, H 6.605; only the part above H 6.528 is seen. On a frieze 0.062 out it would be Zr 1.69, H 6.565, diameter 0.38.",
+   "source": "entablature ent_hole_opening (re-read on the frieze plane)",
    "layers": [
     "main",
     "window",
@@ -6046,18 +6174,18 @@
    "shape": "rect",
    "zh": [
     [
-     -0.05,
+     -0.03,
      7.15
     ],
     [
-     0.16,
-     8.095
+     0.25,
+     8.09
     ]
    ],
-   "plane_X": 1.95,
+   "plane_X": 1.97,
    "seen": "part",
    "confidence": "low",
-   "note": "",
+   "note": "0.28 deep as painted, like the pier above (0.29). Seen only above the slab's front edge (H 7.48 at its near side).",
    "source": "entablature ent_dado; roof-profile ne_parapet",
    "layers": [
     "main",
@@ -6074,18 +6202,18 @@
    "shape": "rect",
    "zh": [
     [
-     0.16,
+     0.25,
      7.15
     ],
     [
      1.0,
-     8.095
+     8.09
     ]
    ],
-   "plane_X": 1.95,
+   "plane_X": 1.97,
    "seen": "part",
    "confidence": "low",
-   "note": "A small pale relief figure at Zr 0.33-0.41, H 7.79-7.97. Beyond Zr 1.0 the band is hidden behind the slab's edge.",
+   "note": "Seen only in the triangle above the front edge of the slab, from H 7.67 at Zr 0.25 to 8.09 at Zr 1.0; the rest is hidden behind the slab.",
    "source": "entablature ent_dado",
    "layers": [
     "main",
@@ -6102,48 +6230,94 @@
   },
   {
    "id": "parapet_figure",
-   "name": "Parapet band: small relief figure",
+   "name": "Parapet band: pale relief of a creature, its lower part hidden by the slab",
    "kind": "relief",
-   "shape": "rect",
+   "shape": "polygon",
    "zh": [
     [
-     0.33,
-     7.79
+     0.76,
+     7.96
+    ],
+    [
+     0.72,
+     7.99
+    ],
+    [
+     0.6,
+     7.95
+    ],
+    [
+     0.51,
+     7.92
     ],
     [
      0.41,
+     7.98
+    ],
+    [
+     0.36,
      7.97
+    ],
+    [
+     0.28,
+     7.89
+    ],
+    [
+     0.25,
+     7.84
+    ],
+    [
+     0.26,
+     7.78
+    ],
+    [
+     0.29,
+     7.696
     ]
    ],
    "plane_X": 1.95,
-   "seen": "all",
+   "seen": "part",
    "confidence": "low",
-   "note": "",
-   "source": "entablature ent_dado",
+   "note": "Seen part 0.5 long (Zr 0.25-0.76); the open side is the slab's edge.",
+   "source": "painting (verification, completeness F01)",
    "layers": [
+    "main",
     "entablature",
     "loggia"
-   ]
+   ],
+   "open": 1
   },
   {
    "id": "wall_upper",
    "name": "Upper-storey wall face",
    "kind": "wall",
-   "shape": "rect",
+   "shape": "line",
    "zh": [
     [
      0.0,
-     8.155
+     10.156
+    ],
+    [
+     0.0,
+     8.15
     ],
     [
      11.2,
+     8.15
+    ],
+    [
+     11.2,
+     14.75
+    ],
+    [
+     4.584,
      14.75
     ]
    ],
    "plane_X": 2.0,
    "seen": "part",
    "confidence": "high",
-   "note": "Seen from H 9.0 (the string course hides its foot) and below the line H = 10.16 + Zr (top edge of the picture).",
+   "note": "Seen from H 8.99 (the string course hides its foot) and below the line H = 10.16 + Zr (top edge of the picture).",
    "source": "upper wall_face",
    "layers": [
     "main",
@@ -6152,8 +6326,41 @@
     "entablature",
     "loggia",
     "small"
+   ]
+  },
+  {
+   "id": "wall_upper_unseen",
+   "name": "Upper-storey wall face above the picture's top edge",
+   "kind": "wall",
+   "shape": "line",
+   "zh": [
+    [
+     4.584,
+     14.75
+    ],
+    [
+     0.0,
+     14.75
+    ],
+    [
+     0.0,
+     10.156
+    ]
    ],
-   "nofill": 1
+   "plane_X": 2.0,
+   "seen": "none",
+   "confidence": "low",
+   "note": "",
+   "source": "assumed",
+   "layers": [
+    "main",
+    "window",
+    "door",
+    "entablature",
+    "loggia",
+    "small"
+   ],
+   "no_overlay": 1
   },
   {
    "id": "side_opening",
@@ -6163,29 +6370,37 @@
    "zh": [
     [
      0.29,
-     8.155
+     8.15
     ],
     [
      1.27,
-     8.155
+     8.15
     ],
     [
      1.27,
      11.2
     ],
     [
-     1.19,
-     11.269
+     1.182,
+     11.294
+    ],
+    [
+     1.113,
+     11.271
+    ],
+    [
+     0.346,
+     10.503
     ],
     [
      0.29,
-     10.367
+     10.352
     ]
    ],
    "plane_X": 1.97,
    "seen": "part",
    "confidence": "medium",
-   "note": "0.98 wide (0.96-1.09 by the plane assumed). Its head is above the picture's top edge; the far jamb is upright to H 11.2 and then begins to curve.",
+   "note": "0.98 wide (0.96-1.09 by the plane assumed). Its head is above the picture's top edge; the far jamb is upright to H 11.2 and the near one to 10.35, then both begin to curve.",
    "source": "roof-profile ne_side_opening; upper side_opening",
    "layers": [
     "main",
@@ -6209,7 +6424,7 @@
    "zh": [
     [
      0.0,
-     8.155
+     8.15
     ],
     [
      0.29,
@@ -6293,7 +6508,7 @@
    "id": "corner_above",
    "name": "Wall above the corner impost",
    "kind": "pier",
-   "shape": "rect",
+   "shape": "polygon",
    "zh": [
     [
      0.0,
@@ -6301,13 +6516,25 @@
     ],
     [
      0.29,
-     10.13
+     9.95
+    ],
+    [
+     0.29,
+     10.352
+    ],
+    [
+     0.346,
+     10.503
+    ],
+    [
+     0.0,
+     10.156
     ]
    ],
    "plane_X": 1.97,
    "seen": "part",
    "confidence": "medium",
-   "note": "",
+   "note": "Up to the picture's top edge (H 10.16 at the corner, 10.45 at Zr 0.29); was cut level at 10.13.",
    "source": "roof-profile ne_wall_above",
    "layers": [
     "main",
@@ -6326,11 +6553,11 @@
    "zh": [
     [
      1.27,
-     8.155
+     8.15
     ],
     [
      1.52,
-     8.155
+     8.15
     ],
     [
      1.52,
@@ -6338,11 +6565,15 @@
     ],
     [
      1.46,
-     11.599
+     11.619
     ],
     [
-     1.19,
-     11.269
+     1.113,
+     11.271
+    ],
+    [
+     1.182,
+     11.294
     ],
     [
      1.27,
@@ -6371,11 +6602,11 @@
    "zh": [
     [
      1.27,
-     10.51
+     10.416
     ],
     [
      1.52,
-     10.53
+     10.436
     ]
    ],
    "plane_X": 1.97,
@@ -6398,11 +6629,11 @@
    "zh": [
     [
      1.27,
-     10.73
+     10.622
     ],
     [
      1.52,
-     10.84
+     10.732
     ]
    ],
    "plane_X": 1.97,
@@ -6425,11 +6656,11 @@
    "zh": [
     [
      1.27,
-     10.96
+     10.843
     ],
     [
      1.52,
-     11.14
+     11.023
     ]
    ],
    "plane_X": 1.97,
@@ -6452,11 +6683,11 @@
    "zh": [
     [
      1.27,
-     11.14
+     11.027
     ],
     [
      1.52,
-     11.35
+     11.237
     ]
    ],
    "plane_X": 1.97,
@@ -6473,24 +6704,24 @@
   },
   {
    "id": "wall_end_impost",
-   "name": "Impost of the wall-end pier (painted 0.1-0.2 higher than the corner one)",
+   "name": "Impost of the wall-end pier (painted 0.05-0.16 higher than the corner one)",
    "kind": "pier",
    "shape": "polygon",
    "zh": [
     [
-     1.13,
+     1.19,
      9.95
     ],
     [
-     1.13,
+     1.19,
      9.97
     ],
     [
-     1.19,
+     1.13,
      10.01
     ],
     [
-     1.19,
+     1.13,
      10.06
     ],
     [
@@ -6567,20 +6798,20 @@
    "shape": "polygon",
    "zh": [
     [
-     3.62,
-     9.0
+     3.61,
+     9.134
     ],
     [
-     3.62,
+     3.61,
      11.81
     ],
     [
-     4.54,
+     4.56,
      11.81
     ],
     [
-     4.54,
-     9.0
+     4.56,
+     9.134
     ]
    ],
    "plane_X": 2.06,
@@ -6609,7 +6840,7 @@
      11.81
     ],
     [
-     3.62,
+     3.61,
      11.81
     ]
    ],
@@ -6636,7 +6867,7 @@
    "shape": "line",
    "zh": [
     [
-     4.54,
+     4.56,
      11.81
     ],
     [
@@ -6704,20 +6935,20 @@
    "shape": "polygon",
    "zh": [
     [
-     7.45,
-     9.0
+     7.44,
+     9.134
     ],
     [
-     7.45,
+     7.44,
      11.81
     ],
     [
-     8.59,
+     8.63,
      11.81
     ],
     [
-     8.59,
-     9.0
+     8.63,
+     9.134
     ]
    ],
    "plane_X": 2.06,
@@ -6746,7 +6977,7 @@
      11.81
     ],
     [
-     7.45,
+     7.44,
      11.81
     ]
    ],
@@ -6773,7 +7004,7 @@
    "shape": "line",
    "zh": [
     [
-     8.59,
+     8.63,
      11.81
     ],
     [
@@ -7024,6 +7255,98 @@
    "no_overlay": 1
   },
   {
+   "id": "front_pole",
+   "name": "Pole across the house front, seen end-on (its distance in front of the house assumed)",
+   "kind": "pole",
+   "shape": "polygon",
+   "zh": [
+    [
+     -0.269,
+     9.345
+    ],
+    [
+     -0.273,
+     9.361
+    ],
+    [
+     -0.284,
+     9.372
+    ],
+    [
+     -0.3,
+     9.377
+    ],
+    [
+     -0.316,
+     9.372
+    ],
+    [
+     -0.327,
+     9.361
+    ],
+    [
+     -0.331,
+     9.345
+    ],
+    [
+     -0.327,
+     9.33
+    ],
+    [
+     -0.316,
+     9.318
+    ],
+    [
+     -0.3,
+     9.314
+    ],
+    [
+     -0.284,
+     9.318
+    ],
+    [
+     -0.273,
+     9.33
+    ]
+   ],
+   "plane_X": 1.378,
+   "seen": "part",
+   "confidence": "low",
+   "note": "Diameter 0.06; overhangs the street wall by 0.62. Its depth in front of the house is assumed (0.2-0.4).",
+   "source": "painting (verification, completeness F02)",
+   "layers": [
+    "main",
+    "loggia"
+   ]
+  },
+  {
+   "id": "front_pole_hook",
+   "name": "Iron strap of the front pole, from the trefoil plate on the corner pier down to the pole",
+   "kind": "bracket",
+   "shape": "line",
+   "zh": [
+    [
+     0.0,
+     9.736
+    ],
+    [
+     -0.3,
+     9.377
+    ]
+   ],
+   "plane_X": 2.18,
+   "seen": "all",
+   "confidence": "low",
+   "note": "",
+   "source": "painting: trefoil at (1645, 177)",
+   "layers": [
+    "main",
+    "loggia"
+   ],
+   "width": 2,
+   "no_overlay": 1
+  },
+  {
    "id": "relief_1",
    "name": "Gilded winged head",
    "kind": "relief",
@@ -7097,7 +7420,7 @@
    "plane_X": 2.0,
    "seen": "all",
    "confidence": "low",
-   "note": "Centre, wing tips and projection (0.15) measured; the outline is schematic: the wall is seen 7 degrees from edge-on.",
+   "note": "Centre, wing tips and projection (0.15) measured; the outline is schematic: the wall is seen 7 degrees from edge-on. The centre rests on the projection taken: 0.15 gives these depths, 0.2 about 0.35-0.45 nearer and 0.3 lower (verification, blind and claims C10).",
    "source": "upper relief_1",
    "layers": [
     "main",
@@ -7256,7 +7579,7 @@
    "plane_X": 2.0,
    "seen": "all",
    "confidence": "low",
-   "note": "Centre, wing tips and projection (0.15) measured; the outline is schematic: the wall is seen 7 degrees from edge-on.",
+   "note": "Centre, wing tips and projection (0.15) measured; the outline is schematic: the wall is seen 7 degrees from edge-on. The centre rests on the projection taken: 0.15 gives these depths, 0.2 about 0.35-0.45 nearer and 0.3 lower (verification, blind and claims C10).",
    "source": "upper relief_2",
    "layers": [
     "main",
@@ -7415,7 +7738,7 @@
    "plane_X": 2.0,
    "seen": "all",
    "confidence": "low",
-   "note": "Centre, wing tips and projection (0.15) measured; the outline is schematic: the wall is seen 7 degrees from edge-on.",
+   "note": "Centre, wing tips and projection (0.15) measured; the outline is schematic: the wall is seen 7 degrees from edge-on. The centre rests on the projection taken: 0.15 gives these depths, 0.2 about 0.35-0.45 nearer and 0.3 lower (verification, blind and claims C10).",
    "source": "upper relief_3",
    "layers": [
     "main",
@@ -7985,11 +8308,11 @@
      6.35
     ],
     [
-     -0.035,
+     -0.03,
      6.37
     ],
     [
-     -0.035,
+     -0.03,
      6.91
     ],
     [
@@ -8045,18 +8368,6 @@
      8.105
     ],
     [
-     -0.034,
-     8.142
-    ],
-    [
-     -0.045,
-     8.147
-    ],
-    [
-     -0.045,
-     8.174
-    ],
-    [
      -0.33,
      8.08
     ],
@@ -8098,7 +8409,7 @@
     ],
     [
      -0.02,
-     10.13
+     10.136
     ]
    ],
    "plane_X": 2.0,
@@ -8124,7 +8435,7 @@
    "zh": [
     [
      -0.02,
-     10.13
+     10.136
     ],
     [
      0.0,
@@ -8267,11 +8578,11 @@
   {
    "zh": [
     [
-     -0.95,
-     9.20391
+     -0.02,
+     10.135956
     ],
     [
-     4.6,
+     4.583915386150468,
      14.75
     ],
     [
@@ -8291,8 +8602,64 @@
      16.78
     ],
     [
-     -0.95,
+     -0.946,
      16.78
+    ],
+    [
+     -0.922,
+     15.8
+    ],
+    [
+     -0.89,
+     15.85
+    ],
+    [
+     -0.85,
+     15.87
+    ],
+    [
+     -0.74,
+     15.85
+    ],
+    [
+     -0.66,
+     15.82
+    ],
+    [
+     -0.59,
+     15.79
+    ],
+    [
+     -0.51,
+     15.77
+    ],
+    [
+     -0.4,
+     15.77
+    ],
+    [
+     -0.29,
+     15.73
+    ],
+    [
+     -0.252,
+     15.72
+    ],
+    [
+     -0.25,
+     14.98
+    ],
+    [
+     -0.056,
+     14.98
+    ],
+    [
+     -0.058,
+     14.75
+    ],
+    [
+     0.0,
+     14.75
     ]
    ],
    "label": "above the top edge of the picture:\nnot painted, continued by assumption",
@@ -8313,14 +8680,14 @@
     ],
     [
      11.2,
-     6.487
+     6.527577799934341
     ],
     [
-     -0.062,
-     6.487
+     -0.03,
+     6.527577799934341
     ],
     [
-     -0.062,
+     -0.03,
      6.349
     ],
     [
@@ -8333,20 +8700,24 @@
   {
    "zh": [
     [
-     1.0,
+     -0.03,
      7.15
+    ],
+    [
+     -0.03,
+     7.516139252513755
+    ],
+    [
+     0.9918986486486479,
+     8.09
+    ],
+    [
+     11.2,
+     8.09
     ],
     [
      11.2,
      7.15
-    ],
-    [
-     11.2,
-     8.095
-    ],
-    [
-     1.0,
-     8.095
     ]
    ],
    "step": 6
@@ -8354,20 +8725,36 @@
   {
    "zh": [
     [
-     1.52,
-     8.155
+     0.0,
+     8.15
     ],
     [
      11.2,
-     8.155
+     8.15
     ],
     [
      11.2,
-     9.0
+     8.988231504546404
     ],
     [
      1.52,
-     9.0
+     8.988231504546404
+    ],
+    [
+     1.52,
+     8.91534180849889
+    ],
+    [
+     0.7388476924398429,
+     8.91534180849889
+    ],
+    [
+     0.29,
+     8.59839514978602
+    ],
+    [
+     0.0,
+     8.393616262482169
     ]
    ],
    "step": 6,
@@ -8376,6 +8763,48 @@
     6.2,
     8.58
    ]
+  },
+  {
+   "zh": [
+    [
+     3.61,
+     8.988231504546404
+    ],
+    [
+     4.56,
+     8.988231504546404
+    ],
+    [
+     4.56,
+     9.13401089664143
+    ],
+    [
+     3.61,
+     9.13401089664143
+    ]
+   ],
+   "step": 6
+  },
+  {
+   "zh": [
+    [
+     7.44,
+     8.988231504546404
+    ],
+    [
+     8.63,
+     8.988231504546404
+    ],
+    [
+     8.63,
+     9.13401089664143
+    ],
+    [
+     7.44,
+     9.13401089664143
+    ]
+   ],
+   "step": 6
   }
  ],
  "false_regions": [
@@ -8491,7 +8920,7 @@
   {
    "poly": [
     [
-     2.832,
+     2.83,
      2.0
     ],
     [
@@ -8503,7 +8932,7 @@
      5.68
     ],
     [
-     2.832,
+     2.83,
      5.68
     ]
    ],
@@ -8535,20 +8964,72 @@
   {
    "poly": [
     [
-     3.1,
-     0.391
+     3.22,
+     1.07
     ],
     [
-     6.29,
-     0.391
+     3.3,
+     1.11
     ],
     [
-     6.29,
-     1.2
+     4.37,
+     1.12
     ],
     [
-     3.1,
-     1.2
+     4.37,
+     1.16
+    ],
+    [
+     4.55,
+     1.14
+    ],
+    [
+     4.55,
+     1.03
+    ],
+    [
+     5.0,
+     0.88
+    ],
+    [
+     5.5,
+     0.72
+    ],
+    [
+     6.0,
+     0.55
+    ],
+    [
+     6.275,
+     0.47
+    ],
+    [
+     6.275,
+     0.0
+    ],
+    [
+     5.27,
+     0.0
+    ],
+    [
+     5.0,
+     0.1
+    ],
+    [
+     4.6,
+     0.25
+    ],
+    [
+     4.2,
+     0.42
+    ],
+    [
+     3.8,
+     0.62
+    ],
+    [
+     3.5,
+     0.8
     ]
    ],
    "why": "the model of the town is in front",
@@ -8557,23 +9038,39 @@
   {
    "poly": [
     [
-     3.1,
+     6.275,
      0.0
     ],
     [
-     6.29,
+     6.275,
+     0.518
+    ],
+    [
+     6.82,
+     0.351
+    ],
+    [
+     6.826,
+     0.208
+    ],
+    [
+     7.162,
+     0.103
+    ],
+    [
+     7.151,
+     0.396
+    ],
+    [
+     8.008,
+     0.147
+    ],
+    [
+     8.0,
      0.0
-    ],
-    [
-     6.29,
-     0.391
-    ],
-    [
-     3.1,
-     0.391
     ]
    ],
-   "why": "the model of the town is in front (plinth)"
+   "why": "the towers of the model are in front of the foot of the door"
   },
   {
    "poly": [
@@ -8595,7 +9092,8 @@
     ]
    ],
    "why": "the mitre is in front",
-   "fill": "ground"
+   "fill": "ground",
+   "quoins": "quoins_far"
   },
   {
    "poly": [
@@ -8625,16 +9123,16 @@
      6.167
     ],
     [
-     11.399999999999999,
+     11.2,
      6.167
     ],
     [
-     11.399999999999999,
-     6.487
+     11.2,
+     6.527577799934341
     ],
     [
      -0.4,
-     6.487
+     6.527577799934341
     ]
    ],
    "why": "hidden behind the lower cornice"
@@ -8642,33 +9140,37 @@
   {
    "poly": [
     [
-     -0.8,
+     -0.03,
      7.154
     ],
     [
-     11.399999999999999,
+     -0.03,
+     7.512139252513755
+    ],
+    [
+     0.9918986486486479,
+     8.086
+    ],
+    [
+     11.2,
+     8.086
+    ],
+    [
+     11.2,
      7.154
-    ],
-    [
-     11.399999999999999,
-     8.091000000000001
-    ],
-    [
-     -0.8,
-     8.091000000000001
     ]
    ],
-   "why": "parapet band: hidden behind the slab"
+   "why": "parapet band: hidden behind the slab (the seen triangle at the corner is kept)"
   },
   {
    "poly": [
     [
      -0.8,
-     8.158999999999999
+     8.154
     ],
     [
      1.52,
-     8.158999999999999
+     8.154
     ],
     [
      1.52,
@@ -8685,14 +9187,14 @@
    "poly": [
     [
      1.52,
-     8.158999999999999
+     8.154
     ],
     [
-     11.399999999999999,
-     8.158999999999999
+     11.2,
+     8.154
     ],
     [
-     11.399999999999999,
+     11.2,
      9.15
     ],
     [
@@ -8706,19 +9208,19 @@
    "poly": [
     [
      1.52,
-     10.8
+     10.75
     ],
     [
      11.2,
-     10.8
+     10.75
     ],
     [
      11.2,
-     11.16
+     11.08
     ],
     [
      1.52,
-     11.16
+     11.08
     ]
    ],
    "why": "displaced picture of the pole",
@@ -8793,24 +9295,86 @@
   {
    "poly": [
     [
-     4.3,
+     2.43,
+     9.81
+    ],
+    [
+     5.666,
+     12.026000000000002
+    ],
+    [
+     5.666,
+     12.266
+    ],
+    [
+     2.43,
+     10.049999999999999
+    ]
+   ],
+   "why": "displaced picture of the arm of bracket 1",
+   "fill": "upper"
+  },
+  {
+   "poly": [
+    [
+     5.87,
+     9.89
+    ],
+    [
+     10.434,
+     12.137
+    ],
+    [
+     10.434,
+     12.376999999999999
+    ],
+    [
+     5.87,
+     10.129999999999999
+    ]
+   ],
+   "why": "displaced picture of the arm of bracket 2",
+   "fill": "upper"
+  },
+  {
+   "poly": [
+    [
+     1.259,
+     10.616999999999999
+    ],
+    [
+     2.387,
+     11.645999999999999
+    ],
+    [
+     2.387,
+     11.946
+    ],
+    [
+     1.259,
+     10.917
+    ]
+   ],
+   "why": "displaced picture of the pole on the front",
+   "fill": "upper"
+  },
+  {
+   "poly": [
+    [
+     5.36764705882353,
      9.15
     ],
     [
-     5.9,
+     5.750000000000003,
      9.15
     ],
     [
      11.2,
-     12.9
+     12.855999999999998
     ],
     [
      11.2,
-     14.2
-    ],
-    [
-     10.9,
-     14.2
+     13.116
     ]
    ],
    "why": "the golden ray passes in front",
@@ -8845,11 +9409,11 @@
      9.15
     ],
     [
-     11.399999999999999,
+     11.2,
      9.15
     ],
     [
-     11.399999999999999,
+     11.2,
      14.75
     ],
     [
@@ -8857,7 +9421,7 @@
      14.75
     ]
    ],
-   "why": "far end of the upper wall: blurred, joints continued",
+   "why": "far end of the upper wall: seen but too blurred to trace; joints continued by rule",
    "fill": "upper"
   }
  ],
@@ -8867,8 +9431,8 @@
     "t": "hchain",
     "z": [
      0,
-     0.988,
-     2.832,
+     0.99,
+     2.83,
      6.29,
      8.87,
      11.2
@@ -8878,11 +9442,11 @@
     "above": false,
     "witness": [
      [
-      0.988,
+      0.99,
       2.31
      ],
      [
-      2.832,
+      2.83,
       2.31
      ]
     ]
@@ -8902,6 +9466,7 @@
     "z": [
      0.29,
      1.27,
+     1.52,
      2.75,
      5.15,
      6.31,
@@ -8916,7 +9481,7 @@
      0,
      5.696,
      7.15,
-     8.155,
+     8.15,
      14.75,
      16.78
     ],
@@ -8935,7 +9500,7 @@
    {
     "t": "vchain",
     "h": [
-     8.155,
+     8.15,
      9.93,
      11.81,
      12.7,
@@ -8950,7 +9515,7 @@
      2.31,
      5.559
     ],
-    "at_z": 3.25
+    "at_z": 3.42
    },
    {
     "t": "v",
@@ -8965,10 +9530,10 @@
    {
     "t": "hchain",
     "z": [
-     0.988,
-     1.485,
-     2.325,
-     2.832
+     0.99,
+     1.49,
+     2.33,
+     2.83
     ],
     "at_h": 1.86
    },
@@ -9000,7 +9565,7 @@
      5.239,
      5.559
     ],
-    "at_z": 3.12
+    "at_z": 3.3
    },
    {
     "t": "v",
@@ -9030,7 +9595,7 @@
     "z": [
      6.29,
      7.15,
-     8.235,
+     8.24,
      8.87
     ],
     "at_h": 0,
@@ -9052,7 +9617,7 @@
     "h": [
      0,
      0.13,
-     5.295,
+     5.3,
      5.55
     ],
     "at_z": 9.1
@@ -9076,8 +9641,8 @@
     "t": "vchain",
     "h": [
      7.15,
-     8.095,
-     8.155
+     8.09,
+     8.15
     ],
     "at_z": 2.62
    },
@@ -9092,12 +9657,12 @@
    {
     "t": "h",
     "z": [
-     1.5,
-     1.88
+     1.625,
+     2.011
     ],
     "at_h": 6.3,
     "above": false,
-    "text": "0.38"
+    "text": "0.39"
    }
   ],
   "loggia": [
@@ -9109,8 +9674,8 @@
      1.27,
      1.52,
      2.75,
-     3.62,
-     4.54,
+     3.61,
+     4.56,
      5.15
     ],
     "at_h": 8.62
@@ -9118,7 +9683,7 @@
    {
     "t": "vchain",
     "h": [
-     8.155,
+     8.15,
      9.84,
      9.95
     ],
@@ -9128,7 +9693,7 @@
    {
     "t": "vchain",
     "h": [
-     8.155,
+     8.15,
      9.93,
      11.81,
      12.7
@@ -9152,13 +9717,13 @@
   "main": [
    {
     "at": [
-     1.69,
-     6.6
+     1.82,
+     6.62
     ],
-    "text": "hole of the golden ray\n0.38 across, centre Zr 1.69, H 6.57",
+    "text": "hole of the\ngolden ray,\n0.39 across,\ncentre Zr 1.82,\nH 6.60",
     "leader": [
-     -150,
-     36
+     -232,
+     16
     ],
     "anchor": "rm"
    },
@@ -9170,8 +9735,20 @@
     "text": "window, iron grille\n0.30 out from the wall",
     "leader": [
      150,
-     10
+     60
     ]
+   },
+   {
+    "at": [
+     -0.3,
+     9.345466240634643
+    ],
+    "text": "pole on the\nfront, end-on\n(depth assumed)",
+    "leader": [
+     -50,
+     60
+    ],
+    "anchor": "ra"
    },
    {
     "at": [
@@ -9232,22 +9809,22 @@
     ],
     "text": "loggia: open to the street,\n0.98 wide; head not painted",
     "leader": [
-     -120,
-     40
+     0,
+     -150
     ],
-    "anchor": "rm"
+    "anchor": "md"
    },
    {
     "at": [
      4.7,
      0.55
     ],
-    "text": "hidden in the painting by the model of the town",
+    "text": "hidden in the painting\nby the model of the town",
     "leader": [
-     40,
-     70
+     0,
+     -90
     ],
-    "anchor": "la",
+    "anchor": "md",
     "colour": [
      120,
      120,
@@ -9256,11 +9833,10 @@
    },
    {
     "at": [
-     10.4,
-     2.0
+     9.0,
+     1.95
     ],
     "text": "hidden by\nthe mitre",
-    "bare": 1,
     "colour": [
      120,
      120,
@@ -9286,10 +9862,10 @@
    },
    {
     "at": [
-     12.98,
+     12.87,
      3.0
     ],
-    "text": "beyond the\ncorner: the\narchway over\nthe street\n(another\nbuilding)",
+    "text": "beyond the\ncorner: the\narchway\nover the\nstreet\n(another\nbuilding)",
     "bare": 1,
     "colour": [
      120,
@@ -9320,7 +9896,7 @@
      2.4,
      2.03
     ],
-    "text": "red-brown course",
+    "text": "red-brown course,\npainted on to Zr 3.12",
     "leader": [
      120,
      60
@@ -9331,7 +9907,7 @@
      2.693,
      4.478
     ],
-    "text": "5 uprights,\n9 bars 0.31 apart",
+    "text": "5 uprights,\n9 bars 0.31 apart;\nthe bars return 0.30\nto the wall at both\nends, the uprights\nturn into the lintel\n(end-on here)",
     "leader": [
      36,
      -70
@@ -9353,7 +9929,7 @@
      8.55,
      2.9
     ],
-    "text": "jamb\n0.64",
+    "text": "jamb\n0.63",
     "bare": 1
    }
   ],
@@ -9432,15 +10008,27 @@
    },
    {
     "at": [
-     0.6,
-     7.6
+     0.75,
+     7.9
     ],
-    "text": "parapet band (seen to Zr 1.0)",
+    "text": "parapet band, seen to Zr 1.0\nabove the slab's edge",
     "leader": [
      120,
-     -30
+     40
     ],
     "anchor": "lm"
+   },
+   {
+    "at": [
+     0.45,
+     7.88
+    ],
+    "text": "relief, its lower part\nhidden by the slab",
+    "leader": [
+     60,
+     70
+    ],
+    "anchor": "la"
    },
    {
     "at": [
@@ -9527,7 +10115,7 @@
     5.95
    ],
    "s": 128,
-   "sub": "frame 2.58 x 5.55, opening 1.09 x 5.17"
+   "sub": "frame 2.58 x 5.55, opening 1.09 x 5.17; its foot is seen only beyond Zr 8.0"
   },
   {
    "layer": "entablature",
@@ -9580,7 +10168,7 @@
     ],
     [
      6.6,
-     0.062
+     0.03
     ],
     [
      7.092,
@@ -9591,7 +10179,7 @@
      0.682
     ],
     [
-     8.155,
+     8.15,
      0.345
     ]
    ]
@@ -9606,7 +10194,7 @@
    "marks": [
     [
      14.98,
-     0.058
+     0.056
     ],
     [
      15.72,
@@ -9632,6 +10220,20 @@
     5.9
    ],
    "s": 150
+  },
+  {
+   "title": "Edge of the sill slab: plane 0.39 in front of the wall",
+   "X": 1.613,
+   "z": [
+    0.4,
+    3.6
+   ],
+   "h": [
+    1.9,
+    2.7
+   ],
+   "s": 150,
+   "grid": 0.5
   },
   {
    "title": "Pole: plane 0.28 in front of the wall",
@@ -9706,24 +10308,33 @@
    1760
   ],
   "title": "The same entablature on the front of the house",
-  "sub": "A piece of the painting as it is: here the mouldings and both friezes are seen square-on (about 385 px per tile)."
+  "sub": "A piece of the painting as it is: here the mouldings and both friezes are seen square-on (about 381 px per tile at the wall, 383-385 on the mouldings).",
+  "sheet_sub": "the same entablature on the front of the house, as painted\n(about 381 px to a tile at the wall, 383-385 on the mouldings);\non the street side it is seen 7 degrees from edge-on"
  },
  "measures": [
   {
    "key": "length",
-   "what": "Length of the street side (near corner to far corner)",
+   "what": "Length of the street side (near corner to far corner), at the foot",
    "value": 11.2,
    "sure": "11.03-11.27",
    "group": "whole",
    "camera_as_is": 11.2
   },
   {
-   "key": "height",
-   "what": "Height to the top of the roof cornice",
-   "value": 16.78,
-   "sure": "+-0.1; rests on the lean",
+   "key": "far_top",
+   "what": "Far corner depth at the top of the upper wall",
+   "value": 11.2,
+   "sure": "11.13-11.27",
    "group": "whole",
-   "camera_as_is": 18.11
+   "camera_as_is": 11.99
+  },
+  {
+   "key": "height",
+   "what": "Height to the top of the roof cornice (read at the far end)",
+   "value": 16.78,
+   "sure": "16.6-16.9; on the lean",
+   "group": "whole",
+   "camera_as_is": 17.36
   },
   {
    "key": "h_ground",
@@ -9743,14 +10354,14 @@
   {
    "key": "h_parapet",
    "what": "Parapet band with its string course",
-   "value": 1.005,
+   "value": 1.0,
    "sure": "+-0.05",
    "group": "whole"
   },
   {
    "key": "h_upper",
    "what": "Upper wall, string course to roof cornice",
-   "value": 6.595,
+   "value": 6.6,
    "sure": "+-0.05",
    "group": "whole",
    "camera_as_is": 6.99
@@ -9759,7 +10370,7 @@
    "key": "h_roof",
    "what": "Roof cornice, height",
    "value": 2.03,
-   "sure": "+-0.05",
+   "sure": "+-0.05 (2.07 with the wall top at 14.71)",
    "group": "whole"
   },
   {
@@ -9777,12 +10388,18 @@
    "group": "whole"
   },
   {
+   "key": "p_frieze",
+   "what": "Main frieze, projection",
+   "value": 0.03,
+   "sure": "0.02-0.04",
+   "group": "whole"
+  },
+  {
    "key": "slab_top",
    "what": "Top of the cornice slab above the pavement",
    "value": 7.15,
    "sure": "+-0.02",
-   "group": "whole",
-   "camera_as_is": 7.25
+   "group": "whole"
   },
   {
    "key": "plinth",
@@ -9794,21 +10411,21 @@
   {
    "key": "course",
    "what": "Masonry course, mean height (35 courses)",
-   "value": 0.148,
+   "value": 0.147629,
    "sure": "0.07-0.23",
    "group": "ground"
   },
   {
    "key": "corner_win",
    "what": "Near corner to window frame",
-   "value": 0.988,
+   "value": 0.99,
    "sure": "+-0.01",
    "group": "ground"
   },
   {
    "key": "win_fw",
    "what": "Window frame, width",
-   "value": 1.844,
+   "value": 1.84,
    "sure": "+-0.02",
    "group": "ground"
   },
@@ -9864,7 +10481,7 @@
   {
    "key": "win_door",
    "what": "Wall between window frame and door frame",
-   "value": 3.458,
+   "value": 3.46,
    "sure": "+-0.03",
    "group": "ground"
   },
@@ -9879,21 +10496,21 @@
    "key": "door_fh",
    "what": "Door frame, height",
    "value": 5.55,
-   "sure": "+-0.01",
+   "sure": "+-0.02",
    "group": "ground"
   },
   {
    "key": "door_ow",
    "what": "Door opening, width",
-   "value": 1.085,
+   "value": 1.09,
    "sure": "+-0.03",
    "group": "ground"
   },
   {
    "key": "door_oh",
    "what": "Door opening, height",
-   "value": 5.165,
-   "sure": "+-0.01",
+   "value": 5.17,
+   "sure": "+-0.02",
    "group": "ground"
   },
   {
@@ -9913,22 +10530,22 @@
   {
    "key": "hole",
    "what": "Hole of the ray, diameter",
-   "value": 0.38,
-   "sure": "+-0.02",
+   "value": 0.386357,
+   "sure": "0.38-0.39",
    "group": "entablature"
   },
   {
    "key": "hole_z",
    "what": "Hole of the ray, centre from the near corner",
-   "value": 1.69,
-   "sure": "+-0.02",
+   "value": 1.817859,
+   "sure": "1.78-1.86",
    "group": "entablature"
   },
   {
    "key": "hole_h",
    "what": "Hole of the ray, centre above the pavement",
-   "value": 6.565,
-   "sure": "+-0.02",
+   "value": 6.604731,
+   "sure": "6.59-6.62",
    "group": "entablature"
   },
   {
@@ -9955,15 +10572,15 @@
   {
    "key": "w1o",
    "what": "Near upper window, opening width",
-   "value": 0.92,
-   "sure": "+-0.04",
+   "value": 0.95,
+   "sure": "0.94-0.95",
    "group": "upper"
   },
   {
    "key": "w2o",
    "what": "Far upper window, opening width",
-   "value": 1.14,
-   "sure": "+-0.04",
+   "value": 1.19,
+   "sure": "1.18-1.21",
    "group": "upper"
   },
   {
@@ -9987,8 +10604,7 @@
    "what": "Pole, height above the pavement",
    "value": 9.93,
    "sure": "9.90-9.99",
-   "group": "upper",
-   "camera_as_is": 10.14
+   "group": "upper"
   },
   {
    "key": "pole_l",
@@ -10023,7 +10639,7 @@
    "what": "Entablature : ground-storey wall",
    "a": "h_ent",
    "b": "h_ground",
-   "near": "1 : 4"
+   "near": ""
   },
   {
    "what": "Upper wall : ground-storey wall",
@@ -10059,7 +10675,7 @@
    "what": "Door opening, width : height",
    "a": "door_ow",
    "b": "door_oh",
-   "near": "1 : 5"
+   "near": ""
   },
   {
    "what": "Door opening : window opening, width",
@@ -10068,16 +10684,16 @@
    "near": ""
   },
   {
-   "what": "Far : near upper window, recess width",
+   "what": "Far : near upper window, recess width (equal expected)",
    "a": "w2",
    "b": "w1",
-   "near": "1 : 1 expected"
+   "near": ""
   },
   {
    "what": "Hole of the ray : height of the frieze",
    "a": "hole",
    "b": "frieze",
-   "near": "2 : 3"
+   "near": ""
   }
  ],
  "interior": {
