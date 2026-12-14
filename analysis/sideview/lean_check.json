@@ -1,0 +1,399 @@
+{
+ "how": "slope of a straight line fitted to each tracked edge; verticals: px of x per px of y (positive = the top leans to the left); level lines: px of y per px of x (positive = the right end is lower)",
+ "verticals": [
+  {
+   "edge": "panel, left edge",
+   "group": "panel",
+   "x": 30.1,
+   "rows": [
+    600,
+    3900
+   ],
+   "lean_px_per_px": -0.0003,
+   "degrees": -0.02,
+   "rms_px": 1.06,
+   "share_of_rows_used": 0.79
+  },
+  {
+   "edge": "panel, right edge",
+   "group": "panel",
+   "x": 2968.0,
+   "rows": [
+    600,
+    3900
+   ],
+   "lean_px_per_px": -0.0003,
+   "degrees": -0.02,
+   "rms_px": 1.96,
+   "share_of_rows_used": 0.69
+  },
+  {
+   "edge": "left building, far corner",
+   "group": "other buildings",
+   "x": 347.6,
+   "rows": [
+    1400,
+    2680
+   ],
+   "lean_px_per_px": -0.00149,
+   "degrees": -0.09,
+   "rms_px": 0.69,
+   "share_of_rows_used": 0.84
+  },
+  {
+   "edge": "gate, left pier, outer edge",
+   "group": "other buildings",
+   "x": 396.7,
+   "rows": [
+    1650,
+    2250
+   ],
+   "lean_px_per_px": 0.00336,
+   "degrees": 0.19,
+   "rms_px": 1.76,
+   "share_of_rows_used": 0.84
+  },
+  {
+   "edge": "gate, left pier, inner edge",
+   "group": "other buildings",
+   "x": 548.8,
+   "rows": [
+    1900,
+    2420
+   ],
+   "lean_px_per_px": -0.00236,
+   "degrees": -0.14,
+   "rms_px": 0.2,
+   "share_of_rows_used": 0.94
+  },
+  {
+   "edge": "gate, right pier, inner edge",
+   "group": "other buildings",
+   "x": 1034.9,
+   "rows": [
+    2150,
+    2420
+   ],
+   "lean_px_per_px": 0.00134,
+   "degrees": 0.08,
+   "rms_px": 0.17,
+   "share_of_rows_used": 1.0
+  },
+  {
+   "edge": "house, far corner of the street wall",
+   "group": "house street wall",
+   "x": 1054.8,
+   "rows": [
+    2110,
+    2530
+   ],
+   "lean_px_per_px": 0.00675,
+   "degrees": 0.39,
+   "rms_px": 0.27,
+   "share_of_rows_used": 0.94
+  },
+  {
+   "edge": "street door, far edge of the frame",
+   "group": "house street wall",
+   "x": 1094.7,
+   "rows": [
+    2060,
+    2500
+   ],
+   "lean_px_per_px": 0.00523,
+   "degrees": 0.3,
+   "rms_px": 0.22,
+   "share_of_rows_used": 0.99
+  },
+  {
+   "edge": "street door, far jamb",
+   "group": "house street wall",
+   "x": 1106.7,
+   "rows": [
+    2080,
+    2500
+   ],
+   "lean_px_per_px": 0.00484,
+   "degrees": 0.28,
+   "rms_px": 0.22,
+   "share_of_rows_used": 0.97
+  },
+  {
+   "edge": "street door, near jamb",
+   "group": "house street wall",
+   "x": 1134.3,
+   "rows": [
+    2080,
+    2500
+   ],
+   "lean_px_per_px": 0.00614,
+   "degrees": 0.35,
+   "rms_px": 0.26,
+   "share_of_rows_used": 0.99
+  },
+  {
+   "edge": "street door, near edge of the frame",
+   "group": "house street wall",
+   "x": 1155.3,
+   "rows": [
+    2060,
+    2500
+   ],
+   "lean_px_per_px": 0.00621,
+   "degrees": 0.36,
+   "rms_px": 0.14,
+   "share_of_rows_used": 0.98
+  },
+  {
+   "edge": "street window, far edge of the frame",
+   "group": "house street wall",
+   "x": 1294.4,
+   "rows": [
+    1900,
+    2850
+   ],
+   "lean_px_per_px": 0.00355,
+   "degrees": 0.2,
+   "rms_px": 0.48,
+   "share_of_rows_used": 0.8
+  },
+  {
+   "edge": "street window, far jamb",
+   "group": "house street wall",
+   "x": 1329.6,
+   "rows": [
+    1950,
+    2800
+   ],
+   "lean_px_per_px": 0.00671,
+   "degrees": 0.38,
+   "rms_px": 0.55,
+   "share_of_rows_used": 0.73
+  },
+  {
+   "edge": "street window, near jamb",
+   "group": "house street wall",
+   "x": 1396.0,
+   "rows": [
+    1950,
+    2800
+   ],
+   "lean_px_per_px": 0.00543,
+   "degrees": 0.31,
+   "rms_px": 0.34,
+   "share_of_rows_used": 0.99
+  },
+  {
+   "edge": "street window, near edge of the frame",
+   "group": "house street wall",
+   "x": 1435.6,
+   "rows": [
+    1880,
+    2880
+   ],
+   "lean_px_per_px": 0.00665,
+   "degrees": 0.38,
+   "rms_px": 0.22,
+   "share_of_rows_used": 1.0
+  },
+  {
+   "edge": "house, near corner of the street wall",
+   "group": "house street wall",
+   "x": 1542.6,
+   "rows": [
+    2000,
+    3800
+   ],
+   "lean_px_per_px": 0.00693,
+   "degrees": 0.4,
+   "rms_px": 0.33,
+   "share_of_rows_used": 1.0
+  },
+  {
+   "edge": "front, left pilaster, left edge of the shaft",
+   "group": "house front",
+   "x": 1587.9,
+   "rows": [
+    2000,
+    3700
+   ],
+   "lean_px_per_px": 0.00707,
+   "degrees": 0.41,
+   "rms_px": 0.41,
+   "share_of_rows_used": 1.0
+  },
+  {
+   "edge": "front, left pilaster, right edge of the shaft",
+   "group": "house front",
+   "x": 1830.9,
+   "rows": [
+    2000,
+    3700
+   ],
+   "lean_px_per_px": 0.0059,
+   "degrees": 0.34,
+   "rms_px": 0.67,
+   "share_of_rows_used": 0.98
+  },
+  {
+   "edge": "front, right edge of the doorway",
+   "group": "house front",
+   "x": 2552.3,
+   "rows": [
+    2000,
+    3700
+   ],
+   "lean_px_per_px": 0.00526,
+   "degrees": 0.3,
+   "rms_px": 0.68,
+   "share_of_rows_used": 0.84
+  },
+  {
+   "edge": "front, right pilaster, left edge of the shaft",
+   "group": "house front",
+   "x": 2720.7,
+   "rows": [
+    2000,
+    3700
+   ],
+   "lean_px_per_px": 0.00367,
+   "degrees": 0.21,
+   "rms_px": 0.51,
+   "share_of_rows_used": 0.92
+  }
+ ],
+ "level_lines": [
+  {
+   "edge": "front entablature, line 1",
+   "y": 1456.3,
+   "columns": [
+    1620,
+    2940
+   ],
+   "slope_px_per_px": 0.0011,
+   "rms_px": 0.47,
+   "share_of_columns_used": 0.91
+  },
+  {
+   "edge": "front entablature, line 2",
+   "y": 1466.9,
+   "columns": [
+    1620,
+    2940
+   ],
+   "slope_px_per_px": 0.00033,
+   "rms_px": 0.63,
+   "share_of_columns_used": 0.95
+  },
+  {
+   "edge": "front entablature, line 3",
+   "y": 1492.9,
+   "columns": [
+    1620,
+    2940
+   ],
+   "slope_px_per_px": 0.001,
+   "rms_px": 0.58,
+   "share_of_columns_used": 0.94
+  },
+  {
+   "edge": "front entablature, line 4",
+   "y": 1515.2,
+   "columns": [
+    1620,
+    2940
+   ],
+   "slope_px_per_px": 0.00167,
+   "rms_px": 0.41,
+   "share_of_columns_used": 0.95
+  },
+  {
+   "edge": "front entablature, line 5",
+   "y": 1565.7,
+   "columns": [
+    1620,
+    2940
+   ],
+   "slope_px_per_px": 0.00307,
+   "rms_px": 0.32,
+   "share_of_columns_used": 0.94
+  },
+  {
+   "edge": "front entablature, line 6",
+   "y": 1574.2,
+   "columns": [
+    1620,
+    2940
+   ],
+   "slope_px_per_px": 0.00251,
+   "rms_px": 0.42,
+   "share_of_columns_used": 0.95
+  },
+  {
+   "edge": "doorway sill, upper edge",
+   "y": 3855.8,
+   "columns": [
+    1870,
+    2700
+   ],
+   "slope_px_per_px": 0.00448,
+   "rms_px": 0.32,
+   "share_of_columns_used": 1.0
+  },
+  {
+   "edge": "doorway sill, lower edge",
+   "y": 3896.4,
+   "columns": [
+    1870,
+    2700
+   ],
+   "slope_px_per_px": 0.00219,
+   "rms_px": 0.76,
+   "share_of_columns_used": 0.95
+  },
+  {
+   "edge": "ledge, front edge under the house",
+   "y": 3973.6,
+   "columns": [
+    1870,
+    2700
+   ],
+   "slope_px_per_px": -0.00052,
+   "rms_px": 0.47,
+   "share_of_columns_used": 1.0
+  }
+ ],
+ "summary": {
+  "panel": {
+   "edges": 2,
+   "mean": -0.0003,
+   "min": -0.0003,
+   "max": -0.0003
+  },
+  "other buildings": {
+   "edges": 4,
+   "mean": 0.0002,
+   "min": -0.0024,
+   "max": 0.0034
+  },
+  "house street wall": {
+   "edges": 10,
+   "mean": 0.0058,
+   "min": 0.0036,
+   "max": 0.0069
+  },
+  "house front": {
+   "edges": 4,
+   "mean": 0.0055,
+   "min": 0.0037,
+   "max": 0.0071
+  },
+  "level lines of the house front": {
+   "edges": 9,
+   "mean": 0.0018,
+   "min": -0.0005,
+   "max": 0.0045
+  }
+ },
+ "lean_used_in_elev_py": 0.006
+}
