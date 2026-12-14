@@ -1,0 +1,2682 @@
+{
+ "zone": "roof-profile",
+ "elements": [
+  {
+   "id": "rc_profile",
+   "name": "Roof cornice, true section on the street side",
+   "kind": "profile",
+   "shape": "line",
+   "zh": [
+    [
+     0,
+     14.71
+    ],
+    [
+     0.058,
+     14.72
+    ],
+    [
+     0.056,
+     14.98
+    ],
+    [
+     0.25,
+     14.98
+    ],
+    [
+     0.252,
+     15.72
+    ],
+    [
+     0.29,
+     15.73
+    ],
+    [
+     0.4,
+     15.77
+    ],
+    [
+     0.51,
+     15.77
+    ],
+    [
+     0.59,
+     15.79
+    ],
+    [
+     0.66,
+     15.82
+    ],
+    [
+     0.74,
+     15.85
+    ],
+    [
+     0.85,
+     15.87
+    ],
+    [
+     0.89,
+     15.85
+    ],
+    [
+     0.922,
+     15.8
+    ],
+    [
+     0.946,
+     16.78
+    ]
+   ],
+   "plane_X": 2.0,
+   "seen": "all",
+   "confidence": "high",
+   "note": "zh holds [p, H]: p = projection from the street wall plane X 2.0 toward the street, H = height. Read on the far end section (Zr 11.23, 132.08 px per tile). Going up: wall top 14.71; plain light fascia 14.72-14.98 standing 0.058 out; flat dark-grey soffit 0.19 deep at 14.98; plain white fascia 14.98-15.72 at p 0.25; brown-pink soffit of shallow S section 0.67 deep rising from 15.72 to 15.87 and dropping to 15.80 at its outer edge; plain white crowning fascia 15.80-16.78 at p 0.92-0.95. All members plain: no brackets, modillions, dentils or carving in the rectified views. Total 2.07 high, 0.946 out. Fascia arrises good to about 0.02; the soffit curve to about 0.03.",
+   "pixels": [
+    [
+     1043.6,
+     901
+    ],
+    [
+     1036,
+     900.5
+    ],
+    [
+     1036,
+     866
+    ],
+    [
+     1010.3,
+     865.5
+    ],
+    [
+     1009.5,
+     767.5
+    ],
+    [
+     990,
+     761.5
+    ],
+    [
+     965,
+     759.5
+    ],
+    [
+     945,
+     751
+    ],
+    [
+     930,
+     748
+    ],
+    [
+     921,
+     757.5
+    ],
+    [
+     917,
+     628.2
+    ]
+   ]
+  },
+  {
+   "id": "rc_fascia1",
+   "name": "Roof cornice, lowest fascia (light, plain)",
+   "kind": "moulding",
+   "shape": "rect",
+   "zh": [
+    [
+     4.55,
+     14.72
+    ],
+    [
+     11.23,
+     14.98
+    ]
+   ],
+   "plane_X": 1.943,
+   "seen": "part",
+   "confidence": "high",
+   "note": "0.26 high, 0.058 in front of the wall. Seen from Zr 4.55 (cut by the picture top) to the far corner 11.23. In the view rectified on X 1.943 its height drifts 0.06-0.09 over 6 tiles.",
+   "pixels": [
+    [
+     1191.6,
+     17
+    ],
+    [
+     1121.2,
+     400
+    ],
+    [
+     1036,
+     900.5
+    ],
+    [
+     1036,
+     866
+    ]
+   ]
+  },
+  {
+   "id": "rc_fascia2",
+   "name": "Roof cornice, second fascia (white, plain)",
+   "kind": "moulding",
+   "shape": "rect",
+   "zh": [
+    [
+     4.82,
+     14.98
+    ],
+    [
+     11.23,
+     15.72
+    ]
+   ],
+   "plane_X": 1.749,
+   "seen": "part",
+   "confidence": "high",
+   "note": "0.74 high at p 0.25. Bottom arris seen from Zr 4.82, top arris from Zr 5.55; before that the picture top cuts it.",
+   "pixels": [
+    [
+     1140.8,
+     17
+    ],
+    [
+     1082.7,
+     400
+    ],
+    [
+     1062.8,
+     400
+    ],
+    [
+     1010.3,
+     865.5
+    ],
+    [
+     1009.5,
+     767.5
+    ]
+   ]
+  },
+  {
+   "id": "rc_soffit",
+   "name": "Roof cornice, large soffit (brown-pink, shallow S section)",
+   "kind": "moulding",
+   "shape": "rect",
+   "zh": [
+    [
+     5.55,
+     15.72
+    ],
+    [
+     11.23,
+     15.87
+    ]
+   ],
+   "plane_X": 1.08,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "Seen from below only; spans X 1.08 to 1.75 for the whole length Zr 5.6-11.2 in the view rectified on H 15.75. Plain, no brackets or coffers. In a true side view it is hidden behind the crowning fascia except for its lowest 0.08.",
+   "pixels": [
+    [
+     1005,
+     767
+    ],
+    [
+     990,
+     761.5
+    ],
+    [
+     955,
+     755.5
+    ],
+    [
+     930,
+     748
+    ],
+    [
+     921,
+     757.5
+    ]
+   ]
+  },
+  {
+   "id": "rc_crown",
+   "name": "Roof cornice, crowning fascia (white, plain)",
+   "kind": "moulding",
+   "shape": "rect",
+   "zh": [
+    [
+     5.61,
+     15.8
+    ],
+    [
+     11.23,
+     16.78
+    ]
+   ],
+   "plane_X": 1.065,
+   "seen": "part",
+   "confidence": "high",
+   "note": "0.98 high at p 0.92 (bottom) to 0.946 (top). Bottom arris seen from Zr 5.61, top arris from Zr 6.61. Nothing but sky above the top arris: the roof surface is not visible from below.",
+   "pixels": [
+    [
+     983.2,
+     17
+    ],
+    [
+     963.3,
+     17
+    ],
+    [
+     935.6,
+     400
+    ],
+    [
+     952.5,
+     400
+    ],
+    [
+     921,
+     757.5
+    ],
+    [
+     917,
+     628.2
+    ]
+   ]
+  },
+  {
+   "id": "rc_far_end",
+   "name": "Roof cornice, far end: cut square",
+   "kind": "profile",
+   "shape": "line",
+   "zh": [
+    [
+     11.23,
+     14.71
+    ],
+    [
+     11.23,
+     16.78
+    ]
+   ],
+   "plane_X": 2.0,
+   "seen": "all",
+   "confidence": "high",
+   "note": "The cornice stops in the plane of the far wall with a flat end showing the section; it is not returned round the far corner (a return would show about 80 px of soffit below y 757, where there is sky). The end arris of the crowning fascia leans 0.026 px per px against the house lean 0.006 (2.5 px). A dark-brown lens up to 12 px and a grey sliver about 6 px (0.03-0.09 tile) under the soffit outline at x 921-960 cannot be explained by a square end seen from the front.",
+   "pixels": [
+    [
+     1043.6,
+     901
+    ],
+    [
+     921,
+     757.5
+    ],
+    [
+     917,
+     628.2
+    ],
+    [
+     960,
+     762.5
+    ]
+   ]
+  },
+  {
+   "id": "rc_near_unseen",
+   "name": "Roof cornice between the near corner and Zr 4.55-6.61",
+   "kind": "profile",
+   "shape": "rect",
+   "zh": [
+    [
+     0,
+     14.71
+    ],
+    [
+     4.55,
+     16.78
+    ]
+   ],
+   "plane_X": 2.0,
+   "seen": "none",
+   "confidence": "low",
+   "note": "Above the picture's top edge. The seven edges are straight and run to the vanishing point, so the section is assumed to continue unchanged; whether and how it turns round the near corner onto the front cannot be seen."
+  },
+  {
+   "id": "rc_cloud",
+   "name": "Cloud ring beside the cornice end",
+   "kind": "object",
+   "shape": "rect",
+   "zh": [
+    [
+     11.23,
+     15.37
+    ],
+    [
+     11.23,
+     16.58
+    ]
+   ],
+   "plane_X": 1.05,
+   "seen": "all",
+   "confidence": "low",
+   "note": "Image-plane observation: oval ring centred about (786,735), x 652-920, y 655-815. Its right rim stops cleanly on the vertical end edge of the cornice (x 917-920, y 670-757); no cloud paint or gold ray crosses the cornice. So the cornice end is in front of the cloud. The ring's own depth is not fixed by the picture; zh gives only the height range it would have if it stood in the far-end plane.",
+   "pixels": [
+    [
+     652,
+     735
+    ],
+    [
+     920,
+     735
+    ],
+    [
+     786,
+     655
+    ],
+    [
+     786,
+     815
+    ]
+   ]
+  },
+  {
+   "id": "ne_kerb",
+   "name": "Step at the front edge of the pavement",
+   "kind": "other",
+   "shape": "polygon",
+   "zh": [
+    [
+     -0.29,
+     0
+    ],
+    [
+     -0.29,
+     -0.55
+    ],
+    [
+     0,
+     -0.55
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "plane_X": 2.0,
+   "seen": "part",
+   "confidence": "high",
+   "note": "The pavement plane H 0 ends at Zr -0.29 (+-0.01) and drops. The front face is frontal: plain grey band H 0 to -0.10, dark-green panel -0.10 to -0.41 with gold capitals and shields, light frame line to -0.43, lower grey band to about -0.55 where the picture's bottom edge cuts it. The step appears to run across the whole width of the picture, street included, so it is the edge of the stage rather than a plinth of the house.",
+   "pixels": [
+    [
+     1450,
+     3969.5
+    ],
+    [
+     2100,
+     3973.5
+    ],
+    [
+     1800,
+     4015
+    ],
+    [
+     1800,
+     4139
+    ],
+    [
+     1800,
+     4190
+    ]
+   ]
+  },
+  {
+   "id": "ne_inscription",
+   "name": "Inscription panel on the step front",
+   "kind": "band",
+   "shape": "line",
+   "zh": [
+    [
+     -0.29,
+     -0.41
+    ],
+    [
+     -0.29,
+     -0.1
+    ]
+   ],
+   "plane_X": 2.0,
+   "seen": "all",
+   "confidence": "high",
+   "note": "Dark-green band 0.31 high in the plane Zr -0.29 with gold letters LIBERTAS / ECCLESIASTICA and coats of arms between the words. In a side view it is edge-on.",
+   "pixels": [
+    [
+     1800,
+     4015
+    ],
+    [
+     1800,
+     4139
+    ]
+   ]
+  },
+  {
+   "id": "ne_corner",
+   "name": "Corner arris of the house, street wall | front wall",
+   "kind": "wall",
+   "shape": "line",
+   "zh": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     5.61
+    ]
+   ],
+   "plane_X": 1.987,
+   "seen": "all",
+   "confidence": "high",
+   "note": "Cream masonry (street side) against terracotta (front). x 1547.5 at y 3700, 1545.5 at 3300, 1541.2 at 2700, 1537.7 at 2100: lean 0.0061, X 1.987, foot at Zr -0.004. The cream street masonry runs right up to the arris: no pilaster or return on the street side.",
+   "pixels": [
+    [
+     1551,
+     3889
+    ],
+    [
+     1547.5,
+     3700
+    ],
+    [
+     1541.2,
+     2700
+    ],
+    [
+     1537.7,
+     2100
+    ]
+   ]
+  },
+  {
+   "id": "ne_floor",
+   "name": "Floor edge of the Virgin's room (it is also the doorway sill)",
+   "kind": "sill",
+   "shape": "line",
+   "zh": [
+    [
+     -0.03,
+     0
+    ],
+    [
+     -0.03,
+     0.104
+    ],
+    [
+     1.0,
+     0.104
+    ]
+   ],
+   "plane_X": 2.6,
+   "seen": "part",
+   "confidence": "high",
+   "note": "Terracotta riser y 3856-3895 standing on the pavement: riser plane Zr -0.03, floor level H 0.104 (40 px at 383 px per tile). There is no separate sill member. The floor continues inward (drawn to Zr 1.0 only as an indication).",
+   "pixels": [
+    [
+     1900,
+     3855.5
+    ],
+    [
+     1900,
+     3895
+    ]
+   ]
+  },
+  {
+   "id": "ne_base_profile",
+   "name": "Corner pilaster, plinth and base: section toward the front",
+   "kind": "profile",
+   "shape": "line",
+   "zh": [
+    [
+     0.135,
+     0
+    ],
+    [
+     0.135,
+     0.095
+    ],
+    [
+     0.115,
+     0.1
+    ],
+    [
+     0.115,
+     0.13
+    ],
+    [
+     0.095,
+     0.15
+    ],
+    [
+     0.1,
+     0.166
+    ],
+    [
+     0.1,
+     0.19
+    ],
+    [
+     0.115,
+     0.22
+    ],
+    [
+     0.093,
+     0.245
+    ],
+    [
+     0.093,
+     0.277
+    ],
+    [
+     0.088,
+     0.33
+    ]
+   ],
+   "plane_X": 1.99,
+   "seen": "all",
+   "confidence": "medium",
+   "note": "zh holds [p, H], p = projection in front of the wall plane Zr 0. Measured directly: lower block p 0.13-0.138 (foot at y 3926 on H 0; side strip x 1551-1568), H 0-0.095; second block set back 0.017-0.027, H 0.10-0.13; shaft p 0.088. The front projections of scotia (0.13-0.166), fillet (0.166-0.19), torus (0.196-0.245), fillet (0.243-0.277) and apophyge (to 0.33) are not measurable; they are scaled from their sideways overhangs beyond the shaft (0.017, 0.049, 0.009 tile) by the plinth's front/side ratio 0.55. Sideways the lower block overhangs the shaft by 0.085, the second block by 0.061; its street face is flush with the wall arris (X 1.99-2.0).",
+   "pixels": [
+    [
+     1568,
+     3926
+    ],
+    [
+     1551,
+     3889
+    ],
+    [
+     1568,
+     3888
+    ],
+    [
+     1575,
+     3870
+    ],
+    [
+     1590,
+     3840
+    ],
+    [
+     1579,
+     3830
+    ],
+    [
+     1592,
+     3806
+    ],
+    [
+     1594.5,
+     3786
+    ]
+   ]
+  },
+  {
+   "id": "ne_shaft",
+   "name": "Corner pilaster shaft, street-facing side",
+   "kind": "pier",
+   "shape": "rect",
+   "zh": [
+    [
+     -0.088,
+     0.33
+    ],
+    [
+     0,
+     5.11
+    ]
+   ],
+   "plane_X": 2.076,
+   "seen": "all",
+   "confidence": "medium",
+   "note": "Grey stone. Projects 0.088 +-0.008 in front of the front wall (light side strip 11.2-13.2 px wide). Its street-facing side is at X 2.076, i.e. 0.089 in from the house arris, with a strip of terracotta front wall (34 px) between: the pilaster does not show on the street wall. Front face 0.52 wide (x 1594.5-1795). No taper measured.",
+   "pixels": [
+    [
+     1594.5,
+     3786
+    ],
+    [
+     1594.5,
+     1955
+    ],
+    [
+     1583,
+     2800
+    ],
+    [
+     1795,
+     2800
+    ]
+   ]
+  },
+  {
+   "id": "ne_shaft_panel",
+   "name": "Corner pilaster, front panel and signature",
+   "kind": "relief",
+   "shape": "line",
+   "zh": [
+    [
+     -0.088,
+     0.7
+    ],
+    [
+     -0.088,
+     4.97
+    ]
+   ],
+   "plane_X": 2.076,
+   "seen": "all",
+   "confidence": "high",
+   "note": "On the front face only (edge-on in a side view): sunk panel 0.375 wide by 4.27 high (x 1622-1767, y 1990-3640), buff-pink ground, grey candelabra relief in about ten tiers: shield with two dolphins at the foot, gadrooned urn, then paired dolphin scrolls, leaf sprays and knots on a central stem, anthemion at the top. Below it three lines of gold capitals at H 0.39-0.68: OPVS CARO / LI CRIVELLI / VENETI.",
+   "pixels": [
+    [
+     1622,
+     1990
+    ],
+    [
+     1767,
+     3640
+    ],
+    [
+     1600,
+     3650
+    ],
+    [
+     1790,
+     3760
+    ]
+   ]
+  },
+  {
+   "id": "ne_capital",
+   "name": "Corner pilaster capital",
+   "kind": "ornament",
+   "shape": "polygon",
+   "zh": [
+    [
+     0,
+     5.11
+    ],
+    [
+     -0.088,
+     5.11
+    ],
+    [
+     -0.1,
+     5.13
+    ],
+    [
+     -0.088,
+     5.15
+    ],
+    [
+     -0.088,
+     5.19
+    ],
+    [
+     -0.15,
+     5.45
+    ],
+    [
+     -0.36,
+     5.78
+    ],
+    [
+     -0.36,
+     5.83
+    ],
+    [
+     0,
+     5.83
+    ]
+   ],
+   "plane_X": 2.076,
+   "seen": "all",
+   "confidence": "low",
+   "note": "Grey necking torus H 5.11-5.15 and fillet to 5.19, then a gilded capital to the architrave soffit at 5.83: acanthus tiers, fluted urn, two dolphin scrolls, corner volutes, pine cone on a concave abacus. Horn tips at (1510,1603) and (1876,1603), centred on the pilaster face in the image (1693 against 1694.7) with both volutes equally foreshortened (0.55-0.58): the capital is drawn as seen from its own axis, not from the eye. Horn projection therefore not fixed: Zr -0.09, -0.36 or -0.54 by three readings; it must exceed 0.148 because it overlaps the architrave band. -0.36 is drawn.",
+   "pixels": [
+    [
+     1594,
+     1940
+    ],
+    [
+     1795,
+     1918
+    ],
+    [
+     1510,
+     1603
+    ],
+    [
+     1876,
+     1603
+    ]
+   ]
+  },
+  {
+   "id": "ne_wall_cavetto",
+   "name": "Grey cavetto at the top of the street wall under the architrave",
+   "kind": "moulding",
+   "shape": "line",
+   "zh": [
+    [
+     0,
+     5.61
+    ],
+    [
+     0,
+     5.83
+    ]
+   ],
+   "plane_X": 2.0,
+   "seen": "all",
+   "confidence": "medium",
+   "note": "Street side only: a grey hollow 0.22 high that carries the architrave out from X 2.0 to X 1.852. Cut square at the corner at about (1505-1512, 1700-1740); it does not turn onto the front.",
+   "pixels": [
+    [
+     1505,
+     1740
+    ],
+    [
+     1512,
+     1700
+    ]
+   ]
+  },
+  {
+   "id": "ne_entab_profile",
+   "name": "Entablature of the lower storey, section at the near corner",
+   "kind": "profile",
+   "shape": "line",
+   "zh": [
+    [
+     0.148,
+     5.83
+    ],
+    [
+     0.148,
+     6.0
+    ],
+    [
+     0.188,
+     6.01
+    ],
+    [
+     0.188,
+     6.035
+    ],
+    [
+     0.3,
+     6.11
+    ],
+    [
+     0.33,
+     6.11
+    ],
+    [
+     0.33,
+     6.165
+    ],
+    [
+     0.212,
+     6.217
+    ],
+    [
+     0.186,
+     6.241
+    ],
+    [
+     0.168,
+     6.263
+    ],
+    [
+     0.153,
+     6.284
+    ],
+    [
+     0.138,
+     6.3
+    ],
+    [
+     0.063,
+     6.35
+    ],
+    [
+     0.035,
+     6.37
+    ],
+    [
+     0.035,
+     6.91
+    ],
+    [
+     0.075,
+     6.91
+    ],
+    [
+     0.075,
+     6.94
+    ],
+    [
+     0.22,
+     6.98
+    ],
+    [
+     0.223,
+     6.99
+    ],
+    [
+     0.223,
+     7.02
+    ],
+    [
+     0.291,
+     7.02
+    ],
+    [
+     0.291,
+     7.09
+    ],
+    [
+     0.315,
+     7.085
+    ],
+    [
+     0.315,
+     7.097
+    ],
+    [
+     0.333,
+     7.1
+    ],
+    [
+     0.5,
+     7.08
+    ],
+    [
+     0.676,
+     7.09
+    ],
+    [
+     0.685,
+     7.09
+    ],
+    [
+     0.685,
+     7.146
+    ]
+   ],
+   "plane_X": 2.0,
+   "seen": "all",
+   "confidence": "medium",
+   "note": "zh holds [p, H]; p = projection in front of the front wall Zr 0, taken equal to the projection from the street wall X 2.0 (the corner read as a 45 degree mitre; 1 px = 0.0035 tile). Architrave: terracotta band with small anthemion and festoon relief 5.83-6.00; fillet; grey leaf-and-tongue cyma to p 0.30; thin fascia 6.11-6.165 at p 0.33; receding cavetto and chamfer back to the frieze. Frieze 6.37-6.92 at p 0.035. Cornice: fillet; grey egg-and-dart ovolo to p 0.22; fillet; corona fascia 7.02-7.09 at p 0.29; fillet; shallow-S soffit level within 0.03 out to p 0.68; top fascia 7.09-7.146 at p 0.685. The cornice is a flat shelf: 0.23 high, 0.65 out from the frieze.",
+   "pixels": [
+    [
+     1501,
+     1650
+    ],
+    [
+     1501,
+     1582
+    ],
+    [
+     1490,
+     1565
+    ],
+    [
+     1459,
+     1521
+    ],
+    [
+     1450,
+     1494
+    ],
+    [
+     1483,
+     1490
+    ],
+    [
+     1522.5,
+     1459
+    ],
+    [
+     1528,
+     1455
+    ],
+    [
+     1528,
+     1243
+    ],
+    [
+     1518,
+     1229
+    ],
+    [
+     1479,
+     1188
+    ],
+    [
+     1478,
+     1171
+    ],
+    [
+     1459,
+     1158
+    ],
+    [
+     1459,
+     1129.5
+    ],
+    [
+     1452,
+     1121
+    ],
+    [
+     1342,
+     1046
+    ],
+    [
+     1339,
+     1018
+    ]
+   ]
+  },
+  {
+   "id": "ne_architrave",
+   "name": "Architrave, near end outline",
+   "kind": "moulding",
+   "shape": "polygon",
+   "zh": [
+    [
+     0,
+     5.83
+    ],
+    [
+     -0.148,
+     5.83
+    ],
+    [
+     -0.148,
+     6.0
+    ],
+    [
+     -0.188,
+     6.01
+    ],
+    [
+     -0.188,
+     6.035
+    ],
+    [
+     -0.3,
+     6.11
+    ],
+    [
+     -0.33,
+     6.11
+    ],
+    [
+     -0.33,
+     6.165
+    ],
+    [
+     -0.212,
+     6.217
+    ],
+    [
+     -0.138,
+     6.3
+    ],
+    [
+     -0.063,
+     6.35
+    ],
+    [
+     -0.035,
+     6.37
+    ],
+    [
+     0,
+     6.37
+    ]
+   ],
+   "plane_X": 1.852,
+   "seen": "all",
+   "confidence": "medium",
+   "note": "Same section on the front and on the street side: the street-side band read in a view rectified on X 1.865 gives H 5.84-6.00 against 5.83-6.00 at the corner. Street face of the band at X 1.852, of the top fascia at X 1.67.",
+   "pixels": [
+    [
+     1501,
+     1650
+    ],
+    [
+     1501,
+     1582
+    ],
+    [
+     1450,
+     1494
+    ],
+    [
+     1450,
+     1515.5
+    ]
+   ]
+  },
+  {
+   "id": "ne_frieze",
+   "name": "Frieze, near end",
+   "kind": "relief",
+   "shape": "rect",
+   "zh": [
+    [
+     -0.035,
+     6.37
+    ],
+    [
+     0,
+     6.92
+    ]
+   ],
+   "plane_X": 1.965,
+   "seen": "all",
+   "confidence": "medium",
+   "note": "0.55 high, face 0.03-0.04 in front of both wall planes (corner at x 1528, y 1243-1455). Terracotta relief on both faces: acanthus scrolls springing from cornucopia-like calyxes, urns, rosettes, small pine cones, a dolphin-headed scroll, and a putto head set on the corner itself. A plane assumption of X 2.0 for the street face would give 6.55-6.97; X 1.865 gives 6.38-6.77.",
+   "pixels": [
+    [
+     1528,
+     1455
+    ],
+    [
+     1528,
+     1243
+    ]
+   ]
+  },
+  {
+   "id": "ne_cornice",
+   "name": "Main cornice (shelf under the loggia), near end outline",
+   "kind": "moulding",
+   "shape": "polygon",
+   "zh": [
+    [
+     0,
+     6.91
+    ],
+    [
+     -0.075,
+     6.91
+    ],
+    [
+     -0.075,
+     6.94
+    ],
+    [
+     -0.22,
+     6.98
+    ],
+    [
+     -0.223,
+     7.02
+    ],
+    [
+     -0.291,
+     7.02
+    ],
+    [
+     -0.291,
+     7.09
+    ],
+    [
+     -0.315,
+     7.097
+    ],
+    [
+     -0.676,
+     7.09
+    ],
+    [
+     -0.685,
+     7.09
+    ],
+    [
+     -0.685,
+     7.146
+    ],
+    [
+     0,
+     7.146
+    ]
+   ],
+   "plane_X": 1.315,
+   "seen": "all",
+   "confidence": "medium",
+   "note": "Top arris at H 7.146, 0.685 in front of the front wall and the same out from the street wall (X 1.315). Front readings at x 1600: top 1016.5, fascia to 1040.5, soffit to 1118, fillet to 1124.5, corona 1127.5-1156.5, soffit to 1169.5, fillet to 1181, eggs 1187-1227, fillet to 1237. Along the street the lower, sharp edges run to the vanishing point within 0.2-2.7 px, softer upper edges within 5.6-8.7 px. The peacock stands on this shelf and the carpet hangs over it.",
+   "pixels": [
+    [
+     1339,
+     1018
+    ],
+    [
+     1340,
+     1042
+    ],
+    [
+     1459,
+     1129.5
+    ],
+    [
+     1459,
+     1158
+    ],
+    [
+     1479,
+     1188
+    ],
+    [
+     1518,
+     1240
+    ]
+   ]
+  },
+  {
+   "id": "ne_parapet",
+   "name": "Loggia parapet, corner pedestal seen from the street",
+   "kind": "wall",
+   "shape": "rect",
+   "zh": [
+    [
+     -0.03,
+     7.146
+    ],
+    [
+     0.27,
+     8.105
+    ]
+   ],
+   "plane_X": 1.97,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "Front face flush with the frieze face (corner line (1527.5,793)-(1528.5,1010), p 0.03). Street face cream and plain, 0.295 deep (x 1495-1528). Front face: grey moulded frame with a yellow marble panel; between the pedestals the parapet carries framed terracotta reliefs of putti. The lowest 0.37 (H 7.15-7.51) is hidden behind the shelf edge, so any base moulding is unseen.",
+   "pixels": [
+    [
+     1527.5,
+     793
+    ],
+    [
+     1528.5,
+     1010
+    ],
+    [
+     1495,
+     900
+    ]
+   ]
+  },
+  {
+   "id": "ne_rail",
+   "name": "Loggia rail / string course, near end outline",
+   "kind": "moulding",
+   "shape": "polygon",
+   "zh": [
+    [
+     -0.02,
+     8.105
+    ],
+    [
+     -0.034,
+     8.105
+    ],
+    [
+     -0.034,
+     8.142
+    ],
+    [
+     -0.045,
+     8.147
+    ],
+    [
+     -0.045,
+     8.174
+    ],
+    [
+     -0.33,
+     8.08
+    ],
+    [
+     -0.35,
+     8.09
+    ],
+    [
+     -0.35,
+     8.15
+    ],
+    [
+     -0.02,
+     8.15
+    ]
+   ],
+   "plane_X": 1.65,
+   "seen": "all",
+   "confidence": "medium",
+   "note": "Grey. From the corner mitre: band at p 0.034, H 8.105-8.142; fillet 8.147-8.174; soffit running out to p 0.33; fillet 8.08-8.10; top fascia at p 0.35, H 8.09-8.145. Front readings at x 2900: top 683, fascia to 707, fillet 712-718, rounded soffit 721-757, fillet 759-766, band 772-785. It continues along the street wall as a string course; its far end at about (1008,1765) gives top H 8.17 and 0.30 out from the wall. The 45 degree reading makes the soffit droop 0.10 outward; a level soffit needs front projection 0.18 against side 0.28 and puts the top at 8.27.",
+   "pixels": [
+    [
+     1438,
+     688
+    ],
+    [
+     1440,
+     712
+    ],
+    [
+     1447,
+     723
+    ],
+    [
+     1483,
+     738
+    ],
+    [
+     1522,
+     759
+    ],
+    [
+     1526,
+     790
+    ],
+    [
+     1008,
+     1765
+    ]
+   ]
+  },
+  {
+   "id": "ne_pier",
+   "name": "Loggia corner pier, street face",
+   "kind": "pier",
+   "shape": "rect",
+   "zh": [
+    [
+     -0.02,
+     8.15
+    ],
+    [
+     0.27,
+     9.84
+    ]
+   ],
+   "plane_X": 1.968,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "Street face cream and plain, 0.29 deep (strip x 1489-1522 at y 500); front face 0.395 wide (x 1523-1672), flush above the pedestal: terracotta frame, yellow marble panel, pink colonnette on its right edge. The strip leans 0.013 px per px against the house 0.006. The foot (H 8.15-8.38) is hidden behind the rail. Three such piers on the front at X 1.97-2.36, 3.65-4.05, 5.34-5.73: bay 1.71 centre to centre.",
+   "pixels": [
+    [
+     1522,
+     500
+    ],
+    [
+     1489,
+     500
+    ],
+    [
+     1523,
+     600
+    ],
+    [
+     1672,
+     600
+    ]
+   ]
+  },
+  {
+   "id": "ne_impost",
+   "name": "Impost of the corner pier",
+   "kind": "moulding",
+   "shape": "polygon",
+   "zh": [
+    [
+     0.27,
+     9.84
+    ],
+    [
+     -0.04,
+     9.84
+    ],
+    [
+     -0.04,
+     9.86
+    ],
+    [
+     -0.1,
+     9.9
+    ],
+    [
+     -0.1,
+     9.95
+    ],
+    [
+     0.27,
+     9.95
+    ]
+   ],
+   "plane_X": 1.82,
+   "seen": "part",
+   "confidence": "low",
+   "note": "Grey: fillet (y 116-128), convex quarter round (y 81-114), fascia (y 60.5-79.5). Overhang on the right 0.10; toward the street 0.14-0.17; toward the front taken as 0.06-0.10, which gives H 9.84 to 9.92-9.96. With the 45 degree corner the round would come out flat. The three front imposts stand level within 4 px (fascia top y 59-62, 55-58, 59-62). The overhang into the side opening is hidden.",
+   "pixels": [
+    [
+     1475,
+     62
+    ],
+    [
+     1477,
+     79
+    ],
+    [
+     1712,
+     60
+    ],
+    [
+     1492,
+     106
+    ],
+    [
+     1510,
+     114
+    ],
+    [
+     1511,
+     128
+    ]
+   ]
+  },
+  {
+   "id": "ne_wall_above",
+   "name": "Wall above the corner impost up to the picture's top edge",
+   "kind": "wall",
+   "shape": "rect",
+   "zh": [
+    [
+     -0.02,
+     9.95
+    ],
+    [
+     0.27,
+     10.13
+    ]
+   ],
+   "plane_X": 1.968,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "Only 0.17-0.2 tile is seen before the top edge (y 17 = H 10.13 at this depth). Street face cream (x 1481-1514). Front face from the left: grey vertical strip (x 1514-1558), buff ashlar with joints (x 1558-1622), grey curved band (x 1622-1668) which is the springing of the front arch. Everything between H 10.13 and the roof cornice (14.71) at the near end is outside the picture.",
+   "pixels": [
+    [
+     1481,
+     40
+    ],
+    [
+     1514,
+     40
+    ],
+    [
+     1558,
+     40
+    ],
+    [
+     1622,
+     40
+    ],
+    [
+     1668,
+     40
+    ]
+   ]
+  },
+  {
+   "id": "ne_front_arch",
+   "name": "Front arcade of the loggia, springing",
+   "kind": "arch",
+   "shape": "line",
+   "zh": [
+    [
+     -0.02,
+     9.95
+    ],
+    [
+     -0.02,
+     10.13
+    ]
+   ],
+   "plane_X": 2.357,
+   "seen": "part",
+   "confidence": "low",
+   "note": "In the front plane, edge-on in the side view. Clear opening between piers 1.31, bay 1.71. A semicircle on that opening would reach H about 10.6; only the first 0.17 above the impost is inside the picture, so the arch form is an extrapolation.",
+   "pixels": [
+    [
+     1622,
+     40
+    ],
+    [
+     1668,
+     20
+    ]
+   ]
+  },
+  {
+   "id": "ne_side_opening",
+   "name": "Loggia opening on the street side",
+   "kind": "opening",
+   "shape": "polygon",
+   "zh": [
+    [
+     0.28,
+     8.15
+    ],
+    [
+     0.28,
+     10.43
+    ],
+    [
+     0.74,
+     10.89
+    ],
+    [
+     1.19,
+     11.28
+    ],
+    [
+     1.27,
+     11.16
+    ],
+    [
+     1.27,
+     8.15
+    ]
+   ],
+   "plane_X": 1.97,
+   "seen": "part",
+   "confidence": "low",
+   "note": "Read in the plane X 1.97. Near jamb = back of the corner pier, Zr 0.28 (x 1486-1487); far jamb Zr 1.27 (x 1388-1391): clear width 0.98. Sill = the rail. Through it only the far reveal and soffit show, dark grey with joints at y 340, 272, 200, 138, 82. The head is at the picture's top edge: the far jamb is drawn vertical up to y 68 (H 11.2) and bends only from there (x 1396 at y 32, 1402 at y 20). A true semicircle on the far impost would be at x 1409 at y 197 and 1433 at y 94, 20-45 px to the right of what is painted. The upper points of the polygon follow the picture's top edge, not a measured arch.",
+   "pixels": [
+    [
+     1388,
+     402
+    ],
+    [
+     1388,
+     190
+    ],
+    [
+     1391,
+     68
+    ],
+    [
+     1402,
+     20
+    ],
+    [
+     1477,
+     20
+    ],
+    [
+     1481,
+     60
+    ],
+    [
+     1487,
+     370
+    ]
+   ]
+  },
+  {
+   "id": "ne_side_archivolt",
+   "name": "Archivolt of the street-side opening",
+   "kind": "arch",
+   "shape": "polygon",
+   "zh": [
+    [
+     1.27,
+     10.2
+    ],
+    [
+     1.58,
+     10.2
+    ],
+    [
+     1.65,
+     11.4
+    ],
+    [
+     1.24,
+     11.25
+    ]
+   ],
+   "plane_X": 1.97,
+   "seen": "part",
+   "confidence": "low",
+   "note": "Cream band about 0.30 wide outside the far jamb (x 1365-1388 at y 300), with joints. The four joints seen, produced, all pass within 5 px of the image point (1487,103), which is the near springing on the corner impost (Zr 0.27, H 10.18 in the wall plane), not the middle of the span (image point about (1437,290)). Left of it the street wall is a pale veined surface with a thin dark vertical line and its shadow at x 1255-1300: not resolved here.",
+   "pixels": [
+    [
+     1365,
+     300
+    ],
+    [
+     1385,
+     268
+    ],
+    [
+     1372,
+     390
+    ],
+    [
+     1388,
+     350
+    ],
+    [
+     1358,
+     135
+    ],
+    [
+     1390,
+     128
+    ],
+    [
+     1370,
+     75
+    ],
+    [
+     1395,
+     80
+    ]
+   ]
+  },
+  {
+   "id": "ne_far_pier",
+   "name": "Far pier of the street-side opening",
+   "kind": "pier",
+   "shape": "rect",
+   "zh": [
+    [
+     1.27,
+     8.15
+    ],
+    [
+     1.58,
+     10.09
+    ]
+   ],
+   "plane_X": 1.97,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "Street face cream, about 0.31 wide. Its reveal toward the opening (frontal, 0.30-0.32 thick, x 1388-1487) has a terracotta frame with a yellow marble panel (x 1395-1490, y 470-700), like the front of the piers. Impost of the same form as on the corner pier, top at y 402 from x 1360, overhang 0.13-0.15; at this depth its top is H 10.03-10.09, 0.13-0.17 above the corner pier's.",
+   "pixels": [
+    [
+     1360,
+     402
+    ],
+    [
+     1485,
+     402
+    ],
+    [
+     1395,
+     470
+    ],
+    [
+     1490,
+     700
+    ],
+    [
+     1372,
+     400
+    ]
+   ]
+  },
+  {
+   "id": "ne_pole",
+   "name": "Bamboo pole across the loggia front",
+   "kind": "pole",
+   "shape": "points",
+   "zh": [
+    [
+     -0.24,
+     9.41
+    ]
+   ],
+   "plane_X": 1.38,
+   "seen": "all",
+   "confidence": "low",
+   "note": "Level cane about 0.07 thick (26-28 px), with nodes; top edge y 206 at x 1400 falling to 197-199 at x 2100-2900. Runs from X 1.38 (cut end at x 1318, 0.6 beyond the house corner) to about X 5.5 (x 2955). It rests on the iron holders; on the corner one it crosses at y 205-232, which puts it at Zr -0.22 to -0.26, H 9.37-9.44.",
+   "pixels": [
+    [
+     1318,
+     220
+    ],
+    [
+     1400,
+     220
+    ],
+    [
+     1750,
+     215
+    ],
+    [
+     2955,
+     201
+    ]
+   ]
+  },
+  {
+   "id": "ne_bracket",
+   "name": "Iron holders of the pole",
+   "kind": "bracket",
+   "shape": "line",
+   "zh": [
+    [
+     -0.02,
+     9.39
+    ],
+    [
+     -0.36,
+     9.39
+    ]
+   ],
+   "plane_X": 2.25,
+   "seen": "all",
+   "confidence": "low",
+   "note": "One on each of the three front piers: a flat iron bar with a leaf finial at its outer end. The corner one runs from (1591,300) on the pier face to (1640,180); that line passes through the vanishing point within about 1 px, so the bar is level and square to the wall: H 9.39, from the pier face to Zr -0.36 (0.34 long), the pole lying on it about two thirds of the way out.",
+   "pixels": [
+    [
+     1591,
+     300
+    ],
+    [
+     1640,
+     180
+    ],
+    [
+     2240,
+     290
+    ],
+    [
+     2310,
+     170
+    ],
+    [
+     2890,
+     280
+    ],
+    [
+     2950,
+     215
+    ]
+   ]
+  },
+  {
+   "id": "ne_carpet",
+   "name": "Carpet hung over the rail",
+   "kind": "object",
+   "shape": "line",
+   "zh": [
+    [
+     -0.02,
+     8.17
+    ],
+    [
+     -0.36,
+     8.17
+    ],
+    [
+     -0.4,
+     7.25
+    ],
+    [
+     -0.7,
+     7.16
+    ],
+    [
+     -0.71,
+     6.91
+    ]
+   ],
+   "plane_X": 2.18,
+   "seen": "all",
+   "confidence": "medium",
+   "note": "Lies on the rail top under the bowl, falls in front of the parapet, breaks over the shelf edge and ends in a fringe at y 1089-1130 (H about 6.91) in front of the cornice. x 1670-2310, i.e. X 2.18-3.73, about 1.55 wide. Red ground, star medallion, key-pattern and rosette borders in white, yellow, blue and green.",
+   "pixels": [
+    [
+     1670,
+     660
+    ],
+    [
+     2310,
+     1040
+    ],
+    [
+     1750,
+     1125
+    ],
+    [
+     2100,
+     680
+    ]
+   ]
+  },
+  {
+   "id": "ne_peacock",
+   "name": "Peacock on the shelf",
+   "kind": "object",
+   "shape": "polygon",
+   "zh": [
+    [
+     -0.7,
+     7.15
+    ],
+    [
+     -0.3,
+     7.15
+    ],
+    [
+     -0.3,
+     8.29
+    ],
+    [
+     -0.55,
+     8.29
+    ],
+    [
+     -0.7,
+     7.15
+    ],
+    [
+     -0.7,
+     5.56
+    ]
+   ],
+   "plane_X": 3.9,
+   "seen": "all",
+   "confidence": "low",
+   "note": "Stands on the top of the main cornice near its edge (feet y 1000-1015, H 7.15), body x 2393-2657 (0.63 long), back at H 7.80, head at (2536,652) H 8.13, crest to y 584 H 8.29. The tail hangs over the shelf edge at x 2330-2470 and ends at about y 1700 (H 5.56 at Zr -0.70), in front of cornice, frieze and architrave. Depths taken from what it stands on and hangs over, not measured on the bird.",
+   "pixels": [
+    [
+     2536,
+     652
+    ],
+    [
+     2530,
+     584
+    ],
+    [
+     2393,
+     900
+    ],
+    [
+     2657,
+     900
+    ],
+    [
+     2410,
+     1050
+    ],
+    [
+     2335,
+     1500
+    ],
+    [
+     2230,
+     1700
+    ]
+   ]
+  },
+  {
+   "id": "ne_bowl",
+   "name": "White bowl with a grass-like plant on the rail",
+   "kind": "object",
+   "shape": "rect",
+   "zh": [
+    [
+     -0.33,
+     8.17
+    ],
+    [
+     0.0,
+     8.96
+    ]
+   ],
+   "plane_X": 2.9,
+   "seen": "part",
+   "confidence": "low",
+   "note": "On the carpet on the rail top. Rim x 1874-2133 (0.66), y 569 (H 8.58); base x 1938-2081 (0.36), foot hidden by the rail edge; leaves spread x 1813-2182 and reach y 418 (H 8.96). Depth assumed mid rail (Zr -0.17).",
+   "pixels": [
+    [
+     1874,
+     569
+    ],
+    [
+     2133,
+     569
+    ],
+    [
+     1938,
+     675
+    ],
+    [
+     2081,
+     675
+    ],
+    [
+     2000,
+     418
+    ]
+   ]
+  },
+  {
+   "id": "ne_jug",
+   "name": "Terracotta jug with a small tree on the rail",
+   "kind": "object",
+   "shape": "rect",
+   "zh": [
+    [
+     -0.3,
+     8.17
+    ],
+    [
+     -0.02,
+     9.31
+    ]
+   ],
+   "plane_X": 4.75,
+   "seen": "part",
+   "confidence": "low",
+   "note": "Between the second and third piers. Body x 2593-2781 (0.48), rim y 464 (H 8.84), base at y 682 on the rail; foliage x 2563-2804 (0.61), top y 281 (H 9.31). Depth assumed mid rail.",
+   "pixels": [
+    [
+     2593,
+     560
+    ],
+    [
+     2781,
+     560
+    ],
+    [
+     2690,
+     464
+    ],
+    [
+     2690,
+     281
+    ]
+   ]
+  },
+  {
+   "id": "ne_birdcage",
+   "name": "Birdcage hung from the pole",
+   "kind": "object",
+   "shape": "rect",
+   "zh": [
+    [
+     -0.4,
+     8.54
+    ],
+    [
+     -0.1,
+     9.17
+    ]
+   ],
+   "plane_X": 2.0,
+   "seen": "all",
+   "confidence": "low",
+   "note": "Wooden cage on a cord from the pole near x 1700; x 1570-1813 (0.61 wide), y 313-562 (H 9.17 down to 8.54 at the pole's depth). A bird inside.",
+   "pixels": [
+    [
+     1570,
+     440
+    ],
+    [
+     1813,
+     440
+    ],
+    [
+     1700,
+     313
+    ],
+    [
+     1700,
+     562
+    ]
+   ]
+  },
+  {
+   "id": "ne_dove",
+   "name": "Dove perched on the pole",
+   "kind": "object",
+   "shape": "points",
+   "zh": [
+    [
+     -0.24,
+     9.6
+    ]
+   ],
+   "plane_X": 3.1,
+   "seen": "all",
+   "confidence": "low",
+   "note": "x 1920-2040, y 60-215, standing on the pole between the first and second piers (H 9.4-9.8).",
+   "pixels": [
+    [
+     1980,
+     60
+    ],
+    [
+     1980,
+     215
+    ]
+   ]
+  },
+  {
+   "id": "ne_silhouette",
+   "name": "Near-end silhouette of the house, pavement to the picture's top edge",
+   "kind": "profile",
+   "shape": "polygon",
+   "zh": [
+    [
+     0.5,
+     0
+    ],
+    [
+     -0.135,
+     0
+    ],
+    [
+     -0.135,
+     0.095
+    ],
+    [
+     -0.115,
+     0.1
+    ],
+    [
+     -0.115,
+     0.13
+    ],
+    [
+     -0.095,
+     0.15
+    ],
+    [
+     -0.1,
+     0.166
+    ],
+    [
+     -0.1,
+     0.19
+    ],
+    [
+     -0.115,
+     0.22
+    ],
+    [
+     -0.093,
+     0.245
+    ],
+    [
+     -0.093,
+     0.277
+    ],
+    [
+     -0.088,
+     0.33
+    ],
+    [
+     -0.088,
+     5.11
+    ],
+    [
+     -0.1,
+     5.13
+    ],
+    [
+     -0.088,
+     5.15
+    ],
+    [
+     -0.088,
+     5.19
+    ],
+    [
+     -0.15,
+     5.45
+    ],
+    [
+     -0.36,
+     5.78
+    ],
+    [
+     -0.36,
+     5.83
+    ],
+    [
+     -0.148,
+     5.83
+    ],
+    [
+     -0.148,
+     6.0
+    ],
+    [
+     -0.188,
+     6.01
+    ],
+    [
+     -0.188,
+     6.035
+    ],
+    [
+     -0.3,
+     6.11
+    ],
+    [
+     -0.33,
+     6.11
+    ],
+    [
+     -0.33,
+     6.165
+    ],
+    [
+     -0.212,
+     6.217
+    ],
+    [
+     -0.138,
+     6.3
+    ],
+    [
+     -0.063,
+     6.35
+    ],
+    [
+     -0.035,
+     6.37
+    ],
+    [
+     -0.035,
+     6.91
+    ],
+    [
+     -0.075,
+     6.91
+    ],
+    [
+     -0.075,
+     6.94
+    ],
+    [
+     -0.22,
+     6.98
+    ],
+    [
+     -0.223,
+     7.02
+    ],
+    [
+     -0.291,
+     7.02
+    ],
+    [
+     -0.291,
+     7.09
+    ],
+    [
+     -0.315,
+     7.097
+    ],
+    [
+     -0.676,
+     7.09
+    ],
+    [
+     -0.685,
+     7.09
+    ],
+    [
+     -0.685,
+     7.146
+    ],
+    [
+     -0.03,
+     7.146
+    ],
+    [
+     -0.03,
+     8.105
+    ],
+    [
+     -0.034,
+     8.105
+    ],
+    [
+     -0.034,
+     8.142
+    ],
+    [
+     -0.045,
+     8.147
+    ],
+    [
+     -0.045,
+     8.174
+    ],
+    [
+     -0.33,
+     8.08
+    ],
+    [
+     -0.35,
+     8.09
+    ],
+    [
+     -0.35,
+     8.15
+    ],
+    [
+     -0.02,
+     8.15
+    ],
+    [
+     -0.02,
+     9.84
+    ],
+    [
+     -0.04,
+     9.84
+    ],
+    [
+     -0.04,
+     9.86
+    ],
+    [
+     -0.1,
+     9.9
+    ],
+    [
+     -0.1,
+     9.95
+    ],
+    [
+     -0.02,
+     9.95
+    ],
+    [
+     -0.02,
+     10.13
+    ],
+    [
+     0.5,
+     10.13
+    ]
+   ],
+   "plane_X": 2.0,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "Outline of everything that stands in front of the front wall plane Zr 0, as it would be seen from the street; closed arbitrarily at Zr 0.5. Ends at H 10.13 where the picture's top edge cuts the wall above the loggia pier; from there to the roof cornice (14.71-16.78) the near end is outside the picture. Weakest parts: the capital horn (-0.36, could be -0.15 to -0.54), the base mouldings above the plinth, the rail (front -0.18 to -0.35) and the impost."
+  }
+ ],
+ "series": [
+  {
+   "id": "rc_levels",
+   "name": "Roof cornice arris heights",
+   "axis": "H",
+   "values": [
+    14.71,
+    14.72,
+    14.98,
+    14.98,
+    15.72,
+    15.8,
+    16.78
+   ],
+   "at": "far end section, Zr 11.23",
+   "note": "wall top, fascia 1 bottom and top, fascia 2 bottom and top, crown bottom and top"
+  },
+  {
+   "id": "rc_projections",
+   "name": "Roof cornice projections at those arrises",
+   "axis": "p (tiles out from X 2.0)",
+   "values": [
+    0,
+    0.058,
+    0.056,
+    0.25,
+    0.252,
+    0.922,
+    0.946
+   ],
+   "at": "far end section, Zr 11.23"
+  },
+  {
+   "id": "rc_vp_miss",
+   "name": "Roof cornice edges E1..E7: distance from the vanishing point where they cross the horizon",
+   "axis": "px",
+   "values": [
+    8.8,
+    8.1,
+    7.5,
+    7.4,
+    3.5,
+    0.8,
+    1.8
+   ],
+   "at": "y 2291",
+   "note": "E1 top of crown to E7 wall junction; all straight, rms 0.17-0.52 px; E1-E4 pass left of V"
+  },
+  {
+   "id": "rc_top_cut",
+   "name": "Zr at which each roof cornice edge leaves the picture at the top",
+   "axis": "Zr",
+   "values": [
+    6.61,
+    5.61,
+    5.55,
+    4.82,
+    4.81,
+    4.55,
+    4.55
+   ],
+   "at": "y 17",
+   "note": "E1..E7; measured x there 966.5, 986.4, 1118.4, 1142.4, 1177.2, 1188.3, 1200.4"
+  },
+  {
+   "id": "rc_reprojection",
+   "name": "Roof cornice edges at y 400: predicted from the far-end section minus observed",
+   "axis": "px",
+   "values": [
+    -1.3,
+    -1.6,
+    -0.5,
+    -0.8,
+    3.1,
+    2.9,
+    2.5
+   ],
+   "at": "y 400",
+   "note": "E1..E7"
+  },
+  {
+   "id": "base_levels",
+   "name": "Corner pilaster base, heights of the members",
+   "axis": "H",
+   "values": [
+    0,
+    0.095,
+    0.1,
+    0.13,
+    0.166,
+    0.19,
+    0.245,
+    0.277,
+    0.33
+   ],
+   "at": "front face, x 1700",
+   "note": "plinth block, second block, scotia, fillet, torus, fillet, apophyge; pixel rows 3926, 3888, 3882.5, 3870, 3850, 3840, 3820, 3806, 3786"
+  },
+  {
+   "id": "entab_levels",
+   "name": "Lower entablature, heights of the arrises",
+   "axis": "H",
+   "values": [
+    5.83,
+    6.0,
+    6.035,
+    6.11,
+    6.165,
+    6.35,
+    6.37,
+    6.92,
+    6.94,
+    6.98,
+    7.02,
+    7.09,
+    7.097,
+    7.146
+   ],
+   "at": "near corner mitre"
+  },
+  {
+   "id": "entab_projections",
+   "name": "Lower entablature, projection at those arrises",
+   "axis": "p (tiles in front of Zr 0)",
+   "values": [
+    0.148,
+    0.148,
+    0.188,
+    0.3,
+    0.33,
+    0.063,
+    0.035,
+    0.035,
+    0.075,
+    0.22,
+    0.223,
+    0.291,
+    0.315,
+    0.685
+   ],
+   "at": "near corner mitre"
+  },
+  {
+   "id": "entab_front_rows",
+   "name": "Main cornice on the front, pixel rows of the arrises",
+   "axis": "y px",
+   "values": [
+    1016.5,
+    1040.5,
+    1118,
+    1124.5,
+    1127.5,
+    1156.5,
+    1169.5,
+    1181,
+    1187,
+    1227,
+    1237,
+    1242
+   ],
+   "at": "x 1600",
+   "note": "the same lines sit 1.5-2.5 px lower at the corner"
+  },
+  {
+   "id": "entab_side_vp_miss",
+   "name": "Street-side edges of entablature and rail: miss at the vanishing point",
+   "axis": "px",
+   "values": [
+    -2.7,
+    -2.5,
+    -1.3,
+    -0.2,
+    0.3,
+    -3.8,
+    7.0,
+    7.2,
+    5.6,
+    -8.7,
+    3.4,
+    19.6
+   ],
+   "at": "y 2291",
+   "note": "cornice top fascia bottom, corona bottom, fillet, architrave fascia bottom, band bottom, frieze top; then the softer edges: cornice top, corona top, architrave fascia top, band top; rail fascia bottom; rail top (poorly traced, rms 2.65)"
+  },
+  {
+   "id": "loggia_pier_edges",
+   "name": "Loggia front piers, left and right edges",
+   "axis": "X",
+   "values": [
+    1.968,
+    2.357,
+    3.648,
+    4.045,
+    5.339,
+    5.728
+   ],
+   "at": "front plane, y 400-600",
+   "note": "x 1523, 1672, 2166, 2318, 2813, 2962; widths 0.39-0.40, bay 1.71"
+  },
+  {
+   "id": "side_opening_joints",
+   "name": "Joints on the reveal seen through the street-side opening",
+   "axis": "y px",
+   "values": [
+    340,
+    272,
+    200,
+    138,
+    82
+   ],
+   "at": "x 1390-1485",
+   "note": "impost top at 402; spacings 62, 68, 72, 62, 56"
+  },
+  {
+   "id": "rail_front_rows",
+   "name": "Loggia rail on the front, pixel rows",
+   "axis": "y px",
+   "values": [
+    683,
+    707,
+    712,
+    718,
+    721,
+    757,
+    759,
+    766,
+    772,
+    785
+   ],
+   "at": "x 2900",
+   "note": "at the corner the top is at 688: 5 px lower"
+  }
+ ],
+ "measures": [
+  {
+   "name": "Far corner of the street wall, Zr",
+   "value": 11.23,
+   "how": "wall/soffit edge E7 ends at (1043.6,901) with X 2.0: Ze 17.179"
+  },
+  {
+   "name": "Street wall top = underside of roof cornice, H",
+   "value": 14.71,
+   "how": "same point"
+  },
+  {
+   "name": "Roof cornice total height",
+   "value": 2.07,
+   "how": "14.71 to 16.78 on the far end section"
+  },
+  {
+   "name": "Roof cornice total projection",
+   "value": 0.946,
+   "how": "top arris of the crowning fascia at (917,628.2)"
+  },
+  {
+   "name": "Roof cornice height / projection",
+   "value": 2.19,
+   "how": "2.07 / 0.946"
+  },
+  {
+   "name": "Roof cornice lowest fascia height",
+   "value": 0.26,
+   "how": "y 900.5 to 866 at 132.08 px per tile"
+  },
+  {
+   "name": "Roof cornice second fascia height",
+   "value": 0.74,
+   "how": "y 865.5 to 767.5"
+  },
+  {
+   "name": "Roof cornice crowning fascia height",
+   "value": 0.98,
+   "how": "y 757.5 to 628.2"
+  },
+  {
+   "name": "Roof cornice main soffit depth",
+   "value": 0.67,
+   "how": "p 0.252 to 0.922"
+  },
+  {
+   "name": "Step in front of the house, Zr of its edge",
+   "value": -0.29,
+   "how": "edge y 3969.5-3973.5 on the plane H 0"
+  },
+  {
+   "name": "Floor of the Virgin's room, H",
+   "value": 0.104,
+   "how": "riser 40 px at 383 px per tile, plane Zr -0.03"
+  },
+  {
+   "name": "Pilaster shaft projection from the front wall",
+   "value": 0.088,
+   "how": "side strip 11.2-13.2 px between x_wall and x_front"
+  },
+  {
+   "name": "Pilaster plinth projection from the front wall",
+   "value": 0.135,
+   "how": "foot at y 3926 on H 0; side strip x 1551-1568"
+  },
+  {
+   "name": "Pilaster front width",
+   "value": 0.52,
+   "how": "x 1594.5-1795 at Ze 5.865"
+  },
+  {
+   "name": "Pilaster height to the architrave soffit",
+   "value": 5.83,
+   "how": "pavement to band bottom at the corner (1501,1650)"
+  },
+  {
+   "name": "Necking height H",
+   "value": 5.11,
+   "how": "torus y 1918-1940 at Ze 5.865"
+  },
+  {
+   "name": "Architrave height",
+   "value": 0.335,
+   "how": "5.83 to 6.165"
+  },
+  {
+   "name": "Architrave projection",
+   "value": 0.33,
+   "how": "corner of the top fascia at x 1450"
+  },
+  {
+   "name": "Frieze height",
+   "value": 0.55,
+   "how": "6.37 to 6.92, corner x 1528, y 1455 to 1243"
+  },
+  {
+   "name": "Main cornice height",
+   "value": 0.236,
+   "how": "6.91 to 7.146"
+  },
+  {
+   "name": "Main cornice projection",
+   "value": 0.685,
+   "how": "corner of the top fascia at (1339-1340, 1018-1042)"
+  },
+  {
+   "name": "Lower entablature total height",
+   "value": 1.316,
+   "how": "5.83 to 7.146"
+  },
+  {
+   "name": "Shelf top (main cornice top) H",
+   "value": 7.146,
+   "how": "(1339,1018)"
+  },
+  {
+   "name": "Loggia rail top H",
+   "value": 8.15,
+   "how": "mitre (1438,688): 8.145; far end of the string course: 8.17; level-soffit reading: 8.27"
+  },
+  {
+   "name": "Parapet height, shelf to rail top",
+   "value": 1.0,
+   "how": "7.146 to 8.15"
+  },
+  {
+   "name": "Loggia pier depth along the street",
+   "value": 0.29,
+   "how": "cream strip x 1489-1522 in the plane X 1.97"
+  },
+  {
+   "name": "Loggia pier front width",
+   "value": 0.395,
+   "how": "x 1523-1672 at Ze 5.93"
+  },
+  {
+   "name": "Loggia bay, pier centre to centre",
+   "value": 1.71,
+   "how": "644.5 and 645.5 px at Ze 5.93"
+  },
+  {
+   "name": "Corner pier impost top H",
+   "value": 9.95,
+   "how": "fascia top y 60.5 with front overhang 0.06-0.10: 9.92-9.96"
+  },
+  {
+   "name": "Street-side opening clear width",
+   "value": 0.98,
+   "how": "x 1486.5 to 1389 in the plane X 1.97: Zr 0.28 to 1.27"
+  },
+  {
+   "name": "Height at which the picture's top edge cuts the near end",
+   "value": 10.13,
+   "how": "y 17 at Ze 5.93"
+  },
+  {
+   "name": "Pole height H",
+   "value": 9.41,
+   "how": "y 205-232 where it crosses the corner holder, Zr -0.24"
+  },
+  {
+   "name": "House lean at the near corner",
+   "value": 0.0061,
+   "how": "arris x 1547.5 at y 3700 to 1537.7 at y 2100"
+  }
+ ],
+ "consistent": [
+  "Roof cornice: all seven long edges are straight (rms 0.17-0.52 px over y 25-900) and pass the vanishing point within 0.8-8.8 px.",
+  "Roof cornice: the section read at the far end, projected forward to y 400, lands within 0.5-3.1 px of the seven observed edges; the far corner comes out at Zr 11.23 against the given 11.2.",
+  "Roof cornice: constant section and plain surfaces for the whole visible length (Zr 4.55-11.23); soffit X 1.08-1.75 throughout.",
+  "The cloud ring is overlapped by the cornice end: its right rim stops on the cornice's end edge at x 917-920 and nothing of it crosses the cornice.",
+  "Near corner arris: lean 0.0061 against the given 0.006; X 1.987; foot at Zr -0.004.",
+  "Step edge at Zr -0.29 against the given -0.28.",
+  "Lower entablature: read as a 45 degree mitre it gives sensible, monotonic sections for architrave, frieze and cornice, and the cornice soffit comes out level within 0.03. The street-side band height (5.84-6.00) matches the corner (5.83-6.00); the frieze has the same height on both faces for p 0.03.",
+  "Street-side edges of the lower entablature run to the vanishing point within 0.2-3.8 px (sharp lower edges).",
+  "Parapet pedestal, pier front and frieze face share one vertical arris (x 1524-1528) at p 0.03; pedestal and pier are both 0.29 deep; far pier and reveal are 0.30-0.32.",
+  "The three front imposts are level within 4 px and the three piers are equal (0.39-0.40 wide) at an even bay of 1.71.",
+  "The pole holder on the corner pier lies on a line through the vanishing point within about 1 px: a level bar square to the wall, 0.34 long.",
+  "The far end of the string course (top H 8.17, 0.30 out) agrees with the corner reading of the rail (8.145, 0.35)."
+ ],
+ "inconsistent": [
+  "Roof cornice: the three lowest edges sit about 3 px left of the far-end prediction at y 400, and the lowest fascia's height drifts 0.06-0.09 over 6 tiles in the rectified view.",
+  "Roof cornice end: the crowning fascia's end arris leans 0.026 px per px against the house's 0.006; a dark lens and grey sliver (0.03-0.09 tile) under the soffit outline has no place in a square-cut end seen from the front.",
+  "Pilaster base: the plinth overhangs the shaft by 0.085 on the street side and 0.064 on the right, but only 0.047 toward the front.",
+  "The right-hand pilaster of the front has a base 113.5 px high against 120 px for the corner one on the same foot line, and a side strip of 23 px (p about 0.07 against 0.088).",
+  "Capital: drawn symmetric about the pilaster's own axis (horn tips 183 px left and right of centre, both volutes foreshortened 0.55-0.58), not as seen from the eye, which is 2.1-2.6 tiles to its left.",
+  "Front horizontals of the entablature and rail sit 1.5-5 px lower at the corner than at x 1600-2900 (tilt 0.004-0.008).",
+  "Loggia rail: with a 45 degree corner the soffit droops 0.10 outward and the top fascia (8.09-8.145) ends below the inner fillet (8.147-8.174). A level soffit needs unequal projections: 0.18 in front, 0.28 on the street side.",
+  "Loggia impost: overhang 0.10 on the right but 0.14-0.17 toward the street; with a 45 degree corner the quarter round would be flat.",
+  "Street-side opening: the far impost (top y 402) is 0.13-0.17 higher than the corner pier's when placed at its own depth (Zr 1.27).",
+  "Street-side opening: the head is not the perspective image of a semicircle on the imposts (painted jamb 20-45 px left of it), and the archivolt joints converge on the near springing (1487,103) instead of the centre of the span.",
+  "Loggia pier strip leans 0.013 px per px against the house lean 0.006."
+ ],
+ "ambiguous": [
+  "Everything at the near end between H 10.13 and the roof cornice (14.71-16.78) is above the picture's top edge; the roof cornice itself is seen only from Zr 4.55-6.61 onward. Whether it turns the near corner, and what the upper wall of the loggia storey looks like, cannot be seen.",
+  "Roof surface: nothing is visible above the top arris of the cornice.",
+  "Projection of the capital horns: -0.09, -0.36 or -0.54 depending on which symmetry is trusted; only 'more than 0.148' is certain.",
+  "Front projections of the base mouldings above the plinth blocks are not measurable; they are scaled from sideways readings.",
+  "Rail: front projection 0.35 (mitre) or 0.18 (level soffit); top H 8.145, 8.17 or 8.27.",
+  "Impost: top H 9.92-9.96 for a front overhang of 0.06-0.10; an earlier reading of this survey, with the pier front taken 0.09 further back, gave up to 10.05.",
+  "Street-side opening: its head is at the picture's top edge. A semicircle on the imposts (crown H 10.7), a stilted arch and a taller opening all remain possible; the painted outline read literally keeps the far jamb vertical to H 11.2.",
+  "Front arches of the loggia: only 0.17 tile above the impost is seen; crown about H 10.6 is an extrapolation from the 1.31 opening.",
+  "Bases of the parapet (H 7.15-7.51) and of the piers (8.15-8.38) are hidden behind the shelf and the rail.",
+  "Depths of the loose objects (bowl, jug, peacock, cage, dove) are taken from what they rest on; the pole's depth rests on one holder.",
+  "The step with the inscription seems to run the full width of the picture, so it may belong to the stage rather than to the house.",
+  "Height of the loggia's coffered ceiling was not measured: it is seen from below with no vertical reference in this zone.",
+  "The far end of the lower entablature on the street side (where it meets the building beyond) was not resolved in this zone; one traced edge seems to run on past Zr 11.2."
+ ],
+ "summary": "Roof cornice (street side): a plain three-step cornice, 2.07 tiles high and 0.946 out, on a wall top at H 14.71: light fascia 14.72-14.98 at 0.058, flat soffit, white fascia 14.98-15.72 at 0.25, a shallow S soffit 0.67 deep, white crowning fascia 15.80-16.78 at 0.92-0.95; no brackets or ornament; edges run to the vanishing point within 0.8-8.8 px and the far-end section reprojects within 3 px; it is cut square at the far corner (Zr 11.23), is seen only from Zr 4.55-6.61 onward because the picture's top edge cuts it, and overlaps the cloud ring, which is therefore behind it. Near end: the pavement ends in a step at Zr -0.29 with the inscription band; the room floor is 0.104 up with its edge as the sill; the grey corner pilaster stands on the front only (shaft 0.088 out, plinth 0.135, front 0.52 wide, candelabra panel and signature), carrying a gilded capital to H 5.83; the entablature, read as a mitre at the corner, is architrave 5.83-6.165 (0.33 out), terracotta scroll frieze 6.37-6.92 (0.035 out) and a flat egg-and-dart cornice to 7.146 that projects 0.685 as a shelf; above it a parapet flush with the frieze, a rail at about 8.15 (0.18-0.35 out), piers 0.395 by 0.29 with imposts at about 9.9, a street-side opening 0.98 wide (Zr 0.28-1.27) and the pole, carpet, peacock and plants; the picture cuts the near end at H 10.13. Main defects: the capital is drawn from its own axis, the rail and impost corners do not agree with level soffits, the base projects unequally, and the side opening's head and far impost are not in true perspective."
+}

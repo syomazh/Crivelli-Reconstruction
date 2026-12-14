@@ -1,0 +1,2403 @@
+{
+ "zone": "openings",
+ "elements": [
+  {
+   "id": "win_frame",
+   "name": "Window: stone frame, outer outline",
+   "kind": "frame",
+   "shape": "rect",
+   "zh": [
+    [
+     0.988,
+     2.31
+    ],
+    [
+     2.832,
+     5.559
+    ]
+   ],
+   "plane_X": 2.0,
+   "seen": "part",
+   "confidence": "high",
+   "note": "Plain flat band of cream-white stone, lighter than the ochre masonry; no mouldings. Flush with the wall face: the line where the sill top meets the wall runs straight past the frame's near edge (no step of 0.005 tile or more). Thin dark outline on both side edges; the top edge is only a change of colour and lies on the masonry bed joint at H 5.555. Near edge Zr 0.982-0.994 on 15 rows, far edge 2.820-2.839 on 7 rows read between the bars, top H 5.558-5.560 on 3 columns, foot on the sill top H 2.312. Far top corner and most of the far edge are hidden by the grille.",
+   "pixels": [
+    [
+     1434.3,
+     1900
+    ],
+    [
+     1436.9,
+     2330
+    ],
+    [
+     1440.4,
+     2880
+    ],
+    [
+     1300,
+     2020
+    ],
+    [
+     1301,
+     2330
+    ],
+    [
+     1303.5,
+     2740
+    ],
+    [
+     1430,
+     1846
+    ],
+    [
+     1410,
+     1860.5
+    ],
+    [
+     1380,
+     1881.5
+    ],
+    [
+     1306,
+     1932
+    ],
+    [
+     1440.5,
+     2905
+    ]
+   ]
+  },
+  {
+   "id": "win_lintel",
+   "name": "Window: lintel",
+   "kind": "frame",
+   "shape": "rect",
+   "zh": [
+    [
+     0.988,
+     5.239
+    ],
+    [
+     2.832,
+     5.559
+    ]
+   ],
+   "plane_X": 2.0,
+   "seen": "part",
+   "confidence": "high",
+   "note": "One block over both jambs, 0.320 high. Underside H 5.238-5.240 (3 readings). Its joint with the near jamb is a thin dark line right across the jamb; over the far jamb the joint is hidden by the top bar of the grille (taken to be the same, as on the door). The five top arms of the grille enter its face at H 5.41-5.44. Carries slanting cast shadows of the grille.",
+   "pixels": [
+    [
+     1430,
+     1951
+    ],
+    [
+     1410,
+     1961.5
+    ],
+    [
+     1380,
+     1977
+    ],
+    [
+     1392.5,
+     1971
+    ]
+   ]
+  },
+  {
+   "id": "win_jamb_near",
+   "name": "Window: near jamb",
+   "kind": "frame",
+   "shape": "rect",
+   "zh": [
+    [
+     0.988,
+     2.31
+    ],
+    [
+     1.485,
+     5.239
+    ]
+   ],
+   "plane_X": 2.0,
+   "seen": "all",
+   "confidence": "high",
+   "note": "Flat band 0.497 wide. The nine near return bars of the grille end on it (painted ends at Zr 1.12-1.15).",
+   "pixels": [
+    [
+     1436.9,
+     2330
+    ],
+    [
+     1393.8,
+     2330
+    ],
+    [
+     1397,
+     2864
+    ],
+    [
+     1440.5,
+     2905
+    ]
+   ]
+  },
+  {
+   "id": "win_jamb_far",
+   "name": "Window: far jamb",
+   "kind": "frame",
+   "shape": "rect",
+   "zh": [
+    [
+     2.325,
+     2.31
+    ],
+    [
+     2.832,
+     5.239
+    ]
+   ],
+   "plane_X": 2.0,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "Flat band 0.507 wide, seen only in strips between the bars (x 1302-1316 and a 2-3 px sliver at x 1329-1332 right of the nearest upright). The far return bars end on it at Zr 2.66-2.72. Its foot is hidden by the bars and the jar.",
+   "pixels": [
+    [
+     1301,
+     2330
+    ],
+    [
+     1332.5,
+     2330
+    ],
+    [
+     1303,
+     2640
+    ],
+    [
+     1335,
+     2640
+    ]
+   ]
+  },
+  {
+   "id": "win_opening",
+   "name": "Window: opening",
+   "kind": "opening",
+   "shape": "rect",
+   "zh": [
+    [
+     1.485,
+     2.31
+    ],
+    [
+     2.325,
+     5.239
+    ]
+   ],
+   "plane_X": 2.0,
+   "seen": "part",
+   "confidence": "high",
+   "note": "0.840 wide, 2.929 high. Near arris Zr 1.474-1.492 (9 rows), far arris 2.317-2.327 (6 rows), top = lintel underside 5.239, bottom = sill top 2.312. Through it the painting shows only the far reveal (plain grey, darker at the outer arris) and the dark soffit of the lintel (a triangle whose lower edge lies behind the top bar): no interior, no leaf, shutter or glazing. The top and the foot of the far reveal are horizontal in the painting, so it is drawn as a frontal plane. It is seen 0.23 tile deep (62.5 px at Ze 8.28) with no inner edge, so the wall is at least 0.23 thick. In a true side view the reveal is edge-on; what lies behind the opening is not shown.",
+   "pixels": [
+    [
+     1392.5,
+     1971
+    ],
+    [
+     1331,
+     2003.6
+    ],
+    [
+     1393.8,
+     2330
+    ],
+    [
+     1332.5,
+     2330
+    ],
+    [
+     1397,
+     2864
+    ]
+   ]
+  },
+  {
+   "id": "sill_slab",
+   "name": "Window sill: stone slab",
+   "kind": "sill",
+   "shape": "rect",
+   "zh": [
+    [
+     0.856,
+     2.258
+    ],
+    [
+     2.95,
+     2.31
+    ]
+   ],
+   "plane_X": 1.613,
+   "seen": "all",
+   "confidence": "high",
+   "note": "White stone slab with a plain square edge, 0.052 thick, top at H 2.31, standing out 0.387 (X 1.613). Its near end is a frontal face seen square on: top y 2917.3, underside y 2934.8, outer corner x 1324, wall x 1453, so Zr 0.856 (way 2, end profile). Far outer corner (1200, 2768.5) gives Zr 2.92 on the plane X 1.613 and Zr 2.98, p 0.376 if H is held at 2.31 (way 1): far end 2.95 +-0.03. It passes the frame by 0.13 at the near end and 0.12 at the far end and runs on into the reveal as the floor of the opening. The five uprights of the grille and the jar stand on it.",
+   "pixels": [
+    [
+     1324,
+     2917.3
+    ],
+    [
+     1453,
+     2917.8
+    ],
+    [
+     1453,
+     2935
+    ],
+    [
+     1324,
+     2934.8
+    ],
+    [
+     1200,
+     2768.5
+    ],
+    [
+     1200,
+     2783
+    ]
+   ]
+  },
+  {
+   "id": "sill_ovolo",
+   "name": "Window sill: quarter-round bed moulding under the slab",
+   "kind": "moulding",
+   "shape": "polygon",
+   "zh": [
+    [
+     0.857,
+     2.258
+    ],
+    [
+     0.909,
+     2.212
+    ],
+    [
+     1.0,
+     2.157
+    ],
+    [
+     2.81,
+     2.157
+    ],
+    [
+     2.9,
+     2.212
+    ],
+    [
+     2.95,
+     2.258
+    ]
+   ],
+   "plane_X": 1.66,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "Grey stone ovolo (convex, light above, dark below), 0.104 high, between the slab and the brown course. Seen only at the near end, where it returns round the end of the sill: its silhouette on the wall gives the curve (0.857, 2.257) - (0.909, 2.212) - (1.000, 2.157). Along the street face it is hidden under the slab's overhang; the far end is mirrored, not seen. The return is 0.15 deep at the end but only 0.09 at the front.",
+   "pixels": [
+    [
+     1453,
+     2935
+    ],
+    [
+     1448,
+     2945
+    ],
+    [
+     1439.5,
+     2954.5
+    ],
+    [
+     1327,
+     2936
+    ],
+    [
+     1332,
+     2945
+    ],
+    [
+     1343,
+     2954.5
+    ]
+   ]
+  },
+  {
+   "id": "sill_course_fillet",
+   "name": "Window sill: brown course, upper fillet",
+   "kind": "bracket",
+   "shape": "rect",
+   "zh": [
+    [
+     1.01,
+     2.106
+    ],
+    [
+     2.82,
+     2.154
+    ]
+   ],
+   "plane_X": 1.704,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "Reddish-brown member (wood or terracotta colour; material not legible) running under the whole sill; upper band 0.048 high standing out 0.296. Near end Zr 1.00-1.02 from its contact with the wall (x 1438-1440). Seen along its whole length as a brown strip under the slab, level at H 2.11-2.15 on the plane X 1.704 (way 3). Far end: the painted strip runs to Zr 3.12, beyond the end of the slab (2.95); the 2.82 given here is the mirror of the near end.",
+   "pixels": [
+    [
+     1343,
+     2954.5
+    ],
+    [
+     1439.5,
+     2954.5
+    ],
+    [
+     1343,
+     2970
+    ],
+    [
+     1214,
+     2803
+    ]
+   ]
+  },
+  {
+   "id": "sill_course_face",
+   "name": "Window sill: brown course, lower face",
+   "kind": "bracket",
+   "shape": "rect",
+   "zh": [
+    [
+     1.01,
+     2.058
+    ],
+    [
+     2.82,
+     2.106
+    ]
+   ],
+   "plane_X": 1.722,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "Second brown band, set back 0.018 from the fillet, 0.048 high; seen as the lower brown strip along the sill.",
+   "pixels": [
+    [
+     1349,
+     2970
+    ],
+    [
+     1349.5,
+     2985.6
+    ],
+    [
+     1437.8,
+     2978
+    ]
+   ]
+  },
+  {
+   "id": "sill_course_scroll",
+   "name": "Window sill: brown course, scrolled underside (console profile)",
+   "kind": "bracket",
+   "shape": "rect",
+   "zh": [
+    [
+     1.01,
+     1.937
+    ],
+    [
+     2.82,
+     2.058
+    ]
+   ],
+   "plane_X": 1.8,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "Below the two bands the brown member curves back to the wall in an S (level soffit, then a steep ogee, then level again), reaching the wall at H 1.937. Seen only as the cut end at the near side (a frontal face, measured there by way 2); along the wall it is hidden from above by its own overhang, so it may be a continuous moulded course or a bracket at each end: not decidable. No separate brackets or corbels are seen. Section in the series sill_profile_p / sill_profile_H. A grey cast shadow lies on the wall below it.",
+   "pixels": [
+    [
+     1349.5,
+     2985.6
+    ],
+    [
+     1369,
+     2987
+    ],
+    [
+     1379.3,
+     2995.6
+    ],
+    [
+     1389.5,
+     3008
+    ],
+    [
+     1400.3,
+     3020
+    ],
+    [
+     1414.5,
+     3024.8
+    ],
+    [
+     1438.8,
+     3025
+    ]
+   ]
+  },
+  {
+   "id": "grille_u1",
+   "name": "Grille: upright 1 (1 = nearest)",
+   "kind": "bar",
+   "shape": "line",
+   "zh": [
+    [
+     1.245,
+     2.31
+    ],
+    [
+     1.245,
+     5.434
+    ]
+   ],
+   "plane_X": 1.705,
+   "seen": "all",
+   "confidence": "medium",
+   "note": "Round iron bar standing on the sill top and bent square at the top into an arm that runs back into the lintel. Zr from its own painted height (foot on the sill top H 2.31 to arm H 5.434); its return bars and arm reach the wall at Zr 1.13, 0.11 nearer (8 px).",
+   "pixels": [
+    [
+     1322,
+     1901
+    ],
+    [
+     1326,
+     2886
+    ]
+   ]
+  },
+  {
+   "id": "grille_u2",
+   "name": "Grille: upright 2 (1 = nearest)",
+   "kind": "bar",
+   "shape": "line",
+   "zh": [
+    [
+     1.758,
+     2.31
+    ],
+    [
+     1.758,
+     5.434
+    ]
+   ],
+   "plane_X": 1.705,
+   "seen": "all",
+   "confidence": "high",
+   "note": "Round iron bar standing on the sill top and bent square at the top into an arm that runs back into the lintel. Zr from its own painted height (foot on the sill top H 2.31 to arm H 5.434).",
+   "pixels": [
+    [
+     1287.5,
+     1925.5
+    ],
+    [
+     1289.5,
+     2845
+    ]
+   ]
+  },
+  {
+   "id": "grille_u3",
+   "name": "Grille: upright 3 (1 = nearest)",
+   "kind": "bar",
+   "shape": "line",
+   "zh": [
+    [
+     2.173,
+     2.31
+    ],
+    [
+     2.173,
+     5.434
+    ]
+   ],
+   "plane_X": 1.705,
+   "seen": "all",
+   "confidence": "high",
+   "note": "Round iron bar standing on the sill top and bent square at the top into an arm that runs back into the lintel. Zr from its own painted height (foot on the sill top H 2.31 to arm H 5.434).",
+   "pixels": [
+    [
+     1262.5,
+     1942.3
+    ],
+    [
+     1264,
+     2815
+    ]
+   ]
+  },
+  {
+   "id": "grille_u4",
+   "name": "Grille: upright 4 (1 = nearest)",
+   "kind": "bar",
+   "shape": "line",
+   "zh": [
+    [
+     2.479,
+     2.31
+    ],
+    [
+     2.479,
+     5.434
+    ]
+   ],
+   "plane_X": 1.705,
+   "seen": "all",
+   "confidence": "high",
+   "note": "Round iron bar standing on the sill top and bent square at the top into an arm that runs back into the lintel. Zr from its own painted height (foot on the sill top H 2.31 to arm H 5.434).",
+   "pixels": [
+    [
+     1245,
+     1954
+    ],
+    [
+     1245.5,
+     2795
+    ]
+   ]
+  },
+  {
+   "id": "grille_u5",
+   "name": "Grille: upright 5 (1 = nearest)",
+   "kind": "bar",
+   "shape": "line",
+   "zh": [
+    [
+     2.693,
+     2.31
+    ],
+    [
+     2.693,
+     5.434
+    ]
+   ],
+   "plane_X": 1.705,
+   "seen": "all",
+   "confidence": "high",
+   "note": "Round iron bar standing on the sill top and bent square at the top into an arm that runs back into the lintel. Zr from its own painted height (foot on the sill top H 2.31 to arm H 5.434).",
+   "pixels": [
+    [
+     1233,
+     1962.7
+    ],
+    [
+     1233.5,
+     2783
+    ]
+   ]
+  },
+  {
+   "id": "grille_h1",
+   "name": "Grille: horizontal bar 1 (1 = top)",
+   "kind": "bar",
+   "shape": "line",
+   "zh": [
+    [
+     1.245,
+     5.11
+    ],
+    [
+     2.693,
+     5.11
+    ]
+   ],
+   "plane_X": 1.705,
+   "seen": "all",
+   "confidence": "high",
+   "note": "Round bar along the front of the cage, threaded through an eye in each upright; turns square at both ends and runs back to the jambs. Height is the mean of the near end (y 2003 at upright 1) and the far end (y 2048 at upright 5).",
+   "pixels": [
+    [
+     1323.5,
+     2003
+    ],
+    [
+     1233.3,
+     2048
+    ]
+   ]
+  },
+  {
+   "id": "grille_h2",
+   "name": "Grille: horizontal bar 2 (1 = top)",
+   "kind": "bar",
+   "shape": "line",
+   "zh": [
+    [
+     1.245,
+     4.797
+    ],
+    [
+     2.693,
+     4.797
+    ]
+   ],
+   "plane_X": 1.705,
+   "seen": "all",
+   "confidence": "high",
+   "note": "Round bar along the front of the cage, threaded through an eye in each upright; turns square at both ends and runs back to the jambs. Height is the mean of the near end (y 2101.5 at upright 1) and the far end (y 2130 at upright 5).",
+   "pixels": [
+    [
+     1323.5,
+     2101.5
+    ],
+    [
+     1233.3,
+     2130
+    ]
+   ]
+  },
+  {
+   "id": "grille_h3",
+   "name": "Grille: horizontal bar 3 (1 = top)",
+   "kind": "bar",
+   "shape": "line",
+   "zh": [
+    [
+     1.245,
+     4.478
+    ],
+    [
+     2.693,
+     4.478
+    ]
+   ],
+   "plane_X": 1.705,
+   "seen": "all",
+   "confidence": "high",
+   "note": "Round bar along the front of the cage, threaded through an eye in each upright; turns square at both ends and runs back to the jambs. Height is the mean of the near end (y 2201 at upright 1) and the far end (y 2215 at upright 5).",
+   "pixels": [
+    [
+     1323.5,
+     2201
+    ],
+    [
+     1233.3,
+     2215
+    ]
+   ]
+  },
+  {
+   "id": "grille_h4",
+   "name": "Grille: horizontal bar 4 (1 = top)",
+   "kind": "bar",
+   "shape": "line",
+   "zh": [
+    [
+     1.245,
+     4.168
+    ],
+    [
+     2.693,
+     4.168
+    ]
+   ],
+   "plane_X": 1.705,
+   "seen": "all",
+   "confidence": "high",
+   "note": "Round bar along the front of the cage, threaded through an eye in each upright; turns square at both ends and runs back to the jambs. Height is the mean of the near end (y 2298 at upright 1) and the far end (y 2297 at upright 5).",
+   "pixels": [
+    [
+     1323.5,
+     2298
+    ],
+    [
+     1233.3,
+     2297
+    ]
+   ]
+  },
+  {
+   "id": "grille_h5",
+   "name": "Grille: horizontal bar 5 (1 = top)",
+   "kind": "bar",
+   "shape": "line",
+   "zh": [
+    [
+     1.245,
+     3.853
+    ],
+    [
+     2.693,
+     3.853
+    ]
+   ],
+   "plane_X": 1.705,
+   "seen": "all",
+   "confidence": "high",
+   "note": "Round bar along the front of the cage, threaded through an eye in each upright; turns square at both ends and runs back to the jambs. Height is the mean of the near end (y 2397.5 at upright 1) and the far end (y 2379.5 at upright 5).",
+   "pixels": [
+    [
+     1323.5,
+     2397.5
+    ],
+    [
+     1233.3,
+     2379.5
+    ]
+   ]
+  },
+  {
+   "id": "grille_h6",
+   "name": "Grille: horizontal bar 6 (1 = top)",
+   "kind": "bar",
+   "shape": "line",
+   "zh": [
+    [
+     1.245,
+     3.55
+    ],
+    [
+     2.693,
+     3.55
+    ]
+   ],
+   "plane_X": 1.705,
+   "seen": "all",
+   "confidence": "high",
+   "note": "Round bar along the front of the cage, threaded through an eye in each upright; turns square at both ends and runs back to the jambs. Height is the mean of the near end (y 2492.5 at upright 1) and the far end (y 2459 at upright 5).",
+   "pixels": [
+    [
+     1323.5,
+     2492.5
+    ],
+    [
+     1233.3,
+     2459
+    ]
+   ]
+  },
+  {
+   "id": "grille_h7",
+   "name": "Grille: horizontal bar 7 (1 = top)",
+   "kind": "bar",
+   "shape": "line",
+   "zh": [
+    [
+     1.245,
+     3.234
+    ],
+    [
+     2.693,
+     3.234
+    ]
+   ],
+   "plane_X": 1.705,
+   "seen": "all",
+   "confidence": "high",
+   "note": "Round bar along the front of the cage, threaded through an eye in each upright; turns square at both ends and runs back to the jambs. Height is the mean of the near end (y 2592.5 at upright 1) and the far end (y 2542 at upright 5).",
+   "pixels": [
+    [
+     1323.5,
+     2592.5
+    ],
+    [
+     1233.3,
+     2542
+    ]
+   ]
+  },
+  {
+   "id": "grille_h8",
+   "name": "Grille: horizontal bar 8 (1 = top)",
+   "kind": "bar",
+   "shape": "line",
+   "zh": [
+    [
+     1.245,
+     2.936
+    ],
+    [
+     2.693,
+     2.936
+    ]
+   ],
+   "plane_X": 1.705,
+   "seen": "all",
+   "confidence": "high",
+   "note": "Round bar along the front of the cage, threaded through an eye in each upright; turns square at both ends and runs back to the jambs. Height is the mean of the near end (y 2688 at upright 1) and the far end (y 2619 at upright 5).",
+   "pixels": [
+    [
+     1323.5,
+     2688
+    ],
+    [
+     1233.3,
+     2619
+    ]
+   ]
+  },
+  {
+   "id": "grille_h9",
+   "name": "Grille: horizontal bar 9 (1 = top)",
+   "kind": "bar",
+   "shape": "line",
+   "zh": [
+    [
+     1.245,
+     2.625
+    ],
+    [
+     2.693,
+     2.625
+    ]
+   ],
+   "plane_X": 1.705,
+   "seen": "all",
+   "confidence": "high",
+   "note": "Round bar along the front of the cage, threaded through an eye in each upright; turns square at both ends and runs back to the jambs. Height is the mean of the near end (y 2786 at upright 1) and the far end (y 2700.5 at upright 5).",
+   "pixels": [
+    [
+     1323.5,
+     2786
+    ],
+    [
+     1233.3,
+     2700.5
+    ]
+   ]
+  },
+  {
+   "id": "grille_top_arms",
+   "name": "Grille: top arms of the five uprights (seen end-on)",
+   "kind": "bar",
+   "shape": "points",
+   "zh": [
+    [
+     1.245,
+     5.434
+    ],
+    [
+     1.758,
+     5.434
+    ],
+    [
+     2.173,
+     5.434
+    ],
+    [
+     2.479,
+     5.434
+    ],
+    [
+     2.693,
+     5.434
+    ]
+   ],
+   "plane_X": 1.705,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "Each upright ends in an arm 0.29-0.31 long running level into the lintel; no bar joins the arms, so the top of the cage is five parallel arms. Painted ends on the lintel: Zr 1.129, 1.787, 2.172, hidden (2.36-2.55, behind upright 1), 2.675, all at H 5.41-5.44.",
+   "pixels": [
+    [
+     1421.5,
+     1901
+    ],
+    [
+     1368,
+     1925.5
+    ],
+    [
+     1340.5,
+     1942.3
+    ],
+    [
+     1308.5,
+     1962.7
+    ]
+   ]
+  },
+  {
+   "id": "grille_returns_near",
+   "name": "Grille: near return bars (seen end-on)",
+   "kind": "bar",
+   "shape": "points",
+   "zh": [
+    [
+     1.245,
+     5.11
+    ],
+    [
+     1.245,
+     4.797
+    ],
+    [
+     1.245,
+     4.478
+    ],
+    [
+     1.245,
+     4.168
+    ],
+    [
+     1.245,
+     3.853
+    ],
+    [
+     1.245,
+     3.55
+    ],
+    [
+     1.245,
+     3.234
+    ],
+    [
+     1.245,
+     2.936
+    ],
+    [
+     1.245,
+     2.625
+    ]
+   ],
+   "plane_X": 1.705,
+   "seen": "all",
+   "confidence": "medium",
+   "note": "The nine horizontals turn square at upright 1 and run 0.31 to the near jamb. Painted wall ends x 1421.5-1427 = Zr 1.12-1.15, H 5.090, 4.782, 4.471, 4.168, 3.857, 3.561, 3.250, 2.952, 2.644. Plain round ends against the stone, each with a small cast shadow; no plates, staples or other fixings drawn.",
+   "pixels": [
+    [
+     1421.5,
+     2003
+    ],
+    [
+     1422,
+     2201
+    ],
+    [
+     1423.5,
+     2397.5
+    ],
+    [
+     1426,
+     2592.5
+    ],
+    [
+     1426.5,
+     2786
+    ]
+   ]
+  },
+  {
+   "id": "grille_returns_far",
+   "name": "Grille: far return bars (seen end-on)",
+   "kind": "bar",
+   "shape": "points",
+   "zh": [
+    [
+     2.693,
+     5.11
+    ],
+    [
+     2.693,
+     4.797
+    ],
+    [
+     2.693,
+     4.478
+    ],
+    [
+     2.693,
+     4.168
+    ],
+    [
+     2.693,
+     3.853
+    ],
+    [
+     2.693,
+     3.55
+    ],
+    [
+     2.693,
+     3.234
+    ],
+    [
+     2.693,
+     2.936
+    ],
+    [
+     2.693,
+     2.625
+    ]
+   ],
+   "plane_X": 1.705,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "The same at upright 5, seen through the cage as level bars 0.29 long. Painted wall ends x 1308.5-1313.5 = Zr 2.66-2.72 on the far jamb, H 5.117, 4.804, 4.481, 3.853, 2.947, 2.620 for bars 1, 2, 3, 5, 8, 9 (4, 6, 7 covered).",
+   "pixels": [
+    [
+     1308.5,
+     2047.5
+    ],
+    [
+     1309.5,
+     2129.5
+    ],
+    [
+     1310.5,
+     2214.5
+    ],
+    [
+     1309.5,
+     2379.5
+    ],
+    [
+     1310,
+     2701.5
+    ]
+   ]
+  },
+  {
+   "id": "grille_eyes",
+   "name": "Grille: eyes (collars) at the crossings",
+   "kind": "ornament",
+   "shape": "points",
+   "zh": [
+    [
+     1.245,
+     5.11
+    ],
+    [
+     1.758,
+     5.11
+    ],
+    [
+     2.173,
+     5.11
+    ],
+    [
+     2.479,
+     5.11
+    ],
+    [
+     2.693,
+     5.11
+    ],
+    [
+     1.245,
+     2.625
+    ],
+    [
+     1.758,
+     2.625
+    ],
+    [
+     2.173,
+     2.625
+    ],
+    [
+     2.479,
+     2.625
+    ],
+    [
+     2.693,
+     2.625
+    ]
+   ],
+   "plane_X": 1.705,
+   "seen": "all",
+   "confidence": "medium",
+   "note": "At each of the 45 crossings (5 uprights x 9 bars; first and last row listed here) the upright swells into an eye about 0.05 wide and 0.065 high, 1.7 times the bar, drawn as a C-shaped ring open to the near side with the rounded end of the horizontal nested in it. No spikes, finials, scrolls or other ornament anywhere on the grille.",
+   "pixels": [
+    [
+     1318,
+     2003
+    ],
+    [
+     1287,
+     2020
+    ],
+    [
+     1262,
+     2032
+    ],
+    [
+     1245,
+     2042
+    ],
+    [
+     1232,
+     2049
+    ],
+    [
+     1325,
+     2786
+    ],
+    [
+     1288,
+     2750
+    ],
+    [
+     1263,
+     2725
+    ],
+    [
+     1247,
+     2706
+    ],
+    [
+     1232,
+     2697
+    ]
+   ]
+  },
+  {
+   "id": "pot",
+   "name": "Jar (plant pot) on the sill",
+   "kind": "object",
+   "shape": "polygon",
+   "zh": [
+    [
+     1.649,
+     2.31
+    ],
+    [
+     1.911,
+     2.31
+    ],
+    [
+     1.911,
+     2.46
+    ],
+    [
+     1.925,
+     2.504
+    ],
+    [
+     1.925,
+     2.839
+    ],
+    [
+     1.915,
+     2.86
+    ],
+    [
+     1.915,
+     2.929
+    ],
+    [
+     1.92,
+     2.975
+    ],
+    [
+     1.64,
+     2.975
+    ],
+    [
+     1.645,
+     2.929
+    ],
+    [
+     1.645,
+     2.86
+    ],
+    [
+     1.635,
+     2.839
+    ],
+    [
+     1.635,
+     2.504
+    ],
+    [
+     1.649,
+     2.46
+    ]
+   ],
+   "plane_X": 1.93,
+   "seen": "part",
+   "confidence": "low",
+   "note": "Near-cylindrical jar 0.665 high and 0.29 across (85 px at Ze 7.6-7.7), axis at X 1.93, Zr 1.78: it stands on the sill top half inside the opening, inside the cage. From the foot up: base ring to H 2.337; red-brown foot to 2.46; white moulded ring 2.46-2.504; white body 2.504-2.839 with fine grey lines and a yellow band 2.735-2.788; red-brown neck 2.839-2.929; thick white rolled lip to 2.975. Outline symmetric by assumption. Its right side touches the line of the near arris; its left part is behind upright 1 (body seen again left of the bar at x 1309-1319, foot at x 1316-1319).",
+   "pixels": [
+    [
+     1362,
+     2852
+    ],
+    [
+     1309,
+     2712
+    ],
+    [
+     1394,
+     2712
+    ],
+    [
+     1393,
+     2650
+    ],
+    [
+     1362,
+     2641
+    ],
+    [
+     1362,
+     2668
+    ],
+    [
+     1315.5,
+     2825
+    ],
+    [
+     1392.5,
+     2825
+    ]
+   ]
+  },
+  {
+   "id": "pot_band",
+   "name": "Jar: yellow band",
+   "kind": "ornament",
+   "shape": "rect",
+   "zh": [
+    [
+     1.635,
+     2.735
+    ],
+    [
+     1.925,
+     2.788
+    ]
+   ],
+   "plane_X": 1.93,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "Yellow band round the body, y 2710-2726, with a darker yellow running pattern too small to read.",
+   "pixels": [
+    [
+     1340,
+     2710
+    ],
+    [
+     1340,
+     2726
+    ]
+   ]
+  },
+  {
+   "id": "plant_crown",
+   "name": "Plant: round clipped head",
+   "kind": "object",
+   "shape": "polygon",
+   "zh": [
+    [
+     2.06,
+     3.4
+    ],
+    [
+     2.022,
+     3.54
+    ],
+    [
+     1.92,
+     3.642
+    ],
+    [
+     1.78,
+     3.68
+    ],
+    [
+     1.64,
+     3.642
+    ],
+    [
+     1.538,
+     3.54
+    ],
+    [
+     1.5,
+     3.4
+    ],
+    [
+     1.538,
+     3.26
+    ],
+    [
+     1.64,
+     3.158
+    ],
+    [
+     1.78,
+     3.12
+    ],
+    [
+     1.92,
+     3.158
+    ],
+    [
+     2.022,
+     3.26
+    ]
+   ],
+   "plane_X": 1.93,
+   "seen": "part",
+   "confidence": "low",
+   "note": "Small bush or tree with a dense ball of small leaves (dark green dabs with yellow-green and orange-brown ones). In the painting it is dense from x 1292 to the near arris (1395, where the jamb cuts it) and y 2440-2605, with loose sprigs to x 1268 and y 2415: a ball of radius about 0.28 centred over the jar at H 3.40 (dense top 3.68, sprigs to 3.77, underside 3.12). Circle drawn by symmetry about the stem. It reaches the bars: a few leaves show between uprights 2 and 3.",
+   "pixels": [
+    [
+     1345,
+     2415
+    ],
+    [
+     1345,
+     2440
+    ],
+    [
+     1345,
+     2605
+    ],
+    [
+     1268,
+     2520
+    ],
+    [
+     1292,
+     2520
+    ],
+    [
+     1395,
+     2520
+    ]
+   ]
+  },
+  {
+   "id": "plant_stem",
+   "name": "Plant: stem",
+   "kind": "object",
+   "shape": "line",
+   "zh": [
+    [
+     1.78,
+     2.975
+    ],
+    [
+     1.78,
+     3.12
+    ]
+   ],
+   "plane_X": 1.93,
+   "seen": "all",
+   "confidence": "medium",
+   "note": "Short stem dividing into three or four branches straight above the rim of the jar, x 1345-1365, y 2605-2650.",
+   "pixels": [
+    [
+     1356,
+     2650
+    ],
+    [
+     1356,
+     2605
+    ]
+   ]
+  },
+  {
+   "id": "door_frame",
+   "name": "Doorway: stone frame, outer outline",
+   "kind": "frame",
+   "shape": "rect",
+   "zh": [
+    [
+     6.29,
+     0.0
+    ],
+    [
+     8.87,
+     5.55
+    ]
+   ],
+   "plane_X": 2.0,
+   "seen": "part",
+   "confidence": "high",
+   "note": "Plain flat band of the same cream-white stone as the window frame, no mouldings, flush with the wall (no side face at the top near corner; the threshold line runs straight). Dark outline on both side edges; the top edge is the masonry bed joint at 5.555. Near edge Zr 6.25-6.295, far edge 8.852-8.877, top H 5.545 near / 5.560 far. The near edge is seen down to H 0.5, the far edge down to the threshold.",
+   "pixels": [
+    [
+     1155.5,
+     2040
+    ],
+    [
+     1092.5,
+     2081
+    ],
+    [
+     1156,
+     2130
+    ],
+    [
+     1158.5,
+     2500
+    ],
+    [
+     1162,
+     2900
+    ],
+    [
+     1092.5,
+     2130
+    ],
+    [
+     1094.5,
+     2500
+    ],
+    [
+     1097,
+     2900
+    ]
+   ]
+  },
+  {
+   "id": "door_lintel",
+   "name": "Doorway: lintel",
+   "kind": "frame",
+   "shape": "rect",
+   "zh": [
+    [
+     6.29,
+     5.295
+    ],
+    [
+     8.87,
+     5.55
+    ]
+   ],
+   "plane_X": 2.0,
+   "seen": "all",
+   "confidence": "high",
+   "note": "One block over both jambs, 0.255 high; its joint with the jambs is a dark line across the whole frame, H 5.289 at the near edge and 5.303 at the far edge, on the masonry bed joint at 5.29.",
+   "pixels": [
+    [
+     1155.7,
+     2087.5
+    ],
+    [
+     1092.7,
+     2120.5
+    ]
+   ]
+  },
+  {
+   "id": "door_jamb_near",
+   "name": "Doorway: near jamb",
+   "kind": "frame",
+   "shape": "rect",
+   "zh": [
+    [
+     6.29,
+     0.13
+    ],
+    [
+     7.15,
+     5.295
+    ]
+   ],
+   "plane_X": 2.0,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "0.86 wide (24 px). Hidden below H 0.4-0.5 by the model town; that it stands on the threshold stone is taken from the far jamb.",
+   "pixels": [
+    [
+     1132,
+     2130
+    ],
+    [
+     1134.4,
+     2500
+    ],
+    [
+     1137,
+     2900
+    ],
+    [
+     1137,
+     2990
+    ],
+    [
+     1162,
+     2975
+    ]
+   ]
+  },
+  {
+   "id": "door_jamb_far",
+   "name": "Doorway: far jamb",
+   "kind": "frame",
+   "shape": "rect",
+   "zh": [
+    [
+     8.235,
+     0.13
+    ],
+    [
+     8.87,
+     5.295
+    ]
+   ],
+   "plane_X": 2.0,
+   "seen": "all",
+   "confidence": "high",
+   "note": "0.635 wide (13.5 px); stands on the threshold stone, foot at H 0.13-0.14.",
+   "pixels": [
+    [
+     1106,
+     2130
+    ],
+    [
+     1108.3,
+     2500
+    ],
+    [
+     1110.4,
+     2900
+    ],
+    [
+     1097,
+     2910.8
+    ],
+    [
+     1111,
+     2940
+    ]
+   ]
+  },
+  {
+   "id": "door_opening",
+   "name": "Doorway: opening",
+   "kind": "opening",
+   "shape": "rect",
+   "zh": [
+    [
+     7.15,
+     0.13
+    ],
+    [
+     8.235,
+     5.295
+    ]
+   ],
+   "plane_X": 2.0,
+   "seen": "all",
+   "confidence": "high",
+   "note": "1.085 wide, 5.165 high. Near arris Zr 7.140-7.154, far arris 8.230-8.243, top 5.293-5.302, bottom = top of the threshold 0.134. Through it the painting shows only the far reveal (plain grey, darker at the outer arris) and the dark soffit of the lintel; its top (y 2112.5) and its foot (y 2940) are horizontal in the painting, so it is a frontal plane, not a door leaf. No leaf, no interior. The reveal is seen 0.163 deep (26 px at Ze 14.2) with no inner edge.",
+   "pixels": [
+    [
+     1131.8,
+     2100
+    ],
+    [
+     1107,
+     2112.5
+    ],
+    [
+     1111,
+     2940
+    ],
+    [
+     1136,
+     2940
+    ]
+   ]
+  },
+  {
+   "id": "door_threshold",
+   "name": "Doorway: threshold stone",
+   "kind": "sill",
+   "shape": "rect",
+   "zh": [
+    [
+     6.29,
+     0.0
+    ],
+    [
+     8.87,
+     0.13
+    ]
+   ],
+   "plane_X": 2.0,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "Low bluish-white stone 0.13 high under the frame, flush with the wall (its foot is in line with the foot of the wall beyond the door; its top edge runs straight from under the far jamb into the opening). Its top is the floor of the opening. Seen only from Zr 8.02 to 8.876 (its face under the far jamb and a strip of tread); from 8.02 to the near edge it is hidden, so its near end and any step in front of the opening are not seen. The painted foot line of the wall reads H 0.026 here (4 px above H 0).",
+   "pixels": [
+    [
+     1097,
+     2910.8
+    ],
+    [
+     1115.8,
+     2950.4
+    ],
+    [
+     1077.6,
+     2887.4
+    ],
+    [
+     1115.8,
+     2967.2
+    ],
+    [
+     1111,
+     2940
+    ]
+   ]
+  },
+  {
+   "id": "door_cover",
+   "name": "What hides the foot of the doorway (apparent outline on the wall plane)",
+   "kind": "other",
+   "shape": "line",
+   "zh": [
+    [
+     8.02,
+     0.0
+    ],
+    [
+     7.96,
+     0.16
+    ],
+    [
+     7.19,
+     0.38
+    ],
+    [
+     7.16,
+     0.15
+    ],
+    [
+     6.82,
+     0.25
+    ],
+    [
+     6.82,
+     0.34
+    ],
+    [
+     6.26,
+     0.51
+    ],
+    [
+     6.17,
+     0.48
+    ],
+    [
+     5.54,
+     0.72
+    ],
+    [
+     4.77,
+     1.04
+    ],
+    [
+     4.4,
+     1.15
+    ],
+    [
+     4.31,
+     1.03
+    ],
+    [
+     3.65,
+     1.02
+    ],
+    [
+     3.26,
+     1.06
+    ],
+    [
+     3.46,
+     0.83
+    ],
+    [
+     4.49,
+     0.38
+    ],
+    [
+     5.14,
+     0.11
+    ]
+   ],
+   "plane_X": 2.0,
+   "seen": "all",
+   "confidence": "medium",
+   "note": "Not part of the house: the model of a walled town with towers on a green hill, held in front of the wall by the mitred figure in a gold brocade cope who kneels in the street; two of its towers stand in front of the opening and the near jamb. This is the upper outline of the model as it falls on the wall plane (displaced: the model is nearer than the wall). It covers the foot of the wall from about Zr 3.3 to 8.0.",
+   "pixels": [
+    [
+     1116,
+     2966
+    ],
+    [
+     1117,
+     2948
+    ],
+    [
+     1136,
+     2948
+    ],
+    [
+     1146,
+     2975
+    ],
+    [
+     1162,
+     2975
+    ],
+    [
+     1185,
+     2975
+    ],
+    [
+     1213,
+     2957
+    ],
+    [
+     1228,
+     2957
+    ],
+    [
+     1262,
+     3040
+    ],
+    [
+     1282,
+     3062
+    ],
+    [
+     1272,
+     3100
+    ],
+    [
+     1200,
+     3125
+    ]
+   ]
+  }
+ ],
+ "series": [
+  {
+   "id": "win_edges_Zr",
+   "name": "Window: vertical edges (frame near, opening near, opening far, frame far)",
+   "axis": "Zr",
+   "values": [
+    0.988,
+    1.485,
+    2.325,
+    2.832
+   ],
+   "at": "H 2.31 to 5.56",
+   "note": "Spreads over the rows read: 0.006, 0.009, 0.005, 0.010."
+  },
+  {
+   "id": "win_levels_H",
+   "name": "Window: levels (sill top = foot of frame and opening, lintel underside, frame top)",
+   "axis": "H",
+   "values": [
+    2.31,
+    5.239,
+    5.559
+   ],
+   "at": "Zr 0.99 to 2.83"
+  },
+  {
+   "id": "door_edges_Zr",
+   "name": "Doorway: vertical edges (frame near, opening near, opening far, frame far)",
+   "axis": "Zr",
+   "values": [
+    6.29,
+    7.15,
+    8.235,
+    8.87
+   ],
+   "at": "H 0 to 5.55"
+  },
+  {
+   "id": "door_levels_H",
+   "name": "Doorway: levels (pavement, threshold top, lintel underside, frame top)",
+   "axis": "H",
+   "values": [
+    0.0,
+    0.13,
+    5.295,
+    5.55
+   ],
+   "at": "Zr 6.29 to 8.87"
+  },
+  {
+   "id": "grille_upright_Zr",
+   "name": "Grille: the five uprights as painted, from each upright's own height",
+   "axis": "Zr",
+   "values": [
+    1.245,
+    1.758,
+    2.173,
+    2.479,
+    2.693
+   ],
+   "at": "H 2.31 to 5.434, plane X 1.705",
+   "note": "Gaps 0.513, 0.415, 0.306, 0.214. These reproduce the painted x of the bars within 3 px."
+  },
+  {
+   "id": "grille_upright_Zr_lintel",
+   "name": "Grille: where the top arms of uprights 1, 2, 3, 5 end on the lintel",
+   "axis": "Zr",
+   "values": [
+    1.129,
+    1.787,
+    2.172,
+    2.675
+   ],
+   "at": "H 5.41 to 5.44, wall plane",
+   "note": "Upright 4's end is hidden behind upright 1 (2.36 to 2.55). Agrees with grille_upright_Zr within 0.03 except upright 1 (0.116)."
+  },
+  {
+   "id": "grille_upright_Zr_equal",
+   "name": "Grille: five uprights equally spaced between the painted end uprights (alternative, not as painted)",
+   "axis": "Zr",
+   "values": [
+    1.245,
+    1.607,
+    1.969,
+    2.331,
+    2.693
+   ],
+   "at": "plane X 1.705",
+   "note": "Gap 0.362. Would put uprights 2, 3, 4 at x 1296, 1273, 1252 against the painted 1288.5, 1263.5, 1245.5."
+  },
+  {
+   "id": "grille_hbar_H",
+   "name": "Grille: the nine horizontal bars, top to bottom",
+   "axis": "H",
+   "values": [
+    5.11,
+    4.797,
+    4.478,
+    4.168,
+    3.853,
+    3.55,
+    3.234,
+    2.936,
+    2.625
+   ],
+   "at": "Zr 1.245 to 2.693, plane X 1.705",
+   "note": "Steps 0.313, 0.319, 0.310, 0.315, 0.303, 0.316, 0.298, 0.311; the arms (5.434) are 0.324 above bar 1 and the sill top (2.31) 0.315 below bar 9: ten equal parts of 0.312."
+  },
+  {
+   "id": "grille_levels_H",
+   "name": "Grille: all levels (sill top, bars 9 to 1, top arms)",
+   "axis": "H",
+   "values": [
+    2.31,
+    2.625,
+    2.936,
+    3.234,
+    3.55,
+    3.853,
+    4.168,
+    4.478,
+    4.797,
+    5.11,
+    5.434
+   ],
+   "at": "plane X 1.705"
+  },
+  {
+   "id": "grille_hbar_H_near_wall",
+   "name": "Grille: painted ends of the near returns on the near jamb, bars 1 to 9",
+   "axis": "H",
+   "values": [
+    5.09,
+    4.782,
+    4.471,
+    4.168,
+    3.857,
+    3.561,
+    3.25,
+    2.952,
+    2.644
+   ],
+   "at": "Zr 1.12 to 1.15, wall plane"
+  },
+  {
+   "id": "grille_hbar_H_far_wall",
+   "name": "Grille: painted ends of the far returns on the far jamb (bars 1, 2, 3, 5, 8, 9)",
+   "axis": "H",
+   "values": [
+    5.117,
+    4.804,
+    4.481,
+    3.853,
+    2.947,
+    2.62
+   ],
+   "at": "Zr 2.66 to 2.72, wall plane"
+  },
+  {
+   "id": "grille_bar_diameter",
+   "name": "Grille: painted thickness of uprights 1 to 5, in tiles",
+   "axis": "diameter",
+   "values": [
+    0.038,
+    0.036,
+    0.032,
+    0.028,
+    0.025
+   ],
+   "at": "12, 10.5, 9, 7.5, 6.5 px at Ze 7.20, 7.71, 8.13, 8.43, 8.65",
+   "note": "Return bars: 0.039 near (12.5 px), 0.027 far (7 px)."
+  },
+  {
+   "id": "sill_profile_p",
+   "name": "Window sill: section at the near end, distance out from the wall (pairs with sill_profile_H)",
+   "axis": "p",
+   "values": [
+    0.0,
+    0.387,
+    0.387,
+    0.35,
+    0.296,
+    0.296,
+    0.278,
+    0.276,
+    0.244,
+    0.216,
+    0.199,
+    0.185,
+    0.171,
+    0.153,
+    0.136,
+    0.12,
+    0.098,
+    0.077,
+    0.0
+   ],
+   "at": "frontal faces at Zr 0.856 (slab) and 1.01 (brown course)",
+   "note": "In order: slab top at the wall, slab edge top and bottom, ovolo, brown fillet top and bottom, brown face, scrolled underside, wall."
+  },
+  {
+   "id": "sill_profile_H",
+   "name": "Window sill: section at the near end, heights (pairs with sill_profile_p)",
+   "axis": "H",
+   "values": [
+    2.31,
+    2.31,
+    2.258,
+    2.2,
+    2.154,
+    2.106,
+    2.106,
+    2.058,
+    2.057,
+    2.054,
+    2.043,
+    2.028,
+    2.009,
+    1.99,
+    1.97,
+    1.953,
+    1.94,
+    1.938,
+    1.937
+   ],
+   "at": "frontal faces at Zr 0.856 (slab) and 1.01 (brown course)"
+  },
+  {
+   "id": "pot_levels_H",
+   "name": "Jar: levels (sill, base ring, top of foot, top of white ring, yellow band bottom and top, shoulder, under the lip, rim)",
+   "axis": "H",
+   "values": [
+    2.31,
+    2.337,
+    2.46,
+    2.504,
+    2.735,
+    2.788,
+    2.839,
+    2.929,
+    2.975
+   ],
+   "at": "Zr 1.635 to 1.925"
+  },
+  {
+   "id": "bed_joints_by_window_H",
+   "name": "Masonry bed joints just before the window frame",
+   "axis": "H",
+   "values": [
+    5.554,
+    5.444,
+    5.288,
+    5.109,
+    4.947,
+    4.815,
+    4.695,
+    4.512,
+    4.28,
+    4.214,
+    4.063,
+    3.916,
+    3.78,
+    3.623,
+    3.442,
+    3.33,
+    3.172,
+    3.03,
+    2.942,
+    2.732,
+    2.586,
+    2.434
+   ],
+   "at": "Zr 0.88 (column x 1447)",
+   "note": "Frame top 5.559 sits on the joint 5.554; lintel underside 5.239 is 0.05 below the joint 5.288; the underside of the sill slab 2.258 is at the joint 2.26 read at Zr 0.35-0.9."
+  },
+  {
+   "id": "bed_joints_past_door_H",
+   "name": "Masonry bed joints just past the door frame",
+   "axis": "H",
+   "values": [
+    5.442,
+    5.282,
+    5.108,
+    4.954,
+    4.82,
+    4.7,
+    4.519,
+    4.284,
+    4.21,
+    4.069,
+    3.914,
+    3.786,
+    3.625,
+    3.449,
+    3.334,
+    3.172,
+    3.023,
+    2.949,
+    2.732,
+    2.597,
+    2.42,
+    2.271,
+    2.135,
+    1.992,
+    1.862,
+    1.699,
+    1.548,
+    1.364,
+    1.248,
+    1.118,
+    0.967,
+    0.796,
+    0.665,
+    0.377,
+    0.081
+   ],
+   "at": "Zr 9.36 (column x 1085)",
+   "note": "Door lintel joint 5.289-5.303 sits on the joint 5.28-5.29; frame top on 5.555."
+  }
+ ],
+ "measures": [
+  {
+   "name": "window frame width",
+   "value": 1.844,
+   "how": "Zr 2.832 - 0.988"
+  },
+  {
+   "name": "window frame height",
+   "value": 3.249,
+   "how": "H 5.559 - 2.31 (sill top to top of lintel)"
+  },
+  {
+   "name": "window frame width : height",
+   "value": 0.568,
+   "how": "1.844 / 3.249 (1 : 1.76)"
+  },
+  {
+   "name": "window opening width",
+   "value": 0.84,
+   "how": "Zr 2.325 - 1.485"
+  },
+  {
+   "name": "window opening height",
+   "value": 2.929,
+   "how": "H 5.239 - 2.31"
+  },
+  {
+   "name": "window opening width : height",
+   "value": 0.287,
+   "how": "0.840 / 2.929 (1 : 3.49)"
+  },
+  {
+   "name": "window near jamb width",
+   "value": 0.497,
+   "how": "1.485 - 0.988"
+  },
+  {
+   "name": "window far jamb width",
+   "value": 0.507,
+   "how": "2.832 - 2.325"
+  },
+  {
+   "name": "window lintel height",
+   "value": 0.32,
+   "how": "5.559 - 5.239"
+  },
+  {
+   "name": "window frame centre Zr",
+   "value": 1.91,
+   "how": "(0.988 + 2.832) / 2; opening centre 1.905"
+  },
+  {
+   "name": "window reveal depth seen",
+   "value": 0.23,
+   "how": "62.5 px (x 1331.5 to 1394) at Ze 8.28; a lower bound of the wall thickness"
+  },
+  {
+   "name": "sill top level",
+   "value": 2.31,
+   "how": "H 2.309, 2.312, 2.312 at three points of its junction with the wall; 2.32 at the far corner on X 1.613"
+  },
+  {
+   "name": "sill slab thickness",
+   "value": 0.052,
+   "how": "17.5 px at Ze 6.809 (near end face); 14.5 px at Ze 8.9 = 0.057 at the far end"
+  },
+  {
+   "name": "sill slab projection",
+   "value": 0.387,
+   "how": "way 2: 129 px (x 1324 to 1453) at Ze 6.809; way 1 at the far corner with H 2.31 gives 0.376"
+  },
+  {
+   "name": "sill slab length",
+   "value": 2.09,
+   "how": "Zr 2.95 - 0.856; passes the frame by 0.13 (near) and 0.12 (far)"
+  },
+  {
+   "name": "sill ovolo height",
+   "value": 0.104,
+   "how": "H 2.258 - 2.154"
+  },
+  {
+   "name": "sill brown course height",
+   "value": 0.217,
+   "how": "H 2.154 - 1.937 (fillet 0.048, face 0.048, scroll 0.121)"
+  },
+  {
+   "name": "sill brown course projection",
+   "value": 0.296,
+   "how": "96.5 px (x 1343 to 1439.5) at Ze 6.963"
+  },
+  {
+   "name": "sill total depth",
+   "value": 0.373,
+   "how": "H 2.31 - 1.937"
+  },
+  {
+   "name": "grille projection (bar axes)",
+   "value": 0.295,
+   "how": "way 1 on the sill plane: feet of the five uprights at X 1.711, 1.708, 1.708, 1.703, 1.700; way 3 confirms (on X 1.70 the nine bars come out level)"
+  },
+  {
+   "name": "grille return length near",
+   "value": 0.311,
+   "how": "99.5 px (x 1322 to 1421.5) at Ze 7.087"
+  },
+  {
+   "name": "grille return length far",
+   "value": 0.287,
+   "how": "75.5 px (x 1233 to 1308.5) at Ze 8.63"
+  },
+  {
+   "name": "grille height",
+   "value": 3.124,
+   "how": "H 5.434 - 2.31 (sill top to top arms)"
+  },
+  {
+   "name": "grille length",
+   "value": 1.448,
+   "how": "Zr 2.693 - 1.245 (uprights by their own height); 1.546 between the painted wall ends of the returns (1.134 and 2.68)"
+  },
+  {
+   "name": "grille horizontal bar spacing",
+   "value": 0.312,
+   "how": "3.124 / 10; single steps 0.298 to 0.324"
+  },
+  {
+   "name": "grille upright mean gap",
+   "value": 0.362,
+   "how": "1.448 / 4; painted gaps 0.513, 0.415, 0.306, 0.214"
+  },
+  {
+   "name": "grille bar diameter",
+   "value": 0.038,
+   "how": "12 px at Ze 7.2 (upright 1); 0.025 at upright 5"
+  },
+  {
+   "name": "jar height",
+   "value": 0.665,
+   "how": "H 2.975 - 2.31"
+  },
+  {
+   "name": "jar diameter",
+   "value": 0.29,
+   "how": "85 px (x 1309 to 1394) at Ze 7.6-7.7"
+  },
+  {
+   "name": "jar height : diameter",
+   "value": 2.29,
+   "how": "0.665 / 0.29"
+  },
+  {
+   "name": "plant crown diameter",
+   "value": 0.56,
+   "how": "ball of radius 0.28 fitted to the painted head (x 1268-1292 on the left, cut at 1395 on the right, y 2440-2605)"
+  },
+  {
+   "name": "plant top",
+   "value": 3.77,
+   "how": "highest sprig y 2415 at Ze 7.72"
+  },
+  {
+   "name": "door frame width",
+   "value": 2.58,
+   "how": "Zr 8.87 - 6.29"
+  },
+  {
+   "name": "door frame height",
+   "value": 5.55,
+   "how": "H 5.55 - 0 (pavement to top of lintel)"
+  },
+  {
+   "name": "door frame width : height",
+   "value": 0.465,
+   "how": "2.58 / 5.55 (1 : 2.15)"
+  },
+  {
+   "name": "door opening width",
+   "value": 1.085,
+   "how": "Zr 8.235 - 7.15"
+  },
+  {
+   "name": "door opening height",
+   "value": 5.165,
+   "how": "H 5.295 - 0.13"
+  },
+  {
+   "name": "door opening width : height",
+   "value": 0.21,
+   "how": "1.085 / 5.165 (1 : 4.76)"
+  },
+  {
+   "name": "door near jamb width",
+   "value": 0.86,
+   "how": "7.15 - 6.29 (24 px)"
+  },
+  {
+   "name": "door far jamb width",
+   "value": 0.635,
+   "how": "8.87 - 8.235 (13.5 px)"
+  },
+  {
+   "name": "door lintel height",
+   "value": 0.255,
+   "how": "5.55 - 5.295"
+  },
+  {
+   "name": "door threshold height",
+   "value": 0.13,
+   "how": "foot of the far reveal H 0.134; top line under the far jamb 0.130-0.139"
+  },
+  {
+   "name": "door reveal depth seen",
+   "value": 0.163,
+   "how": "26 px at Ze 14.19"
+  },
+  {
+   "name": "frame tops, window minus door",
+   "value": 0.009,
+   "how": "5.559 - 5.55"
+  },
+  {
+   "name": "lintel undersides, door minus window",
+   "value": 0.056,
+   "how": "5.295 - 5.239"
+  },
+  {
+   "name": "door frame width : window frame width",
+   "value": 1.4,
+   "how": "2.58 / 1.844"
+  },
+  {
+   "name": "door opening width : window opening width",
+   "value": 1.29,
+   "how": "1.085 / 0.840"
+  },
+  {
+   "name": "wall between window frame and door frame",
+   "value": 3.458,
+   "how": "Zr 6.29 - 2.832"
+  },
+  {
+   "name": "near corner of the house to window frame",
+   "value": 0.988,
+   "how": "Zr 0.988 - 0"
+  },
+  {
+   "name": "door frame to far corner of the house",
+   "value": 2.33,
+   "how": "Zr 11.2 (given) - 8.87"
+  }
+ ],
+ "consistent": [
+  "Window frame edges are upright under the house's lean: near edge Zr 0.988 +-0.006 on 15 rows over H 2.4-5.45, near arris 1.485 +-0.009, far arris 2.325 +-0.005, far edge 2.832 +-0.010.",
+  "Window jambs are equal: 0.497 and 0.507; opening centre 1.905, frame centre 1.910.",
+  "Frame tops agree: window 5.559, door 5.545-5.560, and both lie on the masonry bed joint at 5.555.",
+  "Door lintel joint (5.289-5.303) lies on the bed joint at 5.28-5.29 and runs level across the whole frame.",
+  "Door edges are upright: near arris 7.140-7.154, far arris 8.230-8.243, far edge 8.852-8.877 over H 0.2-5.2.",
+  "Sill top is one level: 2.309-2.312 at three points on the wall and 2.31-2.32 at the far outer corner; slab projection 0.387 (near end section) against 0.376 (far corner).",
+  "Both frames are flush with the wall: the sill/wall line and the threshold line run straight past the frame edges and no side face shows at the top near corners.",
+  "Both reveals are drawn as frontal planes (top and foot horizontal in the painting) with a dark triangular soffit under each lintel.",
+  "The five uprights of the grille stand in one plane parallel to the wall: feet at X 1.700-1.711; foot-to-horizon over foot-to-arm is 0.599-0.604 for all five against 0.602 for H 2.31, 4.19, 5.434.",
+  "The nine horizontal bars are level and evenly spaced: heights from the near end and from the far end agree within 0.012, steps 0.298-0.324, ten equal parts of 0.312 between sill top and top arms.",
+  "The far returns end on the far jamb at Zr 2.66-2.72, where upright 5 stands (2.693); top arms 2, 3, 5 end on the lintel at 1.787, 2.172, 2.675 against uprights at 1.758, 2.173, 2.693; all arm ends at H 5.41-5.44.",
+  "The lines of the grille's horizontals meet at (779, 2283), 14 px from the vanishing point; the frame-top and lintel lines of both openings pass x 791 at y 2277-2300.",
+  "Threshold top agrees between the foot of the reveal (0.134) and the line under the far jamb (0.130-0.139); the pavement joints at the door's foot fall at Zr 8.01 and 9.11.",
+  "Jar, stem and crown share one axis (x 1352-1356), and the crown is cut by the near jamb as a ball of radius 0.28 standing half inside the opening would be."
+ ],
+ "inconsistent": [
+  "Grille uprights are not evenly spaced: gaps 0.513, 0.415, 0.306, 0.214 (each about 0.75 of the one before); equal gaps of 0.362 would move uprights 2, 3, 4 by 7, 9, 6 px. The ends of the top arms on the lintel confirm the uneven spacing.",
+  "Upright 1 stands at Zr 1.245 by its own height and by its foot on the sill, but its nine return bars and its top arm are painted to the wall at Zr 1.13 (x 1421.5-1427 where 1413-1418 fits): about 8 px too long. At the far end the two agree.",
+  "Bar thickness shrinks faster than the perspective: 0.038 tile at upright 1 to 0.025 at upright 5 (12 px to 6.5 px, where 10 px would fit).",
+  "The uprights are painted almost plumb (0.001-0.005 px per px) while the frame edges lean 0.005-0.008 like the rest of the house.",
+  "The brown course under the sill is painted to Zr 3.12 at the far end, 0.17 beyond the end of the slab (2.95), though at the near end it stops 0.15 short of the slab's end: about 15 px.",
+  "The ovolo under the slab returns 0.15 at the end of the sill but only 0.09 at the front.",
+  "Door jambs are unequal: near 0.86, far 0.635 (24 px and 13.5 px; equal jambs of 0.745 would be 21 and 15.5 px).",
+  "The lintels differ: window 0.320 high with underside at 5.239, door 0.255 high with underside at 5.295; the window's lintel joint is 0.05 below the bed joint that the door's follows (16 px at the window).",
+  "The foot line of the wall at the door reads H 0.026, not 0 (4 px).",
+  "The street edge of the sill slab points 13 px above the vanishing point."
+ ],
+ "ambiguous": [
+  "Wall thickness: only a lower bound, 0.23 tile at the window and 0.16 at the door; the reveals fill the whole view through both openings.",
+  "Nothing behind either opening is shown: no window leaf, shutter or glazing, no door leaf, no interior. Whether the door stands open or its leaf sits deeper than 0.16 cannot be told.",
+  "Brown course under the sill: material (wood, terracotta or red stone) not legible; whether its scrolled lower part runs the whole length or forms a bracket at each end is hidden by its own overhang; its far end is not seen (2.82 by symmetry, 3.12 as painted).",
+  "Far end of the sill slab: 2.92 (holding p 0.387) to 2.98 (holding H 2.31).",
+  "Upright 4's top arm ends behind upright 1: Zr 2.36 to 2.55.",
+  "Whether the uneven spacing of the uprights is meant or a slip of foreshortening; the series grille_upright_Zr_equal gives the even alternative.",
+  "Near end of the cage: 1.245 (upright) or 1.13 (painted bar ends). The second makes the cage symmetric on the frame (0.146 and 0.152 inside its outer edges); the first puts upright 1 on the middle of the near jamb (1.237).",
+  "Window lintel joint over the far jamb is hidden by the grille.",
+  "Doorway: the near jamb below H 0.4-0.5 and the threshold from Zr 6.29 to 8.02 are hidden by the model town; a step in front of the near part of the opening cannot be excluded. Jambs of 0.86 / 0.635 as read, or equal 0.745 within 3 px.",
+  "A plain light base band about 0.37 high runs along the foot of the wall from Zr 0.5 to 4.2; how it meets the door frame is hidden, and past the door the masonry runs down to the pavement with the threshold only 0.13 high.",
+  "Jar: its left edge is behind upright 1 (the body reappears at x 1309-1319), so the diameter is 0.29 if that yellow patch is the jar and at least 0.21 if not; its place in depth rests on the foot standing on the sill top (X 1.93, Zr 1.78).",
+  "Plant crown: its near half is hidden by the jamb; radius 0.21 (dense) to 0.29 (sprigs).",
+  "How the grille is fixed: bar ends are simply drawn against the stone; no plates or leading visible."
+ ],
+ "summary": "The ground storey of the street wall has two plain, flush, cream-white stone frames whose tops share the level H 5.55 on a masonry bed joint. The window frame runs Zr 0.988-2.832, H 2.31-5.559, with equal jambs of 0.50 and a lintel of 0.32 around an opening 0.84 x 2.93 (Zr 1.485-2.325, H 2.31-5.239). Its sill is a white slab 0.052 thick, 2.09 long (0.856-2.95) and 0.387 out, on a grey ovolo and a red-brown course with a scrolled section, 0.373 deep in all. On the sill stands an iron cage 0.295 out and 3.12 high (to H 5.434): five round uprights with eyes, bent at the top into arms that enter the lintel, and nine level bars 0.312 apart that return to the jambs at both ends; no spikes or ornament. As painted the uprights stand at Zr 1.245, 1.758, 2.173, 2.479, 2.693, their gaps shrinking from 0.51 to 0.21. Inside the cage a banded jar 0.29 x 0.665 holds a small tree with a ball head of radius 0.28. The doorway frame runs Zr 6.29-8.87 from the pavement to 5.55, with jambs of 0.86 and 0.635, a lintel of 0.255 and a threshold stone 0.13 high; its opening is 1.085 x 5.165 (Zr 7.15-8.235, H 0.13-5.295). Both openings show only a grey far reveal and a dark soffit, so the wall is at least 0.23 thick and nothing of a leaf or an interior is given. The foot of the doorway on the near side is hidden by the model town held in front of it. Main slips: the uneven uprights, return bars 8 px too long at the near end, the brown course overrunning the slab at the far end, unequal door jambs, and lintel undersides 0.056 apart."
+}

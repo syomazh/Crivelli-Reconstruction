@@ -1,0 +1,347 @@
+{
+ "unit": "one pavement tile",
+ "camera_as_is": "the same painted points read without taking the lean of the house out",
+ "dimensions": [
+  {
+   "what": "Length of the street side (near corner to far corner)",
+   "tiles": 11.2,
+   "range": "11.03-11.27",
+   "group": "whole",
+   "camera_as_is": 11.2
+  },
+  {
+   "what": "Height to the top of the roof cornice",
+   "tiles": 16.78,
+   "range": "+-0.1; rests on the lean",
+   "group": "whole",
+   "camera_as_is": 18.11
+  },
+  {
+   "what": "Ground-storey wall, pavement to bed moulding",
+   "tiles": 5.7,
+   "range": "+-0.01",
+   "group": "whole",
+   "camera_as_is": 5.72
+  },
+  {
+   "what": "Entablature, wall top to top of the cornice slab",
+   "tiles": 1.45,
+   "range": "+-0.02",
+   "group": "whole"
+  },
+  {
+   "what": "Parapet band with its string course",
+   "tiles": 1.0,
+   "range": "+-0.05",
+   "group": "whole"
+  },
+  {
+   "what": "Upper wall, string course to roof cornice",
+   "tiles": 6.59,
+   "range": "+-0.05",
+   "group": "whole",
+   "camera_as_is": 6.99
+  },
+  {
+   "what": "Roof cornice, height",
+   "tiles": 2.03,
+   "range": "+-0.05",
+   "group": "whole"
+  },
+  {
+   "what": "Roof cornice, projection",
+   "tiles": 0.95,
+   "range": "+-0.02",
+   "group": "whole"
+  },
+  {
+   "what": "Cornice slab, projection",
+   "tiles": 0.68,
+   "range": "0.67-0.69",
+   "group": "whole"
+  },
+  {
+   "what": "Top of the cornice slab above the pavement",
+   "tiles": 7.15,
+   "range": "+-0.02",
+   "group": "whole",
+   "camera_as_is": 7.25
+  },
+  {
+   "what": "Plinth course, height",
+   "tiles": 0.39,
+   "range": "+-0.005",
+   "group": "ground"
+  },
+  {
+   "what": "Masonry course, mean height (35 courses)",
+   "tiles": 0.15,
+   "range": "0.07-0.23",
+   "group": "ground"
+  },
+  {
+   "what": "Near corner to window frame",
+   "tiles": 0.99,
+   "range": "+-0.01",
+   "group": "ground"
+  },
+  {
+   "what": "Window frame, width",
+   "tiles": 1.84,
+   "range": "+-0.02",
+   "group": "ground"
+  },
+  {
+   "what": "Window frame, height",
+   "tiles": 3.25,
+   "range": "+-0.01",
+   "group": "ground"
+  },
+  {
+   "what": "Window opening, width",
+   "tiles": 0.84,
+   "range": "+-0.01",
+   "group": "ground"
+  },
+  {
+   "what": "Window opening, height",
+   "tiles": 2.93,
+   "range": "+-0.01",
+   "group": "ground"
+  },
+  {
+   "what": "Window sill top above the pavement",
+   "tiles": 2.31,
+   "range": "+-0.005",
+   "group": "ground"
+  },
+  {
+   "what": "Window sill, projection",
+   "tiles": 0.39,
+   "range": "0.376-0.387",
+   "group": "ground"
+  },
+  {
+   "what": "Grille, projection (bar axes)",
+   "tiles": 0.29,
+   "range": "0.29-0.30",
+   "group": "ground"
+  },
+  {
+   "what": "Grille, height",
+   "tiles": 3.12,
+   "range": "+-0.01",
+   "group": "ground"
+  },
+  {
+   "what": "Wall between window frame and door frame",
+   "tiles": 3.46,
+   "range": "+-0.03",
+   "group": "ground"
+  },
+  {
+   "what": "Door frame, width",
+   "tiles": 2.58,
+   "range": "+-0.05",
+   "group": "ground"
+  },
+  {
+   "what": "Door frame, height",
+   "tiles": 5.55,
+   "range": "+-0.01",
+   "group": "ground"
+  },
+  {
+   "what": "Door opening, width",
+   "tiles": 1.08,
+   "range": "+-0.03",
+   "group": "ground"
+  },
+  {
+   "what": "Door opening, height",
+   "tiles": 5.17,
+   "range": "+-0.01",
+   "group": "ground"
+  },
+  {
+   "what": "Door frame to far corner",
+   "tiles": 2.33,
+   "range": "2.19-2.40",
+   "group": "ground"
+  },
+  {
+   "what": "Main frieze, height",
+   "tiles": 0.57,
+   "range": "+-0.01",
+   "group": "entablature"
+  },
+  {
+   "what": "Hole of the ray, diameter",
+   "tiles": 0.38,
+   "range": "+-0.02",
+   "group": "entablature"
+  },
+  {
+   "what": "Hole of the ray, centre from the near corner",
+   "tiles": 1.69,
+   "range": "+-0.02",
+   "group": "entablature"
+  },
+  {
+   "what": "Hole of the ray, centre above the pavement",
+   "tiles": 6.57,
+   "range": "+-0.02",
+   "group": "entablature"
+  },
+  {
+   "what": "Loggia opening toward the street, width",
+   "tiles": 0.98,
+   "range": "0.96-1.09",
+   "group": "upper"
+  },
+  {
+   "what": "Near upper window, recess width",
+   "tiles": 2.4,
+   "range": "2.29-2.44",
+   "group": "upper"
+  },
+  {
+   "what": "Far upper window, recess width",
+   "tiles": 2.92,
+   "range": "+-0.05",
+   "group": "upper"
+  },
+  {
+   "what": "Near upper window, opening width",
+   "tiles": 0.92,
+   "range": "+-0.04",
+   "group": "upper"
+  },
+  {
+   "what": "Far upper window, opening width",
+   "tiles": 1.14,
+   "range": "+-0.04",
+   "group": "upper"
+  },
+  {
+   "what": "Upper windows, opening head above the pavement",
+   "tiles": 11.81,
+   "range": "+-0.02",
+   "group": "upper",
+   "camera_as_is": 12.08
+  },
+  {
+   "what": "Upper windows, top of the frames above the pavement",
+   "tiles": 12.7,
+   "range": "+-0.03",
+   "group": "upper",
+   "camera_as_is": 13.04
+  },
+  {
+   "what": "Pole, height above the pavement",
+   "tiles": 9.93,
+   "range": "9.90-9.99",
+   "group": "upper",
+   "camera_as_is": 10.14
+  },
+  {
+   "what": "Pole, length",
+   "tiles": 9.47,
+   "range": "+-0.3",
+   "group": "upper"
+  },
+  {
+   "what": "Winged heads, centre above the pavement",
+   "tiles": 13.5,
+   "range": "+-0.05",
+   "group": "upper",
+   "camera_as_is": 13.89
+  }
+ ],
+ "proportions": [
+  {
+   "what": "Length : height of the ground-storey wall",
+   "a": 11.2,
+   "b": 5.7,
+   "ratio": 1.966,
+   "close_to": "2 : 1"
+  },
+  {
+   "what": "Whole height : length",
+   "a": 16.78,
+   "b": 11.2,
+   "ratio": 1.498,
+   "close_to": "3 : 2"
+  },
+  {
+   "what": "Entablature : ground-storey wall",
+   "a": 1.45,
+   "b": 5.7,
+   "ratio": 0.255,
+   "close_to": "1 : 4"
+  },
+  {
+   "what": "Upper wall : ground-storey wall",
+   "a": 6.59,
+   "b": 5.7,
+   "ratio": 1.158,
+   "close_to": ""
+  },
+  {
+   "what": "Roof cornice, height : projection",
+   "a": 2.03,
+   "b": 0.95,
+   "ratio": 2.146,
+   "close_to": ""
+  },
+  {
+   "what": "Window frame, width : height",
+   "a": 1.84,
+   "b": 3.25,
+   "ratio": 0.568,
+   "close_to": "4 : 7"
+  },
+  {
+   "what": "Window opening, width : height",
+   "a": 0.84,
+   "b": 2.93,
+   "ratio": 0.287,
+   "close_to": "2 : 7"
+  },
+  {
+   "what": "Door frame, width : height",
+   "a": 2.58,
+   "b": 5.55,
+   "ratio": 0.465,
+   "close_to": ""
+  },
+  {
+   "what": "Door opening, width : height",
+   "a": 1.08,
+   "b": 5.17,
+   "ratio": 0.21,
+   "close_to": "1 : 5"
+  },
+  {
+   "what": "Door opening : window opening, width",
+   "a": 1.08,
+   "b": 0.84,
+   "ratio": 1.292,
+   "close_to": ""
+  },
+  {
+   "what": "Far : near upper window, recess width",
+   "a": 2.92,
+   "b": 2.4,
+   "ratio": 1.217,
+   "close_to": "1 : 1 expected"
+  },
+  {
+   "what": "Hole of the ray : height of the frieze",
+   "a": 0.38,
+   "b": 0.57,
+   "ratio": 0.669,
+   "close_to": "2 : 3"
+  }
+ ]
+}

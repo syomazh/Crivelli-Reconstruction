@@ -220,9 +220,9 @@ class Panel:
 STYLE = {            # kind -> (outline colour, line width, fill)
     "wall": (INK, 3, None), "band": (INK, 1, None), "moulding": (INK, 1, None),
     "frame": (INK, 2, STONE), "opening": (INK, 2, VOID), "sill": (INK, 2, STONE),
-    "bar": (IRON, 3, None), "bracket": (IRON, 2, None), "pole": (WOOD, 2, (214, 190, 140)),
-    "relief": (GOLD, 2, (236, 214, 150)), "ornament": (GOLD, 1, None), "pier": (INK, 2, STONE), "arch": (INK, 2, None),
-    "object": (GREEN, 1, None), "shadow": (GREY, 1, None), "other": (INK, 1, None), "outline": (INK, 3, None),
+    "bar": (IRON, 3, None), "bracket": (IRON, 3, None), "pole": (WOOD, 2, (214, 190, 140)),
+    "relief": (GOLD, 2, (236, 214, 150)), "pier": (INK, 2, STONE),
+    "object": (GREEN, 1, None), "hidden": (GREY, 1, None), "ground": (INK, 3, None), "outline": (INK, 3, None),
 }
 
 
@@ -230,69 +230,401 @@ def load():
     return json.loads((HERE / "elevation.json").read_text(encoding="utf-8"))
 
 
-def el(data, ident):
-    return next(e for e in data["elements"] if e["id"] == ident)
-
-
-def box(e):
-    """Smallest rectangle round a part: z0, h0, z1, h1."""
-    zs, hs = [p[0] for p in e["zh"]], [p[1] for p in e["zh"]]
-    return min(zs), min(hs), max(zs), max(hs)
-
-
-def draw_part(panel, e, weight=1.0, fill=True):
-    colour, width, tint = STYLE.get(e["kind"], STYLE["other"])
-    if e.get("colour"):
-        colour = tuple(e["colour"])
+def draw_part(panel, e, weight=1.0):
+    colour, width, tint = STYLE[e["kind"]]
     width = max(1, int(round(e.get("width", width) * weight)))
     dash = (6, 5) if e.get("seen") == "none" else None
     tint = tuple(e["fill"]) if e.get("fill") else tint
-    if not fill or e.get("nofill"):
+    if e.get("nofill"):
         tint = None
     pts = [tuple(p) for p in e["zh"]]
     if e["shape"] == "rect":
         panel.rect(pts[0], pts[1], fill=tint, outline=colour, width=width, dash=dash)
     elif e["shape"] == "polygon":
-        panel.poly(pts, fill=tint, outline=colour, width=width, dash=dash)
+        if e.get("open"):                      # a shape whose last side is not seen: filled, outline left open there
+            panel.poly(pts, fill=tint, outline=None)
+            panel.line(pts, colour, width, dash)
+        else:
+            panel.poly(pts, fill=tint, outline=colour, width=width, dash=dash)
     elif e["shape"] == "line":
         panel.line(pts, colour, width, dash)
     else:
+        r = max(2, int(0.027 * panel.s))
         for p in pts:
             q = panel.P(*p)
-            panel.d.ellipse([q[0] - 3, q[1] - 3, q[0] + 3, q[1] + 3], fill=colour + (255,))
+            panel.d.ellipse([q[0] - r, q[1] - r, q[0] + r, q[1] + r], outline=colour + (255,), width=max(1, r // 2))
 
 
-def draw_parts(panel, data, layer, weight=1.0, fill=True):
+def draw_parts(panel, data, layer, weight=1.0):
     """All parts of one layer, in the order of the file (back to front)."""
     for e in data["elements"]:
-        if layer in e.get("layers", ["main"]):
-            draw_part(panel, e, weight, fill)
+        if layer in e["layers"]:
+            draw_part(panel, e, weight)
 
 
-def masonry(panel, data, region, colour=(150, 150, 150), which="ground"):
-    """Joints continued by rule inside a rectangle (z0, h0, z1, h1) where the painting does not show the wall:
-    the measured course heights, and upright joints in running bond at the measured mean block length."""
+def masonry(panel, data, poly, which, colour=(165, 165, 165)):
+    """Joints continued by rule inside a polygon where the painting does not show the wall: the measured bed
+    joints, and upright joints after one measured course, the alternate courses half a block on."""
     m = data["masonry"][which]
-    z0, h0, z1, h1 = region
-    joints = [h for h in m["joints_H"] if h0 - 1e-6 <= h <= h1 + 1e-6]
-    for h in joints:
-        panel.line([(z0, h), (z1, h)], colour, 1)
-    levels = sorted(set([h0, h1] + joints))
-    L = m["block_length"]
-    for i, (a, b) in enumerate(zip(levels[:-1], levels[1:])):
-        k = [h for h in m["joints_H"] if h <= a + 1e-6]
-        shift = (len(k) % 2) * L / 2
-        n = math.ceil((z0 - shift) / L)
-        while n * L + shift < z1:
-            z = n * L + shift
-            if z > z0:
-                panel.line([(z, a), (z, b)], colour, 1)
-            n += 1
+    zs, hs = [p[0] for p in poly], [p[1] for p in poly]
+    z0, z1, h0, h1 = min(zs), max(zs), min(hs), max(hs)
+    layer = Image.new("RGB", panel.im.size, (255, 255, 255))
+    ld = ImageDraw.Draw(layer)
+    beds = [h for h in m["joints_H"] if h <= m["top"] + 1e-6]
+    per = m["perpends"]
+    mids = [(a + b) / 2 for a, b in zip(per[:-1], per[1:])]
+    for i, h in enumerate(beds):
+        if h0 - 0.4 <= h <= h1 + 0.4:
+            ld.line([panel.P(z0, h), panel.P(z1, h)], fill=colour, width=1)
+        top = beds[i + 1] if i + 1 < len(beds) else m["top"]
+        for z in (per if i % 2 == 0 else mids):
+            if z0 <= z <= z1:
+                ld.line([panel.P(z, h), panel.P(z, top)], fill=colour, width=1)
+    mask = Image.new("L", panel.im.size, 0)
+    ImageDraw.Draw(mask).polygon([panel.P(*p) for p in poly], fill=255)
+    panel.im.paste(layer, (0, 0), mask)
+    panel.d = ImageDraw.Draw(panel.im, "RGBA")
 
 
 def seen_limit(panel, data, fnt, label=True):
-    """Hatch what the picture does not show of the street side: above the picture's top edge, and behind the cornice."""
+    """Hatch what the picture does not show of the street side."""
     for r in data["not_seen"]:
-        panel.hatch([tuple(p) for p in r["zh"]], colour=tuple(r.get("colour", (110, 110, 110, 120))), step=r.get("step", 9))
-        if label and r.get("label"):
-            panel.text(r["label_at"][0], r["label_at"][1], r["label"], fnt, fill=GREY, anchor=r.get("anchor", "mm"))
+        panel.hatch([tuple(p) for p in r["zh"]], step=r.get("step", 9))
+    if label:
+        for r in data["not_seen"]:
+            if r.get("label"):
+                panel.text(r["label_at"][0], r["label_at"][1], r["label"], fnt, fill=(90, 90, 90), anchor="mm")
+
+
+def dimensions(panel, dims, fnt):
+    """Dimension lines: single ones and chains, across (depths) or up (heights). The lengths are computed here."""
+    for dm in dims:
+        colour = tuple(dm.get("colour", BLUE))
+        off = dm.get("off", 0)
+        if dm["t"] in ("h", "hchain"):
+            zs = dm["z"]
+            for z, h in dm.get("witness", []):
+                q = panel.P(z, dm["at_h"])
+                dashed(panel.d, panel.P(z, h), (q[0], q[1] + off), colour + (120,), 1, 3, 4)
+            for a, b in zip(zs[:-1], zs[1:]):
+                panel.dim_h(a, b, dm["at_h"], dm.get("text", fmt(abs(b - a))), fnt, colour, off, above=dm.get("above", True))
+        else:
+            hs = dm["h"]
+            for a, b in zip(hs[:-1], hs[1:]):
+                panel.dim_v(dm["at_z"], a, b, dm.get("text", fmt(abs(b - a))), fnt, colour, off, left=dm.get("left", False))
+
+
+def blank_outside(panel, outline):
+    """White out everything outside a closed outline (the house in the side view)."""
+    mask = Image.new("L", panel.im.size, 0)
+    ImageDraw.Draw(mask).polygon([panel.P(*p) for p in outline], fill=255)
+    white = Image.new("RGB", panel.im.size, (255, 255, 255))
+    panel.im.paste(white, (0, 0), Image.eval(mask, lambda v: 255 - v))
+    panel.d = ImageDraw.Draw(panel.im, "RGBA")
+
+
+def elevation(data, z, h, s, fonts, layer="main", margin=(70, 30, 30, 50), weight=1.0, traced=True, labels=True):
+    """One drawing of the side view: line work traced from the painting in the true planes, the false places
+    of it replaced, what is not seen hatched, the measured parts on top, then dimensions and labels."""
+    f_dim, f_lab = fonts
+    panel = Panel(z, h, s, margin)
+    if traced:
+        panel.paste(trace(texture(z, h, min(s, 220), data["profile_street"]), radius=max(2.0, min(s, 220) / 45)))
+        blank_outside(panel, data["silhouette"])
+        for r in data["false_regions"]:                      # where the straightened painting shows a displaced part
+            panel.poly([tuple(p) for p in r["poly"]], fill=(255, 255, 255), outline=None)
+            if r.get("fill"):
+                masonry(panel, data, r["poly"], r["fill"])
+    seen_limit(panel, data, f_lab, label=labels and layer == "main")
+    draw_parts(panel, data, layer, weight)
+    panel.frame()
+    dimensions(panel, data["dimensions"].get(layer, []), f_dim)
+    if labels:
+        for lb in data["labels"].get(layer, []):
+            colour = tuple(lb.get("colour", INK))
+            if lb.get("leader"):
+                panel.leader(lb["at"][0], lb["at"][1], lb["text"], f_lab, lb["leader"][0], lb["leader"][1], fill=colour, anchor=lb.get("anchor"))
+            else:
+                panel.text(lb["at"][0], lb["at"][1], lb["text"], f_lab, fill=colour, anchor=lb.get("anchor", "mm"), back=None if lb.get("bare") else (255, 255, 255, 225))
+    return panel
+
+
+def section(data, sc, fonts):
+    """The street face in section (looking into depth, the street to the left): how far each member stands out."""
+    f_dim, f_lab = fonts
+    h, s = sc["h"], sc["s"]
+    sec = [q for q in data["section"]]
+    pmax = max(p for p, H in sec if h[0] <= H <= h[1]) + 0.25
+    panel = Panel((-pmax, 0.6), tuple(h), s, margin=(46, 12, 16, 34))
+    pts = [(-p, H) for p, H in sec]
+    panel.poly(pts + [(0.45, sec[-1][1]), (0.45, 0)], fill=(226, 221, 211), outline=None)
+    panel.line(pts, INK, 2)
+    panel.line([(0, h[0]), (0, h[1])], GREY, 1, dash=(4, 4))
+    panel.frame()
+    panel.ticks(font(12), every=0.5, label_every=0.5)
+    panel.d.text((panel.P(0, h[0])[0] + 4, panel.P(0, h[0])[1] - 16), "wall plane", font=font(12), fill=GREY)
+    for H, p in sc.get("marks", []):
+        q = panel.P(-p, H)
+        panel.d.ellipse([q[0] - 3, q[1] - 3, q[0] + 3, q[1] + 3], fill=BLUE + (255,))
+        tag(panel.d, (q[0] - 6, q[1]), fmt(p), f_dim, BLUE, anchor="rm", pad=1)
+    return panel
+
+
+def key_drawing(data, fonts, s=34):
+    """Small drawing of the whole side with what lies behind the wall, from the floor plan of Task II."""
+    f_dim, f_lab = fonts
+    panel = Panel((-2.0, 13.0), (-1.0, 17.6), s, margin=(40, 10, 10, 30))
+    panel.poly([tuple(p) for p in data["silhouette"]], fill=(244, 242, 236), outline=None)
+    draw_parts(panel, data, "small", weight=0.6)
+    it = data["interior"]
+    red = (190, 30, 30)
+    back, alt = it["room_back_wall"]
+    panel.line([(it["front_wall_thickness"], it["room_floor"]), (back, it["room_floor"]), (back, it["room_ceiling"][0]), (0, it["room_ceiling"][0])], red, 2, dash=(6, 4))
+    panel.line([(alt, it["room_floor"]), (alt, it["room_ceiling"][0])], red, 1, dash=(3, 4))
+    panel.line([(0, it["loggia_floor"] + 0.1), (it["loggia_back_wall"], it["loggia_floor"] + 0.1), (it["loggia_back_wall"], it["loggia_ceiling"]), (0, it["loggia_ceiling"])], red, 2, dash=(6, 4))
+    panel.frame()
+    panel.ticks(font(11), every=1.0, label_every=5.0)
+    panel.text(3.6, 3.3, "the Virgin's room", f_lab, fill=red, anchor="mm", back=(255, 255, 255, 200))
+    panel.text(1.8, 9.0, "loggia", f_lab, fill=red, anchor="mm", back=(255, 255, 255, 200))
+    return panel
+
+
+# ---------- the painting as a side view, and the check on the painting
+
+def painting_view(data, z, h, s, fonts, outlines=True, X=None, grid=1.0, margin=(60, 20, 20, 40), only=None):
+    """The painting straightened into the side view, in colour. X = None takes every height in the plane of
+    the street face (the section); a number takes the single plane X = that number."""
+    f_dim, f_lab = fonts
+    panel = Panel(z, h, s, margin)
+    panel.paste(texture(z, h, min(s, 220), data["profile_street"] if X is None else None, X0=WALL_X if X is None else X))
+    if grid:
+        n = math.ceil(z[0] / grid)
+        while n * grid <= z[1]:
+            panel.line([(n * grid, h[0]), (n * grid, h[1])], (255, 255, 0), 1)
+            n += 1
+        n = math.ceil(h[0] / grid)
+        while n * grid <= h[1]:
+            panel.line([(z[0], n * grid), (z[1], n * grid)], (255, 255, 0), 1)
+            n += 1
+    if outlines:
+        for e in data["elements"]:
+            if e.get("no_overlay") or e["kind"] in ("hidden", "ground", "outline", "object"):
+                continue
+            if X is not None and abs(e["plane_X"] - X) > 0.03:
+                continue
+            if X is None and abs(e["plane_X"] - float(profile_fn(data["profile_street"])(np.mean([p[1] for p in e["zh"]])))) > 0.06:
+                continue                       # a part that stands off the face is shown in its own plane, not here
+            colour = RED if e["kind"] not in ("bar", "bracket", "pole") else (0, 200, 255)
+            pts = [tuple(p) for p in e["zh"]]
+            if e["shape"] == "rect":
+                panel.rect(pts[0], pts[1], fill=None, outline=colour, width=1)
+            elif e["shape"] == "polygon" and e.get("open"):
+                panel.line(pts, colour, 1)
+            elif e["shape"] == "polygon":
+                panel.poly(pts, fill=None, outline=colour, width=1)
+            elif e["shape"] == "line":
+                panel.line(pts, colour, 1)
+    panel.frame()
+    panel.ticks(f_dim, every=grid or 1.0, label_every=grid or 1.0)
+    return panel
+
+
+def overlay(data, crop, scale, fnt, title=None):
+    """The measured parts projected back onto the painting with the camera of elev.py. crop = x0, y0, x1, y1."""
+    x0, y0, x1, y1 = crop
+    im = Image.fromarray(elev.painting()[y0:y1, x0:x1].astype(np.uint8)).resize(
+        (int((x1 - x0) * scale), int((y1 - y0) * scale)), Image.LANCZOS)
+    d = ImageDraw.Draw(im, "RGBA")
+
+    def px(z, h, X):
+        x, y = project(X, z, h)
+        return ((x - x0) * scale, (y - y0) * scale)
+
+    for e in data["elements"]:
+        if e.get("no_overlay") or e["kind"] in ("hidden", "ground", "outline"):
+            continue
+        X = e["plane_X"]
+        colour = {"bar": (0, 220, 255), "bracket": (0, 220, 255), "pole": (0, 220, 255), "relief": (255, 60, 255), "object": (255, 150, 0),
+                  "opening": (255, 255, 0), "moulding": (0, 255, 120), "band": (0, 255, 120)}.get(e["kind"], (255, 40, 40))
+        pts = [tuple(p) for p in e["zh"]]
+        if e["shape"] == "rect":
+            (a, b), (c, dd) = pts
+            pts = [(a, b), (c, b), (c, dd), (a, dd), (a, b)]
+        elif e["shape"] == "polygon" and not e.get("open"):
+            pts = pts + [pts[0]]
+        if e["shape"] == "points":
+            for p in pts:
+                q = px(p[0], p[1], X)
+                d.ellipse([q[0] - 3, q[1] - 3, q[0] + 3, q[1] + 3], outline=colour + (255,))
+            continue
+        q = [px(p[0], p[1], X) for p in pts]
+        if e.get("seen") == "none":
+            for a, b in zip(q[:-1], q[1:]):
+                dashed(d, a, b, colour + (230,), 2, 6, 5)
+        else:
+            d.line(q, fill=colour + (235,), width=2)
+    if title:
+        tag(d, (8, 8), title, fnt, anchor="la")
+    return im
+
+
+def side_by_side(images, gap=16, background=(255, 255, 255), align="top"):
+    w = sum(i.size[0] for i in images) + gap * (len(images) - 1)
+    h = max(i.size[1] for i in images)
+    out = Image.new("RGB", (w, h), background)
+    x = 0
+    for i in images:
+        out.paste(i, (x, 0 if align == "top" else h - i.size[1]))
+        x += i.size[0] + gap
+    return out
+
+
+def stacked(images, gap=16, background=(255, 255, 255)):
+    w = max(i.size[0] for i in images)
+    h = sum(i.size[1] for i in images) + gap * (len(images) - 1)
+    out = Image.new("RGB", (w, h), background)
+    y = 0
+    for i in images:
+        out.paste(i, (0, y))
+        y += i.size[1] + gap
+    return out
+
+
+def titled(img, title, fnt, sub=None, sub_font=None, pad=10):
+    """A picture with a heading above it."""
+    lines = [(title, fnt)] + ([(t, sub_font or fnt) for t in sub.split("\n")] if sub else [])
+    width = max([img.size[0]] + [int(f.getlength(t)) + 12 for t, f in lines])
+    hh = sum(int(f.size * 1.3) for _, f in lines) + pad
+    out = Image.new("RGB", (width, img.size[1] + hh), (255, 255, 255))
+    d = ImageDraw.Draw(out)
+    y = 4
+    for t, f in lines:
+        d.text((6, y), t, font=f, fill=INK if f is fnt else GREY)
+        y += int(f.size * 1.3)
+    out.paste(img, (0, hh))
+    return out
+
+
+def table(rows, fnt, bold, widths, title=None, pad=5):
+    """A plain table as an image. rows: lists of strings; the first row is the heading."""
+    step = int(fnt.size * 1.45)
+    w = sum(widths) + 2
+    h = step * len(rows) + (int(bold.size * 1.8) if title else 0) + 4
+    out = Image.new("RGB", (w, h), (255, 255, 255))
+    d = ImageDraw.Draw(out)
+    y = 2
+    if title:
+        d.text((4, y), title, font=bold, fill=INK)
+        y += int(bold.size * 1.8)
+    for i, r in enumerate(rows):
+        x = 0
+        if i == 0:
+            d.rectangle([0, y, w, y + step], fill=(232, 232, 232))
+        for c, wd in zip(r, widths):
+            d.text((x + pad, y + step / 2), str(c), font=bold if i == 0 else fnt, fill=INK, anchor="lm")
+            x += wd
+        d.line([(0, y + step), (w, y + step)], fill=LIGHT, width=1)
+        y += step
+    return out
+
+
+# ---------- the sheets
+
+def numbers(data):
+    """Dimensions and proportions (all in tiles), as given in elevation.json."""
+    out = {"unit": "one pavement tile", "camera_as_is": "the same painted points read without taking the lean of the house out",
+           "dimensions": [], "proportions": []}
+    val = {}
+    for m in data["measures"]:
+        row = {"what": m["what"], "tiles": round(m["value"], 2), "range": m["sure"], "group": m["group"]}
+        if "camera_as_is" in m:
+            row["camera_as_is"] = m["camera_as_is"]
+        out["dimensions"].append(row)
+        val[m["key"]] = m["value"]
+    for p in data["proportions"]:
+        a, b = val[p["a"]], val[p["b"]]
+        out["proportions"].append({"what": p["what"], "a": round(a, 2), "b": round(b, 2), "ratio": round(a / b, 3), "close_to": p["near"]})
+    return out
+
+
+def sheet_drawing(data, nums):
+    f_dim, f_lab, f_small, f_head, f_title = font(15), font(15), font(13), font(19, True), font(30, True)
+    fonts = (f_dim, f_lab)
+    main = elevation(data, (-2.4, 13.4), (-1.5, 17.7), 92, fonts, margin=(60, 16, 130, 44))
+    main.ticks(f_small)
+    left = [titled(main.im, "Street side of the house, seen square-on (depth Zr across, height H up; blue: lengths in tiles)", f_head)]
+    det = {}
+    for dt in data["details"]:
+        p = elevation(data, tuple(dt["z"]), tuple(dt["h"]), dt["s"], (font(14), font(14)), layer=dt["layer"], margin=(50, 10, 16, 36), weight=1.5)
+        p.ticks(f_small, every=dt.get("tick", 0.5), label_every=dt.get("tick_label", 0.5))
+        det[dt["layer"]] = titled(p.im, dt["title"], f_head, dt.get("sub"), f_small)
+    secs = [titled(section(data, sc, (font(14), font(14))).im, sc["title"], f_head, "blue: how far out\nfrom the wall", f_small) for sc in data["sections"]]
+    key = titled(key_drawing(data, (font(13), font(13))).im, "G. Behind the wall", f_head, "red, dashed: room and loggia from the\nfloor plan (Task II), not measured here", f_small)
+    bold = font(13, True)
+    rows = [["Dimension", "tiles", "range", "camera as is"]] + [[r["what"], fmt(r["tiles"]), r["range"], fmt(r["camera_as_is"]) if "camera_as_is" in r else ""] for r in nums["dimensions"]]
+    t1 = table(rows, f_small, bold, [400, 54, 160, 96], "Dimensions in tiles (last column: the same points without taking the lean out)")
+    rows = [["Proportion", "a : b", "ratio", "close to"]] + [[r["what"], f"{fmt(r['a'])} : {fmt(r['b'])}", f"{r['ratio']:.2f}", r["close_to"]] for r in nums["proportions"]]
+    t2 = table(rows, f_small, bold, [330, 120, 56, 110], "Proportions")
+    left.append(side_by_side([t1, t2], 30))
+    x0, y0, x1, y1 = data["front_crop"]["crop"]
+    front = Image.fromarray(elev.painting()[y0:y1, x0:x1].astype(np.uint8))
+    front = titled(front, "H. The ornament where the painting shows it square-on", f_head,
+                   "the same entablature on the front of the house, as painted\n(about 381 px to a tile); on the street side it is seen 7 degrees from edge-on", f_small)
+    right = stacked([side_by_side([det["window"], det["door"], key], 26),
+                     side_by_side([det["entablature"], secs[0], secs[1]], 26),
+                     side_by_side([det["loggia"], front], 26)], 26)
+    body = side_by_side([stacked(left, 24), right], 34)
+    head = Image.new("RGB", (body.size[0], 96), (255, 255, 255))
+    d = ImageDraw.Draw(head)
+    d.text((8, 4), data["title"], font=f_title, fill=INK)
+    d.text((8, 48), data["subtitle"], font=font(16), fill=GREY)
+    d.text((8, 70), data["subtitle2"], font=font(16), fill=GREY)
+    out = stacked([head, body], 8)
+    canvas = Image.new("RGB", (out.size[0] + 40, out.size[1] + 40), (255, 255, 255))
+    canvas.paste(out, (20, 20))
+    return canvas
+
+
+def sheet_painting(data):
+    f, fh, fs = font(14), font(19, True), font(13)
+    fonts = (f, f)
+    a = painting_view(data, (-1.6, 12.6), (-0.6, 17.6), 84, fonts)
+    main = titled(a.im, "The painting redrawn as a side view of the street face", fh,
+                  "Every height is taken in the plane of the face there (section E, F). Yellow: grid of one tile. Red: measured outlines that lie in the face.\n"
+                  "Grey: outside the painted surface. Parts that stand off the face come out displaced here; they are at the right, each in its own plane.", fs)
+    col = []
+    for pv in data["plane_views"]:
+        p = painting_view(data, tuple(pv["z"]), tuple(pv["h"]), pv["s"], fonts, X=pv["X"], grid=pv.get("grid", 0.5))
+        col.append(titled(p.im, pv["title"], fh))
+    x0, y0, x1, y1 = data["front_crop"]["crop"]
+    crop = Image.fromarray(elev.painting()[y0:y1, x0:x1].astype(np.uint8))
+    col.append(titled(crop, data["front_crop"]["title"], fh, data["front_crop"]["sub"], fs))
+    right = side_by_side([col[0], stacked(col[1:], 22)], 26)
+    out = side_by_side([main, right], 30)
+    canvas = Image.new("RGB", (out.size[0] + 40, out.size[1] + 40), (255, 255, 255))
+    canvas.paste(out, (20, 20))
+    return canvas
+
+
+def sheet_overlay(data):
+    f = font(18)
+    parts = [overlay(data, tuple(c["crop"]), c["scale"], f, c["title"]) for c in data["overlay_crops"]]
+    return titled(side_by_side(parts, 14), "Check: the measured side view projected back onto the painting", font(22, True),
+                  "red: walls, frames, sills, piers · yellow: openings · green: mouldings and courses · cyan: iron bars, pole, brackets · magenta: gilded parts · orange: jar and plant", font(15))
+
+
+def main():
+    data = load()
+    nums = numbers(data)
+    (HERE / "side_view_data.json").write_text(json.dumps(nums, indent=1), encoding="utf-8")
+    sheet_drawing(data, nums).save(HERE / "side_view.jpg", quality=90)
+    sheet_painting(data).save(HERE / "side_view_painting.jpg", quality=88)
+    sheet_overlay(data).save(HERE / "side_view_overlay.jpg", quality=88)
+    for r in nums["dimensions"]:
+        print(f"  {r['what']:58s} {r['tiles']:6.2f}  {r.get('camera_as_is', '')}")
+    for r in nums["proportions"]:
+        print(f"  {r['what']:58s} {r['a']:.2f} : {r['b']:.2f} = {r['ratio']:.3f}  {r['close_to']}")
+
+
+if __name__ == "__main__":
+    main()

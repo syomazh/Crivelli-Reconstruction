@@ -1,0 +1,3317 @@
+{
+ "zone": "masonry",
+ "elements": [
+  {
+   "id": "wall_face",
+   "name": "Street wall face of the ground storey",
+   "kind": "wall",
+   "shape": "rect",
+   "zh": [
+    [
+     0.03,
+     0.0
+    ],
+    [
+     11.06,
+     5.7
+    ]
+   ],
+   "plane_X": 2.0,
+   "pixels": [
+    [
+     1549.6,
+     3880.0
+    ],
+    [
+     1053.3,
+     2089.6
+    ]
+   ],
+   "seen": "part",
+   "confidence": "high",
+   "note": "Flat ashlar wall in the plane X = 2.0 from the pavement (H 0) to the lower edge of the grey moulding under the entablature (H 5.70). Near corner Zr 0.03, far corner Zr 11.06, length 11.03. Built of: quoin chains at both corners, a flush plinth course 0.39 high, 35 courses of thin long blocks with cream mortar joints, and a plain pinkish top course 5.558-5.70. Pierced by the window frame (Zr 0.975-2.83, H 2.31-5.558) and the door frame (Zr 6.275-8.90, H 0-5.558). Nothing is fixed to the masonry: no rings, holes, brackets or stains were found between the openings."
+  },
+  {
+   "id": "near_corner",
+   "name": "Near corner of the street wall (edge against the orange front strip)",
+   "kind": "wall",
+   "shape": "line",
+   "zh": [
+    [
+     0.009,
+     0.015
+    ],
+    [
+     0.027,
+     0.85
+    ],
+    [
+     0.027,
+     1.64
+    ],
+    [
+     0.034,
+     2.69
+    ],
+    [
+     0.035,
+     3.22
+    ],
+    [
+     0.038,
+     4.01
+    ],
+    [
+     0.033,
+     5.06
+    ],
+    [
+     0.048,
+     5.59
+    ]
+   ],
+   "plane_X": 2.0,
+   "pixels": [
+    [
+     1552.2,
+     3880
+    ],
+    [
+     1548.0,
+     3560
+    ],
+    [
+     1546.2,
+     3260
+    ],
+    [
+     1542.9,
+     2860
+    ],
+    [
+     1541.6,
+     2660
+    ],
+    [
+     1539.5,
+     2360
+    ],
+    [
+     1537.7,
+     1960
+    ],
+    [
+     1534.6,
+     1760
+    ]
+   ],
+   "seen": "all",
+   "confidence": "high",
+   "note": "Edge between the pinkish quoins of the street wall and the orange front strip, read by colour edge every 100 px. Zr 0.01 at the foot, 0.03 at mid height, 0.05 at the top: the painted edge leans 0.0083 px per px against the 0.006 of the house camera, i.e. upright within 0.04 tile. The top (H above 5.35) is partly overlapped by the leaves of the gilded capital of the front pilaster."
+  },
+  {
+   "id": "far_corner",
+   "name": "Far corner of the street wall",
+   "kind": "wall",
+   "shape": "line",
+   "zh": [
+    [
+     11.07,
+     0.6
+    ],
+    [
+     11.04,
+     1.5
+    ],
+    [
+     11.03,
+     2.7
+    ],
+    [
+     11.06,
+     3.3
+    ],
+    [
+     11.07,
+     3.9
+    ],
+    [
+     11.09,
+     4.2
+    ],
+    [
+     11.07,
+     4.8
+    ],
+    [
+     11.07,
+     5.4
+    ],
+    [
+     11.06,
+     5.7
+    ]
+   ],
+   "plane_X": 2.0,
+   "pixels": [
+    [
+     1057.2,
+     2770
+    ],
+    [
+     1056.9,
+     2650
+    ],
+    [
+     1056.1,
+     2490
+    ],
+    [
+     1055.2,
+     2410
+    ],
+    [
+     1054.5,
+     2330
+    ],
+    [
+     1054.1,
+     2290
+    ],
+    [
+     1053.9,
+     2210
+    ],
+    [
+     1053.3,
+     2130
+    ],
+    [
+     1053.4,
+     2090
+    ]
+   ],
+   "seen": "part",
+   "confidence": "high",
+   "note": "Free vertical edge, a dark line 2-5 px wide; the wall starts at x 1053.4 (top) to 1057.2 (H 0.6). Mean Zr 11.06 (range 11.03-11.09, no trend): upright, lean 0.0056 px per px. One pixel is 0.065 tile here. Hidden by the bishop's mitre between H 1.49 and 2.26 and by his cope below H 0.39. No return is visible (the far face is turned away). Beyond the edge, from the top down: a grey shaded strip, a pale stone frame and a brown marbled panel of the pier of the arch that crosses the street behind (y 2085-2420), its pink base (y 2420-2455), grey and white steps (y 2455-2640), and pink pavement with cross joints (y 2677-2782) lying at X 2.2-2.8, i.e. to the right of the wall plane: the ground behind the house's far end is open."
+  },
+  {
+   "id": "foot_line",
+   "name": "Foot of the wall on the pavement",
+   "kind": "wall",
+   "shape": "line",
+   "zh": [
+    [
+     0.03,
+     0.0
+    ],
+    [
+     6.275,
+     0.0
+    ],
+    [
+     8.9,
+     0.0
+    ],
+    [
+     9.95,
+     0.0
+    ],
+    [
+     11.06,
+     0.0
+    ]
+   ],
+   "plane_X": 2.0,
+   "pixels": [
+    [
+     1549.5,
+     3889
+    ],
+    [
+     1518.1,
+     3820
+    ],
+    [
+     1480.0,
+     3740
+    ],
+    [
+     1423.9,
+     3620
+    ],
+    [
+     1348.0,
+     3460
+    ],
+    [
+     1271.3,
+     3300
+    ],
+    [
+     1194.8,
+     3140
+    ],
+    [
+     1078,
+     2888
+    ]
+   ],
+   "seen": "part",
+   "confidence": "high",
+   "note": "Dark line where plinth and corner block meet the pavement, read every 40 px of height from Zr 0.29 to 5.29: one straight line, slope dy/dx 2.090 (model 2.095), passing 2.3 px from the vanishing point, H between -0.017 and 0.00. No step where the pale plinth begins at Zr 0.50. Hidden by the town model and the bishop from Zr 5.27 to the door frame, visible again 8.90-9.95, then hidden by the cope to the far corner."
+  },
+  {
+   "id": "plinth_near",
+   "name": "Plinth course, near part",
+   "kind": "band",
+   "shape": "rect",
+   "zh": [
+    [
+     0.505,
+     0.0
+    ],
+    [
+     6.275,
+     0.391
+    ]
+   ],
+   "plane_X": 2.0,
+   "pixels": [
+    [
+     1493.8,
+     3763.1
+    ],
+    [
+     1161.8,
+     2995.9
+    ]
+   ],
+   "seen": "part",
+   "confidence": "high",
+   "note": "Plain pale warm-grey stone course (about RGB 198,192,172), flush with the wall face: no moulding, no top surface, no shadow line; its top is an ordinary cream mortar joint at H 0.391. Starts against the bottom corner block at Zr 0.505 and stops against the door frame. No vertical joint is painted in the 4.8 tiles that can be seen (0.505-5.27). Hidden by the town model from Zr 4.4-5.27 on. Carries two cast shadows (see shadow_plinth_blade and shadow_model)."
+  },
+  {
+   "id": "plinth_far",
+   "name": "Plinth course, far part",
+   "kind": "band",
+   "shape": "rect",
+   "zh": [
+    [
+     8.9,
+     0.0
+    ],
+    [
+     9.88,
+     0.391
+    ]
+   ],
+   "plane_X": 2.0,
+   "pixels": [
+    [
+     1096.6,
+     2931.1
+    ],
+    [
+     1077.4,
+     2835.4
+    ]
+   ],
+   "seen": "part",
+   "confidence": "medium",
+   "note": "Same pale course between the door frame and the bottom far corner block; top joint at H 0.394; no vertical joint. Its end against the far corner block is a white vertical joint at x 1078 (Zr 9.86-9.91). The corner block beyond is hidden by the cope except a pinkish sliver."
+  },
+  {
+   "id": "quoins_near",
+   "name": "Quoin chain at the near corner",
+   "kind": "pier",
+   "shape": "polygon",
+   "zh": [
+    [
+     0.03,
+     0.0
+    ],
+    [
+     0.505,
+     0.0
+    ],
+    [
+     0.505,
+     0.391
+    ],
+    [
+     0.327,
+     0.391
+    ],
+    [
+     0.327,
+     0.667
+    ],
+    [
+     0.505,
+     0.667
+    ],
+    [
+     0.505,
+     0.962
+    ],
+    [
+     0.327,
+     0.962
+    ],
+    [
+     0.327,
+     1.25
+    ],
+    [
+     0.505,
+     1.25
+    ],
+    [
+     0.505,
+     1.556
+    ],
+    [
+     0.327,
+     1.556
+    ],
+    [
+     0.327,
+     1.857
+    ],
+    [
+     0.505,
+     1.857
+    ],
+    [
+     0.505,
+     2.139
+    ],
+    [
+     0.327,
+     2.139
+    ],
+    [
+     0.327,
+     2.427
+    ],
+    [
+     0.505,
+     2.427
+    ],
+    [
+     0.505,
+     2.732
+    ],
+    [
+     0.327,
+     2.732
+    ],
+    [
+     0.327,
+     3.028
+    ],
+    [
+     0.505,
+     3.028
+    ],
+    [
+     0.505,
+     3.334
+    ],
+    [
+     0.327,
+     3.334
+    ],
+    [
+     0.327,
+     3.625
+    ],
+    [
+     0.505,
+     3.625
+    ],
+    [
+     0.505,
+     3.917
+    ],
+    [
+     0.327,
+     3.917
+    ],
+    [
+     0.327,
+     4.215
+    ],
+    [
+     0.505,
+     4.215
+    ],
+    [
+     0.505,
+     4.515
+    ],
+    [
+     0.327,
+     4.515
+    ],
+    [
+     0.327,
+     4.818
+    ],
+    [
+     0.505,
+     4.818
+    ],
+    [
+     0.505,
+     5.109
+    ],
+    [
+     0.327,
+     5.109
+    ],
+    [
+     0.327,
+     5.4
+    ],
+    [
+     0.505,
+     5.4
+    ],
+    [
+     0.505,
+     5.79
+    ],
+    [
+     0.03,
+     5.79
+    ]
+   ],
+   "plane_X": 2.0,
+   "pixels": [
+    [
+     1549.6,
+     3880.0
+    ],
+    [
+     1493.8,
+     3763.1
+    ],
+    [
+     1493.0,
+     3625.8
+    ],
+    [
+     1512.9,
+     3663.6
+    ],
+    [
+     1512.3,
+     3563.9
+    ],
+    [
+     1492.4,
+     3528.8
+    ],
+    [
+     1491.8,
+     3425.1
+    ],
+    [
+     1511.6,
+     3457.3
+    ],
+    [
+     1511.0,
+     3353.2
+    ],
+    [
+     1491.2,
+     3324.0
+    ],
+    [
+     1490.5,
+     3216.4
+    ],
+    [
+     1510.3,
+     3242.7
+    ],
+    [
+     1509.7,
+     3133.9
+    ],
+    [
+     1489.9,
+     3110.7
+    ],
+    [
+     1489.3,
+     3011.6
+    ],
+    [
+     1509.1,
+     3032.0
+    ],
+    [
+     1508.5,
+     2928.0
+    ],
+    [
+     1488.7,
+     2910.4
+    ],
+    [
+     1488.0,
+     2803.3
+    ],
+    [
+     1507.8,
+     2817.8
+    ],
+    [
+     1507.1,
+     2710.8
+    ],
+    [
+     1487.4,
+     2699.3
+    ],
+    [
+     1486.8,
+     2591.8
+    ],
+    [
+     1506.5,
+     2600.3
+    ],
+    [
+     1505.9,
+     2495.1
+    ],
+    [
+     1486.2,
+     2489.5
+    ],
+    [
+     1485.5,
+     2386.9
+    ],
+    [
+     1505.2,
+     2389.6
+    ],
+    [
+     1504.6,
+     2282.0
+    ],
+    [
+     1484.9,
+     2282.2
+    ],
+    [
+     1484.3,
+     2176.8
+    ],
+    [
+     1503.9,
+     2173.6
+    ],
+    [
+     1503.3,
+     2064.1
+    ],
+    [
+     1483.6,
+     2070.4
+    ],
+    [
+     1483.0,
+     1968.1
+    ],
+    [
+     1502.6,
+     1959.0
+    ],
+    [
+     1502.0,
+     1853.8
+    ],
+    [
+     1482.4,
+     1865.9
+    ],
+    [
+     1481.6,
+     1728.8
+    ],
+    [
+     1536.4,
+     1684.2
+    ]
+   ],
+   "seen": "part",
+   "confidence": "high",
+   "note": "19 pinkish-buff corner blocks (about RGB 193,172,137), alternately long (to Zr 0.505, length 0.475) and short (to Zr 0.327, length 0.297), starting with a long one. Bed joints at H 0.391, 0.667, 0.962, 1.250, 1.556, 1.857, 2.139, 2.427, 2.732, 3.028, 3.334, 3.625, 3.917, 4.215, 4.515, 4.818, 5.109, 5.40. The bottom block is 0.391 high (the height of the plinth), blocks 2-18 are 0.295 +/- 0.008, the top block runs from 5.40 behind the moulding to at least 5.79. Each block is two masonry courses high. One side joint is drawn askew (Zr 0.49-0.51 at H 3.03-3.33). The same blocks show on the front as an orange strip 0.084 wide with joints at the same heights."
+  },
+  {
+   "id": "quoins_far",
+   "name": "Quoin chain at the far corner",
+   "kind": "pier",
+   "shape": "polygon",
+   "zh": [
+    [
+     11.06,
+     0.0
+    ],
+    [
+     9.945,
+     0.0
+    ],
+    [
+     9.945,
+     0.389
+    ],
+    [
+     10.28,
+     0.389
+    ],
+    [
+     10.28,
+     0.664
+    ],
+    [
+     9.945,
+     0.664
+    ],
+    [
+     9.945,
+     0.966
+    ],
+    [
+     10.28,
+     0.966
+    ],
+    [
+     10.28,
+     1.249
+    ],
+    [
+     9.945,
+     1.249
+    ],
+    [
+     9.945,
+     1.559
+    ],
+    [
+     10.28,
+     1.559
+    ],
+    [
+     10.28,
+     1.86
+    ],
+    [
+     9.945,
+     1.86
+    ],
+    [
+     9.945,
+     2.134
+    ],
+    [
+     10.28,
+     2.134
+    ],
+    [
+     10.28,
+     2.426
+    ],
+    [
+     9.945,
+     2.426
+    ],
+    [
+     9.945,
+     2.734
+    ],
+    [
+     10.28,
+     2.734
+    ],
+    [
+     10.28,
+     3.029
+    ],
+    [
+     9.945,
+     3.029
+    ],
+    [
+     9.945,
+     3.334
+    ],
+    [
+     10.28,
+     3.334
+    ],
+    [
+     10.28,
+     3.624
+    ],
+    [
+     9.945,
+     3.624
+    ],
+    [
+     9.945,
+     3.914
+    ],
+    [
+     10.28,
+     3.914
+    ],
+    [
+     10.28,
+     4.214
+    ],
+    [
+     9.945,
+     4.214
+    ],
+    [
+     9.945,
+     4.516
+    ],
+    [
+     10.28,
+     4.516
+    ],
+    [
+     10.28,
+     4.821
+    ],
+    [
+     9.945,
+     4.821
+    ],
+    [
+     9.945,
+     5.106
+    ],
+    [
+     10.28,
+     5.106
+    ],
+    [
+     10.28,
+     5.409
+    ],
+    [
+     9.945,
+     5.409
+    ],
+    [
+     9.945,
+     5.75
+    ],
+    [
+     11.06,
+     5.75
+    ]
+   ],
+   "plane_X": 2.0,
+   "pixels": [
+    [
+     1057.8,
+     2849.8
+    ],
+    [
+     1076.5,
+     2889.0
+    ],
+    [
+     1076.2,
+     2833.5
+    ],
+    [
+     1070.3,
+     2822.3
+    ],
+    [
+     1070.1,
+     2783.9
+    ],
+    [
+     1076.0,
+     2794.2
+    ],
+    [
+     1075.7,
+     2751.1
+    ],
+    [
+     1069.8,
+     2741.6
+    ],
+    [
+     1069.6,
+     2702.1
+    ],
+    [
+     1075.5,
+     2710.7
+    ],
+    [
+     1075.2,
+     2666.5
+    ],
+    [
+     1069.3,
+     2658.8
+    ],
+    [
+     1069.1,
+     2616.7
+    ],
+    [
+     1075.0,
+     2623.5
+    ],
+    [
+     1074.7,
+     2584.4
+    ],
+    [
+     1068.9,
+     2578.4
+    ],
+    [
+     1068.6,
+     2537.6
+    ],
+    [
+     1074.5,
+     2542.8
+    ],
+    [
+     1074.2,
+     2498.8
+    ],
+    [
+     1068.4,
+     2494.5
+    ],
+    [
+     1068.1,
+     2453.3
+    ],
+    [
+     1074.0,
+     2456.7
+    ],
+    [
+     1073.7,
+     2413.2
+    ],
+    [
+     1067.9,
+     2410.6
+    ],
+    [
+     1067.6,
+     2370.1
+    ],
+    [
+     1073.4,
+     2371.8
+    ],
+    [
+     1073.2,
+     2330.4
+    ],
+    [
+     1067.4,
+     2329.6
+    ],
+    [
+     1067.1,
+     2287.6
+    ],
+    [
+     1072.9,
+     2287.6
+    ],
+    [
+     1072.7,
+     2244.5
+    ],
+    [
+     1066.9,
+     2245.4
+    ],
+    [
+     1066.6,
+     2202.8
+    ],
+    [
+     1072.4,
+     2200.9
+    ],
+    [
+     1072.2,
+     2160.3
+    ],
+    [
+     1066.4,
+     2163.0
+    ],
+    [
+     1066.1,
+     2120.6
+    ],
+    [
+     1071.9,
+     2117.0
+    ],
+    [
+     1071.6,
+     2068.4
+    ],
+    [
+     1053.2,
+     2082.9
+    ]
+   ],
+   "seen": "part",
+   "confidence": "medium",
+   "note": "Same 19 pinkish-buff blocks (lighter here, about RGB 215,193,156) with the same bed-joint heights (within 0.01) and the same long/short order as at the near corner, but painted far too long: long blocks reach Zr 9.945 (length 1.115, 18 px), short ones Zr 10.28 (length 0.78, 13 px). Blocks of the near size would be 8 and 5 px wide here. Bottom block hidden by the cope, the blocks between H 1.49 and 2.26 by the mitre; the top is taken as 5.75 where the wall meets the end of the moulding."
+  },
+  {
+   "id": "top_band",
+   "name": "Pinkish top course under the moulding",
+   "kind": "band",
+   "shape": "rect",
+   "zh": [
+    [
+     0.505,
+     5.558
+    ],
+    [
+     9.945,
+     5.7
+    ]
+   ],
+   "plane_X": 2.0,
+   "pixels": [
+    [
+     1482.1,
+     1810.4
+    ],
+    [
+     1071.7,
+     2075.5
+    ]
+   ],
+   "seen": "part",
+   "confidence": "high",
+   "note": "Plain course of the same pinkish-buff stone as the quoins (about RGB 199,177,140), flush, 0.142 visible height; it runs over the heads of the window frame and the door frame, whose top edges lie on its lower joint (H 5.558). No vertical joint is painted in the parts seen except the two against the top quoins (Zr 0.505 and 9.93). Its upper edge is covered by the grey moulding; beside the near end of the moulding the same stone is seen up to H 5.79. Seen only between the bars of the grille from Zr 2.4 to 4.35."
+  },
+  {
+   "id": "wall_top_line",
+   "name": "Line where the wall face ends under the grey moulding",
+   "kind": "wall",
+   "shape": "line",
+   "zh": [
+    [
+     0.19,
+     5.701
+    ],
+    [
+     0.5,
+     5.699
+    ],
+    [
+     1.0,
+     5.701
+    ],
+    [
+     2.0,
+     5.699
+    ],
+    [
+     3.0,
+     5.697
+    ],
+    [
+     4.5,
+     5.697
+    ],
+    [
+     6.0,
+     5.696
+    ],
+    [
+     7.0,
+     5.696
+    ],
+    [
+     8.5,
+     5.697
+    ],
+    [
+     9.0,
+     5.691
+    ],
+    [
+     10.0,
+     5.691
+    ],
+    [
+     10.3,
+     5.691
+    ],
+    [
+     10.6,
+     5.712
+    ],
+    [
+     10.9,
+     5.734
+    ]
+   ],
+   "plane_X": 2.0,
+   "pixels": [
+    [
+     1517.2,
+     1732.9
+    ],
+    [
+     1482.3,
+     1760.4
+    ],
+    [
+     1432.6,
+     1797.9
+    ],
+    [
+     1351.9,
+     1860.5
+    ],
+    [
+     1289.3,
+     1909.1
+    ],
+    [
+     1217.8,
+     1963.9
+    ],
+    [
+     1164.3,
+     2005.1
+    ],
+    [
+     1135.5,
+     2027.2
+    ],
+    [
+     1099.7,
+     2054.4
+    ],
+    [
+     1089.4,
+     2063.2
+    ],
+    [
+     1070.7,
+     2077.5
+    ],
+    [
+     1065.5,
+     2081.5
+    ],
+    [
+     1060.6,
+     2082.4
+    ],
+    [
+     1055.7,
+     2083.1
+    ]
+   ],
+   "seen": "all",
+   "confidence": "high",
+   "note": "Lower edge of the dark underside of the grey moulding where it meets the wall, found as the brightness step in 27 columns. Level at H 5.70 from Zr 0.19 to 8.5, 5.69 at Zr 9-10.3; the last 0.5 tile rises to 5.73-5.75 where the moulding ends at the far corner (painting y 2082-2083). The moulding itself (H 5.70-5.79, standing out 0.146 at its near end) belongs to the entablature zone."
+  },
+  {
+   "id": "wall_beside_moulding_near",
+   "name": "Wall face beside the near end of the moulding",
+   "kind": "wall",
+   "shape": "rect",
+   "zh": [
+    [
+     0.03,
+     5.7
+    ],
+    [
+     0.19,
+     5.79
+    ]
+   ],
+   "plane_X": 2.0,
+   "pixels": [
+    [
+     1517,
+     1733
+    ],
+    [
+     1517,
+     1700
+    ],
+    [
+     1520,
+     1698
+    ],
+    [
+     1535,
+     1700
+    ]
+   ],
+   "seen": "part",
+   "confidence": "medium",
+   "note": "The grey moulding starts 0.16 tile in from the near corner (its cut end at x 1517, Zr 0.19). To the right of it the top quoin is seen to continue up to H 5.79, where the dark red-brown underside of the next band of the entablature begins. The corner itself is overlapped here by the gilded capital."
+  },
+  {
+   "id": "moulding_near_end",
+   "name": "Cut end of the grey moulding at the near corner (profile)",
+   "kind": "profile",
+   "shape": "line",
+   "zh": [
+    [
+     0.19,
+     5.701
+    ],
+    [
+     0.19,
+     5.79
+    ]
+   ],
+   "plane_X": 2.0,
+   "pixels": [
+    [
+     1517,
+     1733
+    ],
+    [
+     1498,
+     1735
+    ],
+    [
+     1490,
+     1722
+    ],
+    [
+     1475,
+     1720
+    ],
+    [
+     1463,
+     1701
+    ],
+    [
+     1517,
+     1700
+    ]
+   ],
+   "seen": "all",
+   "confidence": "medium",
+   "note": "Blue-grey end face in the frontal plane Zr 0.19 (seen edge-on in the side view), given here because it fixes the wall plane and the top of the wall. Outline as (X, H): (2.000, 5.701) (1.949, 5.696) (1.927, 5.731) (1.886, 5.736) (1.854, 5.788) (2.001, 5.790). The wall-side edge comes out at X 2.000-2.001, confirming the wall plane; projection 0.146 at the top, 0.05 at the bottom (method 2, near end). At the far end the nose of the moulding is at x 1045, which gives a projection of only 0.06 if that end is at the far corner."
+  },
+  {
+   "id": "front_strip",
+   "name": "Orange strip on the front beside the near corner (front faces of the quoins)",
+   "kind": "other",
+   "shape": "line",
+   "zh": [
+    [
+     0.0,
+     0.24
+    ],
+    [
+     0.0,
+     5.6
+    ]
+   ],
+   "plane_X": 2.0,
+   "pixels": [
+    [
+     1549,
+     3796
+    ],
+    [
+     1549,
+     3734
+    ],
+    [
+     1546,
+     3408
+    ],
+    [
+     1542,
+     2846
+    ],
+    [
+     1539,
+     2282
+    ],
+    [
+     1537,
+     1933
+    ]
+   ],
+   "seen": "part",
+   "confidence": "high",
+   "note": "Lies in the frontal plane Zr 0, from the corner (X 2.0) 0.084 tile to the left (32 px), up to the grey frame of the front pilaster; in the side view it is seen edge-on. Orange terracotta colour (about RGB 190,127,81) with 17 thin grey-white joints at H 0.404, 0.672, 0.966, 1.259, 1.559, 1.858, 2.141, 2.437, 2.734, 3.033, 3.329, 3.623, 3.915, 4.214, 4.510, 4.812, 5.129, each within 0.02 (mean 0.006) of a quoin joint of the street side. Below H 0.24 it is covered by the base of the front pilaster."
+  },
+  {
+   "id": "masonry_corner_to_window",
+   "name": "Coursed masonry between the near quoins and the window frame",
+   "kind": "wall",
+   "shape": "polygon",
+   "zh": [
+    [
+     0.327,
+     0.391
+    ],
+    [
+     0.975,
+     0.391
+    ],
+    [
+     0.975,
+     5.558
+    ],
+    [
+     0.505,
+     5.558
+    ],
+    [
+     0.505,
+     5.4
+    ],
+    [
+     0.327,
+     5.4
+    ]
+   ],
+   "plane_X": 2.0,
+   "pixels": [
+    [
+     1512.9,
+     3663.6
+    ],
+    [
+     1445.4,
+     3535.2
+    ],
+    [
+     1435.2,
+     1843.0
+    ],
+    [
+     1482.1,
+     1810.4
+    ],
+    [
+     1482.4,
+     1865.9
+    ],
+    [
+     1502.0,
+     1853.8
+    ]
+   ],
+   "seen": "all",
+   "confidence": "high",
+   "note": "Width 0.47 (beside long quoins) or 0.65 (beside short ones); the outline given ignores the teeth of the quoins. Every course is here: 35 courses, two per quoin, with one vertical joint or none in each (first value of each vj series when it is below 0.975)."
+  },
+  {
+   "id": "masonry_under_and_right_of_window",
+   "name": "Coursed masonry under the window and between window and door",
+   "kind": "wall",
+   "shape": "polygon",
+   "zh": [
+    [
+     0.975,
+     0.391
+    ],
+    [
+     6.275,
+     0.391
+    ],
+    [
+     6.275,
+     5.558
+    ],
+    [
+     2.83,
+     5.558
+    ],
+    [
+     2.83,
+     2.31
+    ],
+    [
+     0.975,
+     2.31
+    ]
+   ],
+   "plane_X": 2.0,
+   "pixels": [
+    [
+     1445.4,
+     3535.2
+    ],
+    [
+     1161.8,
+     2995.9
+    ],
+    [
+     1156.0,
+     2037.2
+    ],
+    [
+     1299.2,
+     1937.6
+    ],
+    [
+     1304.2,
+     2776.7
+    ],
+    [
+     1441.6,
+     2906.7
+    ]
+   ],
+   "seen": "part",
+   "confidence": "high",
+   "note": "Clear to see from Zr 0.975 to 6.275 below H 1.70 (except behind the town model) and from Zr 4.4 to 6.275 above. Between Zr 2.83 and 4.35 it is seen only between the bars of the grille, and from H 1.72 to 2.31 under the window it is covered by the picture of the sill and its bracket."
+  },
+  {
+   "id": "masonry_door_to_far_corner",
+   "name": "Coursed masonry between the door frame and the far quoins",
+   "kind": "wall",
+   "shape": "polygon",
+   "zh": [
+    [
+     8.9,
+     0.391
+    ],
+    [
+     10.28,
+     0.391
+    ],
+    [
+     10.28,
+     0.664
+    ],
+    [
+     9.945,
+     0.664
+    ],
+    [
+     9.945,
+     5.558
+    ],
+    [
+     8.9,
+     5.558
+    ]
+   ],
+   "plane_X": 2.0,
+   "pixels": [
+    [
+     1096.3,
+     2871.3
+    ],
+    [
+     1070.3,
+     2822.0
+    ],
+    [
+     1070.1,
+     2783.9
+    ],
+    [
+     1076.0,
+     2794.2
+    ],
+    [
+     1071.8,
+     2095.8
+    ],
+    [
+     1091.5,
+     2082.0
+    ]
+   ],
+   "seen": "part",
+   "confidence": "medium",
+   "note": "Width 1.05 beside long quoins, 1.38 beside short ones (38 px in the painting between x 1055 and 1093); the outline given ignores the teeth of the quoins. Same course heights as the near part, except that the first two courses above the plinth (0.391-0.556-0.667) are one undivided course here. One or two blocks per course."
+  },
+  {
+   "id": "window_takeout",
+   "name": "Part taken out of the masonry by the window frame",
+   "kind": "opening",
+   "shape": "rect",
+   "zh": [
+    [
+     0.975,
+     2.31
+    ],
+    [
+     2.83,
+     5.558
+    ]
+   ],
+   "plane_X": 2.0,
+   "pixels": [
+    [
+     1441.6,
+     2906.7
+    ],
+    [
+     1299.2,
+     1937.6
+    ]
+   ],
+   "seen": "part",
+   "confidence": "medium",
+   "note": "Outer edges of the pale stone window frame only (measured by another agent). Left edge: dark outline at Zr 0.975-0.99. Top: H 5.558, on a course joint. Right edge: a dark line at Zr 2.82 seen between the bars at ten heights, then a grille bar covers Zr 2.85-3.1; masonry is certain from Zr 3.1. Bottom: top of the sill at the wall, H about 2.31."
+  },
+  {
+   "id": "door_takeout",
+   "name": "Part taken out of the masonry by the door frame",
+   "kind": "opening",
+   "shape": "rect",
+   "zh": [
+    [
+     6.275,
+     0.0
+    ],
+    [
+     8.9,
+     5.558
+    ]
+   ],
+   "plane_X": 2.0,
+   "pixels": [
+    [
+     1162.2,
+     3068.5
+    ],
+    [
+     1091.5,
+     2082.0
+    ]
+   ],
+   "seen": "part",
+   "confidence": "high",
+   "note": "Outer edges of the pale stone door frame only (measured by another agent). Left edge: dark outline centred Zr 6.275; right edge Zr 8.88-8.90 (x 1093-1094.5); top H 5.557-5.564, the same course joint as the window head. The plinth stops against it on both sides."
+  },
+  {
+   "id": "shadow_model",
+   "name": "Cast shadow on masonry and plinth under the window",
+   "kind": "other",
+   "shape": "polygon",
+   "zh": [
+    [
+     2.05,
+     1.25
+    ],
+    [
+     2.3,
+     1.3
+    ],
+    [
+     2.6,
+     1.25
+    ],
+    [
+     2.9,
+     1.109
+    ],
+    [
+     3.14,
+     0.962
+    ],
+    [
+     3.39,
+     0.81
+    ],
+    [
+     3.52,
+     0.667
+    ],
+    [
+     3.7,
+     0.556
+    ],
+    [
+     3.89,
+     0.391
+    ],
+    [
+     3.93,
+     0.32
+    ],
+    [
+     4.05,
+     0.24
+    ],
+    [
+     4.18,
+     0.16
+    ],
+    [
+     4.28,
+     0.08
+    ],
+    [
+     4.37,
+     0.0
+    ],
+    [
+     2.86,
+     0.0
+    ],
+    [
+     2.82,
+     0.08
+    ],
+    [
+     2.77,
+     0.16
+    ],
+    [
+     2.66,
+     0.24
+    ],
+    [
+     2.55,
+     0.32
+    ],
+    [
+     2.49,
+     0.391
+    ],
+    [
+     2.45,
+     0.556
+    ],
+    [
+     2.35,
+     0.667
+    ],
+    [
+     2.21,
+     0.81
+    ],
+    [
+     2.12,
+     0.962
+    ],
+    [
+     2.05,
+     1.109
+    ]
+   ],
+   "plane_X": 2.0,
+   "pixels": [
+    [
+     1356.0,
+     3124.5
+    ],
+    [
+     1338.8,
+     3085.5
+    ],
+    [
+     1319.7,
+     3070.9
+    ],
+    [
+     1302.0,
+     3080.7
+    ],
+    [
+     1288.7,
+     3096.5
+    ],
+    [
+     1275.6,
+     3111.9
+    ],
+    [
+     1269.2,
+     3134.8
+    ],
+    [
+     1260.4,
+     3145.2
+    ],
+    [
+     1251.6,
+     3166.7
+    ],
+    [
+     1249.8,
+     3179.5
+    ],
+    [
+     1244.4,
+     3187.0
+    ],
+    [
+     1238.7,
+     3193.4
+    ],
+    [
+     1234.5,
+     3202.3
+    ],
+    [
+     1230.7,
+     3212.0
+    ],
+    [
+     1306.0,
+     3369.8
+    ],
+    [
+     1308.2,
+     3354.0
+    ],
+    [
+     1311.1,
+     3339.3
+    ],
+    [
+     1317.6,
+     3331.6
+    ],
+    [
+     1324.3,
+     3323.7
+    ],
+    [
+     1328.0,
+     3312.0
+    ],
+    [
+     1330.2,
+     3272.3
+    ],
+    [
+     1336.6,
+     3253.7
+    ],
+    [
+     1345.7,
+     3230.5
+    ],
+    [
+     1351.6,
+     3198.3
+    ],
+    [
+     1356.3,
+     3164.5
+    ]
+   ],
+   "seen": "all",
+   "confidence": "medium",
+   "note": "Paint, not architecture: a grey veil, about 0.82 of the lit brightness, over stones, mortar and plinth alike. Outline found from the darkening of the cream mortar along eight bed joints (edges to +/-0.03) and from brightness steps on the plinth at nine heights. Sharp edges on the plinth and on the right side; soft on the upper left; the top (H 1.25-1.30) is faint. Its right edge runs parallel to the lower edge of the bishop's town model, 0.1-0.5 tile nearer, with a lit sliver of wall between: the shadow of the model and of the arm that holds it."
+  },
+  {
+   "id": "shadow_plinth_blade",
+   "name": "Small pointed cast shadow on the plinth",
+   "kind": "other",
+   "shape": "polygon",
+   "zh": [
+    [
+     2.1,
+     0.35
+    ],
+    [
+     2.2,
+     0.32
+    ],
+    [
+     2.29,
+     0.28
+    ],
+    [
+     2.38,
+     0.24
+    ],
+    [
+     2.46,
+     0.2
+    ],
+    [
+     2.52,
+     0.16
+    ],
+    [
+     2.6,
+     0.12
+    ],
+    [
+     2.7,
+     0.08
+    ],
+    [
+     2.76,
+     0.04
+    ],
+    [
+     2.8,
+     0.0
+    ],
+    [
+     2.35,
+     0.0
+    ],
+    [
+     2.34,
+     0.04
+    ],
+    [
+     2.3,
+     0.08
+    ],
+    [
+     2.27,
+     0.16
+    ],
+    [
+     2.25,
+     0.2
+    ],
+    [
+     2.26,
+     0.24
+    ],
+    [
+     2.15,
+     0.28
+    ],
+    [
+     2.11,
+     0.32
+    ]
+   ],
+   "plane_X": 2.0,
+   "pixels": [
+    [
+     1354.0,
+     3373.0
+    ],
+    [
+     1347.2,
+     3368.0
+    ],
+    [
+     1341.2,
+     3367.3
+    ],
+    [
+     1335.3,
+     3366.5
+    ],
+    [
+     1330.2,
+     3367.1
+    ],
+    [
+     1326.4,
+     3370.2
+    ],
+    [
+     1321.5,
+     3370.7
+    ],
+    [
+     1315.4,
+     3368.7
+    ],
+    [
+     1311.9,
+     3371.7
+    ],
+    [
+     1309.6,
+     3377.2
+    ],
+    [
+     1337.6,
+     3436.0
+    ],
+    [
+     1338.2,
+     3426.5
+    ],
+    [
+     1340.8,
+     3421.0
+    ],
+    [
+     1342.7,
+     3403.0
+    ],
+    [
+     1344.0,
+     3394.7
+    ],
+    [
+     1343.2,
+     3382.3
+    ],
+    [
+     1350.7,
+     3385.9
+    ],
+    [
+     1353.4,
+     3380.1
+    ]
+   ],
+   "seen": "all",
+   "confidence": "medium",
+   "note": "Paint, not architecture: a grey blade on the plinth with its point up-left, separated from shadow_model by a lit strip 0.05-0.3 wide. In the painting it is the top of a shadow that lies on the pavement and climbs the plinth at x 1300-1349, y 3340-3443 (shadow of the figures in the street)."
+  },
+  {
+   "id": "hidden_town_model",
+   "name": "Wall hidden by the bishop's town model and hand",
+   "kind": "object",
+   "shape": "polygon",
+   "zh": [
+    [
+     3.22,
+     1.07
+    ],
+    [
+     3.3,
+     1.11
+    ],
+    [
+     4.37,
+     1.12
+    ],
+    [
+     4.37,
+     1.16
+    ],
+    [
+     4.55,
+     1.14
+    ],
+    [
+     4.55,
+     1.03
+    ],
+    [
+     5.0,
+     0.88
+    ],
+    [
+     5.5,
+     0.72
+    ],
+    [
+     6.0,
+     0.55
+    ],
+    [
+     6.275,
+     0.47
+    ],
+    [
+     6.275,
+     0.0
+    ],
+    [
+     5.27,
+     0.0
+    ],
+    [
+     5.0,
+     0.1
+    ],
+    [
+     4.6,
+     0.25
+    ],
+    [
+     4.2,
+     0.42
+    ],
+    [
+     3.8,
+     0.62
+    ],
+    [
+     3.5,
+     0.8
+    ]
+   ],
+   "plane_X": 2.0,
+   "pixels": [
+    [
+     1284.2,
+     3062.8
+    ],
+    [
+     1279.9,
+     3046.3
+    ],
+    [
+     1229.2,
+     2965.8
+    ],
+    [
+     1229.2,
+     2957.0
+    ],
+    [
+     1221.7,
+     2949.9
+    ],
+    [
+     1221.8,
+     2973.7
+    ],
+    [
+     1204.3,
+     2976.7
+    ],
+    [
+     1186.5,
+     2978.5
+    ],
+    [
+     1170.1,
+     2982.0
+    ],
+    [
+     1161.7,
+     2981.3
+    ],
+    [
+     1162.2,
+     3068.5
+    ],
+    [
+     1195.4,
+     3138.1
+    ],
+    [
+     1205.3,
+     3138.3
+    ],
+    [
+     1220.8,
+     3138.1
+    ],
+    [
+     1237.5,
+     3133.5
+    ],
+    [
+     1255.5,
+     3121.5
+    ],
+    [
+     1270.0,
+     3104.7
+    ]
+   ],
+   "seen": "none",
+   "confidence": "medium",
+   "note": "Region of the wall plane covered by the model of the town held in front of the wall (and, below it, by cope and hand). The model is not in the wall plane; this is only its outline as it falls on the plane X = 2. It goes on across the door."
+  },
+  {
+   "id": "hidden_sill_bracket",
+   "name": "Wall hidden by the picture of the window sill and its bracket",
+   "kind": "sill",
+   "shape": "polygon",
+   "zh": [
+    [
+     0.86,
+     2.31
+    ],
+    [
+     0.86,
+     2.27
+    ],
+    [
+     1.0,
+     2.19
+    ],
+    [
+     1.02,
+     1.93
+    ],
+    [
+     1.3,
+     1.86
+    ],
+    [
+     1.6,
+     1.82
+    ],
+    [
+     1.9,
+     1.81
+    ],
+    [
+     2.15,
+     1.72
+    ],
+    [
+     4.75,
+     1.72
+    ],
+    [
+     4.78,
+     1.78
+    ],
+    [
+     5.1,
+     1.8
+    ],
+    [
+     5.1,
+     1.84
+    ],
+    [
+     4.45,
+     2.0
+    ],
+    [
+     2.83,
+     2.0
+    ],
+    [
+     2.83,
+     2.31
+    ]
+   ],
+   "plane_X": 2.0,
+   "pixels": [
+    [
+     1452.6,
+     2917.1
+    ],
+    [
+     1452.6,
+     2930.4
+    ],
+    [
+     1439.5,
+     2943.7
+    ],
+    [
+     1438.1,
+     3026.4
+    ],
+    [
+     1413.3,
+     3019.9
+    ],
+    [
+     1388.6,
+     3003.0
+    ],
+    [
+     1365.8,
+     2978.7
+    ],
+    [
+     1348.2,
+     2982.6
+    ],
+    [
+     1212.9,
+     2814.6
+    ],
+    [
+     1211.7,
+     2800.5
+    ],
+    [
+     1199.5,
+     2781.6
+    ],
+    [
+     1199.4,
+     2773.4
+    ],
+    [
+     1224.7,
+     2768.7
+    ],
+    [
+     1304.7,
+     2856.8
+    ],
+    [
+     1304.2,
+     2776.7
+    ]
+   ],
+   "seen": "none",
+   "confidence": "medium",
+   "note": "The sill and its brown bracket stand out from the wall, so their picture falls on the wall plane displaced down and to the right; this is the masonry they cover (outline as seen on the plane X = 2, not the true shape of the sill)."
+  },
+  {
+   "id": "hidden_grille",
+   "name": "Wall seen only through the window grille",
+   "kind": "bar",
+   "shape": "polygon",
+   "zh": [
+    [
+     2.83,
+     2.0
+    ],
+    [
+     4.35,
+     2.0
+    ],
+    [
+     4.35,
+     5.67
+    ],
+    [
+     2.83,
+     5.67
+    ]
+   ],
+   "plane_X": 2.0,
+   "pixels": [
+    [
+     1304.7,
+     2856.8
+    ],
+    [
+     1228.9,
+     2773.3
+    ],
+    [
+     1224.1,
+     1965.1
+    ],
+    [
+     1299.0,
+     1908.7
+    ]
+   ],
+   "seen": "part",
+   "confidence": "medium",
+   "note": "The projecting iron cage of the window falls on the wall plane from Zr 2.38 to 4.35 and up to H 5.67. Right of the window frame (Zr 2.83-4.35) the masonry shows between the bars: bed joints can be followed, vertical joints not reliably."
+  },
+  {
+   "id": "hidden_mitre",
+   "name": "Wall hidden by the point of the bishop's mitre",
+   "kind": "object",
+   "shape": "polygon",
+   "zh": [
+    [
+     11.06,
+     2.26
+    ],
+    [
+     10.44,
+     2.35
+    ],
+    [
+     9.92,
+     2.41
+    ],
+    [
+     9.43,
+     2.42
+    ],
+    [
+     9.43,
+     2.33
+    ],
+    [
+     9.88,
+     2.1
+    ],
+    [
+     10.34,
+     1.86
+    ],
+    [
+     10.84,
+     1.61
+    ],
+    [
+     11.06,
+     1.49
+    ]
+   ],
+   "plane_X": 2.0,
+   "pixels": [
+    [
+     1056,
+     2548
+    ],
+    [
+     1066,
+     2546
+    ],
+    [
+     1075,
+     2545
+    ],
+    [
+     1084,
+     2552
+    ],
+    [
+     1084,
+     2565
+    ],
+    [
+     1076,
+     2590
+    ],
+    [
+     1068,
+     2615
+    ],
+    [
+     1060,
+     2640
+    ],
+    [
+     1056,
+     2650
+    ]
+   ],
+   "seen": "none",
+   "confidence": "medium",
+   "note": "Red and green jewels at the tip, then the edge of the mitre running down to the far corner."
+  },
+  {
+   "id": "hidden_cope",
+   "name": "Wall hidden by the bishop's cope at the far foot",
+   "kind": "object",
+   "shape": "polygon",
+   "zh": [
+    [
+     9.95,
+     0.0
+    ],
+    [
+     9.96,
+     0.3
+    ],
+    [
+     10.3,
+     0.365
+    ],
+    [
+     10.72,
+     0.377
+    ],
+    [
+     11.06,
+     0.39
+    ],
+    [
+     11.06,
+     0.0
+    ]
+   ],
+   "plane_X": 2.0,
+   "pixels": [
+    [
+     1078,
+     2888
+    ],
+    [
+     1076,
+     2845
+    ],
+    [
+     1070,
+     2825
+    ],
+    [
+     1063,
+     2810
+    ],
+    [
+     1057,
+     2797
+    ]
+   ],
+   "seen": "none",
+   "confidence": "medium",
+   "note": "Gold and green brocade covering the bottom far corner block and the far end of the foot line."
+  },
+  {
+   "id": "pavement_rows_at_foot",
+   "name": "Cross joints of the pavement where they meet the wall foot",
+   "kind": "other",
+   "shape": "points",
+   "zh": [
+    [
+     -0.005,
+     0.0
+    ],
+    [
+     1.013,
+     0.0
+    ],
+    [
+     2.022,
+     0.0
+    ],
+    [
+     3.029,
+     0.0
+    ],
+    [
+     4.04,
+     0.0
+    ],
+    [
+     5.024,
+     0.0
+    ]
+   ],
+   "plane_X": 2.0,
+   "pixels": [
+    [
+     1554,
+     3889.5
+    ],
+    [
+     1442.5,
+     3655.8
+    ],
+    [
+     1360.1,
+     3483.2
+    ],
+    [
+     1296.3,
+     3349.5
+    ],
+    [
+     1245.2,
+     3242.4
+    ],
+    [
+     1204.5,
+     3157.1
+    ]
+   ],
+   "seen": "all",
+   "confidence": "high",
+   "note": "Dark cross joints of the street pavement read just left of the wall foot (y 3889.5, 3655.8, 3483.2, 3349.5, 3242.4, 3157.1). They meet the wall at whole tiles within 0.04: the Zr scale of the side view is the tile grid."
+  }
+ ],
+ "series": [
+  {
+   "id": "bed_joints",
+   "name": "Heights of all horizontal mortar joints of the masonry",
+   "axis": "H",
+   "values": [
+    0.391,
+    0.556,
+    0.667,
+    0.81,
+    0.962,
+    1.109,
+    1.25,
+    1.373,
+    1.556,
+    1.692,
+    1.857,
+    1.984,
+    2.139,
+    2.26,
+    2.427,
+    2.594,
+    2.732,
+    2.943,
+    3.028,
+    3.172,
+    3.334,
+    3.447,
+    3.625,
+    3.784,
+    3.917,
+    4.067,
+    4.215,
+    4.283,
+    4.515,
+    4.696,
+    4.818,
+    4.95,
+    5.109,
+    5.289,
+    5.445,
+    5.558
+   ],
+   "at": "Zr 0.5 to 9.95 (mean of four strips: Zr 0.55-0.95, 1.1-3.0, 4.6-6.2, 8.95-9.9)",
+   "note": "36 joints: the first is the top of the plinth, the last the underside of the pinkish top course (which ends at H 5.70 under the moulding). 35 courses between them, heights 0.068 to 0.232, mean 0.148. The joint at 0.556 is missing in the far part. Every second joint (0.391, 0.667, 0.962 ...) is also a quoin joint; the top quoin joint is at 5.40, not on a course joint."
+  },
+  {
+   "id": "bed_joints_far",
+   "name": "The same joints read in the far strip alone",
+   "axis": "H",
+   "values": [
+    0.394,
+    0.681,
+    0.816,
+    0.966,
+    1.114,
+    1.254,
+    1.376,
+    1.556,
+    1.701,
+    1.861,
+    1.984,
+    2.141,
+    2.261,
+    2.419,
+    2.599,
+    2.729,
+    2.946,
+    3.026,
+    3.171,
+    3.339,
+    3.451,
+    3.626,
+    3.784,
+    3.916,
+    4.069,
+    4.214,
+    4.284,
+    4.519,
+    4.699,
+    4.821,
+    4.954,
+    5.109,
+    5.286,
+    5.446,
+    5.564
+   ],
+   "at": "Zr 8.95 to 9.9",
+   "note": "For comparison, the near strip (Zr 0.55-0.95) gives 0.389, 0.553, 0.661, 0.805, 0.959, 1.105, 1.247, 1.369, 1.551, 1.687, 1.851, 1.983, 2.137, 2.255, 2.433, 2.587, 2.731, 2.941, 3.027, 3.171, 3.329, 3.443, 3.623, 3.781, 3.917, 4.063, 4.215, 4.281, 4.513, 4.693, 4.815, 4.947, 5.109, 5.289, 5.445, 5.555. Mean difference 0.005, largest 0.020."
+  },
+  {
+   "id": "quoin_joints_near",
+   "name": "Bed joints of the near quoins",
+   "axis": "H",
+   "values": [
+    0.391,
+    0.667,
+    0.962,
+    1.25,
+    1.556,
+    1.857,
+    2.139,
+    2.427,
+    2.732,
+    3.028,
+    3.334,
+    3.625,
+    3.917,
+    4.215,
+    4.515,
+    4.818,
+    5.109,
+    5.4
+   ],
+   "at": "Zr 0.03 to 0.327 / 0.505",
+   "note": "18 joints, 19 blocks."
+  },
+  {
+   "id": "quoin_joints_far",
+   "name": "Bed joints of the far quoins",
+   "axis": "H",
+   "values": [
+    0.389,
+    0.664,
+    0.966,
+    1.249,
+    1.559,
+    2.134,
+    2.426,
+    2.734,
+    3.029,
+    3.334,
+    3.624,
+    3.914,
+    4.214,
+    4.516,
+    4.821,
+    5.106,
+    5.409
+   ],
+   "at": "Zr 10.4 to 11.05",
+   "note": "The joint near 1.86 is hidden by the mitre."
+  },
+  {
+   "id": "front_strip_joints",
+   "name": "Joints of the orange strip on the front",
+   "axis": "H",
+   "values": [
+    0.404,
+    0.672,
+    0.966,
+    1.259,
+    1.559,
+    1.858,
+    2.141,
+    2.437,
+    2.734,
+    3.033,
+    3.329,
+    3.623,
+    3.915,
+    4.214,
+    4.51,
+    4.812,
+    5.129
+   ],
+   "at": "frontal plane Zr 0, X 1.92 to 2.0",
+   "note": "Painting y 3734, 3632, 3520, 3408, 3294, 3180, 3072, 2959, 2846, 2732, 2619, 2507, 2396, 2282, 2169, 2054, 1933."
+  },
+  {
+   "id": "quoin_side_edges_near",
+   "name": "Side joints of the near quoins, bottom to top",
+   "axis": "Zr",
+   "values": [
+    0.501,
+    0.324,
+    0.499,
+    0.33,
+    0.502,
+    0.328,
+    0.505,
+    0.321,
+    0.506,
+    0.323,
+    0.501,
+    0.325,
+    0.51,
+    0.338,
+    0.513,
+    0.325,
+    0.5,
+    0.334,
+    0.505
+   ],
+   "at": "one value per quoin 1..19",
+   "note": "Centres of the white side joints; long and short alternate. The corner is at Zr 0.03."
+  },
+  {
+   "id": "quoin_side_edges_far",
+   "name": "Side joints of the far quoins, bottom to top",
+   "axis": "Zr",
+   "values": [
+    9.88,
+    10.3,
+    9.94,
+    10.3,
+    9.93,
+    10.26,
+    9.93,
+    10.21,
+    9.93,
+    10.3,
+    9.94,
+    10.27,
+    9.97,
+    10.26,
+    10.0,
+    10.29,
+    9.96,
+    10.28,
+    9.93
+   ],
+   "at": "one value per quoin 1..19",
+   "note": "The corner is at Zr 11.06. Quoins 7-8 (H 1.86-2.43) are partly behind the mitre; one pixel is 0.065 tile."
+  },
+  {
+   "id": "vj_c01",
+   "name": "Vertical joints of course 01 (H 0.391-0.556)",
+   "axis": "Zr",
+   "values": [
+    0.579,
+    1.051,
+    1.584,
+    2.156,
+    2.776,
+    3.439,
+    4.164,
+    5.734,
+    9.84
+   ],
+   "at": "H 0.391-0.556",
+   "note": "Hidden 4.45-5.45. Beyond the door this course and c02 are one. Centres of the vertical joints, without the ends at quoins, frames and plinth. Readable ranges: Zr 0.33 or 0.505 to 0.975; 0.975 to 6.2 below H 1.70; 4.4 to 6.2 above H 1.70 (2.83 to 4.4 is behind the grille and not read); 8.95 to 9.9 or 10.2."
+  },
+  {
+   "id": "vj_c02",
+   "name": "Vertical joints of course 02 (H 0.556-0.667)",
+   "axis": "Zr",
+   "values": [
+    0.769,
+    1.414,
+    2.009,
+    2.561,
+    3.124,
+    3.811
+   ],
+   "at": "H 0.556-0.667",
+   "note": "Hidden 3.9-5.95. Ranges as in vj_c01."
+  },
+  {
+   "id": "vj_c03",
+   "name": "Vertical joints of course 03 (H 0.667-0.810)",
+   "axis": "Zr",
+   "values": [
+    0.931,
+    1.199,
+    1.644,
+    2.176,
+    2.739,
+    3.439,
+    5.841,
+    9.5
+   ],
+   "at": "H 0.667-0.810",
+   "note": "Hidden 3.75-5.6. Ranges as in vj_c01."
+  },
+  {
+   "id": "vj_c04",
+   "name": "Vertical joints of course 04 (H 0.810-0.962)",
+   "axis": "Zr",
+   "values": [
+    0.801,
+    1.384,
+    1.974,
+    2.491,
+    3.244,
+    5.596
+   ],
+   "at": "H 0.810-0.962",
+   "note": "Hidden 3.45-5.25. Ranges as in vj_c01."
+  },
+  {
+   "id": "vj_c05",
+   "name": "Vertical joints of course 05 (H 0.962-1.109)",
+   "axis": "Zr",
+   "values": [
+    0.611,
+    1.149,
+    1.741,
+    2.301,
+    2.904,
+    5.059,
+    5.891,
+    9.71
+   ],
+   "at": "H 0.962-1.109",
+   "note": "Hidden 3.25-4.75. Ranges as in vj_c01."
+  },
+  {
+   "id": "vj_c06",
+   "name": "Vertical joints of course 06 (H 1.109-1.250)",
+   "axis": "Zr",
+   "values": [
+    0.824,
+    1.496,
+    2.131,
+    2.714,
+    3.149,
+    3.649,
+    4.586,
+    5.501
+   ],
+   "at": "H 1.109-1.250",
+   "note": "Complete to the door. Ranges as in vj_c01."
+  },
+  {
+   "id": "vj_c07",
+   "name": "Vertical joints of course 07 (H 1.250-1.373)",
+   "axis": "Zr",
+   "values": [
+    0.699,
+    1.246,
+    1.829,
+    2.484,
+    3.314,
+    4.069,
+    4.969,
+    5.791,
+    9.54
+   ],
+   "at": "H 1.250-1.373",
+   "note": "Complete to the door. Ranges as in vj_c01."
+  },
+  {
+   "id": "vj_c08",
+   "name": "Vertical joints of course 08 (H 1.373-1.556)",
+   "axis": "Zr",
+   "values": [
+    0.839,
+    1.416,
+    2.136,
+    2.939,
+    3.701,
+    4.711,
+    5.576
+   ],
+   "at": "H 1.373-1.556",
+   "note": "Complete to the door. Ranges as in vj_c01."
+  },
+  {
+   "id": "vj_c09",
+   "name": "Vertical joints of course 09 (H 1.556-1.692)",
+   "axis": "Zr",
+   "values": [
+    0.614,
+    1.251,
+    1.954,
+    2.696,
+    3.556,
+    4.314,
+    5.256,
+    9.5
+   ],
+   "at": "H 1.556-1.692",
+   "note": "Complete to the door. Ranges as in vj_c01."
+  },
+  {
+   "id": "vj_c10",
+   "name": "Vertical joints of course 10 (H 1.692-1.857)",
+   "axis": "Zr",
+   "values": [
+    0.819,
+    5.48
+   ],
+   "at": "H 1.692-1.857",
+   "note": "Hidden 0.95-5.0 by the picture of the sill. Ranges as in vj_c01."
+  },
+  {
+   "id": "vj_c11",
+   "name": "Vertical joints of course 11 (H 1.857-1.984)",
+   "axis": "Zr",
+   "values": [
+    0.909,
+    5.17,
+    9.56
+   ],
+   "at": "H 1.857-1.984",
+   "note": "Hidden 1.0-4.4. Ranges as in vj_c01."
+  },
+  {
+   "id": "vj_c12",
+   "name": "Vertical joints of course 12 (H 1.984-2.139)",
+   "axis": "Zr",
+   "values": [
+    0.744,
+    4.39,
+    5.41
+   ],
+   "at": "H 1.984-2.139",
+   "note": "Ranges as in vj_c01."
+  },
+  {
+   "id": "vj_c13",
+   "name": "Vertical joints of course 13 (H 2.139-2.260)",
+   "axis": "Zr",
+   "values": [
+    0.629,
+    4.89
+   ],
+   "at": "H 2.139-2.260",
+   "note": "Ranges as in vj_c01."
+  },
+  {
+   "id": "vj_c14",
+   "name": "Vertical joints of course 14 (H 2.260-2.427)",
+   "axis": "Zr",
+   "values": [
+    0.764,
+    4.48,
+    5.47,
+    9.33
+   ],
+   "at": "H 2.260-2.427",
+   "note": "Ranges as in vj_c01."
+  },
+  {
+   "id": "vj_c15",
+   "name": "Vertical joints of course 15 (H 2.427-2.594)",
+   "axis": "Zr",
+   "values": [
+    5.12
+   ],
+   "at": "H 2.427-2.594",
+   "note": "Ranges as in vj_c01."
+  },
+  {
+   "id": "vj_c16",
+   "name": "Vertical joints of course 16 (H 2.594-2.732)",
+   "axis": "Zr",
+   "values": [
+    0.769,
+    5.38
+   ],
+   "at": "H 2.594-2.732",
+   "note": "Ranges as in vj_c01."
+  },
+  {
+   "id": "vj_c17",
+   "name": "Vertical joints of course 17 (H 2.732-2.943)",
+   "axis": "Zr",
+   "values": [
+    0.621,
+    4.97,
+    9.41
+   ],
+   "at": "H 2.732-2.943",
+   "note": "Ranges as in vj_c01."
+  },
+  {
+   "id": "vj_c18",
+   "name": "Vertical joints of course 18 (H 2.943-3.028)",
+   "axis": "Zr",
+   "values": [
+    0.841,
+    4.38,
+    5.58,
+    9.84
+   ],
+   "at": "H 2.943-3.028",
+   "note": "Ranges as in vj_c01."
+  },
+  {
+   "id": "vj_c19",
+   "name": "Vertical joints of course 19 (H 3.028-3.172)",
+   "axis": "Zr",
+   "values": [
+    5.23
+   ],
+   "at": "H 3.028-3.172",
+   "note": "Ranges as in vj_c01."
+  },
+  {
+   "id": "vj_c20",
+   "name": "Vertical joints of course 20 (H 3.172-3.334)",
+   "axis": "Zr",
+   "values": [
+    4.65,
+    5.82
+   ],
+   "at": "H 3.172-3.334",
+   "note": "Ranges as in vj_c01."
+  },
+  {
+   "id": "vj_c21",
+   "name": "Vertical joints of course 21 (H 3.334-3.447)",
+   "axis": "Zr",
+   "values": [
+    0.751,
+    5.33,
+    9.92
+   ],
+   "at": "H 3.334-3.447",
+   "note": "Ranges as in vj_c01."
+  },
+  {
+   "id": "vj_c22",
+   "name": "Vertical joints of course 22 (H 3.447-3.625)",
+   "axis": "Zr",
+   "values": [
+    4.97,
+    9.53
+   ],
+   "at": "H 3.447-3.625",
+   "note": "Ranges as in vj_c01."
+  },
+  {
+   "id": "vj_c23",
+   "name": "Vertical joints of course 23 (H 3.625-3.784)",
+   "axis": "Zr",
+   "values": [
+    0.776,
+    5.47
+   ],
+   "at": "H 3.625-3.784",
+   "note": "Ranges as in vj_c01."
+  },
+  {
+   "id": "vj_c24",
+   "name": "Vertical joints of course 24 (H 3.784-3.917)",
+   "axis": "Zr",
+   "values": [
+    5.07
+   ],
+   "at": "H 3.784-3.917",
+   "note": "Ranges as in vj_c01."
+  },
+  {
+   "id": "vj_c25",
+   "name": "Vertical joints of course 25 (H 3.917-4.067)",
+   "axis": "Zr",
+   "values": [
+    0.689,
+    4.52,
+    9.57
+   ],
+   "at": "H 3.917-4.067",
+   "note": "Ranges as in vj_c01."
+  },
+  {
+   "id": "vj_c26",
+   "name": "Vertical joints of course 26 (H 4.067-4.215)",
+   "axis": "Zr",
+   "values": [
+    5.4
+   ],
+   "at": "H 4.067-4.215",
+   "note": "Ranges as in vj_c01."
+  },
+  {
+   "id": "vj_c27",
+   "name": "Vertical joints of course 27 (H 4.215-4.283)",
+   "axis": "Zr",
+   "values": [
+    0.799,
+    5.11,
+    9.29
+   ],
+   "at": "H 4.215-4.283",
+   "note": "Ranges as in vj_c01."
+  },
+  {
+   "id": "vj_c28",
+   "name": "Vertical joints of course 28 (H 4.283-4.515)",
+   "axis": "Zr",
+   "values": [
+    4.61,
+    5.85
+   ],
+   "at": "H 4.283-4.515",
+   "note": "Ranges as in vj_c01."
+  },
+  {
+   "id": "vj_c29",
+   "name": "Vertical joints of course 29 (H 4.515-4.696)",
+   "axis": "Zr",
+   "values": [
+    0.721,
+    5.1,
+    9.7
+   ],
+   "at": "H 4.515-4.696",
+   "note": "Ranges as in vj_c01."
+  },
+  {
+   "id": "vj_c30",
+   "name": "Vertical joints of course 30 (H 4.696-4.818)",
+   "axis": "Zr",
+   "values": [
+    4.6
+   ],
+   "at": "H 4.696-4.818",
+   "note": "Ranges as in vj_c01."
+  },
+  {
+   "id": "vj_c31",
+   "name": "Vertical joints of course 31 (H 4.818-4.950)",
+   "axis": "Zr",
+   "values": [
+    5.46
+   ],
+   "at": "H 4.818-4.950",
+   "note": "Ranges as in vj_c01."
+  },
+  {
+   "id": "vj_c32",
+   "name": "Vertical joints of course 32 (H 4.950-5.109)",
+   "axis": "Zr",
+   "values": [
+    0.824,
+    4.82
+   ],
+   "at": "H 4.950-5.109",
+   "note": "Ranges as in vj_c01."
+  },
+  {
+   "id": "vj_c33",
+   "name": "Vertical joints of course 33 (H 5.109-5.289)",
+   "axis": "Zr",
+   "values": [
+    0.679,
+    5.56
+   ],
+   "at": "H 5.109-5.289",
+   "note": "Ranges as in vj_c01."
+  },
+  {
+   "id": "vj_c34",
+   "name": "Vertical joints of course 34 (H 5.289-5.445)",
+   "axis": "Zr",
+   "values": [
+    5.19,
+    9.66
+   ],
+   "at": "H 5.289-5.445",
+   "note": "Ranges as in vj_c01."
+  },
+  {
+   "id": "vj_c35",
+   "name": "Vertical joints of course 35 (H 5.445-5.558)",
+   "axis": "Zr",
+   "values": [
+    5.49
+   ],
+   "at": "H 5.445-5.558",
+   "note": "Ranges as in vj_c01."
+  }
+ ],
+ "measures": [
+  {
+   "name": "near_corner_Zr",
+   "value": 0.03,
+   "how": "colour edge between pinkish wall and orange front strip at 17 heights; 0.01 at the foot, 0.05 at H 5.6"
+  },
+  {
+   "name": "far_corner_Zr",
+   "value": 11.06,
+   "how": "brightness edge at 15 heights between y 2090 and 2770; range 11.03-11.09"
+  },
+  {
+   "name": "wall_length",
+   "value": 11.03,
+   "how": "far corner 11.06 minus near corner 0.03"
+  },
+  {
+   "name": "wall_height_to_moulding",
+   "value": 5.7,
+   "how": "lower edge of the grey moulding on the wall, 27 columns, 5.69-5.70"
+  },
+  {
+   "name": "wall_face_height_seen_beside_moulding",
+   "value": 5.79,
+   "how": "top quoin beside the cut near end of the moulding, pixel (1520, 1698)"
+  },
+  {
+   "name": "length_to_height",
+   "value": 1.935,
+   "how": "11.03 / 5.70"
+  },
+  {
+   "name": "plinth_height",
+   "value": 0.391,
+   "how": "top joint 0.389-0.394 in four strips"
+  },
+  {
+   "name": "plinth_projection",
+   "value": 0.0,
+   "how": "foot line of corner block and plinth is one straight line (step under 1 px = 0.005 tile); no top surface seen although the eye is 3.8 above it; method 1 (near corner) and method 2 (far end) both give 0"
+  },
+  {
+   "name": "course_count",
+   "value": 35,
+   "how": "bed joints 0.391 ... 5.558, plus the plinth below and the pinkish top course above"
+  },
+  {
+   "name": "course_height_mean",
+   "value": 0.148,
+   "how": "(5.558 - 0.391) / 35; single courses 0.068 to 0.232, sd 0.031"
+  },
+  {
+   "name": "quoin_count_per_corner",
+   "value": 19,
+   "how": "counted at the near corner; the same joints at the far corner"
+  },
+  {
+   "name": "quoin_height",
+   "value": 0.2946,
+   "how": "(5.40 - 0.391) / 17 for blocks 2-18, sd 0.008; bottom block 0.391; top block 0.30 seen, 0.39 to H 5.79"
+  },
+  {
+   "name": "quoin_length_near_long",
+   "value": 0.475,
+   "how": "0.505 - 0.03 (55 px)"
+  },
+  {
+   "name": "quoin_length_near_short",
+   "value": 0.297,
+   "how": "0.327 - 0.03 (35.5 px)"
+  },
+  {
+   "name": "quoin_length_far_long",
+   "value": 1.115,
+   "how": "11.06 - 9.945 (18 px)"
+  },
+  {
+   "name": "quoin_length_far_short",
+   "value": 0.78,
+   "how": "11.06 - 10.28 (13 px)"
+  },
+  {
+   "name": "quoin_far_to_near_length",
+   "value": 2.35,
+   "how": "1.115 / 0.475 (short blocks 0.78 / 0.297 = 2.63)"
+  },
+  {
+   "name": "block_length_near",
+   "value": 0.572,
+   "how": "mean of 20 whole blocks centred Zr 0.5-2, courses c01-c09 (sd 0.10)"
+  },
+  {
+   "name": "block_length_middle",
+   "value": 0.648,
+   "how": "mean of 20 whole blocks centred Zr 2-3.5 (sd 0.12)"
+  },
+  {
+   "name": "block_length_toward_door",
+   "value": 0.86,
+   "how": "mean of 11 whole blocks centred Zr 3.5-6 (sd 0.09); 1.0-1.25 in the upper courses"
+  },
+  {
+   "name": "block_length_growth_per_tile",
+   "value": 0.085,
+   "how": "fit of 51 blocks: length = 0.444 + 0.085 Zr, r = 0.73"
+  },
+  {
+   "name": "block_length_to_height",
+   "value": 4.5,
+   "how": "0.664 mean length / 0.148 mean course height"
+  },
+  {
+   "name": "mortar_joint_thickness",
+   "value": 0.014,
+   "how": "half-height width of bed joints: 4.5 px at Zr 0.7, 2.9 px at Zr 5.4 (0.013-0.015 tile), 3 px at Zr 9.4 (0.020 tile)"
+  },
+  {
+   "name": "top_course_visible_height",
+   "value": 0.142,
+   "how": "5.70 - 5.558"
+  },
+  {
+   "name": "panel_corner_to_window",
+   "value": 0.945,
+   "how": "0.975 - 0.03"
+  },
+  {
+   "name": "panel_window_to_door",
+   "value": 3.445,
+   "how": "6.275 - 2.83 (window frame edge between 2.82 and 3.0)"
+  },
+  {
+   "name": "panel_door_to_far_corner",
+   "value": 2.16,
+   "how": "11.06 - 8.90"
+  },
+  {
+   "name": "window_frame_width_taken",
+   "value": 1.855,
+   "how": "2.83 - 0.975"
+  },
+  {
+   "name": "door_frame_width_taken",
+   "value": 2.625,
+   "how": "8.90 - 6.275"
+  },
+  {
+   "name": "front_strip_width",
+   "value": 0.084,
+   "how": "32 px at four heights x 5.953 / 2269"
+  },
+  {
+   "name": "bed_joint_level_error_near_to_far",
+   "value": 0.005,
+   "how": "mean absolute difference of 35 joint heights between Zr 0.55-0.95 and Zr 8.95-9.9; largest 0.020"
+  },
+  {
+   "name": "foot_line_slope",
+   "value": 2.09,
+   "how": "dy/dx of the fitted foot line; 4.19 / 2 = 2.095 expected"
+  },
+  {
+   "name": "near_corner_lean",
+   "value": 0.0083,
+   "how": "px per px, fitted to the edge from y 1760 to 3880 (house camera: 0.006)"
+  },
+  {
+   "name": "far_corner_lean",
+   "value": 0.0056,
+   "how": "px per px, from y 2090 to 2770"
+  },
+  {
+   "name": "shadow_darkening",
+   "value": 0.82,
+   "how": "mortar brightness inside shadow_model about 160 against 195 outside"
+  },
+  {
+   "name": "moulding_near_end_projection",
+   "value": 0.146,
+   "how": "end face in the frontal plane Zr 0.19: X 1.854 at its top outer corner (method 2)"
+  }
+ ],
+ "consistent": [
+  "Bed joints are level over the whole wall: 35 joint heights read at Zr 0.55-0.95 and at Zr 8.95-9.9 differ by 0.005 on average (largest 0.020, under 1 px at the far end); all joint lines run to the vanishing point.",
+  "Foot of the wall: one straight line from Zr 0.29 to 5.29, slope 2.090 against 2.095, passing 2.3 px from V; H -0.017 to 0.00. The wall stands on the plane X = 2.0 at H 0.",
+  "Pavement cross joints meet the wall foot at Zr -0.005, 1.013, 2.022, 3.029, 4.040, 5.024: the tile grid and the wall agree within 0.04.",
+  "Wall top under the moulding is level: H 5.70 from Zr 0.19 to 8.5, 5.69 to Zr 10.3 (27 columns).",
+  "Both corners are upright in the house camera: near corner Zr 0.01-0.05, far corner 11.03-11.09 over the full height.",
+  "Quoins: 19 at each corner, the same bed joints at both (within 0.01) and the same long/short order; 17 of them 0.295 high (sd 0.008); every quoin is two courses high (quoin joints fall on every second bed joint up to 5.109).",
+  "The quoin joints on the street side continue on the orange front strip: 17 joints agree within 0.02 (mean 0.006).",
+  "Window head and door head lie on the same bed joint, H 5.558, and the pinkish top course runs over both.",
+  "The plinth top (0.391) equals the height of the bottom quoin; the plinth is flush along its whole seen length.",
+  "The cut near end of the moulding gives the wall plane at X 2.000-2.001."
+ ],
+ "inconsistent": [
+  "Block lengths grow with depth: mean 0.57 at Zr 0.5-2, 0.65 at Zr 2-3.5, 0.86 at Zr 3.5-6 (fit 0.444 + 0.085 Zr, r 0.73), 1.0-1.25 in the upper courses near the door. In the painting the blocks shrink from 49 px (Zr 1) to 32 px (Zr 5), where blocks of constant length would shrink to 21 px: the vertical joints were spaced by eye, not foreshortened.",
+  "Far quoins are 2.35 (long) and 2.63 (short) times as long as the near ones: 1.115 / 0.78 against 0.475 / 0.297. They are painted 18 and 13 px wide where true foreshortening gives 8 and 5 px.",
+  "Mortar joints keep about the same painted width (3-4.5 px), so their true thickness grows from 0.013 near to 0.020 at the far end.",
+  "The joint at H 0.556 exists from Zr 0.33 to the door frame but not beyond the door: the first two courses above the plinth are one course in the far part.",
+  "The top quoin joint (5.40 near, 5.409 far) does not meet a course joint (5.289 and 5.445), unlike all the others.",
+  "The near corner edge leans 0.0083 px per px, the far corner 0.0056, against the 0.006 of the house camera (0.04 tile over the storey at the near corner).",
+  "Colour of the corner blocks: pinkish buff on the street side, saturated orange on the front, although the joints show they are the same blocks.",
+  "Light: the town model and the figures cast sharp shadows on wall and plinth, but the sill, its bracket, the grille and the moulding cast none on the masonry (mortar brightness is even at 195-215 under the sill and under the moulding).",
+  "The grey moulding stands out 0.146 at its cut near end but only about 0.06 where it ends at the far corner (if that end is at Zr 11.06)."
+ ],
+ "ambiguous": [
+  "Stone or brick: blocks 0.07-0.23 high and 0.45-1.25 long (length to height about 4.5) in buff, ochre and grey-beige with thick cream joints, laid in an irregular running bond with no fixed lap. The colours and the paired quoins read as cut stone; the proportions alone would also allow large pale bricks.",
+  "Right edge of the window frame: dark line at Zr 2.82, then a grille bar covers Zr 2.85-3.1; the edge lies between 2.82 and 3.0.",
+  "Vertical joints between Zr 2.83 and 4.4 above H 1.70 (behind the grille) and behind the town model could not be read; those series are incomplete there.",
+  "Top of the wall face: covered by the moulding from H 5.70. Beside the near end of the moulding the stone goes on to H 5.79; how much higher the wall face runs behind the entablature is not shown.",
+  "Bottom far quoin and the far end of the foot line are behind the cope; the bottom far block is assumed to match the near one (0.391 high, long).",
+  "Far part: one pixel is 0.065 tile, so far quoin edges (9.945, 10.28), the far plinth end (9.86-9.91) and the far vertical joints are good to about +/-0.05.",
+  "Plinth and pinkish top course show no vertical joints in the parts seen (4.8 tiles of plinth, the top course from end to end outside the grille): either single long stones were meant or the joints were left out.",
+  "Whether the far end of the house has a return: not visible. The pavement seen beyond the corner at X 2.2-2.8 (Zr 13.4-18.7) shows only that the ground behind the far end is open.",
+  "Upper limit of shadow_model (H 1.25-1.30) is faint; its top outline is uncertain by 0.1.",
+  "What casts shadow_plinth_blade is not identifiable from this zone (a figure in the street)."
+ ],
+ "summary": "The ground-storey street wall is a flat ashlar face in the plane X = 2.0, 11.03 tiles long (near corner Zr 0.03, far corner 11.06) and 5.70 tiles high to the grey moulding (stone seen to 5.79 beside the moulding's near end). It has a flush, unmoulded pale-grey plinth course 0.391 high, 35 courses of long thin buff blocks (heights 0.07-0.23, mean 0.148) with cream mortar, a plain pinkish top course 5.558-5.70, and a chain of 19 pinkish quoins at each corner (0.295 high, two courses each, alternately long and short), which return on the front as an orange strip 0.084 wide. The window frame takes Zr 0.975-2.83, H 2.31-5.558 and the door frame Zr 6.275-8.90, H 0-5.558. Everything horizontal is exact: bed joints, foot, wall top and pavement rows agree with the camera within 0.005-0.04 tile from end to end. Lengths along the wall are not: vertical joints were spaced by eye, so blocks grow from 0.57 to 0.86-1.25 tiles with depth and the far quoins are 2.4-2.6 times longer than the near ones. Nothing is fixed to the masonry; the only marks on it are two cast shadows under the window (town model and a street figure). The far corner is a free edge with open pavement and the pier of the street arch behind it."
+}

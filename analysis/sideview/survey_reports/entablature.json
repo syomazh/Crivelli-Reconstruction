@@ -1,0 +1,4831 @@
+{
+ "zone": "entablature",
+ "elements": [
+  {
+   "id": "ent_profile",
+   "name": "Profile of the street side, H 5.5 to 9.2 (section across the wall)",
+   "kind": "profile",
+   "shape": "line",
+   "zh": [
+    [
+     0,
+     5.5
+    ],
+    [
+     0,
+     5.696
+    ],
+    [
+     0.05,
+     5.696
+    ],
+    [
+     0.069,
+     5.718
+    ],
+    [
+     0.123,
+     5.754
+    ],
+    [
+     0.144,
+     5.794
+    ],
+    [
+     0.146,
+     5.824
+    ],
+    [
+     0.146,
+     6.008
+    ],
+    [
+     0.185,
+     6.012
+    ],
+    [
+     0.185,
+     6.036
+    ],
+    [
+     0.189,
+     6.037
+    ],
+    [
+     0.214,
+     6.039
+    ],
+    [
+     0.246,
+     6.054
+    ],
+    [
+     0.278,
+     6.081
+    ],
+    [
+     0.297,
+     6.11
+    ],
+    [
+     0.327,
+     6.113
+    ],
+    [
+     0.33,
+     6.167
+    ],
+    [
+     0.277,
+     6.189
+    ],
+    [
+     0.23,
+     6.215
+    ],
+    [
+     0.186,
+     6.251
+    ],
+    [
+     0.149,
+     6.295
+    ],
+    [
+     0.085,
+     6.319
+    ],
+    [
+     0.069,
+     6.349
+    ],
+    [
+     0.062,
+     6.349
+    ],
+    [
+     0.062,
+     6.917
+    ],
+    [
+     0.075,
+     6.925
+    ],
+    [
+     0.075,
+     6.946
+    ],
+    [
+     0.068,
+     6.947
+    ],
+    [
+     0.17,
+     6.948
+    ],
+    [
+     0.202,
+     6.957
+    ],
+    [
+     0.213,
+     6.978
+    ],
+    [
+     0.22,
+     6.995
+    ],
+    [
+     0.22,
+     7.019
+    ],
+    [
+     0.29,
+     7.019
+    ],
+    [
+     0.29,
+     7.092
+    ],
+    [
+     0.317,
+     7.089
+    ],
+    [
+     0.32,
+     7.099
+    ],
+    [
+     0.357,
+     7.08
+    ],
+    [
+     0.426,
+     7.062
+    ],
+    [
+     0.476,
+     7.065
+    ],
+    [
+     0.508,
+     7.084
+    ],
+    [
+     0.534,
+     7.111
+    ],
+    [
+     0.573,
+     7.121
+    ],
+    [
+     0.62,
+     7.114
+    ],
+    [
+     0.679,
+     7.093
+    ],
+    [
+     0.682,
+     7.15
+    ],
+    [
+     0.05,
+     7.15
+    ],
+    [
+     0.05,
+     8.09
+    ],
+    [
+     0.335,
+     8.095
+    ],
+    [
+     0.345,
+     8.155
+    ],
+    [
+     0,
+     8.155
+    ],
+    [
+     0,
+     9.2
+    ]
+   ],
+   "plane_X": 2.0,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "HERE zh HOLDS [p, H], NOT [Zr, H]: p = projection in front of the wall plane X = 2.0 (the point is at X = 2 - p), H = true height, going up. Text of the same list: wall (0,5.50)-(0,5.696); flat bed of the grey moulding (0,5.696)-(0.05,5.696); grey cavetto/cyma (0.05,5.696)-(0.069,5.718)-(0.123,5.754)-(0.144,5.794); brown strip (0.144,5.794)-(0.146,5.824); small pink frieze (0.146,5.824)-(0.146,6.008); fillet (0.185,6.012)-(0.185,6.036); leaf ovolo (0.189,6.037)-(0.214,6.039)-(0.246,6.054)-(0.278,6.081)-(0.297,6.110); lower corona (0.327,6.113)-(0.330,6.167); sloping top of the lower cornice (0.330,6.167)-(0.277,6.189)-(0.230,6.215)-(0.186,6.251)-(0.149,6.295)-(0.085,6.319)-(0.069,6.349) (seen on the front only, hidden from the street); main frieze (0.062,6.349)-(0.062,6.917); astragal bead to p 0.075 at H 6.925-6.946; egg-and-dart ovolo (0.068,6.947)-(0.17,6.948)-(0.202,6.957)-(0.213,6.978); fascia (0.22,6.995)-(0.22,7.019); soffit to corona (0.29,7.019)-(0.29,7.092); top fillet (0.317,7.089)-(0.32,7.099); slab soffit, slightly S-curved, (0.357,7.080)-(0.426,7.062)-(0.476,7.065)-(0.508,7.084)-(0.534,7.111)-(0.573,7.121)-(0.620,7.114)-(0.679,7.093); slab edge (0.679,7.093)-(0.682,7.150); slab top back to the dado (0.05,7.150) (never visible); dado face (0.05,7.15)-(0.05,8.09); cap soffit out to (0.335,8.095); cap edge (0.335,8.095)-(0.345,8.155); cap top back to the wall (0,8.155) (never visible, assumed); upper wall (0,8.155)-(0,9.2), masonry first visible at H 9.0. Method: every vertex is method 1 (pixel of the mitred outer corner, assuming the same projection on the front and on the street), repeated with the lines variant (edge height on the front + apparent height of the same edge along the street); the two agree within 0.01 in p and H for every member. Method 2 (far end) confirms the upper cornice only (see measures). Uncertainty about 0.01 for the upper cornice and frieze, 0.03 for the grey moulding and the cap.",
+   "pixels": [
+    [
+     1502,
+     1652
+    ],
+    [
+     1502,
+     1583
+    ],
+    [
+     1491,
+     1577
+    ],
+    [
+     1490,
+     1566
+    ],
+    [
+     1490,
+     1565
+    ],
+    [
+     1459,
+     1521
+    ],
+    [
+     1451,
+     1517
+    ],
+    [
+     1450,
+     1493
+    ],
+    [
+     1500,
+     1468
+    ],
+    [
+     1517,
+     1468
+    ],
+    [
+     1522,
+     1459
+    ],
+    [
+     1522,
+     1240
+    ],
+    [
+     1521,
+     1229
+    ],
+    [
+     1481,
+     1190
+    ],
+    [
+     1479,
+     1183
+    ],
+    [
+     1478,
+     1171
+    ],
+    [
+     1460,
+     1159
+    ],
+    [
+     1459,
+     1130
+    ],
+    [
+     1451,
+     1121
+    ],
+    [
+     1341,
+     1042
+    ],
+    [
+     1340,
+     1016
+    ],
+    [
+     1445,
+     716
+    ],
+    [
+     1440,
+     688
+    ]
+   ]
+  },
+  {
+   "id": "ent_wall_top",
+   "name": "Top of the ground-storey wall under the entablature",
+   "kind": "wall",
+   "shape": "line",
+   "zh": [
+    [
+     0.0,
+     5.696
+    ],
+    [
+     11.1,
+     5.696
+    ]
+   ],
+   "plane_X": 2.0,
+   "seen": "all",
+   "confidence": "medium",
+   "note": "Masonry of the wall stops at a dark line that is the flat underside (bed) of the grey moulding: apparent H' 5.70-5.735 on the wall plane = true H 5.696 from p 0 to p 0.05. Near corner of the wall painted at x 1536-1537 (model 1541.5, i.e. X 1.99). Far corner of the wall: dark vertical line x 1052-1053 at y 2080-2100, Zr 11.1; edge of the upper masonry x 1047 gives Zr 11.3.",
+   "pixels": [
+    [
+     1536,
+     1760
+    ],
+    [
+     1053,
+     2085
+    ]
+   ]
+  },
+  {
+   "id": "ent_grey_cavetto",
+   "name": "Grey bed moulding (cavetto or cyma) under the small frieze, street side only",
+   "kind": "moulding",
+   "shape": "rect",
+   "zh": [
+    [
+     0.2,
+     5.696
+    ],
+    [
+     10.9,
+     5.794
+    ]
+   ],
+   "plane_X": 1.856,
+   "seen": "all",
+   "confidence": "medium",
+   "note": "Plain light-grey stone, concave in its upper part, with a short vertical fillet at the top; light at top and bottom, darker in the middle. Height 0.10, projection 0.144 at the top (0.05 at the bed). It does NOT turn the near corner: it stops at Zr 0.2 with a frontal end face that shows its section (end face x 1462-1516, y 1700-1738; section points (p,H): (0.144,5.794) (0.123,5.754) (0.069,5.718) (0.05,5.694), bed to the wall at 5.69). Along the wall the same top edge is at apparent H' 5.92 (= H 5.794 at p 0.144: agrees). Far end: top (1043,2070), bottom (1055,2082) -> Zr 10.85-10.95, and there the far end gives p 0.09, H 5.836 (0.05 less projection than the near end face). Above it a brown strip 0.03 high (H 5.794-5.824, apparent H' 5.92-5.958) separates it from the pink band: either a vertical brown face at p 0.145 or the underside of the pink band (then the grey top edge is at p 0.11, H 5.824).",
+   "pixels": [
+    [
+     1462,
+     1700
+    ],
+    [
+     1516,
+     1700
+    ],
+    [
+     1516,
+     1738
+    ],
+    [
+     1497,
+     1737
+    ],
+    [
+     1043,
+     2070
+    ],
+    [
+     1055,
+     2082
+    ]
+   ]
+  },
+  {
+   "id": "ent_small_frieze",
+   "name": "Small ornamented pink frieze (lower band, architrave position)",
+   "kind": "band",
+   "shape": "rect",
+   "zh": [
+    [
+     -0.146,
+     5.824
+    ],
+    [
+     12.0,
+     6.008
+    ]
+   ],
+   "plane_X": 1.854,
+   "seen": "all",
+   "confidence": "medium",
+   "note": "Flat vertical band 0.184 high, pink-buff ground, pale relief. p 0.146 (corner pixels (1502,1583) top, (1502,1652) bottom). Apparent H' 5.958-6.148 along the street. Mitred round the near corner and continued on the front (front y 1581-1652); at the corner its brown underside shows as a triangle (1502-1545, 1650-1700) because the grey moulding stops short. Far end as painted: left edge x 1020 at y 2063-2082 = Zr 12.0-12.1 with p 0.146, i.e. 0.9 beyond the wall corner (11.1). If it is cut at the wall corner instead, it needs p 0.24 and H 5.76-5.91. There is no architrave with plain fasciae: this band and the mouldings above it form a second, smaller cornice under the main frieze.",
+   "pixels": [
+    [
+     1502,
+     1583
+    ],
+    [
+     1502,
+     1652
+    ],
+    [
+     1020,
+     2063
+    ],
+    [
+     1020,
+     2082
+    ]
+   ]
+  },
+  {
+   "id": "ent_small_frieze_lyres",
+   "name": "Small frieze: centres of the lyre (arch) motifs as painted on the street side",
+   "kind": "ornament",
+   "shape": "points",
+   "zh": [
+    [
+     -0.05,
+     5.93
+    ],
+    [
+     0.48,
+     5.93
+    ],
+    [
+     1.06,
+     5.93
+    ],
+    [
+     1.74,
+     5.93
+    ],
+    [
+     2.44,
+     5.93
+    ],
+    [
+     3.28,
+     5.93
+    ],
+    [
+     4.22,
+     5.93
+    ],
+    [
+     5.18,
+     5.93
+    ],
+    [
+     6.52,
+     5.93
+    ],
+    [
+     8.39,
+     5.93
+    ],
+    [
+     10.18,
+     5.93
+    ]
+   ],
+   "plane_X": 1.854,
+   "seen": "all",
+   "confidence": "medium",
+   "note": "11 lyres read at the pixels listed (converted on plane X 1.855). Spacing 0.52, 0.58, 0.68, 0.70, 0.85, 0.93, 0.96, 1.35, 1.86, 1.79: equal to the front repeat (about 0.56) only next to the corner, then stretching. Past Zr 10.2 one more bud and the end of the band.",
+   "pixels": [
+    [
+     1490,
+     1612
+    ],
+    [
+     1433,
+     1672
+    ],
+    [
+     1380,
+     1727
+    ],
+    [
+     1328,
+     1772
+    ],
+    [
+     1283,
+     1818
+    ],
+    [
+     1238,
+     1863
+    ],
+    [
+     1197,
+     1905
+    ],
+    [
+     1162,
+     1940
+    ],
+    [
+     1122,
+     1977
+    ],
+    [
+     1079,
+     2014
+    ],
+    [
+     1047,
+     2043
+    ]
+   ]
+  },
+  {
+   "id": "ent_small_frieze_buds",
+   "name": "Small frieze: centres of the bud/flower motifs between the lyres",
+   "kind": "ornament",
+   "shape": "points",
+   "zh": [
+    [
+     0.19,
+     5.94
+    ],
+    [
+     0.79,
+     5.94
+    ],
+    [
+     1.37,
+     5.94
+    ],
+    [
+     2.13,
+     5.94
+    ],
+    [
+     2.95,
+     5.94
+    ],
+    [
+     3.83,
+     5.94
+    ],
+    [
+     4.74,
+     5.94
+    ],
+    [
+     5.88,
+     5.94
+    ],
+    [
+     7.5,
+     5.94
+    ],
+    [
+     9.4,
+     5.94
+    ]
+   ],
+   "plane_X": 1.854,
+   "seen": "all",
+   "confidence": "medium",
+   "note": "10 buds, each between two lyres.",
+   "pixels": [
+    [
+     1463,
+     1638
+    ],
+    [
+     1403,
+     1695
+    ],
+    [
+     1355,
+     1748
+    ],
+    [
+     1302,
+     1795
+    ],
+    [
+     1255,
+     1843
+    ],
+    [
+     1213,
+     1888
+    ],
+    [
+     1177,
+     1923
+    ],
+    [
+     1140,
+     1958
+    ],
+    [
+     1098,
+     1997
+    ],
+    [
+     1060,
+     2030
+    ]
+   ]
+  },
+  {
+   "id": "ent_small_frieze_unit_arch",
+   "name": "Small frieze: one lyre, schematic outline (unit centred Zr 0.48)",
+   "kind": "ornament",
+   "shape": "line",
+   "zh": [
+    [
+     0.31,
+     5.855
+    ],
+    [
+     0.335,
+     5.865
+    ],
+    [
+     0.34,
+     5.93
+    ],
+    [
+     0.37,
+     5.975
+    ],
+    [
+     0.43,
+     5.997
+    ],
+    [
+     0.48,
+     6.0
+    ],
+    [
+     0.53,
+     5.997
+    ],
+    [
+     0.59,
+     5.975
+    ],
+    [
+     0.62,
+     5.93
+    ],
+    [
+     0.625,
+     5.865
+    ],
+    [
+     0.65,
+     5.855
+    ]
+   ],
+   "plane_X": 1.854,
+   "seen": "all",
+   "confidence": "low",
+   "note": "Schematic, read from the rectified strip (the motif is about 12 px high in the picture). The lyre is an arch open downward, 0.29 wide and nearly as high as the band, made of two leafy S-scrolls that meet at the top; the right-hand scroll is beaded; the feet curl outward into the stems that run along the bottom to the next bud."
+  },
+  {
+   "id": "ent_small_frieze_unit_pendant",
+   "name": "Small frieze: pendant inside the lyre, schematic",
+   "kind": "ornament",
+   "shape": "line",
+   "zh": [
+    [
+     0.48,
+     5.995
+    ],
+    [
+     0.48,
+     5.925
+    ],
+    [
+     0.45,
+     5.945
+    ],
+    [
+     0.51,
+     5.905
+    ],
+    [
+     0.48,
+     5.925
+    ],
+    [
+     0.45,
+     5.905
+    ],
+    [
+     0.51,
+     5.945
+    ],
+    [
+     0.48,
+     5.925
+    ],
+    [
+     0.43,
+     5.86
+    ],
+    [
+     0.48,
+     5.9
+    ],
+    [
+     0.53,
+     5.86
+    ],
+    [
+     0.48,
+     5.9
+    ],
+    [
+     0.48,
+     5.855
+    ]
+   ],
+   "plane_X": 1.854,
+   "seen": "all",
+   "confidence": "low",
+   "note": "A hanging stem with a cross-shaped tie (ribbon knot) at mid height (H 5.925) and three to five leaves or husks splaying below it. One polyline drawn through the knot several times."
+  },
+  {
+   "id": "ent_small_frieze_unit_bud",
+   "name": "Small frieze: bud between two lyres, schematic (centre Zr 0.79)",
+   "kind": "ornament",
+   "shape": "polygon",
+   "zh": [
+    [
+     0.835,
+     5.93
+    ],
+    [
+     0.826,
+     5.951
+    ],
+    [
+     0.804,
+     5.963
+    ],
+    [
+     0.776,
+     5.963
+    ],
+    [
+     0.754,
+     5.951
+    ],
+    [
+     0.745,
+     5.93
+    ],
+    [
+     0.754,
+     5.909
+    ],
+    [
+     0.776,
+     5.897
+    ],
+    [
+     0.804,
+     5.897
+    ],
+    [
+     0.826,
+     5.909
+    ]
+   ],
+   "plane_X": 1.854,
+   "seen": "all",
+   "confidence": "low",
+   "note": "A small flower or bud of 5-6 petals, about 0.09-0.12 wide and 0.07 high, with two curling leaves, sitting on the wavy stem that joins the feet of the lyres."
+  },
+  {
+   "id": "ent_lower_fillet",
+   "name": "Fillet under the leaf moulding",
+   "kind": "moulding",
+   "shape": "rect",
+   "zh": [
+    [
+     -0.185,
+     6.012
+    ],
+    [
+     12.4,
+     6.036
+    ]
+   ],
+   "plane_X": 1.815,
+   "seen": "all",
+   "confidence": "medium",
+   "note": "Light grey, 0.024 high, p 0.185 (corner pixels (1490,1566)-(1491,1577)); a dark shadow 0.04 wide (underside from p 0.146 to 0.185 at H 6.01) under it. Apparent H' 6.20-6.228. Far end (1011,2065) -> Zr 12.4 with p 0.185 (overruns the wall corner; cut at the corner it needs p 0.31).",
+   "pixels": [
+    [
+     1490,
+     1566
+    ],
+    [
+     1491,
+     1577
+    ],
+    [
+     1011,
+     2065
+    ]
+   ]
+  },
+  {
+   "id": "ent_leaf_moulding",
+   "name": "Leaf-and-dart moulding (ovolo) of the lower cornice",
+   "kind": "moulding",
+   "shape": "rect",
+   "zh": [
+    [
+     -0.297,
+     6.037
+    ],
+    [
+     12.45,
+     6.11
+    ]
+   ],
+   "plane_X": 1.703,
+   "seen": "all",
+   "confidence": "medium",
+   "note": "Grey stone ovolo leaning forward: from (p 0.189, H 6.037) to (p 0.297, H 6.110): 0.073 high for 0.108 of projection (slope length 0.13), flat at the bottom and steep at the top. Corner pixels (1490,1565) to (1459,1521); front y 1520.5-1564; apparent H' 6.228-6.45. plane_X is the outer top edge. Ornament: see ent_leaf_units. In a true elevation the ornament is seen in a strip only 0.073 high. Far end as painted about Zr 12.4-12.5.",
+   "pixels": [
+    [
+     1490,
+     1565
+    ],
+    [
+     1483,
+     1560
+    ],
+    [
+     1474,
+     1550
+    ],
+    [
+     1465,
+     1535
+    ],
+    [
+     1459,
+     1521
+    ]
+   ]
+  },
+  {
+   "id": "ent_leaf_units",
+   "name": "Leaf moulding: centre of each unit (the arc at its top) on the street side",
+   "kind": "ornament",
+   "shape": "points",
+   "zh": [
+    [
+     -0.055,
+     6.09
+    ],
+    [
+     0.27,
+     6.09
+    ],
+    [
+     0.61,
+     6.09
+    ],
+    [
+     0.89,
+     6.09
+    ],
+    [
+     1.18,
+     6.09
+    ],
+    [
+     1.48,
+     6.09
+    ],
+    [
+     1.79,
+     6.09
+    ],
+    [
+     2.09,
+     6.09
+    ],
+    [
+     2.445,
+     6.09
+    ],
+    [
+     2.78,
+     6.09
+    ],
+    [
+     3.14,
+     6.09
+    ],
+    [
+     3.45,
+     6.09
+    ],
+    [
+     3.9,
+     6.09
+    ],
+    [
+     4.29,
+     6.09
+    ],
+    [
+     4.72,
+     6.09
+    ],
+    [
+     5.13,
+     6.09
+    ],
+    [
+     5.69,
+     6.09
+    ],
+    [
+     6.23,
+     6.09
+    ],
+    [
+     6.69,
+     6.09
+    ],
+    [
+     7.26,
+     6.09
+    ],
+    [
+     7.75,
+     6.09
+    ],
+    [
+     8.3,
+     6.09
+    ],
+    [
+     8.98,
+     6.09
+    ],
+    [
+     9.68,
+     6.09
+    ],
+    [
+     10.4,
+     6.09
+    ],
+    [
+     11.17,
+     6.09
+    ],
+    [
+     11.9,
+     6.09
+    ]
+   ],
+   "plane_X": 1.72,
+   "seen": "all",
+   "confidence": "medium",
+   "note": "27 units counted (27 to 29; beyond Zr 8 they are blurred, +-0.15). Each unit: at the top a half-round boss with 2-3 nested arcs (about 0.13 wide, hanging over the upper third), under it a broad water-leaf with three scallops on each side tapering to a point at the lower edge; between units a narrow tongue (dart) with three ribs running the whole height. Unit width on the street side 0.27-0.36 (mean 0.32) up to Zr 3.5, 0.36-0.57 up to Zr 8, about 0.7 at the far end. On the front the same unit is 94 px = 0.236 (units at x 1513, 1608, 1700, 1793, 1888, 1982, 2075, 2168, 2262). Read on the sheared true view of the band (0.1 grid)."
+  },
+  {
+   "id": "ent_leaf_unit_outline",
+   "name": "Leaf moulding: one unit as it stands in the true elevation (unit centred Zr 0.27)",
+   "kind": "ornament",
+   "shape": "polygon",
+   "zh": [
+    [
+     0.17,
+     6.11
+    ],
+    [
+     0.175,
+     6.085
+    ],
+    [
+     0.185,
+     6.07
+    ],
+    [
+     0.2,
+     6.068
+    ],
+    [
+     0.205,
+     6.055
+    ],
+    [
+     0.225,
+     6.052
+    ],
+    [
+     0.235,
+     6.042
+    ],
+    [
+     0.27,
+     6.037
+    ],
+    [
+     0.305,
+     6.042
+    ],
+    [
+     0.315,
+     6.052
+    ],
+    [
+     0.335,
+     6.055
+    ],
+    [
+     0.34,
+     6.068
+    ],
+    [
+     0.355,
+     6.07
+    ],
+    [
+     0.365,
+     6.085
+    ],
+    [
+     0.37,
+     6.11
+    ]
+   ],
+   "plane_X": 1.72,
+   "seen": "all",
+   "confidence": "low",
+   "note": "Schematic outline of one water-leaf (0.20 wide, scalloped, point down) drawn with heights compressed to the true rise of the moulding (0.073). The boss is a half disc of radius 0.065 hanging from the top edge at the unit centre; darts 0.08-0.10 wide fill the gaps."
+  },
+  {
+   "id": "ent_lower_corona",
+   "name": "Corona (vertical face) of the lower cornice",
+   "kind": "moulding",
+   "shape": "rect",
+   "zh": [
+    [
+     -0.327,
+     6.113
+    ],
+    [
+     12.7,
+     6.167
+    ]
+   ],
+   "plane_X": 1.673,
+   "seen": "all",
+   "confidence": "medium",
+   "note": "Plain light-grey face 0.054 high at p 0.327-0.33, with a dark underside 0.03 wide (p 0.297 to 0.327). Corner pixels (1450,1493)-(1451,1517); front y 1493.5-1514.5; apparent H' 6.497-6.56. This is the most projecting member below the frieze. Far end (990,2056) -> Zr 12.7 with p 0.327; cut at the wall corner it needs p 0.47 and H 5.96.",
+   "pixels": [
+    [
+     1450,
+     1493
+    ],
+    [
+     1451,
+     1517
+    ],
+    [
+     990,
+     2056
+    ]
+   ]
+  },
+  {
+   "id": "ent_lower_cornice_top",
+   "name": "Sloping top (weathering) of the lower cornice and the fillet at the foot of the frieze",
+   "kind": "moulding",
+   "shape": "polygon",
+   "zh": [
+    [
+     -0.33,
+     6.167
+    ],
+    [
+     12.7,
+     6.167
+    ],
+    [
+     12.7,
+     6.349
+    ],
+    [
+     -0.069,
+     6.349
+    ],
+    [
+     -0.085,
+     6.319
+    ],
+    [
+     -0.149,
+     6.295
+    ],
+    [
+     -0.186,
+     6.251
+    ],
+    [
+     -0.23,
+     6.215
+    ],
+    [
+     -0.277,
+     6.189
+    ]
+   ],
+   "plane_X": 1.67,
+   "seen": "none",
+   "confidence": "medium",
+   "note": "Hidden from the street by the corona edge (the sight line over the corona edge at p 0.33, H 6.167 meets the frieze at H 6.487). Known from the front only: fillet front y 1458-1467.5, sloping cyma y 1468-1493. Section (p,H): (0.33,6.167) (0.277,6.189) (0.230,6.215) (0.186,6.251) (0.149,6.295) (0.085,6.319) (0.069,6.349). The polygon's left side is the section at the near corner.",
+   "pixels": [
+    [
+     1450,
+     1493
+    ],
+    [
+     1465,
+     1492
+    ],
+    [
+     1478,
+     1488
+    ],
+    [
+     1490,
+     1480
+    ],
+    [
+     1500,
+     1468
+    ],
+    [
+     1517,
+     1468
+    ],
+    [
+     1521,
+     1458
+    ]
+   ]
+  },
+  {
+   "id": "ent_frieze",
+   "name": "Main frieze",
+   "kind": "band",
+   "shape": "rect",
+   "zh": [
+    [
+     -0.062,
+     6.349
+    ],
+    [
+     10.68,
+     6.917
+    ]
+   ],
+   "plane_X": 1.938,
+   "seen": "part",
+   "confidence": "high",
+   "note": "Vertical band 0.568 high at p 0.062 (corner pixels (1522,1240) top, (1522,1459) bottom; front y 1241-1457.5). Ground terracotta-orange on the front (in shade), paler pink-buff on the lit street side; the relief is modelled in the same colour with white lights and brown shadows. From the street only H 6.487-6.917 is seen (apparent H' 6.575-7.01): the lowest 0.14 is behind the lower cornice. Far end: at x 1037-1050, y 1925-1990 a dark-brown frontal return about 0.1 wide with a small grey block above it (1030-1050, 1915-1925) -> Zr 10.6-10.7 with p 0.062 (11.1 if the return lies in the wall plane, as its position straight above the wall's own return at x 1035-1052 suggests); beyond the return the side wall of the archway stands about 0.1 further forward and carries its own paler frieze with palmettes (see ent_far_end_context).",
+   "pixels": [
+    [
+     1522,
+     1240
+    ],
+    [
+     1522,
+     1459
+    ],
+    [
+     1050,
+     1940
+    ]
+   ]
+  },
+  {
+   "id": "ent_frieze_visible_limit",
+   "name": "Lower limit of what is seen of the main frieze from the street",
+   "kind": "other",
+   "shape": "line",
+   "zh": [
+    [
+     -0.062,
+     6.487
+    ],
+    [
+     10.68,
+     6.487
+    ]
+   ],
+   "plane_X": 1.938,
+   "seen": "all",
+   "confidence": "high",
+   "note": "Top edge of the lower corona as it cuts the frieze: apparent H' 6.56-6.575 = true H 6.487-6.489 on the frieze plane."
+  },
+  {
+   "id": "ent_hole_opening",
+   "name": "Round hole in the frieze (dark opening)",
+   "kind": "opening",
+   "shape": "polygon",
+   "zh": [
+    [
+     1.88,
+     6.565
+    ],
+    [
+     1.866,
+     6.638
+    ],
+    [
+     1.824,
+     6.699
+    ],
+    [
+     1.763,
+     6.741
+    ],
+    [
+     1.69,
+     6.755
+    ],
+    [
+     1.617,
+     6.741
+    ],
+    [
+     1.556,
+     6.699
+    ],
+    [
+     1.514,
+     6.638
+    ],
+    [
+     1.5,
+     6.565
+    ],
+    [
+     1.514,
+     6.492
+    ],
+    [
+     1.556,
+     6.431
+    ],
+    [
+     1.617,
+     6.389
+    ],
+    [
+     1.69,
+     6.375
+    ],
+    [
+     1.763,
+     6.389
+    ],
+    [
+     1.824,
+     6.431
+    ],
+    [
+     1.866,
+     6.492
+    ]
+   ],
+   "plane_X": 1.938,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "Centre Zr 1.69, H 6.565; diameter 0.38. Read on the frieze plane: top of the opening (1352,1533) -> (1.72, 6.754); near edge x 1369-1370 -> Zr 1.50; far edge x 1341 -> Zr 1.88 (the edges are vertical over y 1560-1620, i.e. the widest part is visible). These fit a true circle; in the picture it is an upright ellipse 28 px wide and about 104 px high, which is the right foreshortening (0.27 against 0.25). Only the part above H 6.487 is seen; a full circle would reach down to H 6.375, just above the frieze bottom (6.349). Interior dark brown, stippled; no thickness of wall and nothing behind is shown. It stands where the frieze pattern would have a head (between calyx 2 at Zr 1.01 and calyx 3 at Zr 2.19). The golden ray (a band about 12 px wide from about (1285,1480) to (1370,1590)) enters it and tints the mouldings it crosses.",
+   "pixels": [
+    [
+     1352,
+     1533
+    ],
+    [
+     1369,
+     1590
+    ],
+    [
+     1341,
+     1590
+    ],
+    [
+     1378,
+     1597
+    ],
+    [
+     1345,
+     1625
+    ]
+   ]
+  },
+  {
+   "id": "ent_hole_rim",
+   "name": "Golden rim round the hole",
+   "kind": "frame",
+   "shape": "polygon",
+   "zh": [
+    [
+     2.084,
+     6.565
+    ],
+    [
+     2.055,
+     6.673
+    ],
+    [
+     1.972,
+     6.765
+    ],
+    [
+     1.847,
+     6.826
+    ],
+    [
+     1.7,
+     6.848
+    ],
+    [
+     1.553,
+     6.826
+    ],
+    [
+     1.428,
+     6.765
+    ],
+    [
+     1.345,
+     6.673
+    ],
+    [
+     1.316,
+     6.565
+    ],
+    [
+     1.345,
+     6.457
+    ],
+    [
+     1.428,
+     6.365
+    ],
+    [
+     1.553,
+     6.304
+    ],
+    [
+     1.7,
+     6.282
+    ],
+    [
+     1.847,
+     6.304
+    ],
+    [
+     1.972,
+     6.365
+    ],
+    [
+     2.055,
+     6.457
+    ]
+   ],
+   "plane_X": 1.938,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "Flat golden band round the opening. Outer edge: top (1352,1505) -> H 6.848; near edge x 1384 -> Zr 1.316; far edge x 1327 -> Zr 2.083. So the rim is 0.77 across and 0.57 high (if symmetric below): an ellipse, not a circle; the band is 0.19 wide at the sides and 0.094 at the top (14-15 px at the sides where a ring of even width needs 7 px). The top of the rim almost touches the astragal (6.917). Lower part hidden like the opening.",
+   "pixels": [
+    [
+     1352,
+     1505
+    ],
+    [
+     1384,
+     1590
+    ],
+    [
+     1327,
+     1590
+    ]
+   ]
+  },
+  {
+   "id": "ent_frieze_motifs_street",
+   "name": "Main frieze: motif centres as painted on the street side, near to far",
+   "kind": "relief",
+   "shape": "points",
+   "zh": [
+    [
+     -0.06,
+     6.65
+    ],
+    [
+     0.27,
+     6.65
+    ],
+    [
+     0.39,
+     6.65
+    ],
+    [
+     0.79,
+     6.65
+    ],
+    [
+     1.01,
+     6.65
+    ],
+    [
+     1.69,
+     6.65
+    ],
+    [
+     2.19,
+     6.65
+    ],
+    [
+     2.73,
+     6.65
+    ],
+    [
+     3.37,
+     6.65
+    ],
+    [
+     4.04,
+     6.65
+    ],
+    [
+     4.46,
+     6.65
+    ],
+    [
+     5.27,
+     6.65
+    ],
+    [
+     5.89,
+     6.65
+    ],
+    [
+     6.76,
+     6.65
+    ],
+    [
+     7.99,
+     6.65
+    ],
+    [
+     8.7,
+     6.65
+    ],
+    [
+     9.78,
+     6.65
+    ],
+    [
+     10.68,
+     6.65
+    ]
+   ],
+   "plane_X": 1.938,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "In order (Zr): corner head -0.06, calyx 1 0.27, rosette 0.39, vase 1 0.79, calyx 2 1.01, HOLE 1.69, calyx 3 2.19, vase 2 2.73, calyx 4 3.37, knot 1 4.04, calyx 5 4.46, vase 3 5.27, calyx 6 5.89, knot 2 6.76, calyx 7 7.99, vase 4? 8.7, calyx 8 9.78, end 10.68. H is nominal (6.65); the Zr of each is its pixel taken onto the frieze plane. Pattern: head - calyx - (rosette) - vase - (rosette) - calyx - head, as on the front, the hole taking the place of the second head; 'knot 1' is a tie with a pendant bud and 'knot 2' a tie with an oval that may be a head (not legible). Repeat lengths head to head 1.75, 2.35, 2.72, about 3.9 against 1.59 on the front. Legible to about Zr 7; vase 4 is a guess.",
+   "pixels": [
+    [
+     1522,
+     1410
+    ],
+    [
+     1483,
+     1425
+    ],
+    [
+     1470,
+     1470
+    ],
+    [
+     1430,
+     1468
+    ],
+    [
+     1410,
+     1520
+    ],
+    [
+     1355,
+     1585
+    ],
+    [
+     1320,
+     1622
+    ],
+    [
+     1287,
+     1672
+    ],
+    [
+     1253,
+     1715
+    ],
+    [
+     1222,
+     1738
+    ],
+    [
+     1205,
+     1778
+    ],
+    [
+     1175,
+     1808
+    ],
+    [
+     1155,
+     1842
+    ],
+    [
+     1130,
+     1853
+    ],
+    [
+     1100,
+     1897
+    ],
+    [
+     1085,
+     1903
+    ],
+    [
+     1065,
+     1955
+    ],
+    [
+     1050,
+     1940
+    ]
+   ]
+  },
+  {
+   "id": "ent_fr_calyx1",
+   "name": "Frieze repeat: acanthus calyx 1 (fan of leaves)",
+   "kind": "relief",
+   "shape": "polygon",
+   "zh": [
+    [
+     0.224,
+     6.602
+    ],
+    [
+     0.172,
+     6.672
+    ],
+    [
+     0.13,
+     6.737
+    ],
+    [
+     0.096,
+     6.789
+    ],
+    [
+     0.091,
+     6.877
+    ],
+    [
+     0.128,
+     6.823
+    ],
+    [
+     0.161,
+     6.898
+    ],
+    [
+     0.198,
+     6.836
+    ],
+    [
+     0.268,
+     6.914
+    ],
+    [
+     0.301,
+     6.846
+    ],
+    [
+     0.353,
+     6.862
+    ],
+    [
+     0.408,
+     6.867
+    ],
+    [
+     0.426,
+     6.81
+    ],
+    [
+     0.465,
+     6.875
+    ],
+    [
+     0.481,
+     6.784
+    ],
+    [
+     0.501,
+     6.682
+    ],
+    [
+     0.457,
+     6.737
+    ],
+    [
+     0.405,
+     6.727
+    ],
+    [
+     0.374,
+     6.664
+    ],
+    [
+     0.348,
+     6.602
+    ],
+    [
+     0.286,
+     6.576
+    ]
+   ],
+   "plane_X": 1.938,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "Traced on the FRONT, where the relief is seen square-on (385 px per tile), and laid along the street side unfolded, with the corner head on the arris (Zr = -0.062 + (x - 1522)/385.2). On the street side itself calyx 1 and vase 1 are painted at these places (0.27 and 0.79 against 0.28 and 0.76); further on the painted motifs stretch. Reading error about 3 px = 0.01. Fan of 7-8 pointed acanthus leaves rising from a beaded collar to the top of the frieze, with one long leaf arching away on each side. Calyx 2 (collar centre front x 2021, unfolded Zr 1.233) is its mirror image about the vase axis and holds a smooth ovoid bud in the middle; calyx 3 (x 2268) mirrors calyx 2 about the head axis.",
+   "pixels": [
+    [
+     1632,
+     1362
+    ],
+    [
+     1612,
+     1335
+    ],
+    [
+     1596,
+     1310
+    ],
+    [
+     1583,
+     1290
+    ],
+    [
+     1581,
+     1256
+    ],
+    [
+     1595,
+     1277
+    ],
+    [
+     1608,
+     1248
+    ],
+    [
+     1622,
+     1272
+    ],
+    [
+     1649,
+     1242
+    ],
+    [
+     1662,
+     1268
+    ],
+    [
+     1682,
+     1262
+    ],
+    [
+     1703,
+     1260
+    ],
+    [
+     1710,
+     1282
+    ],
+    [
+     1725,
+     1257
+    ],
+    [
+     1731,
+     1292
+    ],
+    [
+     1739,
+     1331
+    ],
+    [
+     1722,
+     1310
+    ],
+    [
+     1702,
+     1314
+    ],
+    [
+     1690,
+     1338
+    ],
+    [
+     1680,
+     1362
+    ],
+    [
+     1656,
+     1372
+    ]
+   ]
+  },
+  {
+   "id": "ent_fr_calyx1_collar",
+   "name": "Frieze repeat: beaded collar of calyx 1",
+   "kind": "relief",
+   "shape": "line",
+   "zh": [
+    [
+     0.224,
+     6.594
+    ],
+    [
+     0.252,
+     6.579
+    ],
+    [
+     0.286,
+     6.573
+    ],
+    [
+     0.32,
+     6.579
+    ],
+    [
+     0.348,
+     6.597
+    ]
+   ],
+   "plane_X": 1.938,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "Traced on the front and unfolded onto the side (method: see ent_fr_calyx1). A sagging string of 9 round beads (each about 0.018), with a small pointed bulb below it (1638,1376)-(1664,1402)-(1681,1376) that tapers into the stem.",
+   "pixels": [
+    [
+     1632,
+     1365
+    ],
+    [
+     1643,
+     1371
+    ],
+    [
+     1656,
+     1373
+    ],
+    [
+     1669,
+     1371
+    ],
+    [
+     1680,
+     1364
+    ]
+   ]
+  },
+  {
+   "id": "ent_fr_rosette1",
+   "name": "Frieze repeat: rosette in a scroll, left of the vase",
+   "kind": "relief",
+   "shape": "polygon",
+   "zh": [
+    [
+     0.564,
+     6.56
+    ],
+    [
+     0.556,
+     6.519
+    ],
+    [
+     0.534,
+     6.488
+    ],
+    [
+     0.504,
+     6.477
+    ],
+    [
+     0.474,
+     6.488
+    ],
+    [
+     0.452,
+     6.519
+    ],
+    [
+     0.444,
+     6.56
+    ],
+    [
+     0.452,
+     6.602
+    ],
+    [
+     0.474,
+     6.632
+    ],
+    [
+     0.504,
+     6.644
+    ],
+    [
+     0.534,
+     6.632
+    ],
+    [
+     0.556,
+     6.602
+    ]
+   ],
+   "plane_X": 1.938,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "Traced on the front and unfolded onto the side (method: see ent_fr_calyx1). Spiral end of the running scroll: a ring 0.12 wide and 0.17 high enclosing a whorl of 4-5 round petals (radius 0.036), with a leaf sheath on its outer side. The second rosette (front x 1935, unfolded Zr 1.010) mirrors it.",
+   "pixels": [
+    [
+     1763,
+     1378
+    ],
+    [
+     1760,
+     1394
+    ],
+    [
+     1752,
+     1406
+    ],
+    [
+     1740,
+     1410
+    ],
+    [
+     1728,
+     1406
+    ],
+    [
+     1720,
+     1394
+    ],
+    [
+     1717,
+     1378
+    ],
+    [
+     1720,
+     1362
+    ],
+    [
+     1728,
+     1350
+    ],
+    [
+     1740,
+     1346
+    ],
+    [
+     1752,
+     1350
+    ],
+    [
+     1760,
+     1362
+    ]
+   ]
+  },
+  {
+   "id": "ent_fr_vase_bowl",
+   "name": "Frieze repeat: vase, gadrooned bowl",
+   "kind": "relief",
+   "shape": "polygon",
+   "zh": [
+    [
+     0.662,
+     6.659
+    ],
+    [
+     0.849,
+     6.659
+    ],
+    [
+     0.857,
+     6.628
+    ],
+    [
+     0.847,
+     6.586
+    ],
+    [
+     0.821,
+     6.55
+    ],
+    [
+     0.797,
+     6.532
+    ],
+    [
+     0.717,
+     6.532
+    ],
+    [
+     0.691,
+     6.55
+    ],
+    [
+     0.667,
+     6.586
+    ],
+    [
+     0.66,
+     6.628
+    ]
+   ],
+   "plane_X": 1.938,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "Traced on the front and unfolded onto the side (method: see ent_fr_calyx1). Vase axis front x 1837 (unfolded Zr 0.756). Bowl 0.20 wide, 0.13 high, with a plain shoulder band (y 1340-1351) and 5 gadroons below it (at x 1813, 1825, 1837, 1849, 1861); foot ring (1824-1853, 1389-1396).",
+   "pixels": [
+    [
+     1801,
+     1340
+    ],
+    [
+     1873,
+     1340
+    ],
+    [
+     1876,
+     1352
+    ],
+    [
+     1872,
+     1368
+    ],
+    [
+     1862,
+     1382
+    ],
+    [
+     1853,
+     1389
+    ],
+    [
+     1822,
+     1389
+    ],
+    [
+     1812,
+     1382
+    ],
+    [
+     1803,
+     1368
+    ],
+    [
+     1800,
+     1352
+    ]
+   ]
+  },
+  {
+   "id": "ent_fr_vase_neck",
+   "name": "Frieze repeat: vase, fluted neck and lip",
+   "kind": "relief",
+   "shape": "polygon",
+   "zh": [
+    [
+     0.675,
+     6.659
+    ],
+    [
+     0.712,
+     6.706
+    ],
+    [
+     0.727,
+     6.742
+    ],
+    [
+     0.73,
+     6.758
+    ],
+    [
+     0.717,
+     6.758
+    ],
+    [
+     0.717,
+     6.779
+    ],
+    [
+     0.797,
+     6.779
+    ],
+    [
+     0.797,
+     6.758
+    ],
+    [
+     0.784,
+     6.758
+    ],
+    [
+     0.787,
+     6.742
+    ],
+    [
+     0.802,
+     6.706
+    ],
+    [
+     0.839,
+     6.659
+    ]
+   ],
+   "plane_X": 1.938,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "Traced on the front and unfolded onto the side (method: see ent_fr_calyx1). Concave fluted neck narrowing from 0.16 to 0.055, with a lip band 0.08 wide on top.",
+   "pixels": [
+    [
+     1806,
+     1340
+    ],
+    [
+     1820,
+     1322
+    ],
+    [
+     1826,
+     1308
+    ],
+    [
+     1827,
+     1302
+    ],
+    [
+     1822,
+     1302
+    ],
+    [
+     1822,
+     1294
+    ],
+    [
+     1853,
+     1294
+    ],
+    [
+     1853,
+     1302
+    ],
+    [
+     1848,
+     1302
+    ],
+    [
+     1849,
+     1308
+    ],
+    [
+     1855,
+     1322
+    ],
+    [
+     1869,
+     1340
+    ]
+   ]
+  },
+  {
+   "id": "ent_fr_vase_bouquet",
+   "name": "Frieze repeat: bouquet in the vase",
+   "kind": "relief",
+   "shape": "polygon",
+   "zh": [
+    [
+     0.738,
+     6.779
+    ],
+    [
+     0.691,
+     6.81
+    ],
+    [
+     0.649,
+     6.846
+    ],
+    [
+     0.66,
+     6.888
+    ],
+    [
+     0.691,
+     6.911
+    ],
+    [
+     0.727,
+     6.903
+    ],
+    [
+     0.756,
+     6.919
+    ],
+    [
+     0.787,
+     6.903
+    ],
+    [
+     0.821,
+     6.914
+    ],
+    [
+     0.852,
+     6.888
+    ],
+    [
+     0.862,
+     6.846
+    ],
+    [
+     0.826,
+     6.81
+    ],
+    [
+     0.779,
+     6.779
+    ]
+   ],
+   "plane_X": 1.938,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "Traced on the front and unfolded onto the side (method: see ent_fr_calyx1). Fan of leaves reaching the top of the frieze, with two round fruits (radius 0.026) at front (1808,1253) and (1864,1252).",
+   "pixels": [
+    [
+     1830,
+     1294
+    ],
+    [
+     1812,
+     1282
+    ],
+    [
+     1796,
+     1268
+    ],
+    [
+     1800,
+     1252
+    ],
+    [
+     1812,
+     1243
+    ],
+    [
+     1826,
+     1246
+    ],
+    [
+     1837,
+     1240
+    ],
+    [
+     1849,
+     1246
+    ],
+    [
+     1862,
+     1242
+    ],
+    [
+     1874,
+     1252
+    ],
+    [
+     1878,
+     1268
+    ],
+    [
+     1864,
+     1282
+    ],
+    [
+     1846,
+     1294
+    ]
+   ]
+  },
+  {
+   "id": "ent_fr_vase_handle_l",
+   "name": "Frieze repeat: left handle of the vase",
+   "kind": "relief",
+   "shape": "line",
+   "zh": [
+    [
+     0.717,
+     6.768
+    ],
+    [
+     0.686,
+     6.773
+    ],
+    [
+     0.657,
+     6.789
+    ],
+    [
+     0.652,
+     6.81
+    ],
+    [
+     0.667,
+     6.823
+    ],
+    [
+     0.634,
+     6.815
+    ],
+    [
+     0.587,
+     6.804
+    ],
+    [
+     0.538,
+     6.794
+    ],
+    [
+     0.571,
+     6.768
+    ],
+    [
+     0.613,
+     6.753
+    ],
+    [
+     0.644,
+     6.721
+    ],
+    [
+     0.649,
+     6.682
+    ],
+    [
+     0.634,
+     6.654
+    ],
+    [
+     0.616,
+     6.631
+    ],
+    [
+     0.587,
+     6.607
+    ]
+   ],
+   "plane_X": 1.938,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "Traced on the front and unfolded onto the side (method: see ent_fr_calyx1). S-shaped leaf scroll: from the lip it curls up into a volute, throws a pointed leaf outward, then drops down the side of the neck and ends in a small leaf sprig beside the shoulder.",
+   "pixels": [
+    [
+     1822,
+     1298
+    ],
+    [
+     1810,
+     1296
+    ],
+    [
+     1799,
+     1290
+    ],
+    [
+     1797,
+     1282
+    ],
+    [
+     1803,
+     1277
+    ],
+    [
+     1790,
+     1280
+    ],
+    [
+     1772,
+     1284
+    ],
+    [
+     1753,
+     1288
+    ],
+    [
+     1766,
+     1298
+    ],
+    [
+     1782,
+     1304
+    ],
+    [
+     1794,
+     1316
+    ],
+    [
+     1796,
+     1331
+    ],
+    [
+     1790,
+     1342
+    ],
+    [
+     1783,
+     1351
+    ],
+    [
+     1772,
+     1360
+    ]
+   ]
+  },
+  {
+   "id": "ent_fr_vase_handle_r",
+   "name": "Frieze repeat: right handle of the vase",
+   "kind": "relief",
+   "shape": "line",
+   "zh": [
+    [
+     0.797,
+     6.768
+    ],
+    [
+     0.828,
+     6.773
+    ],
+    [
+     0.857,
+     6.789
+    ],
+    [
+     0.862,
+     6.81
+    ],
+    [
+     0.847,
+     6.823
+    ],
+    [
+     0.88,
+     6.815
+    ],
+    [
+     0.927,
+     6.804
+    ],
+    [
+     0.976,
+     6.794
+    ],
+    [
+     0.943,
+     6.768
+    ],
+    [
+     0.901,
+     6.753
+    ],
+    [
+     0.87,
+     6.721
+    ],
+    [
+     0.865,
+     6.682
+    ],
+    [
+     0.88,
+     6.654
+    ],
+    [
+     0.899,
+     6.631
+    ],
+    [
+     0.927,
+     6.607
+    ]
+   ],
+   "plane_X": 1.938,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "Traced on the front and unfolded onto the side (method: see ent_fr_calyx1). Mirror image of the left handle about the vase axis.",
+   "pixels": [
+    [
+     1853,
+     1298
+    ],
+    [
+     1865,
+     1296
+    ],
+    [
+     1876,
+     1290
+    ],
+    [
+     1878,
+     1282
+    ],
+    [
+     1872,
+     1277
+    ],
+    [
+     1885,
+     1280
+    ],
+    [
+     1903,
+     1284
+    ],
+    [
+     1922,
+     1288
+    ],
+    [
+     1909,
+     1298
+    ],
+    [
+     1893,
+     1304
+    ],
+    [
+     1881,
+     1316
+    ],
+    [
+     1879,
+     1331
+    ],
+    [
+     1885,
+     1342
+    ],
+    [
+     1892,
+     1351
+    ],
+    [
+     1903,
+     1360
+    ]
+   ]
+  },
+  {
+   "id": "ent_fr_vase_pendant",
+   "name": "Frieze repeat: acanthus pendant under the vase",
+   "kind": "relief",
+   "shape": "polygon",
+   "zh": [
+    [
+     0.758,
+     6.514
+    ],
+    [
+     0.717,
+     6.498
+    ],
+    [
+     0.66,
+     6.503
+    ],
+    [
+     0.623,
+     6.483
+    ],
+    [
+     0.675,
+     6.467
+    ],
+    [
+     0.712,
+     6.441
+    ],
+    [
+     0.738,
+     6.399
+    ],
+    [
+     0.758,
+     6.373
+    ],
+    [
+     0.779,
+     6.399
+    ],
+    [
+     0.805,
+     6.441
+    ],
+    [
+     0.841,
+     6.467
+    ],
+    [
+     0.896,
+     6.483
+    ],
+    [
+     0.857,
+     6.503
+    ],
+    [
+     0.8,
+     6.498
+    ]
+   ],
+   "plane_X": 1.938,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "Traced on the front and unfolded onto the side (method: see ent_fr_calyx1). Leaf of 7 points hanging from the foot of the vase almost to the bottom of the frieze; the two running stems start behind it.",
+   "pixels": [
+    [
+     1838,
+     1396
+    ],
+    [
+     1822,
+     1402
+    ],
+    [
+     1800,
+     1400
+    ],
+    [
+     1786,
+     1408
+    ],
+    [
+     1806,
+     1414
+    ],
+    [
+     1820,
+     1424
+    ],
+    [
+     1830,
+     1440
+    ],
+    [
+     1838,
+     1450
+    ],
+    [
+     1846,
+     1440
+    ],
+    [
+     1856,
+     1424
+    ],
+    [
+     1870,
+     1414
+    ],
+    [
+     1891,
+     1408
+    ],
+    [
+     1876,
+     1400
+    ],
+    [
+     1854,
+     1402
+    ]
+   ]
+  },
+  {
+   "id": "ent_fr_scroll_l",
+   "name": "Frieze repeat: running stem from the vase to the left rosette",
+   "kind": "relief",
+   "shape": "line",
+   "zh": [
+    [
+     0.717,
+     6.451
+    ],
+    [
+     0.634,
+     6.441
+    ],
+    [
+     0.53,
+     6.441
+    ],
+    [
+     0.426,
+     6.451
+    ],
+    [
+     0.4,
+     6.457
+    ],
+    [
+     0.431,
+     6.503
+    ],
+    [
+     0.421,
+     6.576
+    ],
+    [
+     0.447,
+     6.628
+    ],
+    [
+     0.504,
+     6.644
+    ],
+    [
+     0.556,
+     6.618
+    ],
+    [
+     0.566,
+     6.555
+    ],
+    [
+     0.54,
+     6.498
+    ],
+    [
+     0.494,
+     6.477
+    ]
+   ],
+   "plane_X": 1.938,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "Traced on the front and unfolded onto the side (method: see ent_fr_calyx1). Ribbed stem 0.03 thick along the bottom of the frieze (y 1415-1430) that rises and coils once round the rosette; a split leafy end points outward at (1660-1665, 1420-1440).",
+   "pixels": [
+    [
+     1822,
+     1420
+    ],
+    [
+     1790,
+     1424
+    ],
+    [
+     1750,
+     1424
+    ],
+    [
+     1710,
+     1420
+    ],
+    [
+     1700,
+     1418
+    ],
+    [
+     1712,
+     1400
+    ],
+    [
+     1708,
+     1372
+    ],
+    [
+     1718,
+     1352
+    ],
+    [
+     1740,
+     1346
+    ],
+    [
+     1760,
+     1356
+    ],
+    [
+     1764,
+     1380
+    ],
+    [
+     1754,
+     1402
+    ],
+    [
+     1736,
+     1410
+    ]
+   ]
+  },
+  {
+   "id": "ent_fr_scroll_r",
+   "name": "Frieze repeat: running stem from the vase to the right rosette",
+   "kind": "relief",
+   "shape": "line",
+   "zh": [
+    [
+     0.797,
+     6.451
+    ],
+    [
+     0.88,
+     6.441
+    ],
+    [
+     0.984,
+     6.441
+    ],
+    [
+     1.088,
+     6.451
+    ],
+    [
+     1.114,
+     6.457
+    ],
+    [
+     1.083,
+     6.503
+    ],
+    [
+     1.093,
+     6.576
+    ],
+    [
+     1.067,
+     6.628
+    ],
+    [
+     1.01,
+     6.644
+    ],
+    [
+     0.958,
+     6.618
+    ],
+    [
+     0.948,
+     6.555
+    ],
+    [
+     0.974,
+     6.498
+    ],
+    [
+     1.021,
+     6.477
+    ]
+   ],
+   "plane_X": 1.938,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "Traced on the front and unfolded onto the side (method: see ent_fr_calyx1). Mirror image about the vase axis; its leafy end is at front x 1953-2018, y 1342-1436.",
+   "pixels": [
+    [
+     1853,
+     1420
+    ],
+    [
+     1885,
+     1424
+    ],
+    [
+     1925,
+     1424
+    ],
+    [
+     1965,
+     1420
+    ],
+    [
+     1975,
+     1418
+    ],
+    [
+     1963,
+     1400
+    ],
+    [
+     1967,
+     1372
+    ],
+    [
+     1957,
+     1352
+    ],
+    [
+     1935,
+     1346
+    ],
+    [
+     1915,
+     1356
+    ],
+    [
+     1911,
+     1380
+    ],
+    [
+     1921,
+     1402
+    ],
+    [
+     1939,
+     1410
+    ]
+   ]
+  },
+  {
+   "id": "ent_fr_head_face",
+   "name": "Frieze repeat: cherub head",
+   "kind": "relief",
+   "shape": "polygon",
+   "zh": [
+    [
+     1.553,
+     6.584
+    ],
+    [
+     1.506,
+     6.566
+    ],
+    [
+     1.483,
+     6.524
+    ],
+    [
+     1.48,
+     6.48
+    ],
+    [
+     1.49,
+     6.436
+    ],
+    [
+     1.519,
+     6.399
+    ],
+    [
+     1.553,
+     6.384
+    ],
+    [
+     1.586,
+     6.399
+    ],
+    [
+     1.615,
+     6.436
+    ],
+    [
+     1.625,
+     6.48
+    ],
+    [
+     1.623,
+     6.524
+    ],
+    [
+     1.599,
+     6.566
+    ]
+   ],
+   "plane_X": 1.938,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "Traced on the front and unfolded onto the side (method: see ent_fr_calyx1). Head axis front x 2144 (unfolded Zr 1.553). Child's face seen from the front, 0.145 wide and 0.20 high, chin 0.03 above the bottom of the frieze. The same head, split on the arris, is the corner motif (front x 1522, street pixel (1522,1410)), under a torch-like staff.",
+   "pixels": [
+    [
+     2144,
+     1369
+    ],
+    [
+     2126,
+     1376
+    ],
+    [
+     2117,
+     1392
+    ],
+    [
+     2116,
+     1409
+    ],
+    [
+     2120,
+     1426
+    ],
+    [
+     2131,
+     1440
+    ],
+    [
+     2144,
+     1446
+    ],
+    [
+     2157,
+     1440
+    ],
+    [
+     2168,
+     1426
+    ],
+    [
+     2172,
+     1409
+    ],
+    [
+     2171,
+     1392
+    ],
+    [
+     2162,
+     1376
+    ]
+   ]
+  },
+  {
+   "id": "ent_fr_head_knot",
+   "name": "Frieze repeat: ring tie above the head",
+   "kind": "relief",
+   "shape": "polygon",
+   "zh": [
+    [
+     1.522,
+     6.675
+    ],
+    [
+     1.584,
+     6.675
+    ],
+    [
+     1.584,
+     6.649
+    ],
+    [
+     1.522,
+     6.649
+    ]
+   ],
+   "plane_X": 1.938,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "Traced on the front and unfolded onto the side (method: see ent_fr_calyx1). Ring 0.06 wide binding the stalk of the lily and the two scrolls.",
+   "pixels": [
+    [
+     2132,
+     1334
+    ],
+    [
+     2156,
+     1334
+    ],
+    [
+     2156,
+     1344
+    ],
+    [
+     2132,
+     1344
+    ]
+   ]
+  },
+  {
+   "id": "ent_fr_head_scroll_l",
+   "name": "Frieze repeat: C-scroll left of the tie",
+   "kind": "relief",
+   "shape": "line",
+   "zh": [
+    [
+     1.527,
+     6.659
+    ],
+    [
+     1.485,
+     6.664
+    ],
+    [
+     1.449,
+     6.644
+    ],
+    [
+     1.444,
+     6.612
+    ],
+    [
+     1.464,
+     6.589
+    ],
+    [
+     1.501,
+     6.592
+    ],
+    [
+     1.527,
+     6.618
+    ]
+   ],
+   "plane_X": 1.938,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "Traced on the front and unfolded onto the side (method: see ent_fr_calyx1). Leafy C-scroll springing from the tie; mirrored on the right (x -> 4288 - x).",
+   "pixels": [
+    [
+     2134,
+     1340
+    ],
+    [
+     2118,
+     1338
+    ],
+    [
+     2104,
+     1346
+    ],
+    [
+     2102,
+     1358
+    ],
+    [
+     2110,
+     1367
+    ],
+    [
+     2124,
+     1366
+    ],
+    [
+     2134,
+     1356
+    ]
+   ]
+  },
+  {
+   "id": "ent_fr_head_scroll_r",
+   "name": "Frieze repeat: C-scroll right of the tie",
+   "kind": "relief",
+   "shape": "line",
+   "zh": [
+    [
+     1.579,
+     6.659
+    ],
+    [
+     1.62,
+     6.664
+    ],
+    [
+     1.657,
+     6.644
+    ],
+    [
+     1.662,
+     6.612
+    ],
+    [
+     1.641,
+     6.589
+    ],
+    [
+     1.605,
+     6.592
+    ],
+    [
+     1.579,
+     6.618
+    ]
+   ],
+   "plane_X": 1.938,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "Traced on the front and unfolded onto the side (method: see ent_fr_calyx1). Mirror of the left scroll.",
+   "pixels": [
+    [
+     2154,
+     1340
+    ],
+    [
+     2170,
+     1338
+    ],
+    [
+     2184,
+     1346
+    ],
+    [
+     2186,
+     1358
+    ],
+    [
+     2178,
+     1367
+    ],
+    [
+     2164,
+     1366
+    ],
+    [
+     2154,
+     1356
+    ]
+   ]
+  },
+  {
+   "id": "ent_fr_head_leaf_l",
+   "name": "Frieze repeat: leaf framing the head, left",
+   "kind": "relief",
+   "shape": "line",
+   "zh": [
+    [
+     1.542,
+     6.638
+    ],
+    [
+     1.516,
+     6.586
+    ],
+    [
+     1.475,
+     6.555
+    ],
+    [
+     1.439,
+     6.514
+    ],
+    [
+     1.423,
+     6.451
+    ]
+   ],
+   "plane_X": 1.938,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "Traced on the front and unfolded onto the side (method: see ent_fr_calyx1). Long leaf that drops from the tie past the temple and ends in a point beside the cheek; mirrored on the right.",
+   "pixels": [
+    [
+     2140,
+     1348
+    ],
+    [
+     2130,
+     1368
+    ],
+    [
+     2114,
+     1380
+    ],
+    [
+     2100,
+     1396
+    ],
+    [
+     2094,
+     1420
+    ]
+   ]
+  },
+  {
+   "id": "ent_fr_head_leaf_r",
+   "name": "Frieze repeat: leaf framing the head, right",
+   "kind": "relief",
+   "shape": "line",
+   "zh": [
+    [
+     1.563,
+     6.638
+    ],
+    [
+     1.589,
+     6.586
+    ],
+    [
+     1.631,
+     6.555
+    ],
+    [
+     1.667,
+     6.514
+    ],
+    [
+     1.683,
+     6.451
+    ]
+   ],
+   "plane_X": 1.938,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "Traced on the front and unfolded onto the side (method: see ent_fr_calyx1). Mirror of the left leaf.",
+   "pixels": [
+    [
+     2148,
+     1348
+    ],
+    [
+     2158,
+     1368
+    ],
+    [
+     2174,
+     1380
+    ],
+    [
+     2188,
+     1396
+    ],
+    [
+     2194,
+     1420
+    ]
+   ]
+  },
+  {
+   "id": "ent_fr_lily",
+   "name": "Frieze repeat: lily above the head",
+   "kind": "relief",
+   "shape": "polygon",
+   "zh": [
+    [
+     1.553,
+     6.919
+    ],
+    [
+     1.527,
+     6.877
+    ],
+    [
+     1.485,
+     6.903
+    ],
+    [
+     1.501,
+     6.856
+    ],
+    [
+     1.483,
+     6.82
+    ],
+    [
+     1.532,
+     6.825
+    ],
+    [
+     1.553,
+     6.804
+    ],
+    [
+     1.537,
+     6.776
+    ],
+    [
+     1.553,
+     6.74
+    ],
+    [
+     1.568,
+     6.776
+    ],
+    [
+     1.553,
+     6.804
+    ],
+    [
+     1.574,
+     6.825
+    ],
+    [
+     1.623,
+     6.82
+    ],
+    [
+     1.605,
+     6.856
+    ],
+    [
+     1.62,
+     6.903
+    ],
+    [
+     1.579,
+     6.877
+    ]
+   ],
+   "plane_X": 1.938,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "Traced on the front and unfolded onto the side (method: see ent_fr_calyx1). Five-pointed flower on a bud-shaped stalk rising from the tie to the top of the frieze. Two long acanthus leaves arch over to it from the calyxes on either side: (2058,1300)-(2085,1290)-(2110,1296)-(2134,1312) and its mirror.",
+   "pixels": [
+    [
+     2144,
+     1240
+    ],
+    [
+     2134,
+     1256
+    ],
+    [
+     2118,
+     1246
+    ],
+    [
+     2124,
+     1264
+    ],
+    [
+     2117,
+     1278
+    ],
+    [
+     2136,
+     1276
+    ],
+    [
+     2144,
+     1284
+    ],
+    [
+     2138,
+     1295
+    ],
+    [
+     2144,
+     1309
+    ],
+    [
+     2150,
+     1295
+    ],
+    [
+     2144,
+     1284
+    ],
+    [
+     2152,
+     1276
+    ],
+    [
+     2171,
+     1278
+    ],
+    [
+     2164,
+     1264
+    ],
+    [
+     2170,
+     1246
+    ],
+    [
+     2154,
+     1256
+    ]
+   ]
+  },
+  {
+   "id": "ent_fr_fruit_l",
+   "name": "Frieze repeat: pomegranate left of the head",
+   "kind": "relief",
+   "shape": "polygon",
+   "zh": [
+    [
+     1.451,
+     6.532
+    ],
+    [
+     1.446,
+     6.514
+    ],
+    [
+     1.43,
+     6.502
+    ],
+    [
+     1.411,
+     6.502
+    ],
+    [
+     1.395,
+     6.514
+    ],
+    [
+     1.389,
+     6.532
+    ],
+    [
+     1.395,
+     6.55
+    ],
+    [
+     1.411,
+     6.561
+    ],
+    [
+     1.43,
+     6.561
+    ],
+    [
+     1.446,
+     6.55
+    ]
+   ],
+   "plane_X": 1.938,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "Traced on the front and unfolded onto the side (method: see ent_fr_calyx1). Round fruit of radius 0.031 in a collar of leaves; its mirror is at front (2196,1389).",
+   "pixels": [
+    [
+     2105,
+     1389
+    ],
+    [
+     2103,
+     1396
+    ],
+    [
+     2097,
+     1400
+    ],
+    [
+     2089,
+     1400
+    ],
+    [
+     2083,
+     1396
+    ],
+    [
+     2081,
+     1389
+    ],
+    [
+     2083,
+     1382
+    ],
+    [
+     2089,
+     1378
+    ],
+    [
+     2097,
+     1378
+    ],
+    [
+     2103,
+     1382
+    ]
+   ]
+  },
+  {
+   "id": "ent_fr_grapes_l",
+   "name": "Frieze repeat: bunch of grapes left of the head",
+   "kind": "relief",
+   "shape": "polygon",
+   "zh": [
+    [
+     1.361,
+     6.446
+    ],
+    [
+     1.352,
+     6.414
+    ],
+    [
+     1.328,
+     6.394
+    ],
+    [
+     1.299,
+     6.394
+    ],
+    [
+     1.276,
+     6.414
+    ],
+    [
+     1.267,
+     6.446
+    ],
+    [
+     1.276,
+     6.478
+    ],
+    [
+     1.299,
+     6.498
+    ],
+    [
+     1.328,
+     6.498
+    ],
+    [
+     1.352,
+     6.478
+    ]
+   ],
+   "plane_X": 1.938,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "Traced on the front and unfolded onto the side (method: see ent_fr_calyx1). Hanging bunch 0.095 wide, 0.11 high, under a leaf; its mirror is at front (2239,1421).",
+   "pixels": [
+    [
+     2070,
+     1422
+    ],
+    [
+     2067,
+     1434
+    ],
+    [
+     2058,
+     1442
+    ],
+    [
+     2046,
+     1442
+    ],
+    [
+     2037,
+     1434
+    ],
+    [
+     2034,
+     1422
+    ],
+    [
+     2037,
+     1410
+    ],
+    [
+     2046,
+     1402
+    ],
+    [
+     2058,
+     1402
+    ],
+    [
+     2067,
+     1410
+    ]
+   ]
+  },
+  {
+   "id": "ent_frieze_far_return",
+   "name": "Far end of the main frieze: dark-brown frontal return",
+   "kind": "other",
+   "shape": "rect",
+   "zh": [
+    [
+     10.6,
+     6.349
+    ],
+    [
+     10.7,
+     6.917
+    ]
+   ],
+   "plane_X": 1.938,
+   "seen": "part",
+   "confidence": "low",
+   "note": "A frontal strip about 13 px wide (x 1037-1050, y 1925-1990), dark brown (the pink ground in shade), closes the frieze: the step by which the wall of the archway beyond stands forward of the house frieze (13 px at this depth = 0.095). Zr 10.68 if the frieze keeps p 0.062; 11.1 if the step is in the plane of the wall's far corner, over which it is painted.",
+   "pixels": [
+    [
+     1037,
+     1925
+    ],
+    [
+     1050,
+     1990
+    ]
+   ]
+  },
+  {
+   "id": "ent_astragal",
+   "name": "Astragal (bead) over the frieze",
+   "kind": "moulding",
+   "shape": "rect",
+   "zh": [
+    [
+     -0.075,
+     6.917
+    ],
+    [
+     10.84,
+     6.947
+    ]
+   ],
+   "plane_X": 1.925,
+   "seen": "all",
+   "confidence": "high",
+   "note": "Plain half-round bead 0.03 high, p 0.062-0.075 (corner pixels (1521,1229)-(1521,1239); front y 1228-1237; apparent H' 7.01-7.048). Far end (1047,1921) -> Zr 10.84.",
+   "pixels": [
+    [
+     1521,
+     1229
+    ],
+    [
+     1521,
+     1239
+    ],
+    [
+     1047,
+     1921
+    ]
+   ]
+  },
+  {
+   "id": "ent_egg_dart",
+   "name": "Egg-and-dart moulding (ovolo) of the upper cornice",
+   "kind": "moulding",
+   "shape": "rect",
+   "zh": [
+    [
+     -0.213,
+     6.947
+    ],
+    [
+     10.88,
+     6.978
+    ]
+   ],
+   "plane_X": 1.787,
+   "seen": "all",
+   "confidence": "medium",
+   "note": "Grey stone ovolo leaning far forward: from (p 0.068, H 6.947) to (p 0.213, H 6.978): only 0.031 high for 0.145 of projection (a face about 12 degrees from horizontal; slope length 0.148). Corner pixels (1520,1228) to (1481,1190); front y 1187-1227.5 (0.104 if it were vertical); apparent H' 7.05-7.305, predicted 7.045-7.315. Far end: top (1027,1912), bottom (1047,1921) -> Zr 10.83-10.91, and the far end section gives p 0.063-0.211 (agrees with the mitre) but a rise of 0.067 (mitre 0.031). plane_X is the outer top edge. In a true elevation the eggs are seen in a strip 0.03-0.07 high.",
+   "pixels": [
+    [
+     1520,
+     1228
+    ],
+    [
+     1481,
+     1190
+    ],
+    [
+     1027,
+     1912
+    ],
+    [
+     1047,
+     1921
+    ]
+   ]
+  },
+  {
+   "id": "ent_eggs",
+   "name": "Egg-and-dart: centre of each egg on the street side",
+   "kind": "ornament",
+   "shape": "points",
+   "zh": [
+    [
+     -0.12,
+     6.963
+    ],
+    [
+     0.12,
+     6.963
+    ],
+    [
+     0.32,
+     6.963
+    ],
+    [
+     0.53,
+     6.963
+    ],
+    [
+     0.73,
+     6.963
+    ],
+    [
+     0.96,
+     6.963
+    ],
+    [
+     1.18,
+     6.963
+    ],
+    [
+     1.37,
+     6.963
+    ],
+    [
+     1.61,
+     6.963
+    ],
+    [
+     1.88,
+     6.963
+    ],
+    [
+     2.16,
+     6.963
+    ],
+    [
+     2.42,
+     6.963
+    ],
+    [
+     2.71,
+     6.963
+    ],
+    [
+     3.04,
+     6.963
+    ],
+    [
+     3.34,
+     6.963
+    ],
+    [
+     3.7,
+     6.963
+    ],
+    [
+     4.07,
+     6.963
+    ],
+    [
+     4.46,
+     6.963
+    ],
+    [
+     4.89,
+     6.963
+    ],
+    [
+     5.32,
+     6.963
+    ],
+    [
+     5.76,
+     6.963
+    ],
+    [
+     6.17,
+     6.963
+    ],
+    [
+     6.62,
+     6.963
+    ],
+    [
+     7.09,
+     6.963
+    ],
+    [
+     7.65,
+     6.963
+    ],
+    [
+     8.23,
+     6.963
+    ],
+    [
+     8.8,
+     6.963
+    ],
+    [
+     9.41,
+     6.963
+    ],
+    [
+     10.07,
+     6.963
+    ],
+    [
+     10.71,
+     6.963
+    ]
+   ],
+   "plane_X": 1.85,
+   "seen": "all",
+   "confidence": "medium",
+   "note": "30 eggs including the one on the corner. Each egg is a smooth convex oval, lit from the left, in a thin shell; between eggs a dart drawn as 3-4 thin curved ribs. Spacing 0.19-0.24 for the first eight (front: 82 px = 0.213, eggs at front x 1485, 1565, 1645, 1730, 1812, 1893, 1975, 2058, 2140, 2222, 2304; egg 0.117 wide in a shell 0.16 wide, dart 0.05), then growing steadily to 0.64-0.66 at the far end. Pixels were picked by eye and taken onto the sloping face.",
+   "pixels": [
+    [
+     1487,
+     1207
+    ],
+    [
+     1460,
+     1250
+    ],
+    [
+     1440,
+     1283
+    ],
+    [
+     1420,
+     1316
+    ],
+    [
+     1400,
+     1345
+    ],
+    [
+     1380,
+     1377
+    ],
+    [
+     1362,
+     1405
+    ],
+    [
+     1347,
+     1428
+    ],
+    [
+     1330,
+     1456
+    ],
+    [
+     1312,
+     1485
+    ],
+    [
+     1294,
+     1512
+    ],
+    [
+     1279,
+     1537
+    ],
+    [
+     1262,
+     1562
+    ],
+    [
+     1246,
+     1589
+    ],
+    [
+     1231,
+     1612
+    ],
+    [
+     1214,
+     1637
+    ],
+    [
+     1198,
+     1661
+    ],
+    [
+     1184,
+     1685
+    ],
+    [
+     1168,
+     1709
+    ],
+    [
+     1153,
+     1731
+    ],
+    [
+     1140,
+     1752
+    ],
+    [
+     1127,
+     1770
+    ],
+    [
+     1113,
+     1788
+    ],
+    [
+     1101,
+     1806
+    ],
+    [
+     1089,
+     1826
+    ],
+    [
+     1077,
+     1845
+    ],
+    [
+     1065,
+     1862
+    ],
+    [
+     1054,
+     1879
+    ],
+    [
+     1043,
+     1896
+    ],
+    [
+     1033,
+     1911
+    ]
+   ]
+  },
+  {
+   "id": "ent_egg_unit_outline",
+   "name": "Egg-and-dart: one egg as it stands in the true elevation (second egg, centre Zr 0.12)",
+   "kind": "ornament",
+   "shape": "polygon",
+   "zh": [
+    [
+     0.178,
+     6.963
+    ],
+    [
+     0.17,
+     6.97
+    ],
+    [
+     0.149,
+     6.975
+    ],
+    [
+     0.12,
+     6.977
+    ],
+    [
+     0.091,
+     6.975
+    ],
+    [
+     0.07,
+     6.97
+    ],
+    [
+     0.062,
+     6.963
+    ],
+    [
+     0.07,
+     6.955
+    ],
+    [
+     0.091,
+     6.95
+    ],
+    [
+     0.12,
+     6.948
+    ],
+    [
+     0.149,
+     6.95
+    ],
+    [
+     0.17,
+     6.955
+    ]
+   ],
+   "plane_X": 1.85,
+   "seen": "all",
+   "confidence": "low",
+   "note": "Schematic: an egg 0.117 wide with its height compressed to the true rise of the moulding (0.031). Unrolled onto the sloping face the egg is 0.117 wide and 0.13 high, cut flat at the top, in a shell 0.16 wide; the dart is a tongue 0.05 wide with two curved leaves."
+  },
+  {
+   "id": "ent_upper_fascia",
+   "name": "Small fascia over the egg-and-dart",
+   "kind": "moulding",
+   "shape": "rect",
+   "zh": [
+    [
+     -0.22,
+     6.995
+    ],
+    [
+     11.0,
+     7.019
+    ]
+   ],
+   "plane_X": 1.78,
+   "seen": "all",
+   "confidence": "medium",
+   "note": "Light grey, 0.024 high, p 0.22 (corner pixels (1478,1171)-(1479,1183); front y 1170-1181; apparent H' 7.34-7.383). Far end not read separately; it runs with the corona to the end at about Zr 11.0.",
+   "pixels": [
+    [
+     1478,
+     1171
+    ],
+    [
+     1479,
+     1183
+    ]
+   ]
+  },
+  {
+   "id": "ent_upper_corona",
+   "name": "Corona of the upper cornice",
+   "kind": "moulding",
+   "shape": "rect",
+   "zh": [
+    [
+     -0.29,
+     7.019
+    ],
+    [
+     11.0,
+     7.092
+    ]
+   ],
+   "plane_X": 1.71,
+   "seen": "all",
+   "confidence": "medium",
+   "note": "Light vertical face 0.073 high at p 0.29, with a wide dark underside (soffit from p 0.22 to 0.29 at H 7.019; apparent H' 7.39-7.50). Corner pixels (1459,1130)-(1460,1159); front y 1127.5-1157; apparent H' 7.51-7.59. Far end not read separately (about Zr 11.0).",
+   "pixels": [
+    [
+     1459,
+     1130
+    ],
+    [
+     1460,
+     1159
+    ]
+   ]
+  },
+  {
+   "id": "ent_top_fillet",
+   "name": "Fillet over the corona",
+   "kind": "moulding",
+   "shape": "rect",
+   "zh": [
+    [
+     -0.32,
+     7.089
+    ],
+    [
+     11.0,
+     7.099
+    ]
+   ],
+   "plane_X": 1.68,
+   "seen": "all",
+   "confidence": "medium",
+   "note": "Thin light line, 0.01 high, p 0.317-0.32 (corner pixel (1451,1121); front y 1118.5-1124.5; apparent H' 7.637-7.665).",
+   "pixels": [
+    [
+     1451,
+     1121
+    ]
+   ]
+  },
+  {
+   "id": "ent_slab",
+   "name": "Projecting slab (ledge) at the top of the entablature: its edge",
+   "kind": "band",
+   "shape": "rect",
+   "zh": [
+    [
+     -0.682,
+     7.093
+    ],
+    [
+     11.1,
+     7.15
+    ]
+   ],
+   "plane_X": 1.318,
+   "seen": "all",
+   "confidence": "high",
+   "note": "This is the 'large band': not a tall band but the underside of a thin slab. Edge 0.057 high at p 0.68 (corner pixels (1340,1016) top, (1340,1040) bottom; front y 1016-1040.5; apparent H' 8.61-8.705 along the street). Soffit: from p 0.32 to 0.68 (0.36 deep), nearly level at H 7.06-7.12, brown, streaked like wood, lit on the street side and in shade on the front; on the wall-plane view it fills H' 7.67-8.60, which is why it looks 0.9 high. The line where the lit and the shaded soffit meet at the corner is S-curved ((1341,1042) (1360,1047) (1375,1055) (1387,1068) (1395,1085) (1405,1100) (1420,1112) (1440,1119) (1450,1120)); read as the mitre it gives a shallow double curve, dipping to H 7.062 at p 0.43-0.48 and rising to 7.121 at p 0.57; along the street the soffit is shaded dark - light - dark across its width, as a curved surface would be. Top of the slab H 7.15 (never seen: above the eye); it is the ledge on which the dado of the upper storey stands, 0.63 behind the edge. Far end: outer top corner (961,1896), inner soffit end (1005,1908) -> Zr 11.07-11.4; far-end section p 0.673 / 0.34, H 7.176 / 7.085: agrees with the mitre. The slab ends against the front face of the archway beyond the house.",
+   "pixels": [
+    [
+     1340,
+     1016
+    ],
+    [
+     1340,
+     1040
+    ],
+    [
+     961,
+     1896
+    ],
+    [
+     1005,
+     1908
+    ]
+   ]
+  },
+  {
+   "id": "ent_dado",
+   "name": "Dado (parapet zone) of the upper storey, standing on the slab",
+   "kind": "wall",
+   "shape": "rect",
+   "zh": [
+    [
+     -0.05,
+     7.15
+    ],
+    [
+     11.0,
+     8.09
+    ]
+   ],
+   "plane_X": 1.95,
+   "seen": "part",
+   "confidence": "low",
+   "note": "Face at p about 0.05. From the street it is hidden behind the slab edge everywhere except a triangle at the near corner (Zr -0.05 to 1.0, above the line from (Zr -0.05, H 7.57) to (Zr 1.0, H 8.1)): a white corner strip Zr -0.05 to 0.16 (x 1497-1522) and then a pink panel (x 1418-1497 at the slab edge) with a small pale relief figure (an animal or putto, pixels (1462-1492, 925-1010), Zr 0.33-0.41, H 7.79-7.97). Its foot, any base moulding and everything further along are not visible. Height 7.15 to 8.09-8.15.",
+   "pixels": [
+    [
+     1497,
+     835
+    ],
+    [
+     1497,
+     1012
+    ],
+    [
+     1522,
+     795
+    ],
+    [
+     1418,
+     1012
+    ],
+    [
+     1478,
+     925
+    ],
+    [
+     1470,
+     1008
+    ]
+   ]
+  },
+  {
+   "id": "ent_cap",
+   "name": "Cap (grey shelf) over the dado, at the foot of the upper wall",
+   "kind": "moulding",
+   "shape": "rect",
+   "zh": [
+    [
+     -0.345,
+     8.095
+    ],
+    [
+     11.0,
+     8.155
+    ]
+   ],
+   "plane_X": 1.655,
+   "seen": "all",
+   "confidence": "medium",
+   "note": "Grey stone shelf: edge 0.06 high at p 0.335-0.345 (corner pixels (1440,688) top, (1445,716) bottom; front y 688-710.5; apparent H' 8.915-8.99), a small lip and then a broad concave underside back to the dado, where two fillets sit (corner pixels (1520,760), (1524,795)). The arris of the underside at the corner, taken as a mitre, gives (p,H): (0.324,8.082) (0.307,8.067) (0.279,8.064) (0.243,8.068) (0.207,8.080) (0.133,8.120) (0.057,8.168), then the fillets down to (0.042,8.087): the underside is almost level and even rises 0.10 toward the dado, which a real cavetto cannot do. It reads as a thin shelf projecting 0.29 beyond the dado with a hollowed underside, not as a tall cavetto, although on the front it looks 0.27 high (y 688-790). Along the street only the outer 0.065 of the underside shows above the slab edge (apparent H' 8.71-8.83). Far end (1006,1758) -> Zr 10.9-11.0; as a frontal cut there p 0.317, H 8.24 (0.03 and 0.08 from the mitre).",
+   "pixels": [
+    [
+     1440,
+     688
+    ],
+    [
+     1445,
+     716
+    ],
+    [
+     1447,
+     722
+    ],
+    [
+     1520,
+     760
+    ],
+    [
+     1524,
+     795
+    ],
+    [
+     1006,
+     1758
+    ]
+   ]
+  },
+  {
+   "id": "ent_upper_wall_first_seen",
+   "name": "Lowest visible course of the upper-storey masonry",
+   "kind": "wall",
+   "shape": "line",
+   "zh": [
+    [
+     0.9,
+     9.0
+    ],
+    [
+     11.3,
+     9.0
+    ]
+   ],
+   "plane_X": 2.0,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "Not the real foot of the wall: the cap edge hides the wall plane between H 8.16 and 9.0 (sight line over the cap edge at p 0.345, H 8.155). Masonry with white joints is seen from H 9.0 up, starting left of pier B (x 1385); its far edge x 1047 (y 1475-1650) gives Zr 11.3. Assumed to lie in the wall plane X 2.0.",
+   "pixels": [
+    [
+     1385,
+     690
+    ],
+    [
+     1047,
+     1620
+    ]
+   ]
+  },
+  {
+   "id": "ent_far_end_context",
+   "name": "What stands beyond the far end of the entablature",
+   "kind": "other",
+   "shape": "points",
+   "zh": [
+    [
+     11.1,
+     5.76
+    ],
+    [
+     11.1,
+     7.15
+    ],
+    [
+     11.0,
+     8.17
+    ]
+   ],
+   "plane_X": 2.0,
+   "seen": "part",
+   "confidence": "low",
+   "note": "Beyond the house a deep archway spans the street. Its front face (ornamented archivolt at x 850-1045, y 1500-1720) is the frontal plane against which the cap (end (1006,1758)) and the slab (end (961,1896)-(1005,1910)) stop, at Zr 11.0-11.1. Its side wall continues the house wall about 0.1 further forward (X about 1.87-1.9): the step shows as a grey shaded strip x 1035-1052 under the lower cornice and as the dark-brown return of the frieze x 1037-1050. On that wall, all running to V: a large plain grey cyma (x 943-1000, y 1910-2020, cut square at its far end), fillets, and a paler frieze with palmettes whose top edge is at H about 6.87 from Zr 11.1 to about 17 (pixels (1035,1935) to (975,2020) on X 1.87); under it a white strip (x 1013-1035, Zr 11.1-12.8), a yellow marble panel (x 980-1010, Zr 12.8-16.1), a white strip (x 965-980, to Zr 17.9) and the far edge of the wall at x 960-965 (Zr about 18). The vault above has marble panels in its soffit. These readings are rough (a few pixels each) and belong to another zone; the three points mark the far ends of the wall top, the slab and the cap.",
+   "pixels": [
+    [
+     1053,
+     2085
+    ],
+    [
+     961,
+     1896
+    ],
+    [
+     1006,
+     1758
+    ],
+    [
+     1035,
+     1935
+    ],
+    [
+     975,
+     2020
+    ],
+    [
+     1013,
+     2090
+    ],
+    [
+     980,
+     2090
+    ],
+    [
+     965,
+     2090
+    ]
+   ]
+  }
+ ],
+ "series": [
+  {
+   "id": "ser_eggs",
+   "name": "Egg-and-dart: egg centres on the street side",
+   "axis": "Zr",
+   "values": [
+    -0.12,
+    0.12,
+    0.32,
+    0.53,
+    0.73,
+    0.96,
+    1.18,
+    1.37,
+    1.61,
+    1.88,
+    2.16,
+    2.42,
+    2.71,
+    3.04,
+    3.34,
+    3.7,
+    4.07,
+    4.46,
+    4.89,
+    5.32,
+    5.76,
+    6.17,
+    6.62,
+    7.09,
+    7.65,
+    8.23,
+    8.8,
+    9.41,
+    10.07,
+    10.71
+   ],
+   "at": "H 6.96, sloping face p 0.07-0.21",
+   "note": "30 eggs; spacing 0.19-0.24 near the corner (front 0.213), 0.64-0.66 at the far end."
+  },
+  {
+   "id": "ser_leaf_units",
+   "name": "Leaf moulding: unit centres on the street side",
+   "axis": "Zr",
+   "values": [
+    -0.055,
+    0.27,
+    0.61,
+    0.89,
+    1.18,
+    1.48,
+    1.79,
+    2.09,
+    2.445,
+    2.78,
+    3.14,
+    3.45,
+    3.9,
+    4.29,
+    4.72,
+    5.13,
+    5.69,
+    6.23,
+    6.69,
+    7.26,
+    7.75,
+    8.3,
+    8.98,
+    9.68,
+    10.4,
+    11.17,
+    11.9
+   ],
+   "at": "H 6.09, sloping face p 0.19-0.30",
+   "note": "27 units (27-29); spacing about 0.32 near (front 0.236), about 0.7 far; +-0.15 beyond Zr 8."
+  },
+  {
+   "id": "ser_small_lyres",
+   "name": "Small frieze: lyre centres on the street side",
+   "axis": "Zr",
+   "values": [
+    -0.05,
+    0.48,
+    1.06,
+    1.74,
+    2.44,
+    3.28,
+    4.22,
+    5.18,
+    6.52,
+    8.39,
+    10.18
+   ],
+   "at": "H 5.93, p 0.146",
+   "note": "11 lyres; spacing 0.52 near (front about 0.56) to 1.8 far."
+  },
+  {
+   "id": "ser_small_buds",
+   "name": "Small frieze: bud centres on the street side",
+   "axis": "Zr",
+   "values": [
+    0.19,
+    0.79,
+    1.37,
+    2.13,
+    2.95,
+    3.83,
+    4.74,
+    5.88,
+    7.5,
+    9.4
+   ],
+   "at": "H 5.94, p 0.146",
+   "note": "10 buds."
+  },
+  {
+   "id": "ser_frieze_calyx",
+   "name": "Main frieze: calyx collars on the street side",
+   "axis": "Zr",
+   "values": [
+    0.27,
+    1.01,
+    2.19,
+    3.37,
+    4.46,
+    5.89,
+    7.99,
+    9.78
+   ],
+   "at": "H 6.6, p 0.062",
+   "note": "Spacing 0.74, 1.18, 1.18, 1.09, 1.43, 2.10, 1.79."
+  },
+  {
+   "id": "ser_frieze_vases",
+   "name": "Main frieze: vases on the street side",
+   "axis": "Zr",
+   "values": [
+    0.79,
+    2.73,
+    5.27,
+    8.7
+   ],
+   "at": "H 6.6, p 0.062",
+   "note": "The fourth is a guess. Front: one vase 0.82 from the corner."
+  },
+  {
+   "id": "ser_frieze_heads",
+   "name": "Main frieze: head positions on the street side (corner head, hole, knot 1, knot 2)",
+   "axis": "Zr",
+   "values": [
+    -0.06,
+    1.69,
+    4.04,
+    6.76
+   ],
+   "at": "H 6.55, p 0.062",
+   "note": "Repeat 1.75, 2.35, 2.72; front repeat 1.59."
+  },
+  {
+   "id": "ser_frieze_front_unfolded",
+   "name": "Main frieze: the front repeat unfolded onto the side (head, calyx, rosette, vase, rosette, calyx, head, calyx)",
+   "axis": "Zr",
+   "values": [
+    -0.062,
+    0.283,
+    0.504,
+    0.756,
+    1.01,
+    1.233,
+    1.553,
+    1.875
+   ],
+   "at": "H 6.35-6.92",
+   "note": "From front x 1522, 1655, 1740, 1837, 1935, 2021, 2144, 2268 at 385.2 px per tile; half repeat 0.797, full 1.59."
+  },
+  {
+   "id": "ser_levels",
+   "name": "True heights of the horizontal edges, bottom to top",
+   "axis": "H",
+   "values": [
+    5.696,
+    5.794,
+    5.824,
+    6.008,
+    6.012,
+    6.036,
+    6.11,
+    6.113,
+    6.167,
+    6.295,
+    6.319,
+    6.349,
+    6.917,
+    6.947,
+    6.978,
+    6.995,
+    7.019,
+    7.092,
+    7.099,
+    7.093,
+    7.15,
+    8.09,
+    8.155,
+    9.0
+   ],
+   "at": "street side, any Zr",
+   "note": "Wall top; grey moulding top; small frieze bottom, top; fillet bottom, top; leaf ovolo top; corona bottom, top; sloping top (two breaks); frieze bottom, top; astragal top; egg-and-dart top; fascia bottom, top; corona top; top fillet; slab soffit at the edge; slab top; cap bottom, top; first visible masonry."
+  },
+  {
+   "id": "ser_projection",
+   "name": "Projection p of the same edges",
+   "axis": "p",
+   "values": [
+    0.05,
+    0.144,
+    0.146,
+    0.146,
+    0.185,
+    0.185,
+    0.297,
+    0.327,
+    0.33,
+    0.149,
+    0.085,
+    0.062,
+    0.062,
+    0.068,
+    0.213,
+    0.22,
+    0.22,
+    0.29,
+    0.32,
+    0.679,
+    0.682,
+    0.335,
+    0.345,
+    0.0
+   ],
+   "at": "in front of the wall plane X 2.0",
+   "note": "Same order as ser_levels."
+  },
+  {
+   "id": "ser_apparent",
+   "name": "Apparent heights H' of the edges on the wall plane X 2.0 (for checking an overlay)",
+   "axis": "H",
+   "values": [
+    5.7,
+    5.735,
+    5.92,
+    5.958,
+    6.148,
+    6.2,
+    6.228,
+    6.45,
+    6.497,
+    6.56,
+    6.575,
+    7.01,
+    7.048,
+    7.305,
+    7.34,
+    7.383,
+    7.51,
+    7.59,
+    7.637,
+    7.665,
+    8.6,
+    8.705,
+    8.83,
+    8.915,
+    8.99
+   ],
+   "at": "wall-plane view, Zr' 0.6-10.6",
+   "note": "Measured on the row profile of the rectified wall plane; level within 0.015 over the whole length. The mitre vertices predict them within 0.01."
+  },
+  {
+   "id": "ser_front_y",
+   "name": "The same edges on the front (pixel rows at x 1560-1640)",
+   "axis": "y_px",
+   "values": [
+    1652,
+    1581,
+    1573,
+    1564.5,
+    1564,
+    1520.5,
+    1514.5,
+    1493.5,
+    1493,
+    1468,
+    1467.5,
+    1458,
+    1457.5,
+    1241,
+    1237,
+    1228,
+    1227.5,
+    1187,
+    1181,
+    1170,
+    1157,
+    1127.5,
+    1124.5,
+    1118.5,
+    1040.5,
+    1016,
+    790.5,
+    759.5,
+    720.5,
+    710.5,
+    688
+   ],
+   "at": "front of the house",
+   "note": "Small frieze 1581-1652; fillet 1564.5-1573; leaf moulding 1520.5-1564; corona 1493.5-1514.5; cyma 1468-1493; fillet 1458-1467.5; frieze 1241-1457.5; astragal 1228-1237; egg-and-dart 1187-1227.5; fascia 1170-1181; corona 1127.5-1157; fillet 1118.5-1124.5; slab soffit 1040.5-1118.5; slab edge 1016-1040.5; cap fillets 759.5-790.5; cap underside 720.5-759.5; cap edge 688-710.5."
+  }
+ ],
+ "measures": [
+  {
+   "name": "entablature height, wall top to slab top",
+   "value": 1.454,
+   "how": "H 5.696 to 7.150"
+  },
+  {
+   "name": "lower cornice height (grey moulding to foot of frieze)",
+   "value": 0.653,
+   "how": "H 5.696 to 6.349: grey moulding 0.098, brown strip 0.03, small frieze 0.184, fillet 0.024 (+0.004 step), leaf ovolo 0.073, corona 0.054, sloping top and fillet 0.182"
+  },
+  {
+   "name": "lower cornice greatest projection",
+   "value": 0.33,
+   "how": "corona, mitre corner (1450,1493)"
+  },
+  {
+   "name": "main frieze height",
+   "value": 0.568,
+   "how": "corner pixels (1522,1240) and (1522,1459); 216.5 px on the front at 385.2 px per tile = 0.562"
+  },
+  {
+   "name": "main frieze height seen from the street",
+   "value": 0.43,
+   "how": "H 6.487 to 6.917"
+  },
+  {
+   "name": "main frieze projection",
+   "value": 0.062,
+   "how": "mitre, 0.06-0.065"
+  },
+  {
+   "name": "upper cornice height (frieze top to slab top)",
+   "value": 0.233,
+   "how": "H 6.917 to 7.150"
+  },
+  {
+   "name": "upper cornice projection (slab edge)",
+   "value": 0.682,
+   "how": "method 1 corner (1340,1016); method 2 far end 0.673"
+  },
+  {
+   "name": "slab thickness",
+   "value": 0.057,
+   "how": "H 7.093 to 7.150; far end 0.09"
+  },
+  {
+   "name": "slab soffit depth",
+   "value": 0.36,
+   "how": "p 0.32 to 0.68"
+  },
+  {
+   "name": "hole diameter",
+   "value": 0.38,
+   "how": "near edge Zr 1.50, far edge 1.88 on the frieze plane; top 0.19 above the widest level"
+  },
+  {
+   "name": "hole centre Zr",
+   "value": 1.69,
+   "how": "mean of the two edges"
+  },
+  {
+   "name": "hole centre H",
+   "value": 6.565,
+   "how": "top of opening 6.754 less the radius 0.19"
+  },
+  {
+   "name": "hole rim width across",
+   "value": 0.77,
+   "how": "outer edges Zr 1.316 and 2.083"
+  },
+  {
+   "name": "hole rim height",
+   "value": 0.57,
+   "how": "twice (6.848 - 6.565); lower half hidden"
+  },
+  {
+   "name": "egg spacing on the front",
+   "value": 0.213,
+   "how": "82 px at 385 px per tile (autocorrelation and 11 eggs)"
+  },
+  {
+   "name": "egg count on the street side",
+   "value": 30,
+   "how": "counted on four crops; an even 0.213 would need 51-52"
+  },
+  {
+   "name": "leaf unit on the front",
+   "value": 0.236,
+   "how": "94 px at 398 px per tile"
+  },
+  {
+   "name": "leaf unit count on the street side",
+   "value": 27,
+   "how": "27 to 29; an even 0.236 would need about 53"
+  },
+  {
+   "name": "small frieze repeat on the front",
+   "value": 0.56,
+   "how": "about 220 px at 391 px per tile (rough)"
+  },
+  {
+   "name": "main frieze repeat on the front",
+   "value": 1.59,
+   "how": "head 2144 to vase 1837 = 307 px = half repeat 0.797"
+  },
+  {
+   "name": "main frieze first repeat on the street side",
+   "value": 1.75,
+   "how": "corner head -0.06 to hole 1.69"
+  },
+  {
+   "name": "near end of grey moulding",
+   "value": 0.2,
+   "how": "frontal end face, right edge x 1516 on the wall plane"
+  },
+  {
+   "name": "far end of the upper members (mean)",
+   "value": 10.9,
+   "how": "frieze 10.68, astragal 10.84, egg-and-dart 10.83-10.91, cap 10.9-11.0, slab 11.07-11.1"
+  },
+  {
+   "name": "far corner of the wall",
+   "value": 11.1,
+   "how": "dark line x 1052-1053 at y 2080-2100; upper masonry edge gives 11.3"
+  },
+  {
+   "name": "far end of the lower cornice as painted",
+   "value": 12.4,
+   "how": "pink band 12.0, fillet 12.4, leaf moulding 12.45, corona 12.7 with the mitre projections"
+  },
+  {
+   "name": "dado height",
+   "value": 0.94,
+   "how": "slab top 7.15 to cap bottom 8.09"
+  },
+  {
+   "name": "cap projection",
+   "value": 0.345,
+   "how": "mitre corner (1440,688); far end 0.317"
+  },
+  {
+   "name": "level drift of the edges along the street",
+   "value": 0.015,
+   "how": "row profiles of the wall-plane view at seven depths"
+  }
+ ],
+ "consistent": [
+  "All horizontal edges of the street side run to the vanishing point V: in the wall-plane view each stays level from Zr' 0.6 to 10.6 within 0.015 tile (about 2 px).",
+  "Method 1 (mitre corner) and the lines variant (front edge + street-side apparent height) give the same (p, H) within 0.01 for every member; the vertices predict the corner pixels within 0-2 px (slab 1340.0/1341.1 against 1340, corona 1459.4 against 1459-1460, pink band 1501.9 against 1502) and the apparent heights within 0.01.",
+  "Method 2 (far end) confirms the upper cornice: slab p 0.673 against 0.682 and H 7.176 against 7.150; egg-and-dart p 0.211 against 0.213; cap p 0.317 against 0.345.",
+  "The upper members end together: frieze 10.68, astragal 10.84, egg-and-dart 10.83-10.91, cap 10.9-11.0, slab 11.07-11.1, close to the far corner of the wall (11.1-11.3), where the front face of the archway beyond stands; the grey bed moulding stops there too (10.85-10.95).",
+  "Next to the near corner the ornament has the same size as on the front: eggs 0.19-0.24 against 0.213; small-frieze repeat 0.52-0.58 against 0.56; calyx 1 and vase 1 of the main frieze at Zr 0.27 and 0.79 against 0.28 and 0.76 for the unfolded front.",
+  "The main frieze pattern is the same on both faces (head - calyx - rosette - vase - rosette - calyx - head) and the corner head sits on the arris (predicted front x 1530, corner at 1522).",
+  "The dark opening of the hole fits a true circle of diameter 0.38 (28 px wide, about 104 px high: ratio 0.27, required 0.25).",
+  "All members except the grey bed moulding are mitred round the near corner and continue on the front at the same heights.",
+  "The hidden strip of the frieze (H 6.349-6.487) and the hidden dado agree with sight lines over the corona edge (p 0.33, H 6.167) and the slab edge (p 0.68, H 7.15)."
+ ],
+ "inconsistent": [
+  "Lower cornice, far end: the pink band, fillet, leaf moulding and corona run on without a break 30-60 px past the far corner of the house wall (x 1050), over the wall of the archway, and stop at x 1020, 1011, about 1000 and 990. With the projections of the near corner that is Zr 12.0, 12.4, 12.45 and 12.7, i.e. 0.9-1.6 beyond the corner (11.1) and not in one plane; cut at the corner they would need p 0.24, 0.31 and 0.47 instead of 0.146, 0.185 and 0.33 and would lie 0.06-0.16 lower. The upper members and the grey bed moulding stop at the corner.",
+  "The return that closes the main frieze (x 1037-1050) is painted straight above the return of the wall (x 1035-1052): true only if the frieze has no projection there. With its p 0.062 the frieze ends at Zr 10.68, 0.45 before the wall corner (11.1).",
+  "Ornament is not diminished with depth as the architecture is: egg spacing grows from 0.21 to 0.65 (30 eggs, 51-52 needed); leaf units from 0.32 to 0.7 (27-29, about 53 needed); small-frieze repeat from 0.52 to 1.8 (11 lyres, 21-22 needed); main-frieze repeat 1.75, 2.35, 2.72, about 3.9 against 1.59 on the front (4.3 repeats, 6.8 needed).",
+  "Leaf units on the street side are 1.3 times the front ones already at the corner (0.32 against 0.236).",
+  "Golden rim of the hole: 0.77 across but 0.57 high, band 0.19 wide at the sides and 0.094 at the top; it is not a ring of even width round the circular opening (drawn 14-15 px at the sides, 7 px needed).",
+  "Cap over the dado: by its corner arris the hollow underside is lowest (H 8.064) at p 0.28 and rises to 8.168 at the dado, level with the top of the outer edge (8.150); a real cavetto would fall toward the wall. The far end gives H 8.24 against 8.155.",
+  "Egg-and-dart rise: 0.031 by the mitre, 0.067 at the far end; slab thickness 0.057 by the mitre, 0.09 at the far end.",
+  "Grey bed moulding: near end face 0.146 wide, far end gives p 0.09; it stops 0.2 short of the near corner while every other member turns the corner.",
+  "Near corner of the wall is painted at x 1536-1537, 5 px left of the model edge 1541.5 (X 1.99); the far corner is at Zr 11.1 by the lower dark line and 11.3 by the edge of the upper masonry."
+ ],
+ "ambiguous": [
+  "Method 1 assumes that each member projects equally on the front and on the street (a 45 degree mitre in plan). The far end proves it for the upper cornice only.",
+  "Projection of the lower cornice: 0.146 / 0.185 / 0.33 from the near corner (used) or 0.24 / 0.31 / 0.47 if its far end is in the plane of the wall corner. Its far end in the side view is anywhere from 11.1 to 12.7.",
+  "Leaning mouldings in an elevation: the egg-and-dart face is 0.145 deep and only 0.03-0.07 high, the leaf moulding 0.108 deep and 0.073 high, the slab soffit level. Drawn truly, their ornament almost disappears; drawing them 0.10-0.13 high as they look on the front would be a choice against the measured section.",
+  "Slab soffit: the S-curve (H 7.06-7.12) is read from the boundary of light and shade at the corner, supported by the dark - light - dark shading along the street; if that boundary is a cast shadow the soffit is flat at H 7.095.",
+  "Grey bed moulding: cavetto or cyma; top edge at p 0.11 (touching the underside of the pink band) or 0.144 (end face) with a brown strip 0.03 high between.",
+  "Hidden from the street and therefore not measured: the sloping top of the lower cornice and the lowest 0.14 of the frieze (known from the front); the top of the slab; the dado beyond Zr 1.0 and its foot; the top of the cap; the upper wall between H 8.16 and 9.0. The 'foot of the upper wall at H 9' is a sight-line limit.",
+  "Hole: lower third hidden behind the lower cornice (a circle would reach H 6.375); no wall thickness is shown; the rim may be a flat ring or a splayed reveal.",
+  "Main frieze beyond Zr 7: motifs barely legible; vase 4 (8.7) is a guess; knots 1 and 2 may be heads. The bottom scroll of the frieze is hidden on the street side.",
+  "Far end: whether the house ends at 10.7 (frieze return), 10.9 (mean of the upper members) or 11.1-11.3 (wall corner). Beyond it the wall of a deep archway continues about 0.1 further forward to about Zr 18 with its own frieze (top about H 6.87); it was read only roughly and whether the lower cornice of the house is meant to run on over it is not settled by the picture.",
+  "Fascia, corona and top fillet of the upper cornice: far ends not read separately (taken as 11.0). Leaf unit centres beyond Zr 8 are +-0.15."
+ ],
+ "summary": "Between the wall top (H 5.70) and the upper wall the street side carries, from the bottom: a grey bed moulding (5.70-5.79, p 0.14, street side only, stopping 0.2 short of the near corner); a small pink frieze with lyres and buds (5.82-6.01, p 0.146); a fillet, a leaf-and-dart ovolo (6.04-6.11) and a corona (6.11-6.17, p 0.33) with a sloping top that is hidden from the street; the main frieze (6.349-6.917, 0.57 high, p 0.062, pink-buff relief of heads, acanthus calyxes, rosettes and vases, repeat 1.59 on the front) with a round hole 0.38 across in a golden rim at Zr 1.69, H 6.565; an astragal, a flat-lying egg-and-dart (6.95-6.98, p 0.07-0.21, 30 eggs), a fascia, a corona (7.02-7.09, p 0.29) and a fillet; then a thin slab projecting 0.68 with its top at H 7.15, whose brown underside is the 'large band'; on the slab a dado (7.15-8.09, p 0.05, hidden except at the near corner) with a grey cap shelf (8.10-8.16, p 0.345); masonry is first seen at H 9.0. The section was fixed at the mitred near corner and checked against the apparent heights along the street (agreement 0.01) and, for the upper cornice, against the far end (0.01-0.03). All edges run truly to the vanishing point and the upper members end together at Zr 10.7-11.1. Not consistent: the lower cornice overruns the wall corner by 0.9-1.6 (it runs on over the wall of the archway beyond), the ornament is stretched with depth (30 eggs where 52 are needed), the golden rim is not concentric with the circular opening, and the underside of the cap rises toward the wall. There are no dentils and no plain architrave fasciae."
+}
