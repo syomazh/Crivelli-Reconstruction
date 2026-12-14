@@ -198,3 +198,11 @@ session `4b9a3f59` · via claude-desktop
 ```text
 why is the image mirrorred? would it not make more sense for it to be the other way from street view?
 ```
+
+## Prompt 17 — 2026-12-13 20:15:56 -06:00
+
+session `4b9a3f59` · via claude-desktop
+
+```text
+**V.** Plan side view of building on the left. the one with thew staircase and red man. in unti floor tiles. similar to how other building was done
+```

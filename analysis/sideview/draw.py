@@ -13,7 +13,10 @@ The line work of masonry and ornament in the drawing is traced from the painting
 the painting has been straightened into the side view; nothing of it is drawn by hand. Walls, frames,
 bars, mouldings and dimensions are drawn from the measured numbers.
 
-Usage: python draw.py
+The same script draws the side view of the left building (Task V) from analysis/leftbuilding/elevation.json:
+the camera settings (lean, wall plane, which way the street lies, viewing direction) come from the data file.
+
+Usage: python draw.py [folder with elevation.json; default: this folder]
 """
 import json
 import math
@@ -31,7 +34,12 @@ BLUE, RED, GOLD, IRON, STONE, VOID = (20, 60, 210), (190, 30, 30), (170, 120, 0)
 WOOD, GREEN, VIOLET = (150, 110, 60), (40, 120, 60), (120, 80, 170)
 
 
-STREET_VIEW = True      # draw the wall as seen from the street: house front at the right, depth running to the left
+# Settings of the building being drawn; load() fills them from the "camera" entry of its elevation.json.
+#   lean    how far its painted verticals lean (0.006 for the house, 0 for the left building)
+#   wall_X  the plane of its street wall
+#   out     which way "out toward the street" is in X: -1 for the house (street at its left), +1 for the left building
+#   mirror  True draws depth from right to left (the house as seen from the street); False from left to right
+CAM = {"lean": LEAN, "wall_X": WALL_X, "out": -1.0, "mirror": True}
 
 # ---------- helpers
 
@@ -73,14 +81,54 @@ def profile_fn(profile):
     Returns H -> X of the face (piecewise linear, constant beyond the ends)."""
     hs = np.array([q[0] for q in profile], float)
     ps = np.array([q[1] for q in profile], float)
-    return lambda H: WALL_X - np.interp(H, hs, ps)
+    return lambda H: CAM["wall_X"] + CAM["out"] * np.interp(H, hs, ps)
 
 
-def texture(z, h, ppt, profile=None, X0=WALL_X):
-    """The painting straightened into the side view: every height in the plane of the street face there."""
+def texture(z, h, ppt, profile=None, X0=None):
+    """The painting straightened into the side view: one plane X0, or every height in the plane of the
+    street face there (profile)."""
     if profile is None:
-        return elev.rectify(z, h, ppt, X0)
-    return elev.rectify(z, h, ppt, profile_fn(profile))
+        return elev.rectify(z, h, ppt, CAM["wall_X"] if X0 is None else X0, lean=CAM["lean"])
+    return elev.rectify(z, h, ppt, profile_fn(profile), lean=CAM["lean"])
+
+
+def face_texture(data, z, h, ppt):
+    """The straightened painting for the whole side. A building whose street side is one moulded face gives
+    its section (profile_street). One made of several faces at different planes gives "surfaces": each a
+    polygon in (Zr, H) with its plane X; the first is the background, later ones are laid over it."""
+    if "surfaces" not in data:
+        return texture(z, h, ppt, data["profile_street"])
+    out = None
+    for sf in data["surfaces"]:
+        img = texture(z, h, ppt, X0=sf["plane_X"])
+        if out is None:
+            out = img
+            continue
+        mask = Image.new("L", img.size, 0)
+        ImageDraw.Draw(mask).polygon([((a - z[0]) * ppt, (h[1] - b) * ppt) for a, b in sf["poly"]], fill=255)
+        out.paste(img, (0, 0), mask)
+    return out
+
+
+def inside(poly, z, h):
+    """Is the point (z, h) inside the polygon?"""
+    n, odd = len(poly), False
+    for i in range(n):
+        (a, b), (c, d) = poly[i], poly[(i + 1) % n]
+        if (b > h) != (d > h) and z < a + (h - b) * (c - a) / (d - b):
+            odd = not odd
+    return odd
+
+
+def face_X(data, z, h):
+    """The plane of the street face at a point of the side view."""
+    if "surfaces" not in data:
+        return float(profile_fn(data["profile_street"])(h))
+    X = data["surfaces"][0]["plane_X"]
+    for sf in data["surfaces"][1:]:
+        if inside(sf["poly"], z, h):
+            X = sf["plane_X"]
+    return X
 
 
 def trace(img, radius=4.0, floor=150):
@@ -241,11 +289,15 @@ STYLE = {            # kind -> (outline colour, line width, fill)
     "bar": (IRON, 3, None), "bracket": (IRON, 3, None), "pole": (WOOD, 2, (214, 190, 140)),
     "relief": (GOLD, 2, (236, 214, 150)), "pier": (INK, 2, STONE),
     "object": (GREEN, 1, None), "hidden": (GREY, 1, None), "ground": (INK, 3, None), "outline": (INK, 3, None),
+    "step": (INK, 2, (250, 248, 242)), "person": ((150, 70, 60), 1, None), "roof": (WOOD, 2, (205, 170, 120)),
 }
 
 
-def load():
-    return json.loads((HERE / "elevation.json").read_text(encoding="utf-8"))
+def load(folder=HERE):
+    data = json.loads((Path(folder) / "elevation.json").read_text(encoding="utf-8"))
+    cam = data.get("camera", {})
+    CAM.update(lean=cam.get("lean", LEAN), wall_X=cam.get("wall_X", WALL_X), out=cam.get("out", -1.0), mirror=data.get("mirror", True))
+    return data
 
 
 def draw_part(panel, e, weight=1.0):
@@ -345,9 +397,9 @@ def elevation(data, z, h, s, fonts, layer="main", margin=(70, 30, 30, 50), weigh
     """One drawing of the side view: line work traced from the painting in the true planes, the false places
     of it replaced, what is not seen hatched, the measured parts on top, then dimensions and labels."""
     f_dim, f_lab = fonts
-    panel = Panel(z, h, s, margin, mirror=STREET_VIEW)
+    panel = Panel(z, h, s, margin, mirror=CAM["mirror"])
     if traced:
-        panel.paste(trace(texture(z, h, min(s, 220), data["profile_street"]), radius=max(2.0, min(s, 220) / 45)))
+        panel.paste(trace(face_texture(data, z, h, min(s, 220)), radius=max(2.0, min(s, 220) / 45)))
         blank_outside(panel, data["silhouette"])
         for r in data["false_regions"]:                      # where the straightened painting shows a displaced part
             panel.poly([tuple(p) for p in r["poly"]], fill=(255, 255, 255), outline=None)
@@ -368,30 +420,32 @@ def elevation(data, z, h, s, fonts, layer="main", margin=(70, 30, 30, 50), weigh
 
 
 def section(data, sc, fonts):
-    """The street face in section (looking into depth, the street to the left): how far each member stands out."""
+    """A street face in section, looking into depth as the painting does (the street is at the left of the
+    house and at the right of the left building): how far each member stands out."""
     f_dim, f_lab = fonts
     h, s = sc["h"], sc["s"]
-    sec = [q for q in data["section"]]
+    sec = [q for q in sc.get("profile", data.get("section", []))]
+    o = CAM["out"]
     pmax = max(p for p, H in sec if h[0] <= H <= h[1]) + 0.25
-    panel = Panel((-pmax, 0.6), tuple(h), s, margin=(46, 12, 16, 34))
-    pts = [(-p, H) for p, H in sec]
-    panel.poly(pts + [(0.45, sec[-1][1]), (0.45, 0)], fill=(226, 221, 211), outline=None)
+    panel = Panel((-pmax, 0.6) if o < 0 else (-0.6, pmax), tuple(h), s, margin=(46, 12, 16, 34))
+    pts = [(o * p, H) for p, H in sec]
+    panel.poly(pts + [(-o * 0.45, sec[-1][1]), (-o * 0.45, sec[0][1])], fill=(226, 221, 211), outline=None)
     panel.line(pts, INK, 2)
     panel.line([(0, h[0]), (0, h[1])], GREY, 1, dash=(4, 4))
     panel.frame()
     panel.ticks(font(12), every=0.5, label_every=0.5)
-    panel.d.text((panel.P(0, h[0])[0] + 4, panel.P(0, h[0])[1] - 16), "wall plane", font=font(12), fill=GREY)
+    panel.d.text((panel.P(0, h[0])[0] + (4 if o < 0 else -4), panel.P(0, h[0])[1] - 16), "wall plane", font=font(12), fill=GREY, anchor="la" if o < 0 else "ra")
     for H, p in sc.get("marks", []):
-        q = panel.P(-p, H)
+        q = panel.P(o * p, H)
         panel.d.ellipse([q[0] - 3, q[1] - 3, q[0] + 3, q[1] + 3], fill=BLUE + (255,))
-        tag(panel.d, (q[0] - 6, q[1]), fmt(p), f_dim, BLUE, anchor="rm", pad=1)
+        tag(panel.d, (q[0] - 6 if o < 0 else q[0] + 6, q[1]), fmt(p), f_dim, BLUE, anchor="rm" if o < 0 else "lm", pad=1)
     return panel
 
 
 def key_drawing(data, fonts, s=34):
     """Small drawing of the whole side with what lies behind the wall, from the floor plan of Task II."""
     f_dim, f_lab = fonts
-    panel = Panel((-2.0, 13.0), (-1.0, 17.6), s, margin=(40, 10, 10, 30), mirror=STREET_VIEW)
+    panel = Panel((-2.0, 13.0), (-1.0, 17.6), s, margin=(40, 10, 10, 30), mirror=CAM["mirror"])
     panel.poly([tuple(p) for p in data["silhouette"]], fill=(244, 242, 236), outline=None)
     draw_parts(panel, data, "small", weight=0.6)
     it = data["interior"]
@@ -413,8 +467,8 @@ def painting_view(data, z, h, s, fonts, outlines=True, X=None, grid=1.0, margin=
     """The painting straightened into the side view, in colour. X = None takes every height in the plane of
     the street face (the section); a number takes the single plane X = that number."""
     f_dim, f_lab = fonts
-    panel = Panel(z, h, s, margin, mirror=STREET_VIEW)
-    panel.paste(texture(z, h, min(s, 220), data["profile_street"] if X is None else None, X0=WALL_X if X is None else X))
+    panel = Panel(z, h, s, margin, mirror=CAM["mirror"])
+    panel.paste(face_texture(data, z, h, min(s, 220)) if X is None else texture(z, h, min(s, 220), X0=X))
     if grid:
         n = math.ceil(z[0] / grid)
         while n * grid <= z[1]:
@@ -426,11 +480,11 @@ def painting_view(data, z, h, s, fonts, outlines=True, X=None, grid=1.0, margin=
             n += 1
     if outlines:
         for e in data["elements"]:
-            if e.get("no_overlay") or e["kind"] in ("hidden", "ground", "outline", "object"):
+            if e.get("no_overlay") or e["kind"] in ("hidden", "ground", "outline", "object", "person"):
                 continue
             if X is not None and abs(e["plane_X"] - X) > 0.03:
                 continue
-            if X is None and abs(e["plane_X"] - float(profile_fn(data["profile_street"])(np.mean([p[1] for p in e["zh"]])))) > 0.06:
+            if X is None and abs(e["plane_X"] - face_X(data, float(np.mean([p[0] for p in e["zh"]])), float(np.mean([p[1] for p in e["zh"]])))) > 0.06:
                 continue                       # a part that stands off the face is shown in its own plane, not here
             colour = RED if e["kind"] not in ("bar", "bracket", "pole") else (0, 200, 255)
             pts = [tuple(p) for p in e["zh"]]
@@ -455,7 +509,7 @@ def overlay(data, crop, scale, fnt, title=None):
     d = ImageDraw.Draw(im, "RGBA")
 
     def px(z, h, X):
-        x, y = project(X, z, h)
+        x, y = project(X, z, h, CAM["lean"])
         return ((x - x0) * scale, (y - y0) * scale)
 
     for e in data["elements"]:
@@ -463,7 +517,7 @@ def overlay(data, crop, scale, fnt, title=None):
             continue
         X = e["plane_X"]
         colour = {"bar": (0, 220, 255), "bracket": (0, 220, 255), "pole": (0, 220, 255), "relief": (255, 60, 255), "object": (255, 150, 0),
-                  "opening": (255, 255, 0), "moulding": (0, 255, 120), "band": (0, 255, 120)}.get(e["kind"], (255, 40, 40))
+                  "person": (255, 150, 0), "opening": (255, 255, 0), "moulding": (0, 255, 120), "band": (0, 255, 120), "step": (0, 255, 120)}.get(e["kind"], (255, 40, 40))
         pts = [tuple(p) for p in e["zh"]]
         if e["shape"] == "rect":
             (a, b), (c, dd) = pts
@@ -568,29 +622,43 @@ def numbers(data):
 def sheet_drawing(data, nums):
     f_dim, f_lab, f_small, f_head, f_title = font(15), font(15), font(13), font(19, True), font(30, True)
     fonts = (f_dim, f_lab)
-    main = elevation(data, (-2.4, 13.4), (-1.5, 17.7), 92, fonts, margin=(60, 16, 130, 44))
+    mv = data.get("main", {"z": [-2.4, 13.4], "h": [-1.5, 17.7], "s": 92, "margin": [60, 16, 130, 44]})
+    main = elevation(data, tuple(mv["z"]), tuple(mv["h"]), mv["s"], fonts, margin=tuple(mv.get("margin", (60, 16, 60, 44))))
     main.ticks(f_small)
-    left = [titled(main.im, "Street side of the house, seen square-on from the street: the house front (Zr 0) is at the right, depth Zr runs to the left, height H up; blue: lengths in tiles", f_head)]
-    det = {}
+    left = [titled(main.im, data.get("main_title", "Street side of the house, seen square-on from the street: the house front (Zr 0) is at the right, "
+                                                   "depth Zr runs to the left, height H up; blue: lengths in tiles"), f_head)]
+    item = {}
     for dt in data["details"]:
         p = elevation(data, tuple(dt["z"]), tuple(dt["h"]), dt["s"], (font(14), font(14)), layer=dt["layer"], margin=(50, 10, 16, 36), weight=1.5)
         p.ticks(f_small, every=dt.get("tick", 0.5), label_every=dt.get("tick_label", 0.5))
-        det[dt["layer"]] = titled(p.im, dt["title"], f_head, dt.get("sub"), f_small)
-    secs = [titled(section(data, sc, (font(14), font(14))).im, sc["title"], f_head, "blue: how far out\nfrom the wall", f_small) for sc in data["sections"]]
-    key = titled(key_drawing(data, (font(13), font(13))).im, "G. Behind the wall", f_head, "red, dashed: room and loggia from the\nfloor plan (Task II), not measured here", f_small)
+        item[dt["layer"]] = titled(p.im, dt["title"], f_head, dt.get("sub"), f_small)
+    for i, sc in enumerate(data.get("sections", [])):
+        item[f"sec:{i}"] = titled(section(data, sc, (font(14), font(14))).im, sc["title"], f_head, sc.get("sub", "blue: how far out\nfrom the wall"), f_small)
+    if "interior" in data:
+        item["key"] = titled(key_drawing(data, (font(13), font(13))).im, "G. Behind the wall", f_head,
+                             "red, dashed: room and loggia from the\nfloor plan (Task II), not measured here", f_small)
+    if "front_crop" in data:
+        fc = data["front_crop"]
+        x0, y0, x1, y1 = fc["crop"]
+        front = Image.fromarray(elev.painting()[y0:y1, x0:x1].astype(np.uint8))
+        if fc.get("scale"):
+            front = front.resize((int(front.size[0] * fc["scale"]), int(front.size[1] * fc["scale"])), Image.LANCZOS)
+        item["front"] = titled(front, fc.get("sheet_title", "H. The ornament where the painting shows it square-on"), f_head,
+                               fc.get("sheet_sub", "the same entablature on the front of the house, as painted\n(about 381 px to a tile); on the street side it is seen 7 degrees from edge-on"), f_small)
     bold = font(13, True)
-    rows = [["Dimension", "tiles", "range", "camera as is"]] + [[r["what"], fmt(r["tiles"]), r["range"].replace("+-", "\u00b1"), fmt(r["camera_as_is"]) if "camera_as_is" in r else ""] for r in nums["dimensions"]]
-    t1 = table(rows, f_small, bold, [400, 54, 160, 96], "Dimensions in tiles (last column: the same points without taking the lean out)")
+    as_is = any("camera_as_is" in r for r in nums["dimensions"])
+    rows = [["Dimension", "tiles", "range"] + (["camera as is"] if as_is else [])]
+    for r in nums["dimensions"]:
+        rows.append([r["what"], fmt(r["tiles"]), r["range"].replace("+-", "\u00b1")] + ([fmt(r["camera_as_is"]) if "camera_as_is" in r else ""] if as_is else []))
+    t1 = table(rows, f_small, bold, [400, 54, 160] + ([96] if as_is else []),
+               "Dimensions in tiles" + (" (last column: the same points without taking the lean out)" if as_is else ""))
     rows = [["Proportion", "a : b", "ratio", "close to"]] + [[r["what"], f"{fmt(r['a'])} : {fmt(r['b'])}", f"{r['ratio']:.2f}", r["close_to"]] for r in nums["proportions"]]
     t2 = table(rows, f_small, bold, [330, 120, 56, 110], "Proportions")
-    left.append(side_by_side([t1, t2], 30))
-    x0, y0, x1, y1 = data["front_crop"]["crop"]
-    front = Image.fromarray(elev.painting()[y0:y1, x0:x1].astype(np.uint8))
-    front = titled(front, "H. The ornament where the painting shows it square-on", f_head,
-                   "the same entablature on the front of the house, as painted\n(about 381 px to a tile); on the street side it is seen 7 degrees from edge-on", f_small)
-    right = stacked([side_by_side([det["window"], det["door"], key], 26),
-                     side_by_side([det["entablature"], secs[0], secs[1]], 26),
-                     side_by_side([det["loggia"], front], 26)], 26)
+    item["dims"], item["props"] = t1, t2
+    rows_left = data.get("sheet_left", [["dims", "props"]])
+    rows_right = data.get("sheet_rows", [["window", "door", "key"], ["entablature", "sec:0", "sec:1"], ["loggia", "front"]])
+    left += [side_by_side([item[k] for k in row if k in item], 30) for row in rows_left]
+    right = stacked([side_by_side([item[k] for k in row if k in item], 26) for row in rows_right], 26)
     body = side_by_side([stacked(left, 24), right], 34)
     head = Image.new("RGB", (body.size[0], 96), (255, 255, 255))
     d = ImageDraw.Draw(head)
@@ -606,19 +674,23 @@ def sheet_drawing(data, nums):
 def sheet_painting(data):
     f, fh, fs = font(14), font(19, True), font(13)
     fonts = (f, f)
-    a = painting_view(data, (-1.6, 12.6), (-0.6, 17.6), 84, fonts)
-    main = titled(a.im, "The painting redrawn as a side view of the street face, seen from the street (house front at the right)", fh,
-                  "Every height is taken in the plane of the face there (section E, F). Yellow: grid of one tile. Red: measured outlines that lie in the face.\n"
-                  "Grey: outside the painted surface. Parts that stand off the face come out displaced here; they are at the right, each in its own plane.", fs)
+    pm = data.get("painting_main", {"z": [-1.6, 12.6], "h": [-0.6, 17.6], "s": 84})
+    a = painting_view(data, tuple(pm["z"]), tuple(pm["h"]), pm["s"], fonts)
+    main = titled(a.im, pm.get("title", "The painting redrawn as a side view of the street face, seen from the street (house front at the right)"), fh,
+                  pm.get("sub", "Every height is taken in the plane of the face there (section E, F). Yellow: grid of one tile. Red: measured outlines that lie in the face.\n"
+                                "Grey: outside the painted surface. Parts that stand off the face come out displaced here; they are at the right, each in its own plane."), fs)
     col = []
-    for pv in data["plane_views"]:
+    for pv in data.get("plane_views", []):
         p = painting_view(data, tuple(pv["z"]), tuple(pv["h"]), pv["s"], fonts, X=pv["X"], grid=pv.get("grid", 0.5))
         col.append(titled(p.im, pv["title"], fh))
-    x0, y0, x1, y1 = data["front_crop"]["crop"]
-    crop = Image.fromarray(elev.painting()[y0:y1, x0:x1].astype(np.uint8))
-    col.append(titled(crop, data["front_crop"]["title"], fh, data["front_crop"]["sub"], fs))
-    right = side_by_side([col[0], stacked(col[1:], 22)], 26)
-    out = side_by_side([main, right], 30)
+    if "front_crop" in data:
+        x0, y0, x1, y1 = data["front_crop"]["crop"]
+        crop = Image.fromarray(elev.painting()[y0:y1, x0:x1].astype(np.uint8))
+        col.append(titled(crop, data["front_crop"]["title"], fh, data["front_crop"]["sub"], fs))
+    parts = [main]
+    if col:
+        parts.append(side_by_side([col[0], stacked(col[1:], 22)], 26) if len(col) > 1 else col[0])
+    out = side_by_side(parts, 30)
     canvas = Image.new("RGB", (out.size[0] + 40, out.size[1] + 40), (255, 255, 255))
     canvas.paste(out, (20, 20))
     return canvas
@@ -628,16 +700,17 @@ def sheet_overlay(data):
     f = font(18)
     parts = [overlay(data, tuple(c["crop"]), c["scale"], f, c["title"]) for c in data["overlay_crops"]]
     return titled(side_by_side(parts, 14), "Check: the measured side view projected back onto the painting", font(22, True),
-                  "red: walls, frames, sills, piers · yellow: openings · green: mouldings and courses · cyan: iron bars, pole, brackets · magenta: gilded parts · orange: jar and plant", font(15))
+                  data.get("overlay_legend", "red: walls, frames, sills, piers \u00b7 yellow: openings \u00b7 green: mouldings and courses \u00b7 cyan: iron bars, pole, brackets \u00b7 magenta: gilded parts \u00b7 orange: jar and plant"), font(15))
 
 
-def main():
-    data = load()
+def main(folder=HERE):
+    folder = Path(folder)
+    data = load(folder)
     nums = numbers(data)
-    (HERE / "side_view_data.json").write_text(json.dumps(nums, indent=1), encoding="utf-8")
-    sheet_drawing(data, nums).save(HERE / "side_view.jpg", quality=90)
-    sheet_painting(data).save(HERE / "side_view_painting.jpg", quality=88)
-    sheet_overlay(data).save(HERE / "side_view_overlay.jpg", quality=88)
+    (folder / "side_view_data.json").write_text(json.dumps(nums, indent=1), encoding="utf-8")
+    sheet_drawing(data, nums).save(folder / "side_view.jpg", quality=90)
+    sheet_painting(data).save(folder / "side_view_painting.jpg", quality=88)
+    sheet_overlay(data).save(folder / "side_view_overlay.jpg", quality=88)
     for r in nums["dimensions"]:
         print(f"  {r['what']:58s} {r['tiles']:6.2f}  {r.get('camera_as_is', '')}")
     for r in nums["proportions"]:
@@ -645,4 +718,5 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    main(sys.argv[1] if len(sys.argv) > 1 else HERE)

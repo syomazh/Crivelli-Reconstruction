@@ -271,3 +271,15 @@ Commits carry a `Prompt: N` trailer, so `git log --grep "^Prompt: N$"` lists the
   - Re-rendered and looked at `side_view.jpg` and `side_view_painting.jpg`: house front at the right, far corner at the left, all figures unchanged.
 - **Files:** `analysis/sideview/draw.py`, `analysis/sideview/build_elevation.py`, `analysis/sideview/elevation.json`, `analysis/sideview/side_view.jpg`, `analysis/sideview/side_view_painting.jpg`, `analysis/sideview/side_view_data.json`, `analysis/sideview/README.md` (all changed).
 - **Result:** The side view now shows the wall as seen from the street. No measurement changed. The independent check of Prompt 15 started before the flip, so its subagents may have looked at the mirrored draft; I take that into account when I read their reports. The check's results are still to be folded in under Prompt 15.
+
+## Prompt 17 — Side view of the left building (Task V)
+
+- **When / who:** 2026-12-13 20:15 -06:00 onward · Claude Fable 5.2 (Claude Code desktop) · session `4b9a3f59`
+- **Took:** in progress (prompt arrived 20:15:56); the final figure is in the last lines of this entry.
+- **Asked:** Task V: draw the side view of the building at the left of the painting (the one with the staircase and the man in red), in floor-tile units, the way the house was done.
+- **Did:**
+  - Read the request as the street side of the left building seen square-on from the street: the brick block with the outside stair and the landing, the stone-faced wall behind and above it with its two cornices, and the dovecote storey on top. From the street its near end is at the left and depth runs to the right (the rule of Prompt 16). The owner numbered the task V; no Task IV has been given, and I did not invent one.
+  - Looked at the building on enlargements and on two straightened views (the brick face X = -2.84 and the stone front X = -4.2 of Task II, camera without lean because this building's verticals are upright). The picture's left edge cuts the building: the brick face is seen only from depth 2.5 and the stone front only from 6.6, and below the top of the stair block the stone front is seen only beyond depth 13.4.
+  - Started a workflow (`survey-left-building`, run `wf_6a1ecd73-a98`) with three survey subagents: the stair block (stair, landing, parapet, opening, window, brickwork, the four people), the stone front up to the main cornice, and the dovecote storey with the far end. Each brief began with the delegation marker and repeated the image-only and read-only rules.
+  - Made `analysis/sideview/draw.py` draw any building from a folder: the camera settings (lean, wall plane, which way the street lies, viewing direction) now come from the data file, a street side may consist of several faces in different planes, and the sheet layout is read from the data. Checked that the house's sheet comes out identical, pixel for pixel, after the change.
+  - Added to `AGENTS.md`: the rule that side views are drawn as seen from the street (Prompt 16), Task V, the new folder and its commands.
