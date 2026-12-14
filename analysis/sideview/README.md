@@ -6,7 +6,7 @@ Everything here comes from the image in this repository, with the camera found i
 
 ## Result
 
-- **`side_view.jpg`** is the measured drawing: the street side of the house seen square-on, with dimension chains in tiles, four enlarged details (A window and grille, B doorway, C entablature, D loggia corner and upper window), two sections of the mouldings (E, F), a key drawing with the room and loggia behind the wall (G), the ornament as the painting shows it on the front (H), and tables of dimensions and proportions.
+- **`side_view.jpg`** is the measured drawing: the street side of the house seen square-on from the street (the house front is at the right, as in the painting), with dimension chains in tiles, four enlarged details (A window and grille, B doorway, C entablature, D loggia corner and upper window), two sections of the mouldings (E, F), a key drawing with the room and loggia behind the wall (G), the ornament as the painting shows it on the front (H), and tables of dimensions and proportions.
 - **`side_view_painting.jpg`** is the painting itself redrawn as a side view, with a grid of one tile. It shows what the drawing was measured from.
 - **`side_view_overlay.jpg`** projects the measured drawing back onto the painting, as a check.
 
@@ -24,7 +24,7 @@ Heights are good to about 0.02 tile in the ground storey and the entablature, 0.
 
 ## What "side view" means here
 
-The house stands at the right of the painting. Its front, with the open doorway to the Virgin's room, faces the viewer. Its long side runs into depth along the street, and that is the only side the painting shows. **The side view is this street side seen square-on**: depth runs across the drawing and height runs up. This reading of the request is my choice. The request could also mean a section through the room. The painting shows too little of the room's side walls to draw one, so the room and the loggia appear only in the key drawing (G), as dashed outlines taken from the floor plan.
+The house stands at the right of the painting. Its front, with the open doorway to the Virgin's room, faces the viewer. Its long side runs into depth along the street, and that is the only side the painting shows. **The side view is this street side seen square-on by a person standing in the street**: the house front is at the right of the drawing, as it is in the painting, depth runs from right to left and height runs up. (The first version of the drawing had depth running to the right, which shows the wall mirrored, as if seen from inside the house. The owner pointed this out in Prompt 16 and the sheets were flipped.) This reading of the request is my choice. The request could also mean a section through the room. The painting shows too little of the room's side walls to draw one, so the room and the loggia appear only in the key drawing (G), as dashed outlines taken from the floor plan.
 
 Coordinates are those of Tasks I and II, in tiles (one tile is one square of the pavement):
 

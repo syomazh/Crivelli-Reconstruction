@@ -1,7 +1,7 @@
 {
  "about": "Side view (street elevation) of the house with the Virgin's room: the measured parts. Zr (depth from the house front) across, H (height above the pavement) up, in tiles. plane_X is the plane the part lies in (the street wall is X = 2.0; smaller = further out into the street). seen: all, part or none (not shown by the picture). source names the survey report and the element it comes from.",
  "title": "Side view of the house with the Virgin's room: the street side, in units of one pavement tile",
- "subtitle": "From the painting alone. Depth Zr is measured from the house front, height H from the pavement. Camera of Task I, with the lean of the house (0.006 per unit of height) taken out.",
+ "subtitle": "From the painting alone, drawn as a person standing in the street sees the wall: the house front is at the right, as in the painting. Depth Zr is measured from the house front, height H from the pavement. Camera of Task I, with the lean of the house (0.006 per unit of height) taken out.",
  "subtitle2": "Black: measured outlines. Grey line work: joints and ornament traced from the painting after straightening. Light grey joints: continued by rule where the painting hides the wall. Hatched or dashed: not shown by the picture.",
  "camera": {
   "V": [
@@ -9157,7 +9157,7 @@
     ],
     "text": "hole of the golden ray\n0.38 across, centre Zr 1.69, H 6.57",
     "leader": [
-     -190,
+     -150,
      36
     ],
     "anchor": "rm"
@@ -9286,7 +9286,7 @@
    },
    {
     "at": [
-     12.78,
+     12.98,
      3.0
     ],
     "text": "beyond the\ncorner: the\narchway over\nthe street\n(another\nbuilding)",

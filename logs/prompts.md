@@ -190,3 +190,11 @@ session `4b9a3f59` · via claude-desktop
 ```text
 **III.** Make plan of the side view of building with the virgins room. Mark accurately distances and proportions. Reproduce decorative elements, windows, etc. Report inconsistency, ambiguity, consistency. make everything floor tile units.
 ```
+
+## Prompt 16 — 2026-12-13 20:11:25 -06:00
+
+session `4b9a3f59` · via claude-desktop
+
+```text
+why is the image mirrorred? would it not make more sense for it to be the other way from street view?
+```

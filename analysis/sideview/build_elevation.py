@@ -286,7 +286,7 @@ dimensions = {
 }
 labels = {
     "main": [
-        dict(at=[1.69, 6.6], text="hole of the golden ray\n0.38 across, centre Zr 1.69, H 6.57", leader=[-190, 36], anchor="rm"),
+        dict(at=[1.69, 6.6], text="hole of the golden ray\n0.38 across, centre Zr 1.69, H 6.57", leader=[-150, 36], anchor="rm"),
         dict(at=[2.0, 3.9], text="window, iron grille\n0.30 out from the wall", leader=[150, 10]),
         dict(at=[7.7, 2.6], text="doorway", bare=1),
         dict(at=[7.2, 9.93], text="pole on three iron brackets, 0.28 out, H 9.93", leader=[10, -52], anchor="md"),
@@ -297,7 +297,7 @@ labels = {
         dict(at=[4.7, 0.55], text="hidden in the painting by the model of the town", leader=[40, 70], anchor="la", colour=[120, 120, 120]),
         dict(at=[10.4, 2.0], text="hidden by\nthe mitre", bare=1, colour=[120, 120, 120]),
         dict(at=[-0.29, -0.3], text="step with the\ninscription band", leader=[-36, 40], anchor="ma", colour=[120, 120, 120]),
-        dict(at=[12.78, 3.0], text="beyond the\ncorner: the\narchway over\nthe street\n(another\nbuilding)", bare=1, colour=[120, 120, 120]),
+        dict(at=[12.98, 3.0], text="beyond the\ncorner: the\narchway over\nthe street\n(another\nbuilding)", bare=1, colour=[120, 120, 120]),
     ],
     "window": [
         dict(at=[1.9, 3.4], text="plant in a jar", leader=[150, -120], colour=[40, 120, 60]),
@@ -422,7 +422,7 @@ out = dict(
           "plane_X is the plane the part lies in (the street wall is X = 2.0; smaller = further out into the street). seen: all, part or none (not shown by the picture). "
           "source names the survey report and the element it comes from.",
     title="Side view of the house with the Virgin's room: the street side, in units of one pavement tile",
-    subtitle="From the painting alone. Depth Zr is measured from the house front, height H from the pavement. Camera of Task I, with the lean of the house (0.006 per unit of height) taken out.",
+    subtitle="From the painting alone, drawn as a person standing in the street sees the wall: the house front is at the right, as in the painting. Depth Zr is measured from the house front, height H from the pavement. Camera of Task I, with the lean of the house (0.006 per unit of height) taken out.",
     subtitle2="Black: measured outlines. Grey line work: joints and ornament traced from the painting after straightening. Light grey joints: continued by rule where the painting hides the wall. Hatched or dashed: not shown by the picture.",
     camera=dict(V=[elev.VX, elev.VY], focal_px=elev.D, eye_height=elev.EYE_H, eye_to_row0=elev.Z0, lean=elev.LEAN, wall_X=elev.WALL_X),
     far_corner=FAR, section=[[round(float(p), 3), round(float(h), 3)] for p, h in section], profile_street=profile_street,

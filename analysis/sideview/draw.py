@@ -31,6 +31,8 @@ BLUE, RED, GOLD, IRON, STONE, VOID = (20, 60, 210), (190, 30, 30), (170, 120, 0)
 WOOD, GREEN, VIOLET = (150, 110, 60), (40, 120, 60), (120, 80, 170)
 
 
+STREET_VIEW = True      # draw the wall as seen from the street: house front at the right, depth running to the left
+
 # ---------- helpers
 
 def tag(d, xy, text, fnt, fill=INK, anchor="lm", pad=2, back=(255, 255, 255, 225)):
@@ -95,10 +97,18 @@ def cut_height(zr, X=WALL_X):
     return EYE_H + (VY - PAINTED[1]) * (zr + Z0) / D
 
 
-class Panel:
-    """A drawing area in side-view coordinates: Zr to the right, H up, s pixels per tile."""
+def flip(anchor):
+    """Mirror the horizontal part of a text anchor."""
+    return {"l": "r", "r": "l"}.get(anchor[0], anchor[0]) + anchor[1:]
 
-    def __init__(self, z, h, s, margin=(60, 20, 20, 40)):
+
+class Panel:
+    """A drawing area in side-view coordinates, s pixels per tile, H up. With mirror set, depth Zr runs from
+    right to left: the wall as a person in the street sees it, with the house front at the right, as in the
+    painting. Without it Zr runs to the right. Offsets and anchors given in pixels are mirrored too."""
+
+    def __init__(self, z, h, s, margin=(60, 20, 20, 40), mirror=False):
+        self.mirror = mirror
         self.z0, self.z1 = z
         self.h0, self.h1 = h
         self.s = s
@@ -109,16 +119,18 @@ class Panel:
         self.d = ImageDraw.Draw(self.im, "RGBA")
 
     def P(self, z, h):
-        return (self.ml + (z - self.z0) * self.s, self.mt + (self.h1 - h) * self.s)
+        return (self.ml + ((self.z1 - z) if self.mirror else (z - self.z0)) * self.s, self.mt + (self.h1 - h) * self.s)
 
     def paste(self, img):
-        """An image that covers exactly the panel's range."""
+        """An image that covers exactly the panel's range (given with Zr to the right)."""
+        if self.mirror:
+            img = img.transpose(Image.FLIP_LEFT_RIGHT)
         self.im.paste(img.resize((int(round((self.z1 - self.z0) * self.s)), int(round((self.h1 - self.h0) * self.s))), Image.LANCZOS),
                       (self.ml, self.mt))
         self.d = ImageDraw.Draw(self.im, "RGBA")
 
     def frame(self):
-        a, b = self.P(self.z0, self.h1), self.P(self.z1, self.h0)
+        a, b = (self.ml, self.mt), (self.w - self.mr, self.h - self.mb)
         for box in ([0, 0, self.w, a[1] - 1], [0, b[1] + 1, self.w, self.h], [0, 0, a[0] - 1, self.h], [b[0] + 1, 0, self.w, self.h]):
             self.d.rectangle(box, fill=(255, 255, 255, 255))
 
@@ -137,13 +149,13 @@ class Panel:
         n = int(math.ceil(self.h0 / every - 1e-9))
         while n * every <= self.h1 + 1e-9:
             v = n * every
-            q = self.P(self.z0, v)
+            q = (self.ml, self.P(self.z0, v)[1])
             lab = abs(v / label_every - round(v / label_every)) < 1e-9
             self.d.line([q, (q[0] - (7 if lab else 4), q[1])], fill=colour, width=1)
             if lab:
                 self.d.text((q[0] - 9, q[1]), f"{v:g}", font=fnt, fill=colour, anchor="rm")
             n += 1
-        self.d.rectangle([a[0], b[1], b[0], a[1]], outline=colour, width=1)
+        self.d.rectangle([self.ml, b[1], self.w - self.mr, a[1]], outline=colour, width=1)
 
     def line(self, pts, fill=INK, width=2, dash=None):
         q = [self.P(*p) for p in pts]
@@ -158,7 +170,7 @@ class Panel:
         h0, h1 = sorted((a[1], b[1]))
         p, q = self.P(z0, h1), self.P(z1, h0)
         if fill:
-            self.d.rectangle([p[0], p[1], q[0], q[1]], fill=fill if len(fill) == 4 else fill + (255,))
+            self.d.rectangle([min(p[0], q[0]), p[1], max(p[0], q[0]), q[1]], fill=fill if len(fill) == 4 else fill + (255,))
         if outline:
             self.line([(z0, h0), (z1, h0), (z1, h1), (z0, h1), (z0, h0)], outline, width, dash)
 
@@ -181,10 +193,14 @@ class Panel:
 
     def text(self, z, h, text, fnt, fill=INK, anchor="mm", dx=0, dy=0, back=(255, 255, 255, 225)):
         q = self.P(z, h)
+        if self.mirror:
+            dx, anchor = -dx, flip(anchor)
         tag(self.d, (q[0] + dx, q[1] + dy), text, fnt, fill, anchor=anchor, back=back)
 
     def leader(self, z, h, text, fnt, dx, dy, fill=INK, anchor=None):
         q = self.P(z, h)
+        if self.mirror:
+            dx, anchor = -dx, (flip(anchor) if anchor else None)
         e = (q[0] + dx, q[1] + dy)
         self.d.line([q, e], fill=fill + (220,), width=1)
         self.d.ellipse([q[0] - 2, q[1] - 2, q[0] + 2, q[1] + 2], fill=fill + (255,))
@@ -202,8 +218,10 @@ class Panel:
         tag(self.d, ((p[0] + q[0]) / 2, y - 2 if above else y + 2), text, fnt, colour, anchor="md" if above else "ma", pad=1)
 
     def dim_v(self, z, h0, h1, text, fnt, colour=BLUE, off=0, tick=5, left=False):
-        """Vertical dimension between heights h0 and h1, drawn at depth z (shifted off pixels right)."""
+        """Vertical dimension between heights h0 and h1, drawn at depth z (shifted off pixels toward greater depth)."""
         p, q = self.P(z, h0), self.P(z, h1)
+        if self.mirror:
+            off, left = -off, not left
         x = p[0] + off
         self.d.line([(x, p[1]), (x, q[1])], fill=colour + (255,), width=1)
         for y in (p[1], q[1]):
@@ -327,7 +345,7 @@ def elevation(data, z, h, s, fonts, layer="main", margin=(70, 30, 30, 50), weigh
     """One drawing of the side view: line work traced from the painting in the true planes, the false places
     of it replaced, what is not seen hatched, the measured parts on top, then dimensions and labels."""
     f_dim, f_lab = fonts
-    panel = Panel(z, h, s, margin)
+    panel = Panel(z, h, s, margin, mirror=STREET_VIEW)
     if traced:
         panel.paste(trace(texture(z, h, min(s, 220), data["profile_street"]), radius=max(2.0, min(s, 220) / 45)))
         blank_outside(panel, data["silhouette"])
@@ -373,7 +391,7 @@ def section(data, sc, fonts):
 def key_drawing(data, fonts, s=34):
     """Small drawing of the whole side with what lies behind the wall, from the floor plan of Task II."""
     f_dim, f_lab = fonts
-    panel = Panel((-2.0, 13.0), (-1.0, 17.6), s, margin=(40, 10, 10, 30))
+    panel = Panel((-2.0, 13.0), (-1.0, 17.6), s, margin=(40, 10, 10, 30), mirror=STREET_VIEW)
     panel.poly([tuple(p) for p in data["silhouette"]], fill=(244, 242, 236), outline=None)
     draw_parts(panel, data, "small", weight=0.6)
     it = data["interior"]
@@ -395,7 +413,7 @@ def painting_view(data, z, h, s, fonts, outlines=True, X=None, grid=1.0, margin=
     """The painting straightened into the side view, in colour. X = None takes every height in the plane of
     the street face (the section); a number takes the single plane X = that number."""
     f_dim, f_lab = fonts
-    panel = Panel(z, h, s, margin)
+    panel = Panel(z, h, s, margin, mirror=STREET_VIEW)
     panel.paste(texture(z, h, min(s, 220), data["profile_street"] if X is None else None, X0=WALL_X if X is None else X))
     if grid:
         n = math.ceil(z[0] / grid)
@@ -552,7 +570,7 @@ def sheet_drawing(data, nums):
     fonts = (f_dim, f_lab)
     main = elevation(data, (-2.4, 13.4), (-1.5, 17.7), 92, fonts, margin=(60, 16, 130, 44))
     main.ticks(f_small)
-    left = [titled(main.im, "Street side of the house, seen square-on (depth Zr across, height H up; blue: lengths in tiles)", f_head)]
+    left = [titled(main.im, "Street side of the house, seen square-on from the street: the house front (Zr 0) is at the right, depth Zr runs to the left, height H up; blue: lengths in tiles", f_head)]
     det = {}
     for dt in data["details"]:
         p = elevation(data, tuple(dt["z"]), tuple(dt["h"]), dt["s"], (font(14), font(14)), layer=dt["layer"], margin=(50, 10, 16, 36), weight=1.5)
@@ -561,7 +579,7 @@ def sheet_drawing(data, nums):
     secs = [titled(section(data, sc, (font(14), font(14))).im, sc["title"], f_head, "blue: how far out\nfrom the wall", f_small) for sc in data["sections"]]
     key = titled(key_drawing(data, (font(13), font(13))).im, "G. Behind the wall", f_head, "red, dashed: room and loggia from the\nfloor plan (Task II), not measured here", f_small)
     bold = font(13, True)
-    rows = [["Dimension", "tiles", "range", "camera as is"]] + [[r["what"], fmt(r["tiles"]), r["range"], fmt(r["camera_as_is"]) if "camera_as_is" in r else ""] for r in nums["dimensions"]]
+    rows = [["Dimension", "tiles", "range", "camera as is"]] + [[r["what"], fmt(r["tiles"]), r["range"].replace("+-", "\u00b1"), fmt(r["camera_as_is"]) if "camera_as_is" in r else ""] for r in nums["dimensions"]]
     t1 = table(rows, f_small, bold, [400, 54, 160, 96], "Dimensions in tiles (last column: the same points without taking the lean out)")
     rows = [["Proportion", "a : b", "ratio", "close to"]] + [[r["what"], f"{fmt(r['a'])} : {fmt(r['b'])}", f"{r['ratio']:.2f}", r["close_to"]] for r in nums["proportions"]]
     t2 = table(rows, f_small, bold, [330, 120, 56, 110], "Proportions")
@@ -589,7 +607,7 @@ def sheet_painting(data):
     f, fh, fs = font(14), font(19, True), font(13)
     fonts = (f, f)
     a = painting_view(data, (-1.6, 12.6), (-0.6, 17.6), 84, fonts)
-    main = titled(a.im, "The painting redrawn as a side view of the street face", fh,
+    main = titled(a.im, "The painting redrawn as a side view of the street face, seen from the street (house front at the right)", fh,
                   "Every height is taken in the plane of the face there (section E, F). Yellow: grid of one tile. Red: measured outlines that lie in the face.\n"
                   "Grey: outside the painted surface. Parts that stand off the face come out displaced here; they are at the right, each in its own plane.", fs)
     col = []
