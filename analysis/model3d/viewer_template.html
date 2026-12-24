@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crivelli's Annunciation in 3D</title>
+<style>
+:root{--ink:#f3ead8;--soft:#c9bda6;--line:#6b5b47;--ground:#241d17;--panel:rgba(34,27,21,.93);--gold:#d8a645;--red:#d9653f;--blue:#7fb0c4}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--ground);color:var(--ink);font:15px/1.45 "Segoe UI",system-ui,-apple-system,sans-serif;overflow:hidden}
+canvas{display:block;touch-action:none;outline:none}
+#stage{position:fixed;inset:0}
+#over{position:fixed;pointer-events:none;opacity:0}
+#shade{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .4s}
+#shade i{position:absolute;background:rgba(20,15,11,.62)}
+#shade b{position:absolute;border:1px solid var(--gold)}
+button,input,label{font:inherit;color:inherit}
+button{background:transparent;border:1px solid var(--line);border-radius:4px;padding:6px 10px;cursor:pointer;text-align:left}
+button:hover{border-color:var(--gold)}
+button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#241a0c}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#menu{position:fixed;left:14px;top:14px;width:262px;scrollbar-width:thin;scrollbar-color:var(--line) transparent;max-height:calc(100% - 28px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px}
+#menu h1{font:600 19px/1.2 Georgia,"Times New Roman",serif;margin:0 0 2px}
+#menu p{margin:0 0 12px;color:var(--soft);font-size:13px}
+#menu h2{font-size:13px;font-weight:600;color:var(--gold);margin:14px 0 6px}
+.views{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.views button{padding:5px 9px;font-size:14px;line-height:1.25}
+#views button:first-child{grid-column:1/-1}
+.row{display:flex;align-items:center;gap:8px;padding:3px 0;cursor:pointer}
+.row input{accent-color:var(--gold);width:16px;height:16px;margin:0}
+#mix{width:100%;accent-color:var(--gold)}
+#info{position:fixed;right:14px;top:14px;width:290px;max-height:calc(100% - 28px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px;display:none}
+#info h3{font:600 17px/1.25 Georgia,serif;margin:0 26px 6px 0}
+#info dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:14px}
+#info dt{color:var(--soft)}
+#info dd{margin:0}
+#info .as{color:var(--red);font-weight:600}
+#info button{position:absolute;right:8px;top:8px;border:0;padding:4px 9px}
+#help{min-height:5.4em}
+#pad{position:fixed;right:14px;bottom:14px;display:none;grid-template-columns:repeat(3,46px);gap:5px}
+#pad button{height:46px;padding:0;text-align:center;background:var(--panel)}
+#fold{display:none}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:var(--ground);text-align:center;padding:20px}
+@media (max-width:760px){
+ #menu{width:auto;right:14px;max-height:46%;padding:10px 12px}
+ #menu.shut{max-height:none}
+ #menu.shut .body{display:none}
+ #menu h1{font-size:16px;padding-right:74px}
+ #fold{display:block;position:absolute;right:10px;top:9px;padding:3px 10px}
+ #info{left:14px;width:auto;top:auto;bottom:14px;max-height:40%}
+ #help{min-height:0;margin-bottom:6px}
+}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="stage"></div>
+<div id="shade"><i></i><i></i><i></i><i></i><b></b></div>
+<img id="over" alt="The painting, laid over the model">
+<nav id="menu" aria-label="Model controls">
+  <button id="fold" aria-expanded="true">Hide</button>
+  <h1>Crivelli's Annunciation in 3D</h1>
+  <div class="body">
+  <p id="help"></p>
+  <h2>Go to</h2>
+  <div class="views" id="views"></div>
+  <div id="mixbox">
+    <h2><label for="mix">Lay the painting over the model</label></h2>
+    <input id="mix" type="range" min="0" max="100" value="0">
+  </div>
+  <h2>Show</h2>
+  <label class="row"><input type="checkbox" id="t_assumed" checked>Assumed parts (grey)</label>
+  <label class="row"><input type="checkbox" id="t_people" checked>People</label>
+  <label class="row"><input type="checkbox" id="t_light" checked>Golden ray and ring of cloud</label>
+  <label class="row"><input type="checkbox" id="t_observer" checked>The observer</label>
+  <h2>Tools</h2>
+  <div class="views">
+    <button id="walk" aria-pressed="false">Walk</button>
+    <button id="measure" aria-pressed="false">Measure</button>
+  </div>
+  </div>
+</nav>
+<aside id="info" aria-live="polite"></aside>
+<div id="pad" aria-label="Walking"><span></span><button data-k="w" aria-label="Forward">▲</button><span></span><button data-k="a" aria-label="Left">◀</button><button data-k="s" aria-label="Back">▼</button><button data-k="d" aria-label="Right">▶</button></div>
+<div id="load"><div>Loading the model…</div></div>
+<script type="module">
+let THREE, OrbitControls, GLTFLoader;
+const $ = s => document.querySelector(s);
+try {
+  THREE = await import('three');
+  ({OrbitControls} = await import('three/addons/controls/OrbitControls.js'));
+  ({GLTFLoader} = await import('three/addons/loaders/GLTFLoader.js'));
+} catch (e) {
+  $('#load').innerHTML = '<div>The page needs an internet connection once, to load the 3D library.<br>Connect and reload the page.</div>';
+  throw e;
+}
+const DATA = {glb: "@GLB@", sky: "@SKY@", painting: "@PAINTING@"};
+const bytes = b => Uint8Array.from(atob(b), c => c.charCodeAt(0));
+// the camera of Task I: vanishing point, distance and eye in pixels and tiles; the painted surface in the image file
+const VX = 791.1, VY = 2291, F = 2269, EYE = 4.19, Z0 = 5.953, PX = [31, 17, 2970, 4190], LEAN = 0.006;
+const P = (x, zr, h) => new THREE.Vector3(x, h, -zr);      // plan position and height -> scene
+
+const renderer = new THREE.WebGLRenderer({antialias: true, powerPreference: 'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.autoUpdate = false;                       // nothing moves: the shadows are drawn again only when parts are switched on or off
+$('#stage').append(renderer.domElement);
+renderer.domElement.tabIndex = 0;
+renderer.domElement.setAttribute('aria-label', '3D model. Drag to look around, scroll to move closer, click a part to see what it is.');
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(50, 1, 0.05, 700);
+const orbit = new OrbitControls(camera, renderer.domElement);
+orbit.enableDamping = true; orbit.dampingFactor = .12; orbit.maxDistance = 190; orbit.zoomSpeed = 1.1;
+const sky = new THREE.TextureLoader().load('data:image/jpeg;base64,' + DATA.sky, t => { t.mapping = THREE.EquirectangularReflectionMapping; t.colorSpace = THREE.SRGBColorSpace; scene.background = t; });
+const sun = new THREE.DirectionalLight(0xfff0d8, 2.5), az = 46 * Math.PI / 180, dn = 30 * Math.PI / 180;
+const dir = new THREE.Vector3(Math.cos(az) * Math.cos(dn), -Math.sin(dn), -Math.sin(az) * Math.cos(dn));
+sun.target.position.copy(P(0, 17, 4)); sun.position.copy(sun.target.position).addScaledVector(dir, -70);
+sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -.0004; sun.shadow.normalBias = .03;
+Object.assign(sun.shadow.camera, {left: -34, right: 34, top: 34, bottom: -34, near: 5, far: 150});
+const fill = new THREE.DirectionalLight(0xfff6ea, .95); fill.position.copy(P(-6, -18, 1)); fill.target.position.copy(P(0, 6, 4));
+scene.add(sun, sun.target, fill, fill.target, new THREE.HemisphereLight(0xdfe8ea, 0xb09a7c, 1.35));
+
+const sets = {assumed: [], people: [], light: [], observer: []}, houses = [], pick = [];
+const gltf = await new GLTFLoader().parseAsync(bytes(DATA.glb).buffer, '');
+gltf.scene.traverse(o => {
+  const u = o.userData;
+  if (u.label) {
+    pick.push(o);
+    if (u.assumed) sets.assumed.push(o);
+    if (u.person || (u.group === 'Figures' && !u.assumed)) sets.people.push(o);
+    if (/hidden part of the body/.test(u.label)) o.userData.body = 1;
+    if (u.group === 'Light') sets.light.push(o);
+    if (u.group === 'Observer') sets.observer.push(o);
+    if (u.house) houses.push(o);
+  }
+  if (!o.isMesh) return;
+  const m = o.material, n = m.name;
+  o.castShadow = o.receiveShadow = true;
+  if (m.map) m.map.anisotropy = 8;
+  if (n.startsWith('card_')) {
+    m.side = THREE.DoubleSide;
+    if (n === 'card_ring') { m.transparent = true; m.depthWrite = false; o.castShadow = false; }
+    else { m.transparent = false; m.alphaTest = .5; m.depthWrite = true; m.alphaToCoverage = true; }
+  }
+  if (n.startsWith('card_') || n.startsWith('o_')) {     // these bring their painted light and shade with them
+    m.emissiveMap = m.map; m.emissive = new THREE.Color(1, 1, 1); m.emissiveIntensity = .42; m.color.setScalar(.36);
+  }
+  if (n === 'm_gold' && o.parent?.userData?.group === 'Light' || o.userData.group === 'Light' && n === 'm_gold') { m.emissive = new THREE.Color(0xb8862c); m.emissiveIntensity = .55; o.castShadow = false; }
+});
+scene.add(gltf.scene);
+
+// ---- the observer's view: the exact picture of the painting, with the house leaning as it is painted
+let locked = false, rect = {x: 0, y: 0, s: 1};
+function layout() {
+  const W = innerWidth, H = innerHeight, pw = PX[2] - PX[0], ph = PX[3] - PX[1];
+  renderer.setSize(W, H);
+  const narrow = W < 760, left = narrow ? 0 : 290, top = narrow ? 58 : 0;
+  const s = Math.min((W - left - 12) / pw, (H - top - 12) / ph);
+  rect = {x: left + (W - left - pw * s) / 2, y: top + (H - top - ph * s) / 2, s};
+  const w = pw * s, h = ph * s, im = $('#over');
+  Object.assign(im.style, {left: rect.x + 'px', top: rect.y + 'px', width: w + 'px', height: h + 'px'});
+  const [a, b, c, d] = document.querySelectorAll('#shade i'), f = $('#shade b');
+  const box = (e, x, y, w, h) => Object.assign(e.style, {left: x + 'px', top: y + 'px', width: Math.max(0, w) + 'px', height: Math.max(0, h) + 'px'});
+  box(a, 0, 0, rect.x, H); box(b, rect.x + w, 0, W, H); box(c, rect.x, 0, w, rect.y); box(d, rect.x, rect.y + h, w, H); box(f, rect.x, rect.y, w, h);
+  camera.aspect = W / H;
+  project();
+}
+function project() {
+  if (!locked) { camera.updateProjectionMatrix(); return; }
+  const n = camera.near, k = n / F, sx = px => (PX[0] + (px - rect.x) / rect.s - VX) * k, sy = py => -(PX[1] + (py - rect.y) / rect.s - VY) * k;
+  camera.projectionMatrix.makePerspective(sx(0), sx(innerWidth), sy(0), sy(innerHeight), n, camera.far);
+  camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
+}
+function lean(k) {
+  for (const o of houses) {
+    o.updateMatrix(); o.matrixAutoUpdate = false;
+    o.matrix.premultiply(new THREE.Matrix4().set(1, -LEAN * k, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1));
+    o.matrixWorldNeedsUpdate = true;
+  }
+}
+const VIEWS = [
+  ['The painting', null], ['Street', [-1.4, -3.6, 5], [.1, 14, 5]], ['The Virgin', [4.0, -2.6, 3.4], [5.3, 6, 2.9]], ['Stair landing', [.6, .6, 8.2], [-4.4, 8, 6.6]],
+  ['Loggia', [1.0, -5.2, 10], [4, 2, 8.9]], ['Gate', [.2, 14, 5], [-.8, 36, 11]], ['Behind the gate', [1, 54, 8], [-3, 90, 5]], ['Looking back', [.4, 27.5, 6.4], [-.2, 4, 5.2]],
+  ['From above', [-.4, 4, 50], [-.4, 13.5, 0]], ['Whole model', [22, -34, 34], [-1, 20, 6]]];
+const box = $('#views');
+VIEWS.forEach((v, i) => { const b = document.createElement('button'); b.textContent = v[0]; b.onclick = () => go(i); box.append(b); });
+const mark = i => [...box.children].forEach((b, j) => b.setAttribute('aria-pressed', j === i));
+let fly = null;
+function free() {
+  if (!locked) return;
+  locked = false; lean(0); camera.fov = 58; camera.updateProjectionMatrix();
+  $('#shade').style.opacity = 0; $('#over').style.opacity = 0; $('#mixbox').style.display = 'none'; mark(-1); show();
+}
+function go(i) {
+  const v = VIEWS[i];
+  if (!v[1]) {
+    fly = null; setWalk(false); locked = true; lean(1);
+    camera.position.copy(P(0, -Z0, EYE)); camera.lookAt(P(0, 0, EYE)); orbit.target.copy(P(0, 3, EYE)); orbit.enabled = false;
+    layout(); $('#shade').style.opacity = 1; $('#over').style.opacity = $('#mix').value / 100; $('#mixbox').style.display = ''; show();
+  } else {
+    free(); orbit.enabled = !walking;
+    fly = {s: performance.now(), t: 0, p0: camera.position.clone(), q0: orbit.target.clone(), p1: P(...v[1]), q1: P(...v[2])};
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) fly.s -= 5000;
+  }
+  mark(i); hint();
+}
+$('#mix').oninput = e => { if (locked) $('#over').style.opacity = e.target.value / 100; };
+
+// ---- what is shown
+function show() {
+  const on = id => $('#t_' + id).checked;
+  for (const o of sets.people) o.visible = on('people');
+  for (const o of sets.light) o.visible = on('light');
+  for (const o of sets.assumed) o.visible = on('assumed') && (!o.userData.body || on('people'));
+  for (const o of sets.observer) o.visible = on('observer') && !locked;
+  renderer.shadowMap.needsUpdate = true;
+}
+for (const k of ['assumed', 'people', 'light', 'observer']) $('#t_' + k).onchange = show;
+
+// ---- walking: drag to look, keys or buttons to go
+let walking = false, yaw = 0, pitch = 0; const keys = new Set();
+function setWalk(v) {
+  walking = v; $('#walk').setAttribute('aria-pressed', v); orbit.enabled = !v && !locked; $('#pad').style.display = v ? 'grid' : 'none';
+  if (v) { const d = camera.getWorldDirection(new THREE.Vector3()); yaw = Math.atan2(-d.x, -d.z); pitch = Math.asin(d.y); }
+  else { orbit.target.copy(camera.position).addScaledVector(camera.getWorldDirection(new THREE.Vector3()), 6); keys.clear(); }
+  hint();
+}
+$('#walk').onclick = () => { fly = null; const w = !walking; free(); setWalk(w); };
+addEventListener('keydown', e => { if (e.target.tagName === 'INPUT') return; const k = e.key.toLowerCase(); const m = {arrowup: 'w', arrowdown: 's', arrowleft: 'a', arrowright: 'd'}[k] || k; if ('wasdqe'.includes(m) && m.length === 1 && walking) { keys.add(m); e.preventDefault(); } if (k === 'escape') { $('#info').style.display = 'none'; glow(null); } });
+addEventListener('keyup', e => keys.delete({ArrowUp: 'w', ArrowDown: 's', ArrowLeft: 'a', ArrowRight: 'd'}[e.key] || e.key.toLowerCase()));
+addEventListener('blur', () => keys.clear());
+for (const b of document.querySelectorAll('#pad button')) { b.onpointerdown = () => keys.add(b.dataset.k); b.onpointerup = b.onpointerleave = b.onpointercancel = () => keys.delete(b.dataset.k); }
+
+// ---- pointing at parts, measuring
+const ray = new THREE.Raycaster(); let down = null, lit = null, measuring = false, points = [], line = new THREE.Group(); scene.add(line);
+function hit(e) {
+  ray.setFromCamera(new THREE.Vector2(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2), camera);
+  if (locked) { const v = new THREE.Vector3(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2, .5).applyMatrix4(camera.projectionMatrixInverse).applyMatrix4(camera.matrixWorld); ray.set(camera.position, v.sub(camera.position).normalize()); }
+  for (const h of ray.intersectObject(gltf.scene, true)) {
+    let o = h.object, vis = true; for (let q = o; q; q = q.parent) vis &&= q.visible;
+    if (!vis) continue;
+    if (h.object.material.name.startsWith('card_') && h.uv && clear(h.object.material.map, h.uv)) continue;
+    while (o && !o.userData.label) o = o.parent;
+    if (o) return {o, p: h.point};
+  }
+}
+const canv = new Map();
+function clear(t, uv) {                                    // is this point of a cut-out see-through?
+  let c = canv.get(t);
+  if (!c) { const i = t.image, k = document.createElement('canvas'); k.width = i.width; k.height = i.height; const g = k.getContext('2d', {willReadFrequently: true}); g.drawImage(i, 0, 0); canv.set(t, c = {g, w: i.width, h: i.height}); }
+  return c.g.getImageData(Math.min(c.w - 1, Math.max(0, uv.x * c.w)) | 0, Math.min(c.h - 1, Math.max(0, uv.y * c.h)) | 0, 1, 1).data[3] < 128;
+}
+const tint = [];
+function glow(o) {
+  for (const [m, mat] of tint) m.material = mat; tint.length = 0; lit = o; if (!o) return;
+  o.traverse(m => { if (m.isMesh) { tint.push([m, m.material]); const c = m.material.clone(); c.emissive = new THREE.Color(c.emissiveMap ? 0xffe0a0 : 0x4a3210); c.emissiveIntensity = c.emissiveMap ? .62 : 1; m.material = c; } });
+}
+const esc = s => String(s).replace(/[&<>]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;'}[c]));
+const SURE = {high: 'high', medium: 'medium', low: 'low'};
+function tell(o) {
+  const u = o.userData, r = [];
+  if (u.assumed) r.push(['Status', '<span class="as">Assumed: the painting does not show it</span>']);
+  if (u.size) r.push(['Size', esc(u.size) + (/\d/.test(u.size) ? '<br><small>in tiles</small>' : '')]);
+  if (u.sure) r.push(['Certainty', SURE[u.sure] || esc(u.sure)]);
+  if (u.source) r.push(['From', esc(u.source)]);
+  if (u.note) r.push(['Note', esc(u.note[0].toUpperCase() + u.note.slice(1))]);
+  $('#info').innerHTML = `<button aria-label="Close">✕</button><h3>${esc(u.label)}</h3><dl>${r.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`;
+  $('#info').style.display = 'block'; $('#info button').onclick = () => { $('#info').style.display = 'none'; glow(null); };
+}
+function measure(p) {
+  if (points.length === 2) { points = []; line.clear(); }
+  points.push(p.clone());
+  const s = new THREE.Mesh(new THREE.SphereGeometry(.05, 12, 8), new THREE.MeshBasicMaterial({color: 0xd9653f, depthTest: false})); s.position.copy(p); s.renderOrder = 9; line.add(s);
+  if (points.length === 2) {
+    const [a, b] = points, g = new THREE.BufferGeometry().setFromPoints(points), l = new THREE.Line(g, new THREE.LineBasicMaterial({color: 0xd9653f, depthTest: false})); l.renderOrder = 9; line.add(l);
+    const f = v => Math.abs(v).toFixed(2);
+    $('#info').innerHTML = `<button aria-label="Close">✕</button><h3>${a.distanceTo(b).toFixed(2)} tiles apart</h3><dl><dt>Across</dt><dd>${f(a.x - b.x)}</dd><dt>In depth</dt><dd>${f(a.z - b.z)}</dd><dt>In height</dt><dd>${f(a.y - b.y)}</dd></dl>`;
+    $('#info').style.display = 'block'; $('#info button').onclick = () => { $('#info').style.display = 'none'; }; hint();
+  } else hint('Now click the second point.');
+}
+$('#measure').onclick = () => { measuring = !measuring; $('#measure').setAttribute('aria-pressed', measuring); points = []; line.clear(); hint(); };
+const el = renderer.domElement;
+el.addEventListener('pointerdown', e => { down = {x: e.clientX, y: e.clientY, m: 0}; el.setPointerCapture?.(e.pointerId); el.focus({preventScroll: true}); });
+el.addEventListener('pointermove', e => {
+  if (!down) return; const dx = e.movementX || 0, dy = e.movementY || 0; down.m += Math.abs(dx) + Math.abs(dy);
+  if (locked && down.m > 8) { free(); orbit.enabled = !walking; hint(); }
+  if (walking) { yaw += dx * .0035; pitch = Math.max(-1.45, Math.min(1.45, pitch + dy * .0035)); }
+});
+el.addEventListener('pointerup', e => { const d = down; down = null; if (!d || d.m > 6) return; const h = hit(e); if (measuring) { if (h) measure(h.p); } else if (h) { glow(h.o); tell(h.o); } else { glow(null); $('#info').style.display = 'none'; } });
+el.addEventListener('wheel', () => { if (locked) { free(); orbit.enabled = true; hint(); } fly = null; }, {passive: true, capture: true});
+function hint(t) {
+  $('#help').textContent = t || (measuring ? 'Click two points to measure between them.' : walking ? 'Drag to look. W A S D or arrow keys to walk, Q and E for down and up.' : locked ? 'You stand where the viewer of the painting stands. Click any part to see what it is and how big. Drag to step into the scene.' : 'Drag to turn, scroll to move closer, right-drag to shift. Click any part to see what it is. Sizes are in pavement tiles.');
+}
+$('#fold').onclick = () => { const s = $('#menu').classList.toggle('shut'); $('#fold').textContent = s ? 'Menu' : 'Hide'; $('#fold').setAttribute('aria-expanded', !s); };
+if (innerWidth < 760) $('#fold').click();
+$('#over').src = 'data:image/jpeg;base64,' + DATA.painting;
+addEventListener('resize', layout);
+layout(); show();
+const start = new URLSearchParams(location.search).get('view') || location.hash.slice(1);
+go(Math.max(0, VIEWS.findIndex(v => v[0].toLowerCase().replace(/ /g, '-') === start)));
+$('#load').remove();
+const clock = new THREE.Clock(), fw = new THREE.Vector3(), rt = new THREE.Vector3();
+renderer.setAnimationLoop(() => {
+  const dt = Math.min(clock.getDelta(), .1);
+  if (fly) { fly.t = Math.min(1, (performance.now() - fly.s) / 1300); const k = fly.t * fly.t * (3 - 2 * fly.t); camera.position.lerpVectors(fly.p0, fly.p1, k); orbit.target.lerpVectors(fly.q0, fly.q1, k); camera.lookAt(orbit.target); if (fly.t >= 1) { fly = null; if (walking) setWalk(true); } }
+  else if (walking) {
+    camera.rotation.set(pitch, yaw, 0, 'YXZ'); camera.getWorldDirection(fw); fw.y = 0; fw.normalize(); rt.crossVectors(fw, camera.up);
+    const v = 4.5 * dt; if (keys.has('w')) camera.position.addScaledVector(fw, v); if (keys.has('s')) camera.position.addScaledVector(fw, -v); if (keys.has('d')) camera.position.addScaledVector(rt, v); if (keys.has('a')) camera.position.addScaledVector(rt, -v); if (keys.has('e')) camera.position.y += v; if (keys.has('q')) camera.position.y = Math.max(.4, camera.position.y - v);
+  } else if (!locked) orbit.update();
+  renderer.render(scene, camera);
+});
+window.__model = {scene, camera, renderer, go, hit, free, sets, VIEWS, state: () => ({locked, walking, measuring, rect, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles})};
+</script>
+</body>
+</html>

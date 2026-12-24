@@ -2,3 +2,6 @@
 .claude/settings.local.json
 .claude/worktrees/
 CLAUDE.local.md
+
+# Pictures for the 3D model: made by analysis/model3d/prepare.py, and packed inside the .blend, the .glb and the page.
+analysis/model3d/textures/

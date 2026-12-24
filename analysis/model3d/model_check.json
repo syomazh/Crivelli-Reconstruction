@@ -1,0 +1,130 @@
+{
+ "about": "The model is rendered at the size of the painting with every part in a flat colour of its own (render.py, \"id\"), the house leaning as it is painted. Where two parts meet, or a part ends, there is an edge of the model. At points along these edges the script looks across the edge, up to REACH px to each side, for the nearest clear step in the painting that runs the same way, and takes the distance. As a control the same is done with the edges moved 20 px sideways and down: the painting is full of edges, so many of those lie near one by chance, and only the difference from the control tells something. Cut-outs are left out (they are the painting) and so is everything assumed.",
+ "all": {
+  "points": 21973,
+  "median_px": 1.2,
+  "within_2px": 0.64,
+  "within_4px": 0.83
+ },
+ "control": {
+  "median_px": 3.2,
+  "within_2px": 0.38,
+  "within_4px": 0.57
+ },
+ "by_group": {
+  "Beyond": {
+   "points": 231,
+   "median_px": 0.8,
+   "within_2px": 0.77,
+   "within_4px": 0.96
+  },
+  "Gate": {
+   "points": 3494,
+   "median_px": 1.2,
+   "within_2px": 0.62,
+   "within_4px": 0.83
+  },
+  "Ground": {
+   "points": 1508,
+   "median_px": 1.8,
+   "within_2px": 0.55,
+   "within_4px": 0.65
+  },
+  "House": {
+   "points": 12747,
+   "median_px": 1.2,
+   "within_2px": 0.62,
+   "within_4px": 0.83
+  },
+  "Left building": {
+   "points": 2495,
+   "median_px": 0.8,
+   "within_2px": 0.88,
+   "within_4px": 0.97
+  },
+  "Light": {
+   "points": 185,
+   "median_px": 1.8,
+   "within_2px": 0.62,
+   "within_4px": 0.83
+  },
+  "Room": {
+   "points": 1313,
+   "median_px": 2.2,
+   "within_2px": 0.5,
+   "within_4px": 0.8
+  }
+ },
+ "by_part": {
+  "bed": 2.5,
+  "book": 3.8,
+  "cage": 1.8,
+  "desk": 1.8,
+  "door_frame": 0.8,
+  "dovecote_blocks": 1.2,
+  "dovecote_front": 1.2,
+  "dovecote_opening": 0.8,
+  "dovecote_roof_far": 1.2,
+  "dovecote_side": 0.8,
+  "entablature": 1.1,
+  "entablature_core": 7.3,
+  "far_grille": 1.2,
+  "far_step_2": 0.2,
+  "far_step_3": 3.1,
+  "far_wall": 0.8,
+  "front_pole": 4.2,
+  "gate": 1.8,
+  "gate_archivolt": 1.1,
+  "gate_joints": 1.2,
+  "gate_pier": 2.2,
+  "gate_top": 1.4,
+  "gate_vault": 3.1,
+  "house_front_left": 2.9,
+  "house_front_right": 1.9,
+  "house_street_wall": 0.6,
+  "ledge": 4.1,
+  "loggia_ceiling": 2.8,
+  "loggia_imposts": 1.8,
+  "loggia_piers": 2.0,
+  "loggia_side_arch": 4.2,
+  "loggia_walls": 1.2,
+  "lower_cornice": 0.8,
+  "main_cornice": 0.2,
+  "parapet_box": 0.9,
+  "parapet_house": 1.2,
+  "parapet_panels": 2.5,
+  "pavement": 2.2,
+  "pavement_under_stair": 1.8,
+  "pilasters": 2.1,
+  "platform": 1.0,
+  "plinth_course": 2.8,
+  "ray_inside": 3.8,
+  "ray_outside": 0.8,
+  "roof_cornice": 1.2,
+  "room_back_wall": 2.8,
+  "room_ceiling": 1.2,
+  "room_floor": 3.2,
+  "room_frieze": 1.5,
+  "sheet": 0.8,
+  "sill": 1.2,
+  "stair_block": 0.2,
+  "stair_slabs": 1.2,
+  "stair_window": 0.8,
+  "stone_front": 0.8,
+  "street_pole": 1.2,
+  "tower_front": 1.8,
+  "tower_quoins": 5.2,
+  "tower_roof": 0.2,
+  "tower_side": 1.0,
+  "tower_windows": 1.2,
+  "upper_bays": 1.1,
+  "upper_piers": 1.2,
+  "upper_street_wall": 1.2,
+  "upper_windows": 0.8,
+  "window_frame": 2.2,
+  "window_grille": 2.2,
+  "window_jar": 1.8,
+  "window_sill": 1.0,
+  "winged_heads": 2.2
+ }
+}

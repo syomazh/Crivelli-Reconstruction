@@ -1,0 +1,1588 @@
+{
+ "materials": {
+  "m_pavement": {
+   "file": "m_pavement.jpg",
+   "size": [
+    4.0,
+    4.0
+   ]
+  },
+  "m_brick_left": {
+   "file": "m_brick_left.jpg",
+   "size": [
+    8.4,
+    5.0
+   ]
+  },
+  "m_ashlar_left": {
+   "file": "m_ashlar_left.jpg",
+   "size": [
+    16.4,
+    11.44
+   ],
+   "origin": [
+    -0.9,
+    0.0
+   ]
+  },
+  "m_ashlar_left_up": {
+   "file": "m_ashlar_left_up.jpg",
+   "size": [
+    5.6,
+    4.16
+   ],
+   "origin": [
+    0.0,
+    11.77
+   ]
+  },
+  "m_ashlar_house": {
+   "file": "m_ashlar_house.jpg",
+   "size": [
+    11.2,
+    5.7
+   ],
+   "origin": [
+    0.0,
+    0.0
+   ]
+  },
+  "m_ashlar_house_up": {
+   "file": "m_ashlar_house_up.jpg",
+   "size": [
+    11.2,
+    6.6
+   ],
+   "origin": [
+    0.0,
+    8.15
+   ]
+  },
+  "m_brick_far": {
+   "file": "m_brick_far.jpg",
+   "size": [
+    7.6,
+    4.48
+   ]
+  },
+  "m_brick_far_top": {
+   "file": "m_brick_far_top.jpg",
+   "size": [
+    7.6,
+    4.48
+   ]
+  },
+  "m_brick_tower": {
+   "file": "m_brick_tower.jpg",
+   "size": [
+    3.0,
+    2.16
+   ]
+  },
+  "m_stone_grey": {
+   "file": "m_stone_grey.jpg",
+   "size": [
+    2.0,
+    2.0
+   ]
+  },
+  "m_stone_dark": {
+   "file": "m_stone_dark.jpg",
+   "size": [
+    2.0,
+    2.0
+   ]
+  },
+  "m_stone_white": {
+   "file": "m_stone_white.jpg",
+   "size": [
+    2.0,
+    2.0
+   ]
+  },
+  "m_stone_beige": {
+   "file": "m_stone_beige.jpg",
+   "size": [
+    2.0,
+    2.0
+   ]
+  },
+  "m_ledge": {
+   "file": "m_ledge.jpg",
+   "size": [
+    2.0,
+    2.0
+   ]
+  },
+  "m_terracotta": {
+   "file": "m_terracotta.jpg",
+   "size": [
+    2.0,
+    2.0
+   ]
+  },
+  "m_red_field": {
+   "file": "m_red_field.jpg",
+   "size": [
+    2.0,
+    2.0
+   ]
+  },
+  "m_red_reveal": {
+   "file": "m_red_reveal.jpg",
+   "size": [
+    2.0,
+    2.0
+   ]
+  },
+  "m_cream": {
+   "file": "m_cream.jpg",
+   "size": [
+    2.0,
+    2.0
+   ]
+  },
+  "m_orange": {
+   "file": "m_orange.jpg",
+   "size": [
+    2.0,
+    2.0
+   ]
+  },
+  "m_brown_slab": {
+   "file": "m_brown_slab.jpg",
+   "size": [
+    2.0,
+    2.0
+   ]
+  },
+  "m_plaster_grey": {
+   "file": "m_plaster_grey.jpg",
+   "size": [
+    2.0,
+    2.0
+   ]
+  },
+  "m_plaster_white": {
+   "file": "m_plaster_white.jpg",
+   "size": [
+    2.0,
+    2.0
+   ]
+  },
+  "m_gold": {
+   "file": "m_gold.jpg",
+   "size": [
+    2.0,
+    2.0
+   ]
+  },
+  "m_iron": {
+   "file": "m_iron.jpg",
+   "size": [
+    2.0,
+    2.0
+   ]
+  },
+  "m_bamboo": {
+   "file": "m_bamboo.jpg",
+   "size": [
+    2.0,
+    2.0
+   ]
+  },
+  "m_jug": {
+   "file": "m_jug.jpg",
+   "size": [
+    2.0,
+    2.0
+   ]
+  },
+  "m_bowl": {
+   "file": "m_bowl.jpg",
+   "size": [
+    2.0,
+    2.0
+   ]
+  },
+  "m_earth": {
+   "file": "m_earth.jpg",
+   "size": [
+    30.0,
+    30.0
+   ]
+  },
+  "m_brown_floor": {
+   "file": "m_brown_floor.jpg",
+   "size": [
+    4.0,
+    4.0
+   ]
+  },
+  "m_dark": {
+   "file": "m_dark.jpg",
+   "size": [
+    2.0,
+    2.0
+   ]
+  },
+  "m_wall_blue_grey": {
+   "file": "m_wall_blue_grey.jpg",
+   "size": [
+    2.0,
+    2.0
+   ]
+  },
+  "m_pink_plinth": {
+   "file": "m_pink_plinth.jpg",
+   "size": [
+    2.0,
+    2.0
+   ]
+  },
+  "m_green_cloth": {
+   "file": "m_green_cloth.jpg",
+   "size": [
+    2.0,
+    2.0
+   ]
+  },
+  "m_linen": {
+   "file": "m_linen.jpg",
+   "size": [
+    2.0,
+    2.0
+   ]
+  },
+  "m_assumed": {
+   "file": "m_assumed.jpg",
+   "size": [
+    8.0,
+    8.0
+   ]
+  },
+  "m_observer": {
+   "file": "m_observer.jpg",
+   "size": [
+    2.0,
+    2.0
+   ]
+  },
+  "m_gourd": {
+   "file": "m_gourd.jpg",
+   "size": [
+    2.0,
+    2.0
+   ]
+  },
+  "m_apple": {
+   "file": "m_apple.jpg",
+   "size": [
+    2.0,
+    2.0
+   ]
+  },
+  "m_marble_brown": {
+   "file": "m_marble_brown.jpg",
+   "size": [
+    4.5,
+    4.5
+   ]
+  },
+  "m_marble_green": {
+   "file": "m_marble_green.jpg",
+   "size": [
+    1.6,
+    1.6
+   ]
+  },
+  "m_wood": {
+   "file": "m_wood.jpg",
+   "size": [
+    1.8,
+    2.4
+   ]
+  },
+  "m_wood_panel": {
+   "file": "m_wood_panel.jpg",
+   "size": [
+    1.8,
+    2.4
+   ]
+  },
+  "m_roof_tiles": {
+   "file": "m_roof_tiles.jpg",
+   "size": [
+    1.6,
+    1.6
+   ]
+  },
+  "m_reed": {
+   "file": "m_reed.jpg",
+   "size": [
+    2.0,
+    2.0
+   ]
+  },
+  "o_frieze_main": {
+   "file": "o_frieze_main.jpg",
+   "size": [
+    1.5789473684210527,
+    0.563
+   ]
+  },
+  "o_frieze_small": {
+   "file": "o_frieze_small.jpg",
+   "size": [
+    0.5289473684210526,
+    0.1800000000000006
+   ]
+  },
+  "o_eggs_low": {
+   "file": "o_eggs_low.jpg",
+   "size": [
+    1.6578947368421053,
+    0.07600000000000051
+   ]
+  },
+  "o_eggs_high": {
+   "file": "o_eggs_high.jpg",
+   "size": [
+    1.6631578947368422,
+    0.0730000000000004
+   ]
+  },
+  "o_shaft_left": {
+   "file": "o_shaft_left.jpg",
+   "size": [
+    0.57,
+    4.78
+   ]
+  },
+  "o_shaft_right": {
+   "file": "o_shaft_right.jpg",
+   "size": [
+    0.57,
+    4.78
+   ]
+  },
+  "o_jamb": {
+   "file": "o_jamb.jpg",
+   "size": [
+    0.45,
+    5.6
+   ]
+  },
+  "o_gate_frieze": {
+   "file": "o_gate_frieze.jpg",
+   "size": [
+    2.933333333333333,
+    1.0700000000000003
+   ]
+  },
+  "o_gate_eggs": {
+   "file": "o_gate_eggs.jpg",
+   "size": [
+    5.288888888888889,
+    0.5300000000000011
+   ]
+  },
+  "o_gate_leaves": {
+   "file": "o_gate_leaves.jpg",
+   "size": [
+    5.166666666666667,
+    0.490000000000002
+   ]
+  },
+  "o_gate_laurel": {
+   "file": "o_gate_laurel.jpg",
+   "size": [
+    5.055555555555555,
+    0.6000000000000014
+   ]
+  },
+  "o_gate_pier_frieze": {
+   "file": "o_gate_pier_frieze.jpg",
+   "size": [
+    2.49,
+    0.83
+   ]
+  },
+  "o_gate_arch": {
+   "file": "o_gate_arch.jpg",
+   "size": [
+    1.0,
+    1.0
+   ],
+   "note": "u: from the left springing to the crown; v: from the inner to the outer edge"
+  },
+  "o_gate_medallion": {
+   "file": "o_gate_medallion.jpg",
+   "size": [
+    1.9,
+    1.9
+   ]
+  },
+  "o_cherubs": {
+   "file": "o_cherubs.jpg",
+   "size": [
+    1.9588235294117646,
+    0.3472133098281178
+   ],
+   "H": [
+    5.720092551784928,
+    6.067305861613046
+   ]
+  },
+  "o_green_leaves": {
+   "file": "o_green_leaves.jpg",
+   "size": [
+    2.0588235294117645,
+    0.22951388276773876
+   ],
+   "H": [
+    6.079075804319084,
+    6.3085896870868226
+   ]
+  },
+  "o_bed_front": {
+   "file": "o_bed_front.jpg",
+   "size": [
+    1.652542372881356,
+    1.0791630674305859
+   ],
+   "H": [
+    1.7108369325694142,
+    2.79
+   ]
+  },
+  "o_ledge_front": {
+   "file": "o_ledge_front.jpg",
+   "size": [
+    7.348147642133099,
+    0.5400475980608197
+   ]
+  },
+  "o_putti": {
+   "file": "o_putti.jpg",
+   "size": [
+    0.7263157894736842,
+    0.52
+   ]
+  },
+  "m_coffers_loggia": {
+   "file": "m_coffers_loggia.jpg",
+   "size": [
+    1.69,
+    1.0
+   ],
+   "origin": [
+    3.955,
+    2.375
+   ],
+   "note": "2 x 2 coffers"
+  },
+  "m_coffer_room": {
+   "file": "m_coffer_room.jpg",
+   "size": [
+    1.19,
+    1.6
+   ],
+   "origin": [
+    6.0840000000000005,
+    4.052
+   ],
+   "note": "one coffer"
+  },
+  "m_carpet_room": {
+   "file": "m_carpet_room.jpg",
+   "size": [
+    1.6,
+    1.6
+   ]
+  }
+ },
+ "cards": [
+  {
+   "id": "peacock",
+   "name": "Peacock",
+   "group": "House",
+   "file": "c_peacock.png",
+   "box": [
+    2158,
+    577,
+    2668,
+    1710
+   ],
+   "zr": -0.7,
+   "floor": null,
+   "confidence": "medium",
+   "note": "Stands on the edge of the cornice slab, its tail in front of the entablature.",
+   "kind": "thing",
+   "soft": false
+  },
+  {
+   "id": "carpet_loggia",
+   "name": "Carpet over the loggia parapet",
+   "group": "House",
+   "file": "c_carpet_loggia.png",
+   "box": [
+    1663,
+    641,
+    2316,
+    1146
+   ],
+   "zr": [
+    [
+     640,
+     0.0
+    ],
+    [
+     672,
+     0.0
+    ],
+    [
+     690,
+     -0.36
+    ],
+    [
+     760,
+     -0.38
+    ],
+    [
+     1000,
+     -0.7
+    ],
+    [
+     1140,
+     -0.71
+    ]
+   ],
+   "floor": null,
+   "confidence": "medium",
+   "note": "Hangs over the parapet and the cornice slab.",
+   "kind": "thing",
+   "soft": false
+  },
+  {
+   "id": "dove_loggia",
+   "name": "Dove on the pole of the loggia",
+   "group": "House",
+   "file": "c_dove_loggia.png",
+   "box": [
+    1915,
+    51,
+    2032,
+    250
+   ],
+   "zr": -0.21,
+   "floor": null,
+   "confidence": "medium",
+   "note": "",
+   "kind": "thing",
+   "soft": false
+  },
+  {
+   "id": "plant_bowl",
+   "name": "Spiky plant in the bowl",
+   "group": "House",
+   "file": "c_plant_bowl.png",
+   "box": [
+    1794,
+    394,
+    2199,
+    627
+   ],
+   "zr": -0.02,
+   "floor": null,
+   "confidence": "medium",
+   "note": "",
+   "kind": "thing",
+   "soft": false
+  },
+  {
+   "id": "tree_jug",
+   "name": "Small tree in the jug",
+   "group": "House",
+   "file": "c_tree_jug.png",
+   "box": [
+    2556,
+    274,
+    2813,
+    487
+   ],
+   "zr": -0.02,
+   "floor": null,
+   "confidence": "medium",
+   "note": "",
+   "kind": "thing",
+   "soft": false
+  },
+  {
+   "id": "bowl",
+   "name": "Speckled bowl",
+   "group": "House",
+   "file": "c_bowl.png",
+   "box": [
+    1860,
+    539,
+    2159,
+    686
+   ],
+   "zr": 0.0,
+   "floor": null,
+   "confidence": "medium",
+   "note": "A cut-out: the painter drew it round, without the stretching that a true projection gives near the picture's edge.",
+   "kind": "thing",
+   "soft": false
+  },
+  {
+   "id": "jug",
+   "name": "Clay jug",
+   "group": "House",
+   "file": "c_jug.png",
+   "box": [
+    2584,
+    457,
+    2790,
+    691
+   ],
+   "zr": 0.0,
+   "floor": null,
+   "confidence": "medium",
+   "note": "A cut-out, for the same reason as the bowl.",
+   "kind": "thing",
+   "soft": false
+  },
+  {
+   "id": "capital",
+   "name": "Gilded capital",
+   "group": "House",
+   "file": "c_capital.png",
+   "box": [
+    1503,
+    1593,
+    1886,
+    1930
+   ],
+   "zr": -0.3,
+   "floor": null,
+   "confidence": "medium",
+   "note": "The right capital is cut by the picture's edge; it is the left one again.",
+   "kind": "thing",
+   "soft": false,
+   "copy_dx": 2.99
+  },
+  {
+   "id": "curtain",
+   "name": "Red curtain in front of the bed",
+   "group": "Room",
+   "file": "c_curtain.png",
+   "box": [
+    2177,
+    1783,
+    2556,
+    2395
+   ],
+   "zr": 3.32,
+   "floor": null,
+   "confidence": "medium",
+   "note": "",
+   "kind": "thing",
+   "soft": false
+  },
+  {
+   "id": "cushion_red",
+   "name": "Red cushion",
+   "group": "Room",
+   "file": "c_cushion_red.png",
+   "box": [
+    2277,
+    2455,
+    2487,
+    2590
+   ],
+   "zr": 5.1,
+   "floor": null,
+   "confidence": "medium",
+   "note": "",
+   "kind": "thing",
+   "soft": false
+  },
+  {
+   "id": "cushion_green",
+   "name": "Green cushion",
+   "group": "Room",
+   "file": "c_cushion_green.png",
+   "box": [
+    2422,
+    2493,
+    2556,
+    2609
+   ],
+   "zr": 4.85,
+   "floor": null,
+   "confidence": "medium",
+   "note": "",
+   "kind": "thing",
+   "soft": false
+  },
+  {
+   "id": "cushion_white",
+   "name": "White cushion",
+   "group": "Room",
+   "file": "c_cushion_white.png",
+   "box": [
+    2434,
+    2389,
+    2556,
+    2512
+   ],
+   "zr": 5.0,
+   "floor": null,
+   "confidence": "medium",
+   "note": "",
+   "kind": "thing",
+   "soft": false
+  },
+  {
+   "id": "shelf_candle",
+   "name": "Candlestick on a book",
+   "group": "Room",
+   "file": "c_shelf_candle.png",
+   "box": [
+    1825,
+    2040,
+    1924,
+    2259
+   ],
+   "zr": 6.9,
+   "floor": null,
+   "confidence": "medium",
+   "note": "",
+   "kind": "thing",
+   "soft": false
+  },
+  {
+   "id": "shelf_jar",
+   "name": "Glazed jar",
+   "group": "Room",
+   "file": "c_shelf_jar.png",
+   "box": [
+    1910,
+    2115,
+    1998,
+    2263
+   ],
+   "zr": 6.9,
+   "floor": null,
+   "confidence": "medium",
+   "note": "",
+   "kind": "thing",
+   "soft": false
+  },
+  {
+   "id": "shelf_plates",
+   "name": "Plates and bowl on a box",
+   "group": "Room",
+   "file": "c_shelf_plates.png",
+   "box": [
+    1990,
+    2135,
+    2155,
+    2260
+   ],
+   "zr": 6.9,
+   "floor": null,
+   "confidence": "medium",
+   "note": "",
+   "kind": "thing",
+   "soft": false
+  },
+  {
+   "id": "shelf_books",
+   "name": "Flask and books",
+   "group": "Room",
+   "file": "c_shelf_books.png",
+   "box": [
+    2128,
+    2043,
+    2392,
+    2262
+   ],
+   "zr": 6.9,
+   "floor": null,
+   "confidence": "medium",
+   "note": "",
+   "kind": "thing",
+   "soft": false
+  },
+  {
+   "id": "dove_ray",
+   "name": "White dove on the golden ray",
+   "group": "Light",
+   "file": "c_dove_ray.png",
+   "box": [
+    1878,
+    2414,
+    2037,
+    2501
+   ],
+   "zr": 1.24,
+   "floor": null,
+   "confidence": "low",
+   "note": "Its depth follows from the ray.",
+   "kind": "thing",
+   "soft": false
+  },
+  {
+   "id": "carpet_gate",
+   "name": "Carpet over the terrace parapet",
+   "group": "Gate",
+   "file": "c_carpet_gate.png",
+   "box": [
+    449,
+    1295,
+    694,
+    1463
+   ],
+   "zr": 31.45,
+   "floor": null,
+   "confidence": "medium",
+   "note": "",
+   "kind": "thing",
+   "soft": false
+  },
+  {
+   "id": "bush",
+   "name": "Potted bush on the terrace",
+   "group": "Gate",
+   "file": "c_bush.png",
+   "box": [
+    912,
+    1112,
+    1035,
+    1271
+   ],
+   "zr": 31.8,
+   "floor": null,
+   "confidence": "medium",
+   "note": "",
+   "kind": "thing",
+   "soft": false
+  },
+  {
+   "id": "tree_left",
+   "name": "Trees behind the far wall, left",
+   "group": "Beyond",
+   "file": "c_tree_left.png",
+   "box": [
+    616,
+    1794,
+    779,
+    2081
+   ],
+   "zr": 151.0,
+   "floor": null,
+   "confidence": "low",
+   "note": "",
+   "kind": "thing",
+   "soft": false
+  },
+  {
+   "id": "tree_middle",
+   "name": "Tree behind the far wall, middle",
+   "group": "Beyond",
+   "file": "c_tree_middle.png",
+   "box": [
+    764,
+    1846,
+    897,
+    2079
+   ],
+   "zr": 151.0,
+   "floor": null,
+   "confidence": "low",
+   "note": "",
+   "kind": "thing",
+   "soft": false
+  },
+  {
+   "id": "tree_right",
+   "name": "Tree behind the far wall, right",
+   "group": "Beyond",
+   "file": "c_tree_right.png",
+   "box": [
+    889,
+    1942,
+    969,
+    2079
+   ],
+   "zr": 151.0,
+   "floor": null,
+   "confidence": "low",
+   "note": "",
+   "kind": "thing",
+   "soft": false
+  },
+  {
+   "id": "ring",
+   "name": "Ring of cloud with the golden light",
+   "group": "Light",
+   "file": "c_ring.png",
+   "box": [
+    634,
+    648,
+    924,
+    837
+   ],
+   "zr": 11.35,
+   "floor": null,
+   "confidence": "medium",
+   "note": "Its line of sight is known, its depth is not: at least the far end of the house (11.2), where it stands here.",
+   "kind": "thing",
+   "soft": true
+  },
+  {
+   "id": "bird1",
+   "name": "Dove on the upper pole",
+   "group": "Left building",
+   "file": "c_bird1.png",
+   "box": [
+    418,
+    17,
+    488,
+    98
+   ],
+   "zr": 13.98,
+   "floor": null,
+   "confidence": "medium",
+   "note": "",
+   "kind": "thing",
+   "soft": false
+  },
+  {
+   "id": "bird2",
+   "name": "Dove on the middle pole",
+   "group": "Left building",
+   "file": "c_bird2.png",
+   "box": [
+    393,
+    240,
+    486,
+    344
+   ],
+   "zr": 12.61,
+   "floor": null,
+   "confidence": "medium",
+   "note": "",
+   "kind": "thing",
+   "soft": false
+  },
+  {
+   "id": "bird3",
+   "name": "Dove on the middle pole",
+   "group": "Left building",
+   "file": "c_bird3.png",
+   "box": [
+    475,
+    243,
+    536,
+    330
+   ],
+   "zr": 12.61,
+   "floor": null,
+   "confidence": "medium",
+   "note": "",
+   "kind": "thing",
+   "soft": false
+  },
+  {
+   "id": "bird4",
+   "name": "White dove with raised wings",
+   "group": "Left building",
+   "file": "c_bird4.png",
+   "box": [
+    563,
+    197,
+    678,
+    320
+   ],
+   "zr": 12.61,
+   "floor": null,
+   "confidence": "medium",
+   "note": "",
+   "kind": "thing",
+   "soft": false
+  },
+  {
+   "id": "bird_flying",
+   "name": "Flying dove",
+   "group": "Left building",
+   "file": "c_bird_flying.png",
+   "box": [
+    445,
+    373,
+    616,
+    430
+   ],
+   "zr": 12.61,
+   "floor": null,
+   "confidence": "low",
+   "note": "Its depth is not known; put at the depth of the middle pole.",
+   "kind": "thing",
+   "soft": false
+  },
+  {
+   "id": "bird5",
+   "name": "Dove on the lower pole",
+   "group": "Left building",
+   "file": "c_bird5.png",
+   "box": [
+    369,
+    479,
+    420,
+    556
+   ],
+   "zr": 14.86,
+   "floor": null,
+   "confidence": "medium",
+   "note": "",
+   "kind": "thing",
+   "soft": false
+  },
+  {
+   "id": "bird6",
+   "name": "Dove on the lower pole",
+   "group": "Left building",
+   "file": "c_bird6.png",
+   "box": [
+    461,
+    476,
+    544,
+    545
+   ],
+   "zr": 14.86,
+   "floor": null,
+   "confidence": "medium",
+   "note": "",
+   "kind": "thing",
+   "soft": false
+  },
+  {
+   "id": "bird7",
+   "name": "Dove on the lower pole",
+   "group": "Left building",
+   "file": "c_bird7.png",
+   "box": [
+    558,
+    483,
+    609,
+    563
+   ],
+   "zr": 14.86,
+   "floor": null,
+   "confidence": "medium",
+   "note": "",
+   "kind": "thing",
+   "soft": false
+  },
+  {
+   "id": "bird_hole",
+   "name": "Dove in the front hole of the dovecote",
+   "group": "Left building",
+   "file": "c_bird_hole.png",
+   "box": [
+    175,
+    54,
+    232,
+    131
+   ],
+   "zr": 11.78,
+   "floor": null,
+   "confidence": "medium",
+   "note": "",
+   "kind": "thing",
+   "soft": false
+  },
+  {
+   "id": "ribbon",
+   "name": "Ribbon of the angel's mantle",
+   "group": "Figures",
+   "file": "c_ribbon.png",
+   "box": [
+    184,
+    3043,
+    364,
+    3266
+   ],
+   "zr": 1.6,
+   "floor": null,
+   "confidence": "low",
+   "note": "In the air; depth assumed.",
+   "kind": "thing",
+   "soft": false
+  },
+  {
+   "id": "angel",
+   "name": "Angel",
+   "group": "Figures",
+   "file": "c_angel.png",
+   "box": [
+    31,
+    2514,
+    1052,
+    3729
+   ],
+   "zr": 1.45,
+   "floor": 0.0,
+   "confidence": "medium",
+   "note": "kneeling; without halo and plume",
+   "kind": "person",
+   "soft": false,
+   "number": 1,
+   "height": 3.28,
+   "height_range": [
+    3.26,
+    3.29
+   ],
+   "floor_H": 0.0,
+   "body_px": 600,
+   "hidden_body": false
+  },
+  {
+   "id": "bishop",
+   "name": "Bishop saint",
+   "group": "Figures",
+   "file": "c_bishop.png",
+   "box": [
+    758,
+    2539,
+    1290,
+    3503
+   ],
+   "zr": 2.2,
+   "floor": 0.0,
+   "confidence": "medium",
+   "note": "kneeling; to the tip of the mitre",
+   "kind": "person",
+   "soft": false,
+   "number": 2,
+   "height": 3.27,
+   "height_range": [
+    3.26,
+    3.3
+   ],
+   "floor_H": 0.0,
+   "body_px": 1010,
+   "hidden_body": false
+  },
+  {
+   "id": "virgin",
+   "name": "The Virgin",
+   "group": "Figures",
+   "file": "c_virgin.png",
+   "box": [
+    2022,
+    2557,
+    2565,
+    3731
+   ],
+   "zr": 1.1,
+   "floor": 0.095,
+   "confidence": "low",
+   "note": "kneeling, head bowed; without halo",
+   "kind": "person",
+   "soft": false,
+   "number": 3,
+   "height": 3.17,
+   "height_range": [
+    3.11,
+    3.22
+   ],
+   "floor_H": 0.095,
+   "body_px": 2290,
+   "hidden_body": false
+  },
+  {
+   "id": "child",
+   "name": "Child",
+   "group": "Figures",
+   "file": "c_child.png",
+   "box": [
+    40,
+    1757,
+    207,
+    2137
+   ],
+   "zr": [
+    [
+     1760,
+     5.09
+    ],
+    [
+     1930,
+     5.09
+    ],
+    [
+     2060,
+     5.17
+    ],
+    [
+     2135,
+     5.17
+    ]
+   ],
+   "floor": null,
+   "confidence": "medium",
+   "note": "stands on the landing",
+   "kind": "person",
+   "soft": false,
+   "number": 4,
+   "height": 1.77,
+   "height_range": [
+    1.75,
+    1.81
+   ],
+   "floor_H": 4.98,
+   "body_px": 125,
+   "hidden_body": false
+  },
+  {
+   "id": "monk_front",
+   "name": "First friar",
+   "group": "Figures",
+   "file": "c_monk_front.png",
+   "box": [
+    31,
+    1268,
+    172,
+    2136
+   ],
+   "zr": 6.01,
+   "floor": null,
+   "confidence": "low",
+   "note": "feet hidden, depth assumed; cut by the picture's edge",
+   "kind": "person",
+   "soft": false,
+   "number": 5,
+   "height": 4.57,
+   "height_range": [
+    4.17,
+    5.07
+   ],
+   "floor_H": 4.98,
+   "body_px": 95,
+   "hidden_body": true
+  },
+  {
+   "id": "man_red",
+   "name": "Man in red",
+   "group": "Figures",
+   "file": "c_man_red.png",
+   "box": [
+    125,
+    1307,
+    309,
+    1771
+   ],
+   "zr": 6.49,
+   "floor": null,
+   "confidence": "low",
+   "note": "feet hidden, depth assumed; with cap",
+   "kind": "person",
+   "soft": false,
+   "number": 6,
+   "height": 4.57,
+   "height_range": [
+    3.98,
+    4.84
+   ],
+   "floor_H": 4.98,
+   "body_px": 222,
+   "hidden_body": true
+  },
+  {
+   "id": "monk_back",
+   "name": "Second friar",
+   "group": "Figures",
+   "file": "c_monk_back.png",
+   "box": [
+    92,
+    1306,
+    174,
+    1495
+   ],
+   "zr": 6.7,
+   "floor": null,
+   "confidence": "low",
+   "note": "feet hidden, depth assumed",
+   "kind": "person",
+   "soft": false,
+   "number": 7,
+   "height": 4.65,
+   "height_range": [
+    3.97,
+    4.83
+   ],
+   "floor_H": 4.98,
+   "body_px": 125,
+   "hidden_body": true
+  },
+  {
+   "id": "man_far_pavement",
+   "name": "Man in brown",
+   "group": "Figures",
+   "file": "c_man_far_pavement.png",
+   "box": [
+    343,
+    2251,
+    499,
+    2664
+   ],
+   "zr": 20.387,
+   "floor": 0.0,
+   "confidence": "medium",
+   "note": "with cap",
+   "kind": "person",
+   "soft": false,
+   "number": 8,
+   "height": 4.58,
+   "height_range": [
+    4.57,
+    4.6
+   ],
+   "floor_H": 0.0,
+   "body_px": 425,
+   "hidden_body": false
+  },
+  {
+   "id": "man_platform",
+   "name": "Man in gold",
+   "group": "Figures",
+   "file": "c_man_platform.png",
+   "box": [
+    810,
+    2103,
+    989,
+    2472
+   ],
+   "zr": 31.037,
+   "floor": 1.5,
+   "confidence": "medium",
+   "note": "with cap, face turned up",
+   "kind": "person",
+   "soft": false,
+   "number": 9,
+   "height": 5.45,
+   "height_range": [
+    5.3,
+    5.62
+   ],
+   "floor_H": 1.5,
+   "body_px": 905,
+   "hidden_body": false
+  },
+  {
+   "id": "man_terrace_black",
+   "name": "Man in black",
+   "group": "Figures",
+   "file": "c_man_terrace_black.png",
+   "box": [
+    580,
+    1158,
+    696,
+    1308
+   ],
+   "zr": 32.8,
+   "floor": null,
+   "confidence": "low",
+   "note": "feet hidden, deck assumed; with hat",
+   "kind": "person",
+   "soft": false,
+   "number": 10,
+   "height": 5.22,
+   "height_range": [
+    4.86,
+    5.83
+   ],
+   "floor_H": 18.2,
+   "body_px": 628,
+   "hidden_body": true
+  },
+  {
+   "id": "man_terrace_brown",
+   "name": "Bare-headed man",
+   "group": "Figures",
+   "file": "c_man_terrace_brown.png",
+   "box": [
+    689,
+    1205,
+    808,
+    1311
+   ],
+   "zr": 32.8,
+   "floor": null,
+   "confidence": "low",
+   "note": "leans; feet hidden, deck assumed",
+   "kind": "person",
+   "soft": false,
+   "number": 11,
+   "height": 4.4,
+   "height_range": [
+    4.05,
+    4.99
+   ],
+   "floor_H": 18.2,
+   "body_px": 758,
+   "hidden_body": true
+  },
+  {
+   "id": "woman_blue",
+   "name": "Woman in blue",
+   "group": "Figures",
+   "file": "c_woman_blue.png",
+   "box": [
+    612,
+    2160,
+    708,
+    2390
+   ],
+   "zr": 65.857,
+   "floor": 1.5,
+   "confidence": "medium",
+   "note": "with veil",
+   "kind": "person",
+   "soft": false,
+   "number": 12,
+   "height": 6.65,
+   "height_range": [
+    5.16,
+    6.98
+   ],
+   "floor_H": 1.5,
+   "body_px": 665,
+   "hidden_body": false
+  },
+  {
+   "id": "figure_red_hood",
+   "name": "Figure in red hood",
+   "group": "Figures",
+   "file": "c_figure_red_hood.png",
+   "box": [
+    612,
+    2169,
+    659,
+    2367
+   ],
+   "zr": 82.507,
+   "floor": 1.5,
+   "confidence": "medium",
+   "note": "feet hidden, hem seen",
+   "kind": "person",
+   "soft": false,
+   "number": 13,
+   "height": 7.17,
+   "height_range": [
+    4.52,
+    7.42
+   ],
+   "floor_H": 1.5,
+   "body_px": 634,
+   "hidden_body": true
+  },
+  {
+   "id": "man_green",
+   "name": "Man in green",
+   "group": "Figures",
+   "file": "c_man_green.png",
+   "box": [
+    707,
+    2189,
+    774,
+    2357
+   ],
+   "zr": 109.207,
+   "floor": 1.5,
+   "confidence": "medium",
+   "note": "with cap",
+   "kind": "person",
+   "soft": false,
+   "number": 14,
+   "height": 7.51,
+   "height_range": [
+    3.64,
+    7.85
+   ],
+   "floor_H": 1.5,
+   "body_px": 740,
+   "hidden_body": false
+  },
+  {
+   "id": "man_cloak",
+   "name": "Man in cloak",
+   "group": "Figures",
+   "file": "c_man_cloak.png",
+   "box": [
+    727,
+    2183,
+    811,
+    2358
+   ],
+   "zr": 101.127,
+   "floor": 1.5,
+   "confidence": "medium",
+   "note": "from behind; with cap",
+   "kind": "person",
+   "soft": false,
+   "number": 15,
+   "height": 7.46,
+   "height_range": [
+    3.88,
+    7.87
+   ],
+   "floor_H": 1.5,
+   "body_px": 773,
+   "hidden_body": false
+  },
+  {
+   "id": "woman_vessel",
+   "name": "Woman with vessel",
+   "group": "Figures",
+   "file": "c_woman_vessel.png",
+   "box": [
+    341,
+    2147,
+    386,
+    2371
+   ],
+   "zr": 82.507,
+   "floor": 1.5,
+   "confidence": "medium",
+   "note": "without the vessel",
+   "kind": "person",
+   "soft": false,
+   "number": 16,
+   "height": 6.94,
+   "height_range": [
+    4.37,
+    7.24
+   ],
+   "floor_H": 1.5,
+   "body_px": 360,
+   "hidden_body": false
+  }
+ ],
+ "observer": {
+  "eye": 4.19,
+  "eye_range": [
+   4.15,
+   4.23
+  ],
+  "height": 4.5497,
+  "height_range": [
+   4.47697,
+   4.62958
+  ]
+ }
+}

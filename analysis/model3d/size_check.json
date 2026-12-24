@@ -1,0 +1,306 @@
+{
+ "compared": 42,
+ "largest_difference": {
+  "what": "Street wall of the house: far end",
+  "model": 11.2,
+  "finding": 11.2,
+  "difference": -0.0,
+  "source": "Task III"
+ },
+ "rows": [
+  {
+   "what": "Street wall of the house: far end",
+   "model": 11.2,
+   "finding": 11.2,
+   "difference": -0.0,
+   "source": "Task III"
+  },
+  {
+   "what": "Street wall of the house: height",
+   "model": 5.696,
+   "finding": 5.696,
+   "difference": 0.0,
+   "source": "Task III"
+  },
+  {
+   "what": "Entablature: top",
+   "model": 7.15,
+   "finding": 7.15,
+   "difference": 0.0,
+   "source": "Task III"
+  },
+  {
+   "what": "Entablature: how far out",
+   "model": 0.682,
+   "finding": 0.682,
+   "difference": 0.0,
+   "source": "Task III"
+  },
+  {
+   "what": "Window frame: width",
+   "model": 1.84,
+   "finding": 1.84,
+   "difference": -0.0,
+   "source": "Task III"
+  },
+  {
+   "what": "Window frame: height",
+   "model": 3.249,
+   "finding": 3.249,
+   "difference": 0.0,
+   "source": "Task III"
+  },
+  {
+   "what": "Roof cornice: top",
+   "model": 16.78,
+   "finding": 16.78,
+   "difference": 0.0,
+   "source": "Task III"
+  },
+  {
+   "what": "Roof cornice: how far out",
+   "model": 0.946,
+   "finding": 0.946,
+   "difference": -0.0,
+   "source": "Task III"
+  },
+  {
+   "what": "Street: width between the brick face and the house",
+   "model": 4.84,
+   "finding": 4.84,
+   "difference": -0.0,
+   "source": "Task II"
+  },
+  {
+   "what": "Left building: landing_h",
+   "model": 4.98,
+   "finding": 4.98,
+   "difference": 0.0,
+   "source": "Task V"
+  },
+  {
+   "what": "Left building: block_far",
+   "model": 7.1,
+   "finding": 7.1,
+   "difference": -0.0,
+   "source": "Task V"
+  },
+  {
+   "what": "Left building: parapet_top",
+   "model": 7.693,
+   "finding": 7.693,
+   "difference": -0.0,
+   "source": "Task V"
+  },
+  {
+   "what": "Left building: far",
+   "model": 15.46,
+   "finding": 15.46,
+   "difference": 0.0,
+   "source": "Task V"
+  },
+  {
+   "what": "Left building: lower_h",
+   "model": 11.77,
+   "finding": 11.77,
+   "difference": 0.0,
+   "source": "Task V"
+  },
+  {
+   "what": "Left building: c2_top",
+   "model": 16.89,
+   "finding": 16.89,
+   "difference": -0.0,
+   "source": "Task V"
+  },
+  {
+   "what": "Left building: ridge",
+   "model": 24.2,
+   "finding": 24.2,
+   "difference": 0.0,
+   "source": "Task V"
+  },
+  {
+   "what": "Left building: dv_l",
+   "model": 3.64,
+   "finding": 3.64,
+   "difference": 0.0,
+   "source": "Task V"
+  },
+  {
+   "what": "Left building: first",
+   "model": -0.59,
+   "finding": -0.59,
+   "difference": 0.0,
+   "source": "Task V"
+  },
+  {
+   "what": "Left building: c1_out",
+   "model": 0.4,
+   "finding": 0.4,
+   "difference": 0.0,
+   "source": "Task V"
+  },
+  {
+   "what": "Left building: c2_out",
+   "model": 0.59,
+   "finding": 0.59,
+   "difference": 0.0,
+   "source": "Task V"
+  },
+  {
+   "what": "Gate: front",
+   "model": 31.8,
+   "finding": 31.8,
+   "difference": -0.0,
+   "source": "Task II"
+  },
+  {
+   "what": "Gate: length of the passage",
+   "model": 14.8,
+   "finding": 14.8,
+   "difference": -0.0,
+   "source": "Task II"
+  },
+  {
+   "what": "Room: back wall",
+   "model": 7.4,
+   "finding": 7.4,
+   "difference": 0.0,
+   "source": "Task II"
+  },
+  {
+   "what": "Bed: front",
+   "model": 3.63,
+   "finding": 3.63,
+   "difference": 0.0,
+   "source": "Task II"
+  },
+  {
+   "what": "Far wall",
+   "model": 148.7,
+   "finding": 148.7,
+   "difference": 0.0,
+   "source": "Task II"
+  },
+  {
+   "what": "Observer: height",
+   "model": 4.55,
+   "finding": 4.55,
+   "difference": -0.0,
+   "source": "Task VI"
+  },
+  {
+   "what": "1 Angel: height",
+   "model": 3.276,
+   "finding": 3.276,
+   "difference": 0.0,
+   "source": "Task VI"
+  },
+  {
+   "what": "2 Bishop saint: height",
+   "model": 3.27,
+   "finding": 3.27,
+   "difference": -0.0,
+   "source": "Task VI"
+  },
+  {
+   "what": "3 The Virgin: height",
+   "model": 3.166,
+   "finding": 3.166,
+   "difference": 0.0,
+   "source": "Task VI"
+  },
+  {
+   "what": "4 Child: height",
+   "model": 1.775,
+   "finding": 1.775,
+   "difference": -0.0,
+   "source": "Task VI"
+  },
+  {
+   "what": "5 First friar: height",
+   "model": 4.572,
+   "finding": 4.572,
+   "difference": -0.0,
+   "source": "Task VI"
+  },
+  {
+   "what": "6 Man in red: height",
+   "model": 4.573,
+   "finding": 4.573,
+   "difference": -0.0,
+   "source": "Task VI"
+  },
+  {
+   "what": "7 Second friar: height",
+   "model": 4.653,
+   "finding": 4.653,
+   "difference": 0.0,
+   "source": "Task VI"
+  },
+  {
+   "what": "8 Man in brown: height",
+   "model": 4.585,
+   "finding": 4.585,
+   "difference": 0.0,
+   "source": "Task VI"
+  },
+  {
+   "what": "9 Man in gold: height",
+   "model": 5.445,
+   "finding": 5.445,
+   "difference": -0.0,
+   "source": "Task VI"
+  },
+  {
+   "what": "10 Man in black: height",
+   "model": 5.221,
+   "finding": 5.221,
+   "difference": -0.0,
+   "source": "Task VI"
+  },
+  {
+   "what": "11 Bare-headed man: height",
+   "model": 4.402,
+   "finding": 4.402,
+   "difference": -0.0,
+   "source": "Task VI"
+  },
+  {
+   "what": "12 Woman in blue: height",
+   "model": 6.646,
+   "finding": 6.646,
+   "difference": 0.0,
+   "source": "Task VI"
+  },
+  {
+   "what": "13 Figure in red hood: height",
+   "model": 7.173,
+   "finding": 7.173,
+   "difference": 0.0,
+   "source": "Task VI"
+  },
+  {
+   "what": "14 Man in green: height",
+   "model": 7.512,
+   "finding": 7.512,
+   "difference": -0.0,
+   "source": "Task VI"
+  },
+  {
+   "what": "15 Man in cloak: height",
+   "model": 7.456,
+   "finding": 7.456,
+   "difference": -0.0,
+   "source": "Task VI"
+  },
+  {
+   "what": "16 Woman with vessel: height",
+   "model": 6.94,
+   "finding": 6.939,
+   "difference": 0.0,
+   "source": "Task VI"
+  }
+ ]
+}
