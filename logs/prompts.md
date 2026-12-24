@@ -230,3 +230,11 @@ session `4b9a3f59` · via claude-desktop
 ```text
 make it the same quality as the right building
 ```
+
+## Prompt 21 — 2026-12-13 22:05:41 -06:00
+
+session `4b9a3f59` · via claude-desktop
+
+```text
+Something went wrong while you were working. Please continue from where you left off.
+```

@@ -1,0 +1,167 @@
+{
+ "summary": "Overall: the left building's side view holds up well. I found one real drawing bug, one range error, one inconsistently applied \"(plane)\" tag, and a handful of low-severity slips. Nothing was written to the repository.\n\nWhat checks out:\n- **Reproducibility.** A scratch copy rebuilds `elevation.json`, `side_view_data.json` and all three sheets byte-identical. They depend on the uncommitted `analysis/sideview/draw.py` that the other agent is editing.\n- **Numbers against the reports.** More than 30 hand-typed numbers match the survey reports. Every `from_report` part is copied straight from them.\n- **Dimension chains and README tables.** Every chain adds up and ends on its parts. All 61 dimensions and 14 proportions in the README match `side_view_data.json`. Every \"close to\" ratio is within 2 per cent at X -4.2.\n- **Decisions checked on the painting** (straightened views):\n  - Box near face and landing riser: 5.13-5.15.\n  - Small-window opening: 2.98 / 3.47, jambs 5.73 / 6.34.\n  - Under-stair jamb: turns into a rising curve at 1.90; no flat head at 2.1.\n  - Coping fascia: lit strip ends at 7.40-7.45.\n  - Sunk field: the far pier's side face spans 13.1-13.55 on the wall plane, which means a sinking of 0.10.\n- **Brick courses** (my own profile): 0.125-0.14 at the foot and 0.085-0.095 under the landing, as the README says.\n- **Overlay:** the outlines land on the painted edges.\n\nProblems found:\n1. **Hatch bug.** `not_seen[3]` (\"hidden behind the main cornice\") also hatches a triangle (Zr 8.82-11.82, H 19.0-22.0) that the painting shows. There the sight lines pass to the dovecote's white front face, so the plane X -4.2 is empty, not hidden.\n2. **Range error.** The plane range for the dovecote's near end is wrong: 13.52 should be 13.39. The far corner's upper bound should be 17.35, not 17.34.\n3. **\"(plane)\" tag.** It is applied to only a few figures, but almost every stone-front and dovecote figure scales with the plane. Their small ± ranges understate this.\n4. **Smaller slips:**\n   - The slab-end length 0.61 is hard-coded; the mean is 0.64.\n   - Slab G runs 0.33 under F, against the README's \"0.14 to 0.21\".\n   - The friars' depths do not follow from their own rule: 6.01 and 6.30, not 6.06 and 6.35.\n   - `hid_block` is broader than the stone report.\n   - No stone courses are drawn under H 0.875 (where the wing hides the foot), though the README says they are continued there.\n   - Several parts are marked seen \"all\" where the reports say \"part\".\n   - The near rake is called \"wholly\" above the picture's top edge; about 0.2 tile of it is not.\n   - A stray `camera_as_is` text in `side_view_data.json`.\n   - Stale comments in `build_elevation.py`.\n5. **README claims I could not confirm:**\n   - \"Both storeys and the dovecote stand in one plane\" overstates what one pixel column shows; choice 3 itself says so.\n   - The ashlar lengthening rests on one or two blocks.\n   - Tread top 2.31 misses the nearest joint by 0.03.\n\nScratch work is in `<scratch>\\p19\\left\\code\\`.",
+ "findings": [
+  {
+   "id": "F1",
+   "subject": "not_seen hatch 'hidden behind the main cornice' covers a region the painting shows (build_elevation.py lines 407-408)",
+   "verdict": "bug",
+   "severity": "medium",
+   "detail": "not_seen[3] = [[top_z(C2_TOP), C2_TOP], [FAR, C2_TOP], [FAR, SEEN2], [DV_NEAR, SEEN2], [DV_NEAR, DV_TOP_N]] closes back along the picture's top edge from (11.82, 22.0) to (6.72, 16.89). Above H 18.97, the cornice hides nothing on X -4.2. So the triangle (8.82, 19.0)-(11.82, 19.0)-(11.82, 22.0) is seen, not hidden. The plane X -4.2 at (Zr 10, H 20) projects to pixel (194, 42), and (9.0, 19.1) to (154, 28). Both pixels show the dovecote's white front face or its eaves band at Zr 11.82, behind it, so nothing stands in the street plane there. The main sheet hatches this triangle (about 4.5 tile^2) and labels it 'hidden behind the main cornice'.",
+   "evidence": "elev.project(-4.2,10,20,lean=0) = (193.7, 42.3); top_z(19.0) = 8.82; painting crop x 0-600, y 0-1600; main sheet crop (hatch left of the dovecote between H 19 and 22).",
+   "suggestion": "Clip the region at the cornice's sight line: zh=[[top_z(C2_TOP),C2_TOP],[FAR,C2_TOP],[FAR,SEEN2],[top_z(SEEN2),SEEN2]]. Leave the triangle above it blank (outside the building), or hatch it under a separate label such as 'seen: nothing in this plane'. The dv_foot band (11.82-15.46, 16.89-19.0) stays hatched."
+  },
+  {
+   "id": "F2",
+   "subject": "Plane ranges: dv_near and far (build_elevation.py lines 648 and 668; README lines 22, 103, 123, 161; decision text line 54)",
+   "verdict": "arithmetic",
+   "severity": "medium",
+   "detail": "Depth scales as (Zr+5.953)*|X|/4.2-5.953. The dovecote's near end 11.82 gives 10.55 at X -3.9 and 13.39 at X -4.57, not 13.52; 13.52 would need X of about -4.60. The far corner 15.46 gives 13.93 and 17.346, so its upper bound rounds to 17.35, not 17.34.",
+   "evidence": "chk1.py: X -4.57 -> far 17.346, dvnear 13.386; X -3.9 -> 13.93, 10.55.",
+   "suggestion": "meas('dv_near', ..., '10.55-13.39 (plane)'); use 17.35 in meas('far'), the decision text and the README (or derive both ranges in code from the plane bounds)."
+  },
+  {
+   "id": "F3",
+   "subject": "'(plane)' tag applied to only a few figures (README line 136, measures in build_elevation.py lines 648-677)",
+   "verdict": "mismatch",
+   "severity": "medium",
+   "detail": "The README says '(plane)' marks the figures that scale with the plane of the stone front. Only far, stone_seen, dv_l, dv_near and 'ahead' carry it. Yet every height above the eye and every length on X -4.2 or -4.30 scales the same way. Examples over the allowed range X -3.9 to -4.57: lower_h 11.77 -> 11.23 to 12.44; c2_top 16.89 -> 15.98 to 18.01; eaves 21.81 -> 20.55 to 23.36. The same holds for ridge, upper_h, dv_h, the bay, pier and opening widths, frieze and band heights, c1_out and c2_out, the pole lengths and pole_h. Their stated ranges (±0.02, '21.78-21.84', '24.9-25.4') read as total uncertainty but leave out the plane. dv_l is tagged (plane) while bay1 and bay2, which scale identically, are not.",
+   "evidence": "chk1.py (sh(h,X) = 4.19 + (h-4.19)*|X|/4.2).",
+   "suggestion": "Tag every stone-front and dovecote measure '(plane)', or add a column giving its value at X -3.9 and -4.57. Reword README line 136 accordingly."
+  },
+  {
+   "id": "F4",
+   "subject": "Hard-coded slab-end length 0.61 (build_elevation.py line 628)",
+   "verdict": "arithmetic",
+   "severity": "low",
+   "detail": "meas('slab', 'Stair: end of a step slab, length (A to F)', 0.61). The stair report's risers and slab_backs give slab ends A-F of 0.53, 0.64, 0.61, 0.65, 0.69, 0.70: mean 0.637, median 0.645. 0.61 is only slab C.",
+   "evidence": "slab_backs minus risers from survey_reports/stair.json.",
+   "suggestion": "Compute it: float(np.mean(np.array(BACKS[:6]) - np.array(RISERS))) = 0.64."
+  },
+  {
+   "id": "F5",
+   "subject": "README line 50: 'each running 0.14 to 0.21 under the next one up'",
+   "verdict": "mismatch",
+   "severity": "low",
+   "detail": "That holds for B-F: 0.14, 0.17, 0.19, 0.21, 0.20. Slab G's back at 3.08 (stair report slab_G and slab_backs) runs 0.33 under F's riser at 2.75. The sentence is about all eight slab ends.",
+   "evidence": "slab_backs[6] - risers[5] = 3.08 - 2.75 = 0.33.",
+   "suggestion": "Say '0.14 to 0.21 (B to F; G 0.33)', or recheck G's back on the painting."
+  },
+  {
+   "id": "F6",
+   "subject": "People depths do not follow from the stated rule (stair report friar1, friar2, man_red; decision text line 707; README line 184)",
+   "verdict": "arithmetic",
+   "severity": "low",
+   "detail": "Rule: eyes 4.2 above the landing (H 9.18); Zr + 5.953 = 2269*(H - 4.19)/(2291 - y_eye). From the reported eye pixels this gives friar 1 (y 1344.5) 6.01, friar 2 (y 1367) 6.30 and the man in red (y 1381) 6.49. The data use 6.06, 6.35 and 6.50, so the friars are 0.05 too deep; no single eye height reproduces all three. The effect on the drawing is small; the depths are assumptions anyway.",
+   "evidence": "Recomputed with elev constants for eye heights 4.19, 4.2 and 4.25 above the landing.",
+   "suggestion": "Recompute the friars' depths (6.01, 6.30) and shift their outlines, or state the eye height actually used."
+  },
+  {
+   "id": "F7",
+   "subject": "HID_BLOCK broader than the stone report's hidden_stair_block (build_elevation.py line 283)",
+   "verdict": "mismatch",
+   "severity": "low",
+   "detail": "The code's polygon says the block and coping hide the stone front from Zr 6.58 to 13.35 up to H 9.3-9.6. In the report, the block hides nothing nearer than Zr 9.17, where the box's outer near corner X -3.073 at Zr 5.13 maps. Between 6.58 and 9.17 it hides only below the landing-front line (6.58, 5.1)-(9.17, 5.3). Above that, the child and friar 1 hide the stone. The drawing is unaffected because the people's false regions cover the same area. But the dashed 'hid_block' outline in the main view and its name over-claim.",
+   "evidence": "behind(5.13, -3.073, -4.2) = 9.20; landing front edge X -3.71..-2.84 maps to (6.59, 5.08)-(10.44, 5.36).",
+   "suggestion": "Use the stone report's outline (or start the block part at 9.17 above H 5.3). Keep the people regions for the rest."
+  },
+  {
+   "id": "F8",
+   "subject": "'seen' flags, nominal planes and small unhatched strips (elevation.json elements; not_seen[0])",
+   "verdict": "mismatch",
+   "severity": "low",
+   "detail": "(a) band1, c1_corona, c1_soffit, pier0, pier2, bay1, bay2, field and c2_* are seen 'all', though the reports call them 'part'. The bays and the field are drawn from H 11.77 but hidden up to 12.77; pier2 is hidden to 12.57. (b) The people parts carry plane_X -2.84, but they stand at X -3.3 to -4.0 (their own notes say so). (c) The reveal lines are given X -4.59; the report gives -4.30. Both are edge-on, so this is harmless. (d) c1_soffit is drawn from Zr 5.39, but the picture's left edge cuts its plane X -4.0 at 5.99. The band X -4.155 is cut at 6.45, so its strip from 5.39 to 6.45 at H 11.44-11.565 is not painted. not_seen[0] excludes the whole box from 5.39 to 6.58 by 11.44 to 11.77, so these strips are not hatched.",
+   "evidence": "elevation.json element dump; edge(-4.0) = 5.99, edge(-4.155) = 6.45.",
+   "suggestion": "Set seen='part' on those parts. Give the people their X (about -3.3 to -4.0). Start c1_soffit at 5.99. Hatch [5.39..6.45]x[11.44..11.565] and [5.39..5.99]x[11.565..11.62]."
+  },
+  {
+   "id": "F9",
+   "subject": "No stone courses drawn below H 0.875 (masonry['lower'], line 463; README choice 16)",
+   "verdict": "mismatch",
+   "severity": "low",
+   "detail": "draw.masonry draws only between the measured bed joints. bed_joints_lower starts at 0.875, so nothing is ruled in the stone front's lowest course. That leaves blank the wing region (hid_wing_stone, H 0-0.95 at Zr 13.38-15.46) and the bottom of hid_block (Zr 7.10-13.35, H 0-0.875). The main sheet shows both blank. The README says the courses are continued by rule where the wing hides the stone front.",
+   "evidence": "Main sheet crop below the slanted dashed wing line at Zr 13.4-15.4.",
+   "suggestion": "Add 0.0 (or an extrapolated joint about 0.34 lower) to joints_H, or say in the README that the bottom course is left blank."
+  },
+  {
+   "id": "F10",
+   "subject": "Near rake 'wholly above the picture's top edge' (decision 'Roof of the dovecote', line 195)",
+   "verdict": "unsupported",
+   "severity": "low",
+   "detail": "A near rake of slope 1.82 from (11.82, 21.84) lies below the top edge (top(11.82) = 22.00) until about Zr 12.02. So about 6 px of it would be painted at the near top corner of the side face (x 255-261, y 17-38). The painting shows the brown strip there, not a rake. README choice 14 says 'almost wholly', which is right. The decision text and the dovecote report ('over its whole length') are not.",
+   "evidence": "rake 21.84, 22.02, 22.20 against top 22.00, 22.10, 22.20 at Zr 11.82, 11.92, 12.02.",
+   "suggestion": "Write 'almost wholly (all but its first 0.2)' in the decision. Mention that the corner where it would show carries the brown strip."
+  },
+  {
+   "id": "F11",
+   "subject": "Stale comments and output nits",
+   "verdict": "mismatch",
+   "severity": "low",
+   "detail": "(a) build_elevation.py line 201: the comment says 13.38, but behind() computes 13.35 (the value used and printed). (b) Line 115: the comment says 0.371, the computed value is 0.372. (c) side_view_data.json carries 'camera_as_is': 'the same painted points read without taking the lean of the house out'. draw.py line 627 writes that for every building; it is meaningless here (lean 0, no such column). (d) The sheet's table prints the riser count as '13.00'.",
+   "evidence": "build log: 'stone hidden to 13.35', 'rise 0.372'.",
+   "suggestion": "Fix the comments. In draw.numbers, write camera_as_is only when a measure has it, and print integer counts without decimals."
+  },
+  {
+   "id": "F12",
+   "subject": "README 'Consistent' claims tested on the painting",
+   "verdict": "uncertain",
+   "severity": "low",
+   "detail": "(a) 'The far corner is one vertical line... both storeys of the stone front and the dovecote stand in one plane'. My own column scan puts the stone corner at x 346.3-348.0 from y 1700 to 2690, and the dovecote far corner at about x 345.5-346 (crop at y 380-760): collinear to 1-2 px. But one picture column only shows the corners lie in one vertical plane through the eye. README choice 3 itself says any plane along the sight lines fits the dovecote. So the bullet states as fact what is a choice. (b) 'The brick bed joints meet every tread top': true to 0.01 for 2.75-4.61, but tread 2.31 (slab G/H) is 0.03 from the nearest joint (2.34), and 1.92 is 0.02 off. (c) The ashlar-lengthening inconsistency rests on one to three blocks per course (the 1.43 comes from one block, 12.765-14.19); the survey itself calls it weak. The other claims I checked hold: levels run to V, the sinking 0.10 is given twice, the light pattern matches, and the overlay lands on the painted edges.",
+   "evidence": "corner.py gradient scan; dv_corner_a.jpg crop; stair.json bed_joints; stone.json vertical_joints_lower.",
+   "suggestion": "Reword (a) as 'consistent with one plane (the choice of 3)'. Qualify (b) for G and H. Mark (c) as weak."
+  },
+  {
+   "id": "F13",
+   "subject": "Checks of the README 'Inconsistent' list",
+   "verdict": "ok",
+   "severity": "none",
+   "detail": "Brick course heights: my own profile on the straightened X -2.84 plane gives spacing 0.125-0.14 at H 0-1 (Zr 2.6-3.4) and 0.083-0.097 at H 3.6-4.9 (Zr 6-7). The claim stands. Insides of openings painted lit: light from the front left cannot enter an opening whose mouth faces +X, so the claim stands. The far pier's leaning edge and the middle pier's courses agree with the straightened view (middle pier top at 15.63 on the wall plane against 15.93 for the outer piers). Slab ends 0.53-0.70 and the step G-H of 0.44: the numbers agree. Coping overrun: true as painted. Note that a symmetric 0.11 overhang at the far end would put the end at 7.21, so the true excess is about 0.26.",
+   "evidence": "courses.py; v_up.jpg; v_cop.jpg.",
+   "suggestion": "Optionally mention that a 0.11 overhang at the far end is expected, leaving about 0.26 unexplained."
+  },
+  {
+   "id": "F14",
+   "subject": "Decisions checked on the painting (item 1)",
+   "verdict": "ok",
+   "severity": "none",
+   "detail": "Straightened views with lean 0. (1) Landing riser and box near face: the box edge and slab A's left edge both sit at Zr 5.12-5.15; panel 5.72-6.68 x 5.30-7.20, joints 5.27 and 7.21, far end 7.10 all land. (2) Small window: frame 5.42-6.58 x 2.87-3.57, opening jambs 5.73/6.34, head joint 3.47. The foot of the opening in the face is at 2.98-2.99; the lit strip 2.98-3.03 is the sill seen from above, so 2.98 is right. (3) Opening under the stair: near jamb 3.53-3.54; it turns into an edge rising about 45 degrees at H 1.90-1.93. The feathers slope the other way, and no level head at 2.1 is painted. (4) Coping fascia on X -2.728: the lit top strip ends at 7.40-7.45; 7.47 is the top of that range. (5) Sunk field: the far pier's lit side face spans 13.1-13.55 on the wall plane, which a 0.10 sinking predicts (13.13-13.58). The salmon panels fill 7.49-8.40 on the wall plane, which equals 7.81-8.74 on X -4.30 (the reveal's edges).",
+   "evidence": "v_box.jpg, v_win.jpg, v_under.jpg, v_cop.jpg, v_up.jpg in scratch.",
+   "suggestion": ""
+  },
+  {
+   "id": "F15",
+   "subject": "Numbers in build_elevation.py against the survey reports (item 1)",
+   "verdict": "ok",
+   "severity": "none",
+   "detail": "Spot-checked more than 30 hand-typed values, all equal to the reports: BOX 5.13/4.98/7.10/7.507, BOX_BASE 5.27, BOX_CAP 7.21, BOX_T 0.233, PANEL 5.72/5.30/6.68/7.20, COP_TOP 7.693, COP_P 0.112, COP_FAR 7.47, the coping members (7.507/7.528/7.627 on -2.826/-2.79/-2.728, cyma to 7.2), WIN, WIN_O, UNDER, BLOCK_FAR 7.10, FAR 15.46, BAND1 11.44/11.565/0.045, C1 11.565/11.62/11.77/0.40, FRIEZE 15.93/16.47, C2 16.47/16.57/16.63/16.89/0.59, SEEN1/SEEN1S 12.57/12.77 (over() reproduces them), OPEN1 and OPEN2, FIELD_TOP 15.90, PIER_TOP 15.93, DV_NEAR 11.82, EAVES 21.84/21.78, the frame 13.13-14.26 x 19.34-20.66, the sill joint 19.655, pole radii and tip X. Every from_report part is copied verbatim. Trivial departures: c2_fillets on X -4.07 (report -4.1); C1_CORONA 11.62 (the section's drip is at 11.625); the README says the sill strip ends at 19.63 while the joint is drawn at 19.655 (report 19.63-19.68). Derived values check: ZB 2.525, ZS 6.584, HID 13.35, the rake meets the top edge at (14.09, 24.28), ridge (13.64, 25.09), slope 1.821 (61.2 degrees), segmental head radius 1.08 and crown 2.285, first riser -0.59 with 13 risers, man in red's shoulder X -2.71 at 6.5 and 8.19 for the inner face.",
+   "evidence": "Report dumps; chk1.py.",
+   "suggestion": ""
+  },
+  {
+   "id": "F16",
+   "subject": "Dimension chains, measures and proportions (items 3 and 4)",
+   "verdict": "ok",
+   "severity": "none",
+   "detail": "Every chain in dimensions{} adds up to the drawn values and ends on the parts it measures. Examples: 3.11/4.58/8.36; 1.02/1.65/1.91; risers 0.50/0.48/0.46/0.44/0.50; 0.29/0.03/1.90/0.01/0.30/0.19 at the parapet; 0.31/0.92/0.93/0.59/1.58/0.77/1.18/0.73/1.88 across the upper storey; 2.11/0.34/1.32/0.43/0.37/0.32 on the dovecote; '2.43 seen'. All measures recompute (apart from slab, F4). 'Close to' deviations: 7:3 -1.48%, 6:11 -0.12%, 2:1 -1.04%, 5:3 -0.57%, 5:4 +1.51%, 3:2 -1.67%, 3:4 -1.36%; all hold within 2%. Caveat: 7:3 holds only at X -4.2. Over -3.9 to -4.57 the ratio runs from 2.36 to 2.23 (+1.2% to -4.3%), which the README acknowledges. 'Stone front seen : height to main cornice top' also changes with the plane, contrary to the README's 'the others do not'; it has no 'close to', so this is a nit.",
+   "evidence": "chk1.py.",
+   "suggestion": ""
+  },
+  {
+   "id": "F17",
+   "subject": "README numbers against side_view_data.json and elevation.json (item 5)",
+   "verdict": "ok",
+   "severity": "none",
+   "detail": "All 61 dimension rows (values and ranges) and all 14 proportion rows of the README match side_view_data.json. The prose figures checked (stair, landing, coping, panel, window, spikes, ashlar courses, crack, band and cornices, upper storey, dovecote, poles, people heights, Task II people depths) match elevation.json and the reports. The exceptions are those in F2, F5 and F6.",
+   "evidence": "Regex comparison script; Task II plan_data.json people (child 5.25, monk 5.55, man in red 6.8, monk 7.1).",
+   "suggestion": ""
+  },
+  {
+   "id": "F18",
+   "subject": "Reproducibility (item 6)",
+   "verdict": "ok",
+   "severity": "none",
+   "detail": "On a scratch copy (painting plus analysis/sideview and analysis/leftbuilding), build_elevation.py (100 parts, 61 measures, 14 proportions, 23 decisions) and draw.py analysis/leftbuilding (56 s) reproduce elevation.json, side_view_data.json, side_view.jpg, side_view_painting.jpg and side_view_overlay.jpg byte-identical. Caveat: they were drawn with the working-tree analysis/sideview/draw.py, which is uncommitted (git status M) and being edited by the other agent. Commit the two together, and redraw the left building after any further change to draw.py.",
+   "evidence": "cmp against copies of the originals: SAME for all five files.",
+   "suggestion": "After the house agent's draw.py changes land, rerun draw.py analysis/leftbuilding and check it still reproduces."
+  }
+ ]
+}

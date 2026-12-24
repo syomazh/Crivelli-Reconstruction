@@ -1,0 +1,1098 @@
+{
+ "zone": "dovecote storey and upper far end of the left building",
+ "summary": "The dovecote storey is read flush with the stone front (X -4.2): its far corner (x 346) is the same vertical line as the stone front far corner (x 346.8, Zr 15.50), which is the only thing that fixes its plane, since its own edges and foot fit any X along the sight lines. It runs from Zr 11.82 to 15.46 (3.64 long), stands on the main cornice (foot about 16.9, hidden up to 19.0) and has eaves at H 21.8 at both ends (front band bottom 21.84, far corner 21.78). The roof is read as a gable across the storey: only the far slope is painted (ochre underside with eight block ends and a reddish verge board, 61-63 degrees, overhang about 0.3 toward the street), the near slope and ridge lie above the picture edge. The side face has a row of five rectangular pigeon holes at H 21.09-21.46, one taller hole above (13.60-14.00, 22.50-23.14) and a framed opening (frame 13.13-14.26 x 19.34-20.66), laid out symmetrically about Zr 13.7. Three poles stick out toward the street: two at one level H 20.35 (Zr 12.61 and 14.86, reaching X -1.35 and -1.37, length 2.85) flanking the opening, and one at H 23.62 (Zr 13.98, to X -2.12); 7 doves sit on them, one more flies and one sits in the square hole of the front face. The front face is seen only in a triangle above the cornice: at least 0.81 wide, with a 0.35 square hole at X -4.80 to -4.45. The main cornice end profile gives 0.59 out, corona 16.66-16.90, springing 16.46 (not 16.55); the lower cornice 0.40 out with top edge 11.75 (not 11.85). The brick tower beyond the far corner is cut off at its base by the gate terrace coping (Zr 31.8) and is not part of this building. The brown strip along the top edge over the side face fits no line of the building.",
+ "elements": [
+  {
+   "id": "dv_side_seen",
+   "name": "Dovecote storey: side face along the street, the part that is painted",
+   "kind": "wall",
+   "shape": "polygon",
+   "zh": [
+    [
+     11.82,
+     19.0
+    ],
+    [
+     15.46,
+     19.0
+    ],
+    [
+     15.46,
+     21.78
+    ],
+    [
+     14.12,
+     24.22
+    ],
+    [
+     11.82,
+     22.0
+    ]
+   ],
+   "plane_X": -4.2,
+   "seen": "part",
+   "confidence": "high",
+   "note": "Grey plastered face. Near corner Zr 11.82 (painting x 255, vertical), far corner 15.46 (x 346, vertical, same pixel column as the stone front far corner x 346.8). Seen from H 19.0 (the main cornice hides everything lower) up to the picture top edge (22.0 at the near corner) and the far roof rake. Read on elev.py views X -4.2, lean 0, ppt 150-300."
+  },
+  {
+   "id": "dv_side_foot",
+   "name": "Dovecote side face, band hidden by the main cornice",
+   "kind": "hidden",
+   "shape": "rect",
+   "zh": [
+    [
+     11.82,
+     16.9
+    ],
+    [
+     15.46,
+     19.0
+    ]
+   ],
+   "plane_X": -4.2,
+   "seen": "none",
+   "confidence": "medium",
+   "note": "The storey is taken to stand on the main cornice; its foot would be at the cornice top, about H 16.9 (the top surface itself is never seen from the low eye). From 16.9 to 19.0 the face is hidden by the cornice front edge."
+  },
+  {
+   "id": "dv_near_corner",
+   "name": "Near corner of the dovecote (front face meets side face)",
+   "kind": "outline",
+   "shape": "line",
+   "zh": [
+    [
+     11.82,
+     16.9
+    ],
+    [
+     11.82,
+     21.84
+    ]
+   ],
+   "plane_X": -4.2,
+   "seen": "part",
+   "confidence": "high",
+   "note": "x 253-256 in the painting, vertical; Zr 11.82 +-0.03 on X -4.2. Seen from H 19.0 up to the eaves band."
+  },
+  {
+   "id": "dv_far_corner",
+   "name": "Far corner of the dovecote",
+   "kind": "outline",
+   "shape": "line",
+   "zh": [
+    [
+     15.46,
+     16.9
+    ],
+    [
+     15.46,
+     21.78
+    ]
+   ],
+   "plane_X": -4.2,
+   "seen": "part",
+   "confidence": "high",
+   "note": "x 345.8-346.5, vertical from y 428 to the cornice silhouette at y about 720 (H 19.0). Seen against the sky above y 572 and against the brick tower below. Zr 15.43-15.46."
+  },
+  {
+   "id": "dv_roof_far_rake",
+   "name": "Roof, far slope: line where its underside meets the side wall (rake)",
+   "kind": "roof",
+   "shape": "line",
+   "zh": [
+    [
+     15.46,
+     21.78
+    ],
+    [
+     14.12,
+     24.22
+    ]
+   ],
+   "plane_X": -4.2,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "Lower-left edge of the ochre boarded strip, through the outer edges of eight block ends: from the far eaves corner (15.46, 21.78) to where the picture top edge cuts it (14.05-14.19, 24.2-24.26). Slope 1.8-2.0 (61-63 degrees); through the block centres 1.78, through their outer edges 1.96."
+  },
+  {
+   "id": "dv_roof_near_rake",
+   "name": "Roof, near slope (assumed symmetric, not painted)",
+   "kind": "roof",
+   "shape": "line",
+   "zh": [
+    [
+     11.82,
+     21.84
+    ],
+    [
+     13.64,
+     25.2
+    ]
+   ],
+   "plane_X": -4.2,
+   "seen": "none",
+   "confidence": "low",
+   "note": "Not in the picture: a slope like the far one, rising from the front eaves at H 21.84, stays above the picture top edge over its whole length, which is why only the far slope is seen. Ridge at mid-length Zr 13.64, H about 25.2 (24.9-25.4 with the pitch) is an assumption."
+  },
+  {
+   "id": "dv_verge",
+   "name": "Roof verge overhang on the street side: ochre soffit and reddish verge board",
+   "kind": "roof",
+   "shape": "line",
+   "zh": [
+    [
+     15.45,
+     21.8
+    ],
+    [
+     14.2,
+     24.2
+    ]
+   ],
+   "plane_X": -3.9,
+   "seen": "part",
+   "confidence": "low",
+   "note": "The ochre strip lies partly beyond the far corner (x up to 372) so it stands out from the wall: read as the underside of the far slope projecting toward the street. The reddish cane-like strip with joints (x 349-359 at the top, 365-373 at the bottom) is its outer board. Outer edge at X -4.2+0.26 at the eaves corner, -4.2+0.37 at the picture edge (0.25-0.4); board about 0.1 thick. No overhang past the far wall (the strip ends level at y 425-428, x 346-372, i.e. Zr 15.45, H 21.8)."
+  },
+  {
+   "id": "dv_purlin_ends",
+   "name": "Eight block ends under the verge (purlin or rafter ends)",
+   "kind": "relief",
+   "shape": "points",
+   "zh": [
+    [
+     14.19,
+     24.21
+    ],
+    [
+     14.43,
+     23.77
+    ],
+    [
+     14.62,
+     23.35
+    ],
+    [
+     14.81,
+     23.01
+    ],
+    [
+     14.94,
+     22.66
+    ],
+    [
+     15.13,
+     22.39
+    ],
+    [
+     15.27,
+     22.21
+    ],
+    [
+     15.41,
+     22.04
+    ]
+   ],
+   "plane_X": -4.2,
+   "seen": "all",
+   "confidence": "medium",
+   "note": "Small rectangular blocks along the left edge of the ochre strip, each about 0.1 high and 0.12-0.2 long, at painting y 35, 112, 178, 234, 285, 331, 364, 395. Positions are as seen on the wall plane; if they stand out by q they move toward the eye by the factor (4.2-q)/4.2. Spacing along the rake falls from 0.50 to 0.22 (unequal)."
+  },
+  {
+   "id": "dv_eaves_front",
+   "name": "Eaves band of the front face (brown, with a chain/guilloche ornament)",
+   "kind": "band",
+   "shape": "line",
+   "zh": [
+    [
+     11.82,
+     21.84
+    ],
+    [
+     11.82,
+     22.0
+    ]
+   ],
+   "plane_X": -4.2,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "Horizontal on the front face from the cornice silhouette (X -5.01) to the corner (X -4.2); lower edge y 38-39 = H 21.84 at Zr 11.82; cut by the picture top at H 22.0. Read as the front eaves (fascia or soffit). Its projection toward the viewer is not seen. In the side view it is edge-on at the near corner."
+  },
+  {
+   "id": "dv_top_strip_side",
+   "name": "Thin brown strip along the picture top edge over the side face",
+   "kind": "outline",
+   "shape": "line",
+   "zh": [
+    [
+     11.76,
+     21.78
+    ],
+    [
+     13.45,
+     23.52
+    ],
+    [
+     15.55,
+     25.67
+    ]
+   ],
+   "plane_X": -4.2,
+   "seen": "all",
+   "confidence": "low",
+   "note": "Continues the front eaves band across the side face as a wedge 21 px thick at x 253 tapering to 8 px at x 348; its lower edge rises from y 38 to y 25. In the side view it lies 0.05-0.15 below the picture edge along its whole length. No line of the building fits it (a level eaves at 21.84 would drop to y 385 at the far corner; the near rake leaves the picture at x 258). Read as a painted border, not as a part."
+  },
+  {
+   "id": "dv_hole1",
+   "name": "Pigeon hole 1 of the row",
+   "kind": "opening",
+   "shape": "rect",
+   "zh": [
+    [
+     12.19,
+     21.09
+    ],
+    [
+     12.6,
+     21.46
+    ]
+   ],
+   "plane_X": -4.2,
+   "seen": "all",
+   "confidence": "high",
+   "note": "Rectangular in the side view (painted as a lozenge); split along its diagonal into a dark upper-left and a light lower-right part (the reveal). Edges +-0.02."
+  },
+  {
+   "id": "dv_hole2",
+   "name": "Pigeon hole 2 of the row",
+   "kind": "opening",
+   "shape": "rect",
+   "zh": [
+    [
+     12.93,
+     21.09
+    ],
+    [
+     13.23,
+     21.46
+    ]
+   ],
+   "plane_X": -4.2,
+   "seen": "all",
+   "confidence": "high",
+   "note": "Rectangular in the side view (painted as a lozenge); split along its diagonal into a dark upper-left and a light lower-right part (the reveal). Edges +-0.02."
+  },
+  {
+   "id": "dv_hole3",
+   "name": "Pigeon hole 3 of the row",
+   "kind": "opening",
+   "shape": "rect",
+   "zh": [
+    [
+     13.56,
+     21.09
+    ],
+    [
+     13.9,
+     21.46
+    ]
+   ],
+   "plane_X": -4.2,
+   "seen": "all",
+   "confidence": "high",
+   "note": "Rectangular in the side view (painted as a lozenge); split along its diagonal into a dark upper-left and a light lower-right part (the reveal). Edges +-0.02."
+  },
+  {
+   "id": "dv_hole4",
+   "name": "Pigeon hole 4 of the row",
+   "kind": "opening",
+   "shape": "rect",
+   "zh": [
+    [
+     14.17,
+     21.09
+    ],
+    [
+     14.6,
+     21.46
+    ]
+   ],
+   "plane_X": -4.2,
+   "seen": "all",
+   "confidence": "high",
+   "note": "Rectangular in the side view (painted as a lozenge); split along its diagonal into a dark upper-left and a light lower-right part (the reveal). Edges +-0.02."
+  },
+  {
+   "id": "dv_hole5",
+   "name": "Pigeon hole 5 of the row",
+   "kind": "opening",
+   "shape": "rect",
+   "zh": [
+    [
+     14.81,
+     21.09
+    ],
+    [
+     15.15,
+     21.46
+    ]
+   ],
+   "plane_X": -4.2,
+   "seen": "all",
+   "confidence": "high",
+   "note": "Rectangular in the side view (painted as a lozenge); split along its diagonal into a dark upper-left and a light lower-right part (the reveal). Edges +-0.02."
+  },
+  {
+   "id": "dv_hole_upper",
+   "name": "Upper pigeon hole",
+   "kind": "opening",
+   "shape": "rect",
+   "zh": [
+    [
+     13.6,
+     22.5
+    ],
+    [
+     14.0,
+     23.14
+    ]
+   ],
+   "plane_X": -4.2,
+   "seen": "all",
+   "confidence": "high",
+   "note": "Same kind as the row holes, taller (0.64 x 0.40). Centre Zr 13.80."
+  },
+  {
+   "id": "dv_window_frame",
+   "name": "Framed opening: light stone frame",
+   "kind": "frame",
+   "shape": "rect",
+   "zh": [
+    [
+     13.13,
+     19.34
+    ],
+    [
+     14.26,
+     20.66
+    ]
+   ],
+   "plane_X": -4.2,
+   "seen": "all",
+   "confidence": "high",
+   "note": "Outer edge with a dark outline. Frame members: near 0.37, far 0.25, head 0.33, sill side 0.36 wide. A dark line at H 19.63-19.68 across the frame marks a sill strip 19.34-19.63. Taken flat on the wall (any projection is not seen)."
+  },
+  {
+   "id": "dv_window_opening",
+   "name": "Framed opening: the opening",
+   "kind": "opening",
+   "shape": "rect",
+   "zh": [
+    [
+     13.5,
+     19.7
+    ],
+    [
+     14.01,
+     20.33
+    ]
+   ],
+   "plane_X": -4.2,
+   "seen": "all",
+   "confidence": "high",
+   "note": "Dark upper-left, light lower-right like the holes. Centre Zr 13.76, H 20.02."
+  },
+  {
+   "id": "dv_front_face",
+   "name": "Front face of the dovecote (faces the viewer; edge-on in the side view)",
+   "kind": "wall",
+   "shape": "line",
+   "zh": [
+    [
+     11.82,
+     16.9
+    ],
+    [
+     11.82,
+     21.84
+    ]
+   ],
+   "plane_X": -4.2,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "White plaster, lit. Frontal plane Zr 11.82 (from its corner with the side face, x 255, on X -4.2). Spans X from -4.20 toward the building; seen only in a triangle above the cornice silhouette: to X -5.01 at H 21.84, to X -4.25 at H 19.0. Width at least 0.81; 0.85 if its hole is centred (then its other corner is just hidden). Carries the eaves band and one square hole."
+  },
+  {
+   "id": "dv_front_hole",
+   "name": "Square hole in the front face, with a dove",
+   "kind": "opening",
+   "shape": "rect",
+   "zh": [
+    [
+     11.82,
+     21.15
+    ],
+    [
+     11.82,
+     21.5
+    ]
+   ],
+   "plane_X": -4.2,
+   "seen": "all",
+   "confidence": "high",
+   "note": "On the frontal plane Zr 11.82: X -4.80 to -4.45, H 21.15 to 21.50 (0.35 x 0.35); painting x 178-223, y 81-126. In the side view it is edge-on at the near corner."
+  },
+  {
+   "id": "dv_front_dove",
+   "name": "Dove sitting in the front hole",
+   "kind": "object",
+   "shape": "points",
+   "zh": [
+    [
+     11.82,
+     21.33
+    ]
+   ],
+   "plane_X": -4.2,
+   "seen": "all",
+   "confidence": "medium",
+   "note": "Body fills the hole, head up to H 21.65, faces right (toward the street). X about -4.75 to -4.50."
+  },
+  {
+   "id": "pole1",
+   "name": "Upper pole (fixed in the side face near the far end, under the roof)",
+   "kind": "pole",
+   "shape": "points",
+   "zh": [
+    [
+     13.98,
+     23.62
+    ]
+   ],
+   "plane_X": -4.2,
+   "seen": "all",
+   "confidence": "medium",
+   "note": "Wall end (painting 313,79), centre H 23.62 (top 23.68). Runs straight out toward the street, horizontal in the painting within 3 px. Tip at X -2.12: length 2.08. Thickness 0.105 at the wall tapering to 0.035. In the side view it is seen end-on at this point. One dove on it."
+  },
+  {
+   "id": "pole2",
+   "name": "Middle pole (near pole of the lower pair)",
+   "kind": "pole",
+   "shape": "points",
+   "zh": [
+    [
+     12.61,
+     20.38
+    ]
+   ],
+   "plane_X": -4.2,
+   "seen": "all",
+   "confidence": "high",
+   "note": "Wall end (277.7, 311.7), centre H 20.38. Tip X -1.35: length 2.85. Thickness 0.109 tapering to 0.043; droops 3.6 px (0.03) to the tip. Three doves on it."
+  },
+  {
+   "id": "pole3",
+   "name": "Lower pole (far pole of the lower pair)",
+   "kind": "pole",
+   "shape": "points",
+   "zh": [
+    [
+     14.86,
+     20.31
+    ]
+   ],
+   "plane_X": -4.2,
+   "seen": "all",
+   "confidence": "high",
+   "note": "Wall end (333.3, 533.8), centre H 20.31 (same level as pole 2 within 0.07). Tip X -1.37: length 2.83. Thickness 0.113 tapering to 0.043; droops 5 px (0.05). Three doves on it."
+  },
+  {
+   "id": "doves_pole1",
+   "name": "Dove on pole 1",
+   "kind": "object",
+   "shape": "points",
+   "zh": [
+    [
+     13.98,
+     23.85
+    ]
+   ],
+   "plane_X": -4.2,
+   "seen": "all",
+   "confidence": "medium",
+   "note": "1 dove, X -3.20 to -2.73, H 23.55-24.14."
+  },
+  {
+   "id": "doves_pole2",
+   "name": "Doves on pole 2",
+   "kind": "object",
+   "shape": "points",
+   "zh": [
+    [
+     12.61,
+     20.55
+    ],
+    [
+     12.61,
+     20.65
+    ],
+    [
+     12.61,
+     20.83
+    ]
+   ],
+   "plane_X": -4.2,
+   "seen": "all",
+   "confidence": "medium",
+   "note": "3 doves: X -3.21 to -2.65 (H 20.21-20.91), X -2.54 to -2.16 (20.40-20.89), white one with raised wings X -1.81 to -1.01 (20.40-21.27)."
+  },
+  {
+   "id": "doves_pole3",
+   "name": "Doves on pole 3",
+   "kind": "object",
+   "shape": "points",
+   "zh": [
+    [
+     14.86,
+     20.46
+    ],
+    [
+     14.86,
+     20.53
+    ],
+    [
+     14.86,
+     20.4
+    ]
+   ],
+   "plane_X": -4.2,
+   "seen": "all",
+   "confidence": "medium",
+   "note": "3 doves: X -3.82 to -3.47 (H 20.16-20.76), X -2.95 to -2.37 (20.28-20.78), X -2.09 to -1.75 (20.10-20.71)."
+  },
+  {
+   "id": "dove_flying",
+   "name": "Flying white dove below pole 2",
+   "kind": "object",
+   "shape": "points",
+   "zh": [
+    [
+     12.61,
+     19.63
+    ]
+   ],
+   "plane_X": -4.2,
+   "seen": "all",
+   "confidence": "low",
+   "note": "Not on a pole; depth unknown. If at the depth of pole 2: X -2.77 to -1.51, H 19.44-19.82. Painting x 453-607, y 380-427."
+  },
+  {
+   "id": "stone_far_corner_upper",
+   "name": "Far corner of the stone front between and above the cornices",
+   "kind": "outline",
+   "shape": "line",
+   "zh": [
+    [
+     15.5,
+     11.75
+    ],
+    [
+     15.5,
+     16.46
+    ]
+   ],
+   "plane_X": -4.2,
+   "seen": "part",
+   "confidence": "high",
+   "note": "Right edge of the far pier at painting x 346.8, vertical from y 990 to 1450: Zr 15.50. Continues as the dovecote far corner (x 346) above the main cornice: one vertical line through the whole building."
+  },
+  {
+   "id": "band2_end",
+   "name": "Red band under the main cornice, at the far end",
+   "kind": "band",
+   "shape": "rect",
+   "zh": [
+    [
+     12.5,
+     15.95
+    ],
+    [
+     15.48,
+     16.49
+    ]
+   ],
+   "plane_X": -4.2,
+   "seen": "part",
+   "confidence": "high",
+   "note": "Colour scan on X -4.2, Zr 13.8-15.2: dark outline 15.93, red 15.95-16.49, dark line (cornice edge) 16.51-16.52. Ends at the far corner 15.45-15.50."
+  },
+  {
+   "id": "c2_end",
+   "name": "Main cornice: cut end at the far corner",
+   "kind": "moulding",
+   "shape": "line",
+   "zh": [
+    [
+     15.48,
+     16.46
+    ],
+    [
+     15.48,
+     16.9
+    ]
+   ],
+   "plane_X": -3.61,
+   "seen": "all",
+   "confidence": "high",
+   "note": "End profile read in the frontal plane Zr 15.48 (painting x 348-409, y 945-992); see section c2_end. Outer face (corona) at X -3.61 from H 16.66 to 16.90."
+  },
+  {
+   "id": "band1_end",
+   "name": "Red band under the lower cornice, at the far end",
+   "kind": "band",
+   "shape": "rect",
+   "zh": [
+    [
+     12.5,
+     11.49
+    ],
+    [
+     15.52,
+     11.64
+    ]
+   ],
+   "plane_X": -4.2,
+   "seen": "part",
+   "confidence": "high",
+   "note": "Colour scan on X -4.2: dark 11.47-11.48, red 11.49-11.64, dark (cornice edge) 11.65-11.66. Ends at Zr 15.50-15.55."
+  },
+  {
+   "id": "c1_end",
+   "name": "Lower cornice: cut end at the far corner",
+   "kind": "moulding",
+   "shape": "line",
+   "zh": [
+    [
+     15.48,
+     11.55
+    ],
+    [
+     15.48,
+     11.75
+    ]
+   ],
+   "plane_X": -3.79,
+   "seen": "all",
+   "confidence": "medium",
+   "note": "End profile read in the frontal plane Zr 15.48 (painting x 352-391, y 1497-1520); see section c1_end. Lip at X -3.79-3.80 (stands out 0.40-0.41), H 11.63; top front edge 11.75 from the line where the wall is seen again (12.57 on X -4.2)."
+  },
+  {
+   "id": "brick_tower",
+   "name": "Brick tower with stone quoins beyond the far corner (not part of this building)",
+   "kind": "outline",
+   "shape": "line",
+   "zh": [
+    [
+     31.8,
+     20.63
+    ],
+    [
+     31.8,
+     32.6
+    ]
+   ],
+   "plane_X": -5.72,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "Painting x 346-560, eaves y about 583. Its door sill and jambs stop at y 1302, where the coping of the terrace over the gate (Zr 31.8, H 20.6 in Task II) runs unbroken in front of it from x 347 to the carpet: so the tower stands at Zr 31.8 or farther, on or behind the gate, not against the left building. Values given for its front at Zr 31.8 (near-right corner X -5.72, eaves H 32.6, front face at least 1.67 wide). Its brick courses (11 px) would be 0.19 tile there, against 0.14 on the stair block: brick size does not settle depth."
+  }
+ ],
+ "series": [
+  {
+   "id": "row_holes",
+   "what": "Row of five pigeon holes on the side face: near and far edges (Zr), H 21.09-21.46",
+   "values": [
+    [
+     12.19,
+     12.6
+    ],
+    [
+     12.93,
+     13.23
+    ],
+    [
+     13.56,
+     13.9
+    ],
+    [
+     14.17,
+     14.6
+    ],
+    [
+     14.81,
+     15.15
+    ]
+   ],
+   "note": "Centres 12.395, 13.08, 13.73, 14.385, 14.98; centre spacing 0.68, 0.65, 0.65, 0.60. Widths 0.41, 0.30, 0.34, 0.43, 0.34: irregular. Row centre 13.71."
+  },
+  {
+   "id": "purlin_ends",
+   "what": "Block ends along the far rake, (Zr, H) on the wall plane",
+   "values": [
+    [
+     14.19,
+     24.21
+    ],
+    [
+     14.43,
+     23.77
+    ],
+    [
+     14.62,
+     23.35
+    ],
+    [
+     14.81,
+     23.01
+    ],
+    [
+     14.94,
+     22.66
+    ],
+    [
+     15.13,
+     22.39
+    ],
+    [
+     15.27,
+     22.21
+    ],
+    [
+     15.41,
+     22.04
+    ]
+   ],
+   "note": "Spacing along the slope 0.50, 0.46, 0.39, 0.37, 0.33, 0.23, 0.22."
+  },
+  {
+   "id": "pole_fixings",
+   "what": "Pole wall ends (Zr, H) and tip X",
+   "values": [
+    [
+     13.98,
+     23.62,
+     -2.12
+    ],
+    [
+     12.61,
+     20.38,
+     -1.35
+    ],
+    [
+     14.86,
+     20.31,
+     -1.37
+    ]
+   ],
+   "note": "Poles 2 and 3 at one level (20.35 +-0.04), on either side of the framed opening: 1.15 and 1.10 from its centre 13.70-13.76. Pole 1 0.18 beyond the centre of the upper hole, 0.48 above its head."
+  },
+  {
+   "id": "upper_levels",
+   "what": "Levels of the upper far end (H)",
+   "values": [
+    11.49,
+    11.64,
+    11.75,
+    15.95,
+    16.49,
+    16.9,
+    19.0,
+    21.09,
+    21.46,
+    21.8,
+    22.0
+   ],
+   "note": "red band 1 bottom/top, lower cornice top edge, red band 2 bottom/top, main cornice top edge, wall seen again, hole row, eaves, picture edge at the dovecote near corner."
+  }
+ ],
+ "section": [
+  {
+   "id": "c2_end",
+   "what": "Main cornice, end profile at the far corner, p from X -4.2",
+   "profile": [
+    [
+     0.0,
+     16.46
+    ],
+    [
+     0.04,
+     16.46
+    ],
+    [
+     0.05,
+     16.55
+    ],
+    [
+     0.19,
+     16.55
+    ],
+    [
+     0.21,
+     16.59
+    ],
+    [
+     0.35,
+     16.61
+    ],
+    [
+     0.43,
+     16.69
+    ],
+    [
+     0.58,
+     16.66
+    ],
+    [
+     0.59,
+     16.66
+    ],
+    [
+     0.59,
+     16.9
+    ]
+   ],
+   "how": "Outline of the cut end against the brick tower, read in pixels (x 348-409, y 945-992, 6x crop and a frontal rectification at Zr 15.48) and converted with on_frontal at Zr 15.48. Members: fillet to 0.04, flat band 0.05-0.19 at 16.55, cyma underside 0.21-0.43 (concave then convex), drip lip at 0.58, corona face 0.59 from 16.66 to 16.90. Check: the corona face read on the wall plane X -4.2 must appear at H 18.70-18.98; the painting shows a light band at 18.65-18.97 just below the dovecote wall, and the wall reappears at 19.0. The top surface is never seen."
+  },
+  {
+   "id": "c1_end",
+   "what": "Lower cornice, end profile at the far corner, p from X -4.2",
+   "profile": [
+    [
+     0.0,
+     11.55
+    ],
+    [
+     0.09,
+     11.55
+    ],
+    [
+     0.19,
+     11.575
+    ],
+    [
+     0.27,
+     11.62
+    ],
+    [
+     0.4,
+     11.63
+    ],
+    [
+     0.41,
+     11.63
+    ],
+    [
+     0.41,
+     11.75
+    ]
+   ],
+   "how": "Outline read in pixels (x 352-391, y 1497-1520) and converted at Zr 15.48. Fillet bottom 11.55 at p 0.09, cyma underside to the lip at p 0.40, 11.63. Top front edge 11.75: the wall above reappears at H 12.57 on X -4.2, and an edge 0.41 out that hides the wall up to there lies at 4.19 + (12.57 - 4.19) * 3.79 / 4.2 = 11.75. On the wall plane the red band reads up to 11.64-11.65, 0.1 above the fillet bottom read at the end: either the end lies about 0.3 beyond 15.48 (a return) or the painter is 0.1 off."
+  },
+  {
+   "id": "dv_verge",
+   "what": "Dovecote roof verge over the side wall, p from X -4.2",
+   "profile": [
+    [
+     0.0,
+     21.78
+    ],
+    [
+     0.26,
+     21.8
+    ],
+    [
+     0.37,
+     24.2
+    ]
+   ],
+   "how": "Outer edge of the reddish verge board placed on the rake line: 0.26 out at the far eaves corner, 0.37 at the picture edge. Low confidence."
+  }
+ ],
+ "checks": [
+  {
+   "what": "Dovecote near end Zr",
+   "main_session": 11.82,
+   "yours": 11.82,
+   "agree": "yes",
+   "note": "corner x 255"
+  },
+  {
+   "what": "Dovecote far end Zr",
+   "main_session": 15.42,
+   "yours": 15.46,
+   "agree": "yes",
+   "note": "x 346; stone corner x 346.8 = 15.50"
+  },
+  {
+   "what": "Dovecote plane X",
+   "main_session": -4.2,
+   "yours": -4.2,
+   "agree": "yes",
+   "note": "Not measurable from its own edges (any X along the sight lines fits the picture). Flush follows from its far corner lying on the same pixel column as the stone front far corner; with any other X its far end would not coincide with the building end."
+  },
+  {
+   "what": "Pigeon hole row H",
+   "main_session": "21.10-21.42",
+   "yours": "21.09-21.46",
+   "agree": "yes",
+   "note": ""
+  },
+  {
+   "what": "Pigeon holes Zr",
+   "main_session": "12.17-12.58, 12.94-13.25, 13.56-13.90, 14.20-14.60, 14.83-15.16",
+   "yours": "12.19-12.60, 12.93-13.23, 13.56-13.90, 14.17-14.60, 14.81-15.15",
+   "agree": "yes",
+   "note": "all within 0.03"
+  },
+  {
+   "what": "Framed opening frame",
+   "main_session": "13.17-14.26 x 19.35-20.66",
+   "yours": "13.13-14.26 x 19.34-20.66",
+   "agree": "yes",
+   "note": ""
+  },
+  {
+   "what": "Framed opening, opening",
+   "main_session": "13.47-14.03 x 19.68-20.32",
+   "yours": "13.50-14.01 x 19.70-20.33",
+   "agree": "yes",
+   "note": ""
+  },
+  {
+   "what": "Upper hole",
+   "main_session": "13.61-14.01 x 22.56-23.12",
+   "yours": "13.60-14.00 x 22.50-23.14",
+   "agree": "yes",
+   "note": ""
+  },
+  {
+   "what": "Roof lower edge on the side wall",
+   "main_session": "(15.42, 22.14) to (14.37, 23.93)",
+   "yours": "(15.46, 21.78) to (14.12, 24.22)",
+   "agree": "no",
+   "note": "Same slope region; the main session stops 0.36 above the eaves corner. The ochre strip reaches down to H 21.78 at the far corner, level with the front eaves (21.84)."
+  },
+  {
+   "what": "Main cornice front top edge H",
+   "main_session": 16.9,
+   "yours": 16.9,
+   "agree": "yes",
+   "note": "end profile and wall reappearing at 19.0"
+  },
+  {
+   "what": "Main cornice stands out",
+   "main_session": 0.6,
+   "yours": 0.59,
+   "agree": "yes",
+   "note": ""
+  },
+  {
+   "what": "Main cornice springs H",
+   "main_session": 16.55,
+   "yours": 16.46,
+   "agree": "no",
+   "note": "Red band top 16.49 on the wall, lowest fillet bottom 16.46 at the end; 16.55 is the bottom of the second member (p 0.05-0.19)."
+  },
+  {
+   "what": "Red band under main cornice",
+   "main_session": "15.98-16.55",
+   "yours": "15.95-16.49",
+   "agree": "no",
+   "note": "bottom agrees within 0.03, top 0.06 lower"
+  },
+  {
+   "what": "Wall seen again above main cornice",
+   "main_session": 19.02,
+   "yours": 19.0,
+   "agree": "yes",
+   "note": ""
+  },
+  {
+   "what": "Lower cornice stands out",
+   "main_session": 0.4,
+   "yours": 0.4,
+   "agree": "yes",
+   "note": "0.40-0.41"
+  },
+  {
+   "what": "Lower cornice front top edge H",
+   "main_session": 11.85,
+   "yours": 11.75,
+   "agree": "no",
+   "note": "The wall above reappears at 12.57 on X -4.2 (main session over() gives 12.66); with p 0.41 that puts the edge at 11.75; the end profile shows the corona face ending at 11.70-11.75."
+  },
+  {
+   "what": "Lower cornice springs H / red band",
+   "main_session": "band 11.50-11.67, springs 11.67",
+   "yours": "band 11.49-11.64; fillet bottom at the end 11.55",
+   "agree": "no",
+   "note": "band agrees within 0.03 on the wall; the end outline puts the lowest member 0.1 lower (see section c1_end)"
+  },
+  {
+   "what": "Far corner Zr",
+   "main_session": 15.48,
+   "yours": 15.5,
+   "agree": "yes",
+   "note": "x 346.8"
+  },
+  {
+   "what": "Picture top edge on the dovecote",
+   "main_session": "22.0 near end, 25.6 far end",
+   "yours": "22.0 at 11.82, 25.65 at 15.46",
+   "agree": "yes",
+   "note": ""
+  },
+  {
+   "what": "Upper storey top / pier tops",
+   "main_session": 15.93,
+   "yours": 15.93,
+   "agree": "yes",
+   "note": "dark line under the red band"
+  },
+  {
+   "what": "Poles reach (Task II)",
+   "main_session": "X -1.4",
+   "yours": "X -1.35, -1.37 (lower pair), -2.12 (upper)",
+   "agree": "yes",
+   "note": "Task II figure; upper pole is shorter"
+  }
+ ],
+ "consistent": [
+  "The dovecote far corner (x 346) and the stone front far corner (x 346.8) are one vertical line from the pavement to the roof; read flush on X -4.2 they give Zr 15.46 and 15.50.",
+  "The front eaves band bottom (H 21.84 at Zr 11.82, y 38) and the bottom of the far roof strip at the far corner (H 21.78 at Zr 15.46, y 427) give the same eaves level within 0.06: the two ends of the storey agree in perspective.",
+  "A far roof slope of 61-63 degrees from the far eaves corner meets the picture top edge at Zr 14.05-14.19, H 24.2, which is where the ochre strip leaves the picture; a symmetric near slope would lie wholly above the picture edge, which explains why only the far slope is painted.",
+  "The pigeon hole row lies on one line through V (H 21.09-21.46 on the side view), so the side face contains lines parallel to the street: it is a plane X = const.",
+  "The side face is laid out symmetrically about Zr 13.7: row centre 13.71, framed opening centre 13.76, upper hole 13.80; the storey itself runs 11.82-15.46 (middle 13.64). Poles 2 and 3 sit at one level (20.38, 20.31) and 1.15 and 1.10 either side of the opening centre.",
+  "The main cornice end profile (outer face 0.59 out, 16.66-16.90) predicts a light band at H 18.70-18.98 when read on the wall plane; the painting has it at 18.65-18.97 with the dovecote wall starting at 19.0.",
+  "All three poles are horizontal in the painting within 3-5 px (0.03-0.05 tile droop), as poles running straight out toward the street must be.",
+  "The lower cornice end gives a projection of 0.40-0.41, as the main session found."
+ ],
+ "inconsistent": [
+  "The brown strip along the top edge over the side face (21 px thick at x 253, 8 px at x 348, lower edge rising from y 38 to y 25) fits no line of the building: a level eaves at 21.84 would fall to y 385 at the far corner, and the near rake leaves the picture at x 258. In the side view it rises at 45 degrees with the picture edge.",
+  "The holes and the framed opening are shaded dark upper-left, light lower-right; seen from below and from the near side one would see the far jamb and the head, not the sill.",
+  "The block ends under the verge are spaced 0.50 at the top down to 0.22 at the bottom along the rake; equally spaced purlins would keep equal spacing in the side view.",
+  "Lower cornice: on the wall plane the red band reads up to 11.64-11.65, but the cut end shows the lowest member bottom at 11.55 (p 0.09); the two differ by 0.1 unless the cornice end lies about 0.3 beyond the wall corner.",
+  "The brick tower is cut at its base by the gate terrace coping (Zr 31.8), so it stands at least 16 tiles behind the building; its brick courses (0.19 tile there) are a third larger than those of the stair block (0.14)."
+ ],
+ "ambiguous": [
+  "The plane of the dovecote side face cannot be read from the storey alone: its near and far edges, its foot (behind the cornice silhouette) and its holes fit every X along the sight lines (Zr_near = |X|/0.23628 - 5.953, Zr_far = |X|/0.19611 - 5.953). Flush with the stone front is chosen because the far corners coincide. Set forward to the cornice edge (X -3.61) it would run 9.33-12.45 and its eaves would be at 19.4; this cannot be excluded from the picture, only from the coincidence.",
+  "Whatever the stone front plane, the dovecote moves with it (it stays flush). For X -3.9: near 10.55, far 13.93, eaves 20.58, main cornice top edge 15.99, lower cornice top edge 11.21, far corner 13.97, pole 2 at (11.28, 19.23), pole lengths 2.65 / 2.63 / 1.93. For X -4.6: near 13.52, far 17.50, eaves 23.52, main cornice top edge 18.11, lower cornice top edge 12.47, far corner 17.54, pole 2 at (14.38, 21.92), pole lengths 3.12 / 3.10 / 2.28. Every height above the eye scales by |X|/4.2 about H 4.19, every length by |X|/4.2.",
+  "The width of the storey (in X) is not seen: the cornice hides the front face beyond X -5.01. At least 0.81; 0.85 if the front hole is centred.",
+  "The foot of the storey (H about 16.9 on the cornice top) and the ledge in front of it (0.59 wide if flush) are hidden by the cornice.",
+  "The ridge and the near roof slope are above the picture edge; the ridge at Zr 13.64, H about 25.2 assumes a symmetric gable. A mono-pitch roof is ruled out only because the front band at 21.84 does not continue along the side.",
+  "How far the front eaves project toward the viewer, and the depth of the hole reveals, are not seen.",
+  "The flying dove has no depth.",
+  "Whether the eight blocks under the verge are purlin ends or brackets, and their projection from the wall."
+ ],
+ "scratch": "<scratch>\\survey\\dovecote"
+}

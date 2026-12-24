@@ -1,0 +1,216 @@
+{
+ "summary": "I checked the left building's side view against the painting and against the house's sheet. I read the three sheets and elevation.json, enlarged crops of the painting from the pavement to the top edge, measured the nearest painted edges for 18 projected lines, and spot-checked more than 40 dimension figures. Nothing in the repository was changed. Scratch work is in <scratch>\\p19\\left\\complete\\.\n\nThe geometry is sound. Every measured outline lands on its painted edge within 0.5 to 3.5 px (at most 0.04 tile): steps, landing, parapet box and coping, small window, opening under the stair, red band, both coronas, frieze, bays, piers, far corner, and the dovecote's holes, frame, rake and block ends. Every dimension figure I checked matches elevation.json.\n\nThe gaps are in completeness and presentation:\n- **Missing:** the doves on the three poles; the chain-patterned band at the top of the dovecote; several studs and pits on the stone wall beside the stair block (only one is drawn).\n- **Drawn as certain when assumed:** the people are drawn as symmetric pawn shapes in solid line; the near ends of the cornices are drawn closed where the picture's edge cuts them; the dashed line marking the part of the wall the painting hides reads as a ledge; section I fills the stair block solid back to the wall.\n- **Wrong in a square-on view:** the panel's lit reveal is drawn as a 0.13-wide strip although it is edge-on in this view; section F draws the parapet 0.45 thick instead of 0.23; the child's feet stand 0.14 in front of the landing.\n- **Labels:** the coping label covers the 0.37 figure; the \"far pier\" label is hidden; the section H figures do not match the README; 4.89 and 4.92 are given for the same height.\n- **Below the house's standard:** the dovecote detail is schematic; the painting sheet shows the stair block a second time, displaced and unlabelled; the overlay is too coarse to check 5 px and leaves out the people.\n\nNo finding changes a main measured dimension.",
+ "findings": [
+  {
+   "id": "F01",
+   "subject": "Doves on the three poles of the dovecote",
+   "verdict": "missing",
+   "severity": "high",
+   "detail": "The painting shows doves sitting on all three poles: one on pole 1 (about px 430-480, 20-80), two or three on pole 2 (px 400-560, 245-340) and two on pole 3 (px 375-535, 480-535). elevation.json notes 'Three doves on it' for pole 2, and the README says 'three poles with doves', but no dove is drawn in the main view or in detail E. Seen square-on from the street, the poles are end-on at (13.98, 23.62), (12.61, 20.38) and (14.86, 20.31). The doves sit on them between the wall and X -1.35, so they would show as bird outlines on top of each pole end, each about 0.5-0.7 tile tall (about 60-90 px at about 115-120 px per tile).",
+   "evidence": "Painting crop of the top: doves on the poles. Sheet: detail E and the main view show only dots for the pole ends. elevation.json pole2 note: 'Three doves on it.'",
+   "suggestion": "Draw each dove as a traced outline seated on its pole end, from H 20.4 to about 21.0 on poles 2 and 3 and from 23.6 to about 24.1 on pole 1. Dash or tone the outlines and add the note 'position along the pole not shown'. Add them to detail E as well."
+  },
+  {
+   "id": "F02",
+   "subject": "Chain-patterned band at the top of the dovecote (px 150-350, y 17-40)",
+   "verdict": "missing",
+   "severity": "low",
+   "detail": "The README contradicts itself. Choice 15 calls this strip 'a painted border ... not drawn', while the dovecote paragraph calls it 'the front face ... with a chain-patterned eaves band', and build_elevation.py uses its lower edge (21.84) as the front eaves. In the painting the band stops exactly at the dovecote's outline: at the main cornice on the left and at the red verge board on the right, where it meets the board in an L. There is no such band over the sky further right. So it belongs to the dovecote, not to the picture's edge. The front face is edge-on in the side view, but the band continues past the near corner (to px 350), so it projects toward the street. Its end, near Zr 11.8 and H 21.84-22.0, and its meeting with the verge would show.",
+   "evidence": "Enlarged top edge of the painting: the chain pattern runs only from x 150 to 350; on the frontal plane at Zr 11.82 the band reaches X about -3.45. The near corner's top, (255, 37.7) px, is 21.84, the band's lower edge.",
+   "suggestion": "Reconsider choice 15. Treat the band as the dovecote's front eaves fascia and draw its end at the near corner as a dashed outline, about 0.16 high from 21.84. At the least, remove the contradiction between choice 15 and the dovecote paragraph."
+  },
+  {
+   "id": "F03",
+   "subject": "Studs, pits and chipped edges on the stone front",
+   "verdict": "missing",
+   "severity": "low",
+   "detail": "Only one 'small round mark' is drawn, at (14.19, 1.08). The strip of stone wall seen beside the block carries several more marks of the same kind, round studs or dents with a highlight: at (14.71, 4.09) px (330, 2302), (14.58, 5.69) px (327, 2125), (14.49, 6.68) px (325, 2015), (14.49, 7.61) px (325, 1912), (13.94, 7.88) px (312, 1870) and (14.15, 2.38) px (317, 2495). There are also chipped notches at joints near the people: (8.46, 11.03) px (130, 1215) and (8.98, 10.71) px (153, 1300). The traced texture shows a few of them faintly, but none is placed as a part.",
+   "evidence": "Enlarged crops of each mark; positions converted with elev.on_wall at X -4.2, lean 0.",
+   "suggestion": "Add them as points like small_boss, or say in the README that the wall is pitted all over and that the mark at (14.19, 1.08) is one of many."
+  },
+  {
+   "id": "F04",
+   "subject": "The people on the landing: side-view outlines",
+   "verdict": "unmarked-assumption",
+   "severity": "medium",
+   "detail": "Friar 1, friar 2, the man in red and the child are drawn as smooth, symmetric pawn shapes (head, neck, shoulders) in solid outline with a fill. Each is as wide in depth as the figure is wide in the painting's frontal view: friar 1 spans Zr 5.48-6.64 (1.16 tile) and the man in red 5.90-7.10. The painting shows them only from the front or three-quarter, so their depth extent and profile from the street are not known. A standing person is about 0.4-0.5 tile deep from front to back. Only their depth is called assumed (in the subtitle); the solid outlines look like measured parts. The details (hoods, the cap, the hair, the rosary) are not traced either.",
+   "evidence": "elevation.json friar1 zh is symmetric about 6.06; its note says 'Widths in Zr assumed'. Detail A and the main view draw the parts above the parapet with solid outlines.",
+   "suggestion": "Dash or hatch the whole figure and add the note 'profile assumed'. Use a depth of about 0.45 for adults, or trace the painted heads, hoods and cap at the measured heights so that what is shown is at least as painted."
+  },
+  {
+   "id": "F05",
+   "subject": "Child's outline stands in front of the landing",
+   "verdict": "wrong",
+   "severity": "low",
+   "detail": "The child's polygon starts at (4.99, 4.98) and reaches Zr 4.85 at H 5.41. The landing begins at the top riser, Zr 5.13, and the floor in front of it is the tread at H 4.61. So the child's foot stands 0.14 in front of the landing edge in mid-air, and the body overhangs by up to 0.28. Its own note says the soles meet the landing edge.",
+   "evidence": "elevation.json child zh: (4.99, 4.98), (4.85, 5.41), ...; landing (5.13, 4.98)-(7.10, 4.98); note: 'the soles meet the landing edge'.",
+   "suggestion": "Move the outline 0.14 or more toward larger Zr, or give it a side depth of about 0.35 so that it starts at Zr 5.13 or beyond."
+  },
+  {
+   "id": "F06",
+   "subject": "Lit far reveal of the marble panel drawn as a 0.13-wide strip",
+   "verdict": "wrong",
+   "severity": "medium",
+   "detail": "Detail C and the main view draw the panel's far reveal as a lighter strip from Zr 6.55 to 6.68. The panel is sunk about 0.03. In a square-on elevation such a reveal is edge-on and has no width; the 0.13 strip is how the painting foreshortens it (straightened on the face plane, a reveal 0.03 deep at 6.68 appears from 6.548). The same drawing correctly draws the bays' far reveals edge-on, as lines. The back of the panel in fact spans the whole 5.72-6.68.",
+   "evidence": "elevation.json panel note: 'the lit strip 6.55-6.68 is its far reveal'; panel_reveal is drawn at 6.55. Detail C is labelled 'lit far reveal of the panel'.",
+   "suggestion": "Fill the panel evenly from 5.72 to 6.68 with its edge at 6.68, and remove the 6.55 line and the strip. If the painted strip is to be kept, label it 'as painted (perspective)'."
+  },
+  {
+   "id": "F07",
+   "subject": "Near ends of the cornices and the red band, drawn where the picture's edge cuts them",
+   "verdict": "unmarked-assumption",
+   "severity": "medium",
+   "detail": "In the main view and in detail D, the lower cornice starts at Zr 5.39, the red band at 6.45 and the main cornice at 6.44/6.46, each closed by a solid end line. These are not ends of the cornices. On each member's own plane the picture's left edge (lower cornice) or top edge (main cornice) cuts it there; the corona's own note says 'The picture's top edge cuts its lower arris at 6.46, its top arris at 6.72'. The wall behind, left of 6.58, is hatched as not painted, and the stone edge (6.58) and the block edge (2.52) are dashed for the same reason. The solid ends therefore suggest that the cornices stop. The lower cornice runs 1.19 tile past the wall's painted edge and ends solid over the hatching.",
+   "evidence": "elevation.json c1_corona (5.39, 11.62)-(15.46, 11.77) on X -3.8; 2269*3.8/760.1 - 5.953 = 5.39 is the picture's left edge on that plane. c2_corona note. Enlarged main view at Zr 5.4-6.6, H 11.4-11.8.",
+   "suggestion": "Draw these near ends as break lines or dashed lines and continue the members to the left by rule, in light grey or dashed, as is done for the stair below the picture's edge. Draw the main corona's top arris from 6.72."
+  },
+  {
+   "id": "F08",
+   "subject": "Dashed outline of the stone front hidden in the painting reads as a ledge",
+   "verdict": "quality",
+   "severity": "low",
+   "detail": "The dashed outline of hid_block includes a thin band from Zr 6.58 to 14.55 at H 9.3-9.6: the image of the parapet's coping on the stone plane in the painting. It runs 1.2 tile into the zone labelled 'stone front, ashlar seen' (13.35-15.46) and leaves a white bar there. The dashes are in the same style as the outlines of real parts drawn by rule (stair, dovecote foot), so a reader takes it for a string course or ledge on the stone front, which the painting does not show.",
+   "evidence": "Main view at H 9.3-9.6, Zr 6.6-14.6. elevation.json hid_block polygon: (13.35, 9.3), (14.55, 9.3), (14.55, 9.6), (6.58, 9.6).",
+   "suggestion": "Show the parts the painting hides as a pale tone with no outline, or label the band 'coping seen in front (painting only)'. In the seen zone (13.35-14.55, H 9.3-9.6), continue the stone courses by rule."
+  },
+  {
+   "id": "F09",
+   "subject": "Section F (coping): parapet drawn 0.45 thick",
+   "verdict": "wrong",
+   "severity": "low",
+   "detail": "Section F fills the profile back to 0.45 behind the box face at every height from 7.44 to 7.69. The box is 0.233 thick (README and the table: 0.23), and the coping does not overhang on the landing side. Section I correctly puts the inner face at 1.127 (1.36 - 0.233). F shows 0.22 tile too much and disagrees with I. The coping's near end is seen whole in the painting (about 67 px at 205 px per tile, 0.33 = 0.233 + 0.112), so the inner face is known.",
+   "evidence": "Section F crop: the fill reaches -0.45. Section I profile: (1.127, 7.693), (1.127, 4.98).",
+   "suggestion": "Close F's profile with an upright at -0.233 from 7.44 to 7.693 and stop the fill there."
+  },
+  {
+   "id": "F10",
+   "subject": "Section I: stair block solid to the stone front, landing reaching the wall",
+   "verdict": "unmarked-assumption",
+   "severity": "low",
+   "detail": "Section I fills the block solid from the stone front (0) to the street face (1.36) up to the landing, and draws the landing reaching the wall, both as measured. The README lists the landing's width (at least 0.87; 1.36 only if it reaches the stone front) and the depth of the opening under the stair (at least 0.48, niche or passage) as ambiguous.",
+   "evidence": "elevation.json sections[3] profile: (1.127, 4.98), (0, 4.98), (0, 11.44). README 'Ambiguous' list.",
+   "suggestion": "Hatch or dash the part from 0 to about 0.49 (beyond the 0.87 that is certain), and note that the opening under the stair cuts at least 0.48 into the block."
+  },
+  {
+   "id": "F11",
+   "subject": "Detail C: label covers a dimension figure",
+   "verdict": "label",
+   "severity": "medium",
+   "detail": "The leader label 'fascia runs on to 7.47', placed at (7.3, 7.66) with its leader going up, sits on top of the '0.37' figure of the chain 5.13-7.10-7.47 at H 7.693, so the figure cannot be read. The label's first line is also cut by the panel's top border.",
+   "evidence": "Sheet crop of detail C, top right (sheet px about 2570-2830, 120-280).",
+   "suggestion": "Point the leader down and to the right (for example leader [50, 40]) or move the chain higher, so that '0.37' is clear and the label stays inside the panel."
+  },
+  {
+   "id": "F12",
+   "subject": "Detail D: 'far pier' label hidden",
+   "verdict": "label",
+   "severity": "low",
+   "detail": "The 'far pier' label at (14.52, 14.2) does not show. The white box of the label 'side face of the far pier: field sunk 0.10', anchored at (13.58, 13.3) with its leader [46, -60], covers it.",
+   "evidence": "Enlarged crop of detail D at Zr 13.6-15.5, H 13.3-15.",
+   "suggestion": "Move 'far pier' to about (14.52, 12.9), or move the side-face label down to about H 12.9."
+  },
+  {
+   "id": "F13",
+   "subject": "Main view: 'bay 1' and 'bay 2' written inside the openings",
+   "verdict": "label",
+   "severity": "low",
+   "detail": "The labels 'bay 1' and 'bay 2' sit inside the grey openings, which are not the bays: the bays are the red fields 6.89-9.325 and 10.9-13.58. The chain figures 2.44 and 2.68 (at H about 12.8) also sit on the openings' bottom edges.",
+   "evidence": "Main view crop at H 12.5-15.5.",
+   "suggestion": "Put 'bay 1' and 'bay 2' in the red field above the opening heads (H about 15.5), and either move the chain to H about 12.3 as in detail D or label the openings 'opening'."
+  },
+  {
+   "id": "F14",
+   "subject": "Two figures for one height; a count printed with decimals",
+   "verdict": "label",
+   "severity": "low",
+   "detail": "The main view's right-hand chain gives 4.89 for 'main cornice top to the eaves' (to the far eaves, 21.78). The table gives 4.92 for 'Dovecote storey: main cornice top to the eaves' (to the mean eaves, 21.81). They differ by 0.03. The table also prints 'Stair: risers from the pavement to the landing' as 13.00.",
+   "evidence": "elevation.json dimensions.main vchain [..., 16.89, 21.78]; side_view_data.json table row.",
+   "suggestion": "Use one definition (21.78 at the far corner, where the chain is drawn) in both places, or name the table row 'to the mean eaves'. Print the count as 13."
+  },
+  {
+   "id": "F15",
+   "subject": "Section H: figures do not match the README or the elevation planes",
+   "verdict": "label",
+   "severity": "low",
+   "detail": "The blue figures in section H are 0.17, 0.44 and 0.59. The first two are points part-way along the curves (at H 16.53 and 16.65), not the edges of the members. The README says 'two fillets to 0.21 out, an ogee soffit to 0.50 out with a drip'. The main elevation puts the fillets and the ogee on planes 0.13 and 0.35 out (c2_fillets X -4.07, c2_cyma X -3.85). So there are three sets of numbers for the same members, differing by 0.04 to 0.15. Section G has the same habit (0.26 at mid-ogee).",
+   "evidence": "elevation.json sections[2].marks: [[16.53, 0.17], [16.65, 0.44], [16.8, 0.59]]; profile reaches 0.21 at 16.57 and 0.50 at 16.675. README 'Red frieze and main cornice'.",
+   "suggestion": "Place the marks at the members' outer edges (0.21 at 16.57, 0.50 at 16.675, 0.59), and say in the README which plane each band of the elevation is drawn on."
+  },
+  {
+   "id": "F16",
+   "subject": "Detail C: dimension chain gives gaps of 0.03 and 0.01",
+   "verdict": "label",
+   "severity": "low",
+   "detail": "The right-hand chain gives 0.29 / 0.03 / 1.90 / 0.01 / 0.30 / 0.19. The 0.03 (panel foot 5.30 against the base joint 5.27) and the 0.01 (panel top 7.20 against the cap joint 7.21) are below the reading error (±0.02). In the painting the panel runs from joint to joint.",
+   "evidence": "elevation.json dimensions.parapet vchain [4.98, 5.27, 5.3, 7.2, 7.21, 7.507, 7.693].",
+   "suggestion": "Merge the two: base course 0.29, panel 1.93 (between the joints), top course 0.30, coping 0.19. State in the README that the panel fills the space between the courses."
+  },
+  {
+   "id": "F17",
+   "subject": "Detail E (dovecote) less detailed than the house's details",
+   "verdict": "quality",
+   "severity": "medium",
+   "detail": "Next to the house's details (grille bar by bar, plant in a jar, traced ornament), the dovecote is schematic. Each pigeon hole is a plain dark box, while the painting shows a dark upper and a lit lower reveal. The eight block ends under the verge are tiny circles, although their own note describes 'small rectangular blocks ... about 0.1 high and 0.12-0.2 long'. The verge board is a flat strip. The plastered face is white, while the painting shows grey plaster. Doves are missing (F01). The hole widths vary from 0.30 to 0.43, while the painted holes look equal; the difference is within the ±0.07 that 1-2 px gives on a wall this foreshortened.",
+   "evidence": "Detail E crop; enlarged painting of the dovecote's side face; elevation.json dv_blocks note.",
+   "suggestion": "Draw the blocks as small rectangles of about 0.1 × 0.15 hanging under the verge. Give each hole an inner shade or sill line. Give the wall a light grey tone. If the measured widths are within the reading error, consider showing the five holes at their mean width (0.36) and saying so."
+  },
+  {
+   "id": "F18",
+   "subject": "Painting sheet: stair block shown a second time, displaced and unlabelled",
+   "verdict": "quality",
+   "severity": "low",
+   "detail": "In side_view_painting.jpg the stone-front plane (X -4.2) is shown from Zr 7.1 onward without a mask. The painting's stair block, parapet box, small window and angel's wing appear there a second time, displaced to about Zr 8-14 and H 2-9.5, next to their true images on the brick plane. The subtitle names only the people, poles and verge as displaced. About 40% of the sheet, the lower right, is empty.",
+   "evidence": "side_view_painting.jpg at Zr 9.2-13.9, H 5-9.5 (box with panel) and Zr 10-11.3, H 2.5-3.5 (window).",
+   "suggestion": "Grey out or tone the stone-front plane where the painting shows the block in front of it (the hid_block polygon), or label it 'stair block seen in front, displaced'. Use the empty space for 2x plane views of the dovecote and of the stair."
+  },
+  {
+   "id": "F19",
+   "subject": "Overlay sheet too coarse to check 5 px; people not outlined",
+   "verdict": "quality",
+   "severity": "low",
+   "detail": "side_view_overlay.jpg is 1114 px wide: the upper crop is at 1.25x, the lower at 1.0x. A 5 px miss is 4-6 sheet px, too small to judge, whereas the house's overlay is 2188 × 2848. The people are not projected back, so their placement (depth from an assumed eye height) cannot be checked on the sheet.",
+   "evidence": "Overlay crops: overlay_crops [[31,17,520,1560], 1.25] and [[31,1480,520,3440], 1.0].",
+   "suggestion": "Add enlarged crops at 2-3x of the stair, box and window (px 31-350, 1650-2600) and of the dovecote (px 230-380, 17-600), and project the people's outlines in a separate colour."
+  },
+  {
+   "id": "O1",
+   "subject": "Stair block: steps, landing, box, coping, panel, window, opening under the stair",
+   "verdict": "ok",
+   "severity": "none",
+   "detail": "Projected outlines sit on the painted edges. Measured nearest strong edge: landing H 4.98 at +0.5 px; box top 7.507 at -2.5 px (0.013 tile); coping top 7.693 (X -2.728) at +1.5 px; window frame foot 2.87 at +0.5 px; frame top 3.57 within 1 px (dark outline at 0); top of slab D, 3.90, at +1.5 px. On a 2x enlargement of the overlay, the slab ends A-H, the box's near edge, the joints of the base and top courses, the panel, the three coping members, the spikes and the far end at 7.10 all fit within about 2 px. The lowest slabs G and H project to x 31-45, y 2676-2899, where the grey slab ends are painted. The jambs of the opening under the stair (3.54 and 5.19) project to x 112 and 213, which are the painted jambs, and its far reveal is the frontal brick face seen between them.",
+   "evidence": "Edge measurements with elev.project (lean 0); 2x overlay crops ov_box.jpg and ov_stair.jpg in scratch."
+  },
+  {
+   "id": "O2",
+   "subject": "Red band, lower cornice, frieze, main cornice, upper storey",
+   "verdict": "ok",
+   "severity": "none",
+   "detail": "Measured edge offsets: red band foot 11.44 (X -4.155) at +1 to +1.5 px; lower corona top 11.77 (X -3.8) at -3.5 px (0.03 tile); its bottom 11.62 at -1.5 px; frieze bottom 15.93 at +2.5 px; main corona bottom 16.63 (X -3.61) at +0.5 px; corona top 16.89, a dark arris at 0 px at Zr 13. Bay heads 15.23 and 15.2 (X -4.3) at +2.5 px. The far end of the lower cornice, with the red band turning at the corner, matches the painting. The upper storey (piers, sunk field, openings, edge-on reveals, the underside band over the field) matches the straightened sunk-field view. The joints and the horizontal line at head height in each bay are traced. The far pier's leaning near edge (13.53-13.65) is drawn at 13.58 and documented.",
+   "evidence": "Intensity profiles across each projected line; side_view_painting.jpg sunk-field panel."
+  },
+  {
+   "id": "O3",
+   "subject": "Dovecote: corners, rake, holes, framed opening, poles",
+   "verdict": "ok",
+   "severity": "none",
+   "detail": "The far corner (15.46) projects to x 346.1 from y 427 (H 21.78) down to 2697 (H 0.36), the painted line. The near corner (11.82, 21.84) projects to (254.9, 37.7), where the white front meets the grey side face. The rake end (14.09, 24.28) projects to (315.6, 16.7), where the ochre strip leaves the picture's top. On a 2.5x overlay, the five holes in a row, the upper hole and the framed opening fit the painted parallelograms, and the block-end roots and pole roots sit on their painted positions. The gable above the picture is dashed and the foot behind the main cornice is dashed and hatched.",
+   "evidence": "elev.project at X -4.2, lean 0; overlay crop ov_dove.jpg."
+  },
+  {
+   "id": "O4",
+   "subject": "Dimension figures spot-checked against elevation.json",
+   "verdict": "ok",
+   "severity": "none",
+   "detail": "These figures all match the stored points:\n- Main view: 1.02, 1.65, 1.91, 3.11, 4.58, 8.36, 11.44, 0.33, 4.16, 0.96, 4.89, 4.98, 2.71.\n- Detail A: rises 0.37, 0.36, 0.35, 0.37, 0.40, 0.38, 0.44, 0.39; goings 0.50, 0.48, 0.46, 0.44, 0.50; 1.97, 2.53, 0.19, 0.39 (crown rise), 1.90, 0.70, 2.87, 1.16.\n- Detail B: 0.31, 0.60, 0.25; 0.11, 0.49, 0.10; spikes 0.15, 0.14, 0.13, 0.07.\n- Detail C: 0.59, 0.96, 0.42.\n- Detail D: 0.31, 0.92, 0.93, 0.59, 1.58, 0.77, 1.18, 0.73, 1.88, 0.70, 2.43, 0.42, 0.54, 0.21, 0.13.\n- Detail E: 2.11, 0.34, 1.32, 0.43, 0.37, 0.32, 3.64, 1.13, 0.64.\n\nThe only conflicts are the ones in F14 and F15. My own readings in the painting (positions of the window, slabs, cornices and dovecote) agree with these to 0.04 tile or better.",
+   "evidence": "elevation.json dimensions; sheet crops dA, dB, dC, dD, dE in scratch."
+  },
+  {
+   "id": "O5",
+   "subject": "Parts not shown by the picture that are correctly marked",
+   "verdict": "ok",
+   "severity": "none",
+   "detail": "These are dashed or hatched as they should be: the stair below the picture's edge (13 risers by rule); the arched head of the opening under the stair; the block's edge at 2.52 and the stone front's edge at 6.58; the stone front behind the block (light grey 'continued by rule', labelled); the brick under the angel's wing; the dovecote's foot behind the main cornice and its gable above the picture; the opening feet behind the lower cornice; the areas above the top edge and left of the picture's edge. The far reveals of the bay openings are correctly drawn edge-on.",
+   "evidence": "Main view, details A, D and E."
+  }
+ ]
+}

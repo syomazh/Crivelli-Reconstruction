@@ -1,0 +1,1982 @@
+{
+ "zone": "Brick stair block of the left building, pavement to parapet top, plane X -2.84 (Zr 2.5-8.5, H 0-9), with the people on the landing",
+ "summary": "The brick face of the stair block lies on X -2.834 (nine foot points, spread 0.02) and ends at Zr 7.10, where it and the parapet box stop against the stone front far behind. Eight grey stone slab ends are seen flush in the face: tread tops 4.98 (landing), 4.61, 4.25, 3.90, 3.53, 3.13, 2.75, 2.31 and the foot of the lowest at 1.92; risers at 5.13, 4.63, 4.19, 3.73, 3.25, 2.75; rise about 0.37, going 0.476; 13 risers by rule would start the stair at Zr about -0.6, outside the picture. Each slab runs 0.14-0.21 under the next and the brick courses (47 from the pavement to the landing) are laid to meet the tread tops, but they thin from 0.127 at the foot to 0.089 under the landing, which true perspective would not do. The parapet box (Zr 5.13-7.10, 0.233 thick, base course to 5.27, top course 7.21-7.51) has a sunk marble panel 5.72-6.68 x 5.30-7.20 between unequal plain stiles; its coping (7.507-7.693) stands out 0.112 with fillet, curved member and fascia, and its top member runs on to about 7.47 past the block. The opening under the stair (3.54-5.19) has an arched head springing at 1.90, not a flat head at 2.1; its crown is hidden by the angel's wing. The small window has a flush stone frame 5.42-6.58 x 2.87-3.57 round an opening 5.73-6.33 x 2.98-3.47 with three iron spikes from the near jamb. The child stands at the landing's front edge (about Zr 5.25, 1.81 tall); the friars and the man in red stand behind with their feet hidden; the man in red fits on the landing only if his shoulder reaches over the parapet. Light agrees with Task II's front-left light on the outer faces, but the insides of the openings toward the street are painted lit, which that light cannot do.",
+ "elements": [
+  {
+   "id": "pavement_foot",
+   "name": "Foot of the brick face on the pavement (near pier)",
+   "kind": "ground",
+   "shape": "line",
+   "zh": [
+    [
+     2.52,
+     0.0
+    ],
+    [
+     3.54,
+     0.0
+    ]
+   ],
+   "plane_X": -2.84,
+   "seen": "all",
+   "confidence": "high",
+   "note": "foot read at 5 points x 30-115 px: X -2.831 ... -2.839; again at Zr 5.19-7.10 (4 points, X -2.823 ... -2.841). Mean X -2.834"
+  },
+  {
+   "id": "pavement_foot_far",
+   "name": "Foot of the brick face beyond the opening",
+   "kind": "ground",
+   "shape": "line",
+   "zh": [
+    [
+     5.19,
+     0.0
+    ],
+    [
+     7.1,
+     0.0
+    ]
+   ],
+   "plane_X": -2.84,
+   "seen": "all",
+   "confidence": "high",
+   "note": "read below the angel's wing"
+  },
+  {
+   "id": "block_outline",
+   "name": "Brick stair block: outline of its street face with the step ends",
+   "kind": "outline",
+   "shape": "polygon",
+   "zh": [
+    [
+     2.52,
+     0.0
+    ],
+    [
+     7.1,
+     0.0
+    ],
+    [
+     7.1,
+     4.98
+    ],
+    [
+     5.13,
+     4.98
+    ],
+    [
+     5.13,
+     4.61
+    ],
+    [
+     4.63,
+     4.61
+    ],
+    [
+     4.63,
+     4.25
+    ],
+    [
+     4.19,
+     4.25
+    ],
+    [
+     4.19,
+     3.9
+    ],
+    [
+     3.73,
+     3.9
+    ],
+    [
+     3.73,
+     3.53
+    ],
+    [
+     3.25,
+     3.53
+    ],
+    [
+     3.25,
+     3.13
+    ],
+    [
+     2.75,
+     3.13
+    ],
+    [
+     2.75,
+     2.75
+    ],
+    [
+     2.52,
+     2.75
+    ]
+   ],
+   "plane_X": -2.84,
+   "seen": "part",
+   "confidence": "high",
+   "note": "near end cut by the picture's left edge at Zr 2.52; the face continues nearer outside the picture"
+  },
+  {
+   "id": "block_far_end",
+   "name": "Far end of the brick block (and of the parapet box)",
+   "kind": "wall",
+   "shape": "line",
+   "zh": [
+    [
+     7.1,
+     0.0
+    ],
+    [
+     7.1,
+     7.51
+    ]
+   ],
+   "plane_X": -2.84,
+   "seen": "all",
+   "confidence": "high",
+   "note": "brick/box ends at x 296.5-297 px from H 3.5 to 7.5 (Zr 7.08); at the foot x 299-300 px (Zr 7.14-7.17): 7.10 +-0.04. Silhouette edge against the stone front far behind (seen there at Zr 13.4-15.5 on X -4.2); the end face itself faces away and is not seen"
+  },
+  {
+   "id": "picture_edge",
+   "name": "Picture's left edge on this plane",
+   "kind": "outline",
+   "shape": "line",
+   "zh": [
+    [
+     2.52,
+     0.0
+    ],
+    [
+     2.52,
+     9.0
+    ]
+   ],
+   "plane_X": -2.84,
+   "seen": "none",
+   "confidence": "high",
+   "note": "foot point at x 30 px gives Zr 2.505"
+  },
+  {
+   "id": "slab_A",
+   "name": "Stair: grey stone end of step slab A",
+   "kind": "step",
+   "shape": "rect",
+   "zh": [
+    [
+     5.13,
+     4.61
+    ],
+    [
+     5.66,
+     4.98
+    ]
+   ],
+   "plane_X": -2.84,
+   "seen": "all",
+   "confidence": "high",
+   "note": "flush with the brick face (no top, side or underside face of it is seen); left edge = riser, top = tread top; landing slab; its riser is the landing's front"
+  },
+  {
+   "id": "slab_B",
+   "name": "Stair: grey stone end of step slab B",
+   "kind": "step",
+   "shape": "rect",
+   "zh": [
+    [
+     4.63,
+     4.25
+    ],
+    [
+     5.27,
+     4.61
+    ]
+   ],
+   "plane_X": -2.84,
+   "seen": "all",
+   "confidence": "high",
+   "note": "flush with the brick face (no top, side or underside face of it is seen); left edge = riser, top = tread top"
+  },
+  {
+   "id": "slab_C",
+   "name": "Stair: grey stone end of step slab C",
+   "kind": "step",
+   "shape": "rect",
+   "zh": [
+    [
+     4.19,
+     3.9
+    ],
+    [
+     4.8,
+     4.25
+    ]
+   ],
+   "plane_X": -2.84,
+   "seen": "all",
+   "confidence": "high",
+   "note": "flush with the brick face (no top, side or underside face of it is seen); left edge = riser, top = tread top"
+  },
+  {
+   "id": "slab_D",
+   "name": "Stair: grey stone end of step slab D",
+   "kind": "step",
+   "shape": "rect",
+   "zh": [
+    [
+     3.73,
+     3.53
+    ],
+    [
+     4.38,
+     3.9
+    ]
+   ],
+   "plane_X": -2.84,
+   "seen": "all",
+   "confidence": "high",
+   "note": "flush with the brick face (no top, side or underside face of it is seen); left edge = riser, top = tread top"
+  },
+  {
+   "id": "slab_E",
+   "name": "Stair: grey stone end of step slab E",
+   "kind": "step",
+   "shape": "rect",
+   "zh": [
+    [
+     3.25,
+     3.13
+    ],
+    [
+     3.94,
+     3.53
+    ]
+   ],
+   "plane_X": -2.84,
+   "seen": "all",
+   "confidence": "high",
+   "note": "flush with the brick face (no top, side or underside face of it is seen); left edge = riser, top = tread top"
+  },
+  {
+   "id": "slab_F",
+   "name": "Stair: grey stone end of step slab F",
+   "kind": "step",
+   "shape": "rect",
+   "zh": [
+    [
+     2.75,
+     2.75
+    ],
+    [
+     3.45,
+     3.13
+    ]
+   ],
+   "plane_X": -2.84,
+   "seen": "all",
+   "confidence": "high",
+   "note": "flush with the brick face (no top, side or underside face of it is seen); left edge = riser, top = tread top"
+  },
+  {
+   "id": "slab_G",
+   "name": "Stair: grey stone end of step slab G",
+   "kind": "step",
+   "shape": "rect",
+   "zh": [
+    [
+     2.52,
+     2.31
+    ],
+    [
+     3.08,
+     2.75
+    ]
+   ],
+   "plane_X": -2.84,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "flush with the brick face (no top, side or underside face of it is seen); left edge = riser, top = tread top; riser outside the picture (about 2.27 by rule); a strip of its tread top shows at x 31-50 px"
+  },
+  {
+   "id": "slab_H",
+   "name": "Stair: grey stone end of step slab H",
+   "kind": "step",
+   "shape": "rect",
+   "zh": [
+    [
+     2.52,
+     1.92
+    ],
+    [
+     2.68,
+     2.31
+    ]
+   ],
+   "plane_X": -2.84,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "flush with the brick face (no top, side or underside face of it is seen); left edge = riser, top = tread top; riser outside the picture (about 1.8 by rule); only the last 0.16 of its end is inside the picture"
+  },
+  {
+   "id": "stair_outline",
+   "name": "Stair: stepped outline (tread tops and risers) in the plane of the face",
+   "kind": "step",
+   "shape": "line",
+   "zh": [
+    [
+     7.1,
+     4.98
+    ],
+    [
+     5.13,
+     4.98
+    ],
+    [
+     5.13,
+     4.61
+    ],
+    [
+     4.63,
+     4.61
+    ],
+    [
+     4.63,
+     4.25
+    ],
+    [
+     4.19,
+     4.25
+    ],
+    [
+     4.19,
+     3.9
+    ],
+    [
+     3.73,
+     3.9
+    ],
+    [
+     3.73,
+     3.53
+    ],
+    [
+     3.25,
+     3.53
+    ],
+    [
+     3.25,
+     3.13
+    ],
+    [
+     2.75,
+     3.13
+    ],
+    [
+     2.75,
+     2.75
+    ],
+    [
+     2.52,
+     2.75
+    ]
+   ],
+   "plane_X": -2.84,
+   "seen": "part",
+   "confidence": "high",
+   "note": "landing 4.98; tread tops 4.61 4.25 3.90 3.53 3.13 2.75 (and 2.31, 1.92 from the slab ends G, H); risers 5.13 4.63 4.19 3.73 3.25 2.75"
+  },
+  {
+   "id": "stair_unseen",
+   "name": "Stair continued to the pavement by rule (outside the picture)",
+   "kind": "step",
+   "shape": "line",
+   "zh": [
+    [
+     2.52,
+     2.75
+    ],
+    [
+     2.27,
+     2.75
+    ],
+    [
+     2.27,
+     2.31
+    ],
+    [
+     1.79,
+     2.31
+    ],
+    [
+     1.79,
+     1.92
+    ],
+    [
+     1.314,
+     1.92
+    ],
+    [
+     1.314,
+     1.536
+    ],
+    [
+     0.838,
+     1.536
+    ],
+    [
+     0.838,
+     1.152
+    ],
+    [
+     0.362,
+     1.152
+    ],
+    [
+     0.362,
+     0.768
+    ],
+    [
+     -0.114,
+     0.768
+    ],
+    [
+     -0.114,
+     0.384
+    ],
+    [
+     -0.59,
+     0.384
+    ],
+    [
+     -0.59,
+     0.0
+    ]
+   ],
+   "plane_X": -2.84,
+   "seen": "none",
+   "confidence": "low",
+   "note": "13 risers in all: 6 risers seen, the tread tops of G (2.75) and H (2.31) and the foot of H (1.92) seen, their risers put at 2.27 and 1.79 by the mean going 0.476; 5 more of 0.384 to the pavement. The first riser would stand at Zr -0.59 (-0.4 ... -0.9 with the spread of the going), outside the picture"
+  },
+  {
+   "id": "landing",
+   "name": "Landing (top of slab A), seen only at its front edge",
+   "kind": "step",
+   "shape": "line",
+   "zh": [
+    [
+     5.13,
+     4.98
+    ],
+    [
+     7.1,
+     4.98
+    ]
+   ],
+   "plane_X": -2.84,
+   "seen": "all",
+   "confidence": "high",
+   "note": "landing H 4.98 (front edge y 2125 px). From the low eye its top is never seen; near end 5.13 (riser A), far end taken at the block's end 7.10; white riser A runs to the picture's edge (X -3.71 at Zr 5.13), so the landing is at least 0.87 wide; what closes it at the far end is hidden below the parapet top"
+  },
+  {
+   "id": "under_open",
+   "name": "Opening under the stair: jambs up to the springing",
+   "kind": "opening",
+   "shape": "rect",
+   "zh": [
+    [
+     3.54,
+     0.0
+    ],
+    [
+     5.19,
+     1.9
+    ]
+   ],
+   "plane_X": -2.84,
+   "seen": "all",
+   "confidence": "high",
+   "note": "near jamb Zr 3.52 (at H 1.6) ... 3.57 (foot); far jamb 5.19 (foot of the far reveal, x 212.5-213.8 px). Span 1.65"
+  },
+  {
+   "id": "under_intrados",
+   "name": "Opening under the stair: arched head, edge seen near the springing",
+   "kind": "opening",
+   "shape": "line",
+   "zh": [
+    [
+     3.54,
+     1.88
+    ],
+    [
+     3.56,
+     1.92
+    ],
+    [
+     3.6,
+     1.97
+    ],
+    [
+     3.65,
+     2.0
+    ],
+    [
+     3.7,
+     2.04
+    ],
+    [
+     3.73,
+     2.06
+    ]
+   ],
+   "plane_X": -2.84,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "the near jamb turns into a curve at H 1.90; it rises about 0.15 over the first 0.18 (about 40 degrees from the level), then the angel's wing hides it"
+  },
+  {
+   "id": "under_extrados",
+   "name": "Opening under the stair: curved pale joint outside the head (extrados of a brick arch ring?)",
+   "kind": "relief",
+   "shape": "line",
+   "zh": [
+    [
+     3.22,
+     1.75
+    ],
+    [
+     3.22,
+     1.9
+    ],
+    [
+     3.24,
+     1.97
+    ],
+    [
+     3.27,
+     2.05
+    ],
+    [
+     3.33,
+     2.17
+    ],
+    [
+     3.4,
+     2.24
+    ],
+    [
+     3.47,
+     2.29
+    ],
+    [
+     3.55,
+     2.32
+    ],
+    [
+     3.62,
+     2.33
+    ]
+   ],
+   "plane_X": -2.84,
+   "seen": "part",
+   "confidence": "low",
+   "note": "a pale curved joint about 0.3 outside the jamb, seen between feathers; its shape does not fit a ring concentric with a head spanning 3.54-5.19"
+  },
+  {
+   "id": "under_head_rule",
+   "name": "Opening under the stair: head completed by rule (segmental arch)",
+   "kind": "opening",
+   "shape": "line",
+   "zh": [
+    [
+     3.54,
+     1.9
+    ],
+    [
+     3.62,
+     1.986
+    ],
+    [
+     3.709,
+     2.062
+    ],
+    [
+     3.806,
+     2.128
+    ],
+    [
+     3.91,
+     2.184
+    ],
+    [
+     4.019,
+     2.228
+    ],
+    [
+     4.132,
+     2.259
+    ],
+    [
+     4.248,
+     2.278
+    ],
+    [
+     4.365,
+     2.285
+    ],
+    [
+     4.482,
+     2.278
+    ],
+    [
+     4.598,
+     2.259
+    ],
+    [
+     4.711,
+     2.228
+    ],
+    [
+     4.82,
+     2.184
+    ],
+    [
+     4.924,
+     2.128
+    ],
+    [
+     5.021,
+     2.062
+    ],
+    [
+     5.11,
+     1.986
+    ],
+    [
+     5.19,
+     1.9
+    ]
+   ],
+   "plane_X": -2.84,
+   "seen": "none",
+   "confidence": "low",
+   "note": "segmental arch through the springings (3.54, 1.90) and (5.19, 1.90) with the springing slope seen: radius 1.08, crown H 2.28. A semicircle would put the crown at 2.73 but rises far faster at the springing than the painted edge"
+  },
+  {
+   "id": "under_reveal",
+   "name": "Opening under the stair: far reveal (frontal brick face at Zr 5.19)",
+   "kind": "wall",
+   "shape": "line",
+   "zh": [
+    [
+     5.19,
+     0.0
+    ],
+    [
+     5.19,
+     1.9
+    ]
+   ],
+   "plane_X": -2.84,
+   "seen": "all",
+   "confidence": "medium",
+   "note": "seen square-on through the opening: X -2.845 to at least -3.32 (the near jamb hides the rest), so the opening is at least 0.48 deep; courses level; lit brick up to H 1.47-1.57 at its inner edge, above it the dark soffit of the head; the pavement runs on into the opening"
+  },
+  {
+   "id": "win_frame",
+   "name": "Small window: stone frame (outer)",
+   "kind": "frame",
+   "shape": "rect",
+   "zh": [
+    [
+     5.42,
+     2.87
+    ],
+    [
+     6.58,
+     3.57
+    ]
+   ],
+   "plane_X": -2.84,
+   "seen": "all",
+   "confidence": "high",
+   "note": "flush: no side or top face of the frame is seen. Head piece 3.47-3.57 and sill piece 2.87-2.98 run the full width; jambs between"
+  },
+  {
+   "id": "win_head",
+   "name": "Small window: head piece",
+   "kind": "frame",
+   "shape": "rect",
+   "zh": [
+    [
+     5.42,
+     3.47
+    ],
+    [
+     6.58,
+     3.57
+    ]
+   ],
+   "plane_X": -2.84,
+   "seen": "all",
+   "confidence": "high",
+   "note": "top read at x 235 and 255 px (y 2412.5, 2408): H 3.570"
+  },
+  {
+   "id": "win_sill",
+   "name": "Small window: sill piece",
+   "kind": "sill",
+   "shape": "rect",
+   "zh": [
+    [
+     5.42,
+     2.87
+    ],
+    [
+     6.58,
+     2.98
+    ]
+   ],
+   "plane_X": -2.84,
+   "seen": "all",
+   "confidence": "high",
+   "note": "foot read at x 227 and 276 px: H 2.871, 2.870"
+  },
+  {
+   "id": "win_jamb_near",
+   "name": "Small window: near jamb",
+   "kind": "frame",
+   "shape": "rect",
+   "zh": [
+    [
+     5.42,
+     2.98
+    ],
+    [
+     5.73,
+     3.47
+    ]
+   ],
+   "plane_X": -2.84,
+   "seen": "all",
+   "confidence": "high",
+   "note": "0.31 wide"
+  },
+  {
+   "id": "win_jamb_far",
+   "name": "Small window: far jamb",
+   "kind": "frame",
+   "shape": "rect",
+   "zh": [
+    [
+     6.33,
+     2.98
+    ],
+    [
+     6.58,
+     3.47
+    ]
+   ],
+   "plane_X": -2.84,
+   "seen": "all",
+   "confidence": "high",
+   "note": "0.25 wide: the jambs are unequal"
+  },
+  {
+   "id": "win_open",
+   "name": "Small window: opening",
+   "kind": "opening",
+   "shape": "rect",
+   "zh": [
+    [
+     5.73,
+     2.98
+    ],
+    [
+     6.33,
+     3.47
+    ]
+   ],
+   "plane_X": -2.84,
+   "seen": "all",
+   "confidence": "high",
+   "note": "0.60 x 0.49; inside: a lit strip at its foot (2.98-3.02: the sill seen from above), a pale far reveal, a shaded band on the near side"
+  },
+  {
+   "id": "win_spike1",
+   "name": "Small window: iron spike, upper",
+   "kind": "bar",
+   "shape": "line",
+   "zh": [
+    [
+     5.73,
+     3.41
+    ],
+    [
+     6.0,
+     3.39
+    ]
+   ],
+   "plane_X": -2.84,
+   "seen": "all",
+   "confidence": "medium",
+   "note": "dark round bar with a rounded/pointed tip, coming out of the near jamb and ending at Zr 6.00 (0.27 long, under half the opening); drawn almost level, so whether it runs along the wall (Z) or out of the back (X) is not settled"
+  },
+  {
+   "id": "win_spike2",
+   "name": "Small window: iron spike, middle",
+   "kind": "bar",
+   "shape": "line",
+   "zh": [
+    [
+     5.73,
+     3.28
+    ],
+    [
+     6.0,
+     3.26
+    ]
+   ],
+   "plane_X": -2.84,
+   "seen": "all",
+   "confidence": "medium",
+   "note": "dark round bar with a rounded/pointed tip, coming out of the near jamb and ending at Zr 6.00 (0.27 long, under half the opening); drawn almost level, so whether it runs along the wall (Z) or out of the back (X) is not settled"
+  },
+  {
+   "id": "win_spike3",
+   "name": "Small window: iron spike, lower",
+   "kind": "bar",
+   "shape": "line",
+   "zh": [
+    [
+     5.73,
+     3.14
+    ],
+    [
+     6.0,
+     3.12
+    ]
+   ],
+   "plane_X": -2.84,
+   "seen": "all",
+   "confidence": "medium",
+   "note": "dark round bar with a rounded/pointed tip, coming out of the near jamb and ending at Zr 6.00 (0.27 long, under half the opening); drawn almost level, so whether it runs along the wall (Z) or out of the back (X) is not settled"
+  },
+  {
+   "id": "box",
+   "name": "Parapet: stone box on the landing (street face)",
+   "kind": "pier",
+   "shape": "rect",
+   "zh": [
+    [
+     5.13,
+     4.98
+    ],
+    [
+     7.1,
+     7.507
+    ]
+   ],
+   "plane_X": -2.84,
+   "seen": "all",
+   "confidence": "high",
+   "note": "near face at Zr 5.13 (x 209.5-210 px, upright from y 1700 to 2100); far end with the block at 7.10; flush with the brick face below"
+  },
+  {
+   "id": "box_base",
+   "name": "Parapet box: base course",
+   "kind": "band",
+   "shape": "rect",
+   "zh": [
+    [
+     5.13,
+     4.98
+    ],
+    [
+     7.1,
+     5.27
+    ]
+   ],
+   "plane_X": -2.84,
+   "seen": "all",
+   "confidence": "high",
+   "note": "joint at H 5.27 on both faces; flush (no underside seen although it is above the eye)"
+  },
+  {
+   "id": "box_top",
+   "name": "Parapet box: top course",
+   "kind": "band",
+   "shape": "rect",
+   "zh": [
+    [
+     5.13,
+     7.21
+    ],
+    [
+     7.1,
+     7.507
+    ]
+   ],
+   "plane_X": -2.84,
+   "seen": "all",
+   "confidence": "high",
+   "note": "joint at 7.21 on both faces; flush"
+  },
+  {
+   "id": "box_stile_near",
+   "name": "Parapet box: near stile beside the panel",
+   "kind": "frame",
+   "shape": "rect",
+   "zh": [
+    [
+     5.13,
+     5.27
+    ],
+    [
+     5.72,
+     7.21
+    ]
+   ],
+   "plane_X": -2.84,
+   "seen": "all",
+   "confidence": "high",
+   "note": "0.59 wide"
+  },
+  {
+   "id": "box_stile_far",
+   "name": "Parapet box: far stile beside the panel",
+   "kind": "frame",
+   "shape": "rect",
+   "zh": [
+    [
+     6.68,
+     5.27
+    ],
+    [
+     7.1,
+     7.21
+    ]
+   ],
+   "plane_X": -2.84,
+   "seen": "all",
+   "confidence": "high",
+   "note": "0.42 wide: the panel is not centred"
+  },
+  {
+   "id": "box_panel",
+   "name": "Parapet box: sunk marble panel (green-brown marbling)",
+   "kind": "relief",
+   "shape": "rect",
+   "zh": [
+    [
+     5.72,
+     5.3
+    ],
+    [
+     6.68,
+     7.2
+    ]
+   ],
+   "plane_X": -2.84,
+   "seen": "all",
+   "confidence": "high",
+   "note": "opening in the face 5.72-6.68 x 5.30-7.20; marble seen 5.72-6.55; the strip 6.55-6.68 is the lit far reveal, which gives a sinking of about 0.03; no moulding frames the panel, only the plain stiles and courses"
+  },
+  {
+   "id": "box_near_face",
+   "name": "Parapet box: near end face (frontal, edge-on in the side view)",
+   "kind": "pier",
+   "shape": "line",
+   "zh": [
+    [
+     5.13,
+     4.98
+    ],
+    [
+     5.13,
+     7.507
+    ]
+   ],
+   "plane_X": -2.84,
+   "seen": "all",
+   "confidence": "high",
+   "note": "width in X: -3.073 to -2.840 = 0.233; plain light grey; the joints at 5.27 and 7.21 run round it"
+  },
+  {
+   "id": "coping_fascia",
+   "name": "Coping: top member (fascia), front face",
+   "kind": "moulding",
+   "shape": "rect",
+   "zh": [
+    [
+     5.13,
+     7.627
+    ],
+    [
+     7.47,
+     7.693
+    ]
+   ],
+   "plane_X": -2.728,
+   "seen": "all",
+   "confidence": "medium",
+   "note": "stands out 0.112 (near-end silhouette); its top read along the street side at H 7.685-7.692 on this plane"
+  },
+  {
+   "id": "coping_cyma",
+   "name": "Coping: curved member (cavetto or cyma)",
+   "kind": "moulding",
+   "shape": "rect",
+   "zh": [
+    [
+     5.13,
+     7.528
+    ],
+    [
+     7.2,
+     7.627
+    ]
+   ],
+   "plane_X": -2.79,
+   "seen": "all",
+   "confidence": "medium",
+   "note": "out 0.014 at its foot to 0.07 at its top"
+  },
+  {
+   "id": "coping_fillet",
+   "name": "Coping: bottom fillet",
+   "kind": "moulding",
+   "shape": "rect",
+   "zh": [
+    [
+     5.13,
+     7.507
+    ],
+    [
+     7.1,
+     7.528
+    ]
+   ],
+   "plane_X": -2.826,
+   "seen": "all",
+   "confidence": "medium",
+   "note": "its foot read at x 280 and 300 px: H 7.505 on X -2.826"
+  },
+  {
+   "id": "coping_far_end",
+   "name": "Coping: far end, its profile seen from below",
+   "kind": "outline",
+   "shape": "line",
+   "zh": [
+    [
+     7.1,
+     7.505
+    ],
+    [
+     7.2,
+     7.54
+    ],
+    [
+     7.3,
+     7.58
+    ],
+    [
+     7.38,
+     7.62
+    ],
+    [
+     7.45,
+     7.63
+    ],
+    [
+     7.47,
+     7.693
+    ]
+   ],
+   "plane_X": -2.78,
+   "seen": "all",
+   "confidence": "low",
+   "note": "the fillet stops at the block's end (x 300 px, Zr 7.10) but the top member runs on to x 327.5 px: Zr 7.47 if its top keeps H 7.69 (X -2.743). The outline between is an S-curve"
+  },
+  {
+   "id": "coping_inner",
+   "name": "Coping at the near end: inner (landing) side",
+   "kind": "moulding",
+   "shape": "line",
+   "zh": [
+    [
+     5.13,
+     7.507
+    ],
+    [
+     5.13,
+     7.693
+    ]
+   ],
+   "plane_X": -3.073,
+   "seen": "all",
+   "confidence": "medium",
+   "note": "flush with the box's inner face: no overhang on the landing side at the near end (the man in red's robe shows right next to it)"
+  },
+  {
+   "id": "brick_face",
+   "name": "Brick face (red and ochre bricks, white joints, half bond)",
+   "kind": "wall",
+   "shape": "polygon",
+   "zh": [
+    [
+     2.52,
+     0.0
+    ],
+    [
+     3.54,
+     0.0
+    ],
+    [
+     3.54,
+     1.9
+    ],
+    [
+     5.19,
+     1.9
+    ],
+    [
+     5.19,
+     0.0
+    ],
+    [
+     7.1,
+     0.0
+    ],
+    [
+     7.1,
+     4.98
+    ],
+    [
+     5.66,
+     4.98
+    ],
+    [
+     5.66,
+     4.61
+    ],
+    [
+     5.27,
+     4.61
+    ],
+    [
+     5.27,
+     4.25
+    ],
+    [
+     4.8,
+     4.25
+    ],
+    [
+     4.8,
+     3.9
+    ],
+    [
+     4.38,
+     3.9
+    ],
+    [
+     4.38,
+     3.53
+    ],
+    [
+     3.94,
+     3.53
+    ],
+    [
+     3.94,
+     3.13
+    ],
+    [
+     3.45,
+     3.13
+    ],
+    [
+     3.45,
+     2.75
+    ],
+    [
+     3.08,
+     2.75
+    ],
+    [
+     3.08,
+     2.31
+    ],
+    [
+     2.68,
+     2.31
+    ],
+    [
+     2.68,
+     1.92
+    ],
+    [
+     2.52,
+     1.92
+    ]
+   ],
+   "plane_X": -2.84,
+   "seen": "part",
+   "confidence": "high",
+   "note": "brick fills the face between the step ends, the window frame and the opening (the arched head above 1.90 not cut out here); course height falls from 0.127 at the foot to 0.089 under the landing; bed joints meet the tread tops"
+  },
+  {
+   "id": "wing",
+   "name": "Angel's wing in front of the block",
+   "kind": "hidden",
+   "shape": "polygon",
+   "zh": [
+    [
+     2.52,
+     2.95
+    ],
+    [
+     3.3,
+     3.04
+    ],
+    [
+     4.2,
+     2.85
+    ],
+    [
+     5.0,
+     2.62
+    ],
+    [
+     5.8,
+     2.38
+    ],
+    [
+     6.7,
+     2.05
+    ],
+    [
+     7.1,
+     1.95
+    ],
+    [
+     7.1,
+     0.52
+    ],
+    [
+     6.2,
+     0.82
+    ],
+    [
+     5.19,
+     1.17
+    ],
+    [
+     4.4,
+     1.55
+    ],
+    [
+     3.7,
+     1.78
+    ],
+    [
+     3.2,
+     2.12
+    ],
+    [
+     2.8,
+     2.25
+    ],
+    [
+     2.52,
+     2.3
+    ]
+   ],
+   "plane_X": -2.84,
+   "seen": "none",
+   "confidence": "medium",
+   "note": "outline on the plane of the face; feathers are separate and brick shows between some of them; it hides the crown of the opening's head and the face between about H 0.5 and 3.0"
+  },
+  {
+   "id": "child",
+   "name": "Child on the landing (faces the box, i.e. toward the street)",
+   "kind": "person",
+   "shape": "polygon",
+   "zh": [
+    [
+     4.99,
+     4.98
+    ],
+    [
+     4.85,
+     5.405
+    ],
+    [
+     4.946,
+     5.824
+    ],
+    [
+     4.93,
+     6.149
+    ],
+    [
+     4.962,
+     6.269
+    ],
+    [
+     5.096,
+     6.357
+    ],
+    [
+     5.03,
+     6.599
+    ],
+    [
+     5.085,
+     6.712
+    ],
+    [
+     5.25,
+     6.792
+    ],
+    [
+     5.415,
+     6.712
+    ],
+    [
+     5.47,
+     6.599
+    ],
+    [
+     5.404,
+     6.357
+    ],
+    [
+     5.538,
+     6.269
+    ],
+    [
+     5.57,
+     6.149
+    ],
+    [
+     5.554,
+     5.824
+    ],
+    [
+     5.65,
+     5.405
+    ],
+    [
+     5.51,
+     4.98
+    ]
+   ],
+   "plane_X": -2.84,
+   "seen": "part",
+   "confidence": "low",
+   "note": "stands at the landing's front edge, X about -3.3 (x 95-195 px), Zr 5.13-5.4 (taken 5.25): the hand lies over the box's near face, so it is in front of Zr 5.13, and the soles meet the landing edge. Top of bonnet H 6.79 (1.81 tall); chin 6.41, tunic hem 5.40. In the painting nothing hides it. In the side view the box (X -3.07 ... -2.84) stands between the street and the child and hides the part of the child behind Zr 5.13 up to H 7.51: the far half of it. Widths in Zr are assumed (the painting shows the child's side)"
+  },
+  {
+   "id": "friar1",
+   "name": "Friar 1 (grey habit, rosary; faces the street)",
+   "kind": "person",
+   "shape": "polygon",
+   "zh": [
+    [
+     5.66,
+     4.98
+    ],
+    [
+     5.46,
+     5.25
+    ],
+    [
+     5.509,
+     7.343
+    ],
+    [
+     5.48,
+     8.523
+    ],
+    [
+     5.538,
+     8.643
+    ],
+    [
+     5.836,
+     8.9
+    ],
+    [
+     5.74,
+     9.262
+    ],
+    [
+     5.82,
+     9.494
+    ],
+    [
+     6.06,
+     9.574
+    ],
+    [
+     6.3,
+     9.494
+    ],
+    [
+     6.38,
+     9.262
+    ],
+    [
+     6.284,
+     8.9
+    ],
+    [
+     6.582,
+     8.643
+    ],
+    [
+     6.64,
+     8.523
+    ],
+    [
+     6.611,
+     7.343
+    ],
+    [
+     6.66,
+     5.25
+    ],
+    [
+     6.46,
+     4.98
+    ]
+   ],
+   "plane_X": -2.84,
+   "seen": "part",
+   "confidence": "low",
+   "note": "depth from the assumption that his eyes are about 4.2 above the landing (as the viewer's eye is above the pavement): eye at y 1344.5 px gives Zr 6.06. Top of head/headgear H 9.57, chin 8.95. Widths in Zr assumed. In the side view the parapet (top 7.69) hides him below H 7.69. Seen from hood (y 1274 px) to the landing edge, x 31-165 px = X -4.02 (cut by the picture's edge) ... -3.31; nothing of the parapet hides him in the painting; his hem is hidden by the landing's edge."
+  },
+  {
+   "id": "friar2",
+   "name": "Friar 2 (behind friar 1; only the face seen)",
+   "kind": "person",
+   "shape": "polygon",
+   "zh": [
+    [
+     5.95,
+     4.98
+    ],
+    [
+     5.77,
+     5.25
+    ],
+    [
+     5.818,
+     7.423
+    ],
+    [
+     5.79,
+     8.603
+    ],
+    [
+     5.846,
+     8.723
+    ],
+    [
+     6.14,
+     8.928
+    ],
+    [
+     6.05,
+     9.23
+    ],
+    [
+     6.125,
+     9.402
+    ],
+    [
+     6.35,
+     9.482
+    ],
+    [
+     6.575,
+     9.402
+    ],
+    [
+     6.65,
+     9.23
+    ],
+    [
+     6.56,
+     8.928
+    ],
+    [
+     6.854,
+     8.723
+    ],
+    [
+     6.91,
+     8.603
+    ],
+    [
+     6.882,
+     7.423
+    ],
+    [
+     6.93,
+     5.25
+    ],
+    [
+     6.75,
+     4.98
+    ]
+   ],
+   "plane_X": -2.84,
+   "seen": "part",
+   "confidence": "low",
+   "note": "depth from the assumption that his eyes are about 4.2 above the landing (as the viewer's eye is above the pavement): eye at y 1367 px gives Zr 6.35. Top of head/headgear H 9.48, chin 8.98. Widths in Zr assumed. In the side view the parapet (top 7.69) hides him below H 7.69. Only his hooded face (x 125-150 px, X about -3.55) shows between friar 1 and the man in red; the rest is hidden by them."
+  },
+  {
+   "id": "man_red",
+   "name": "Man in red (faces away from the street)",
+   "kind": "person",
+   "shape": "polygon",
+   "zh": [
+    [
+     6.1,
+     4.98
+    ],
+    [
+     5.92,
+     5.25
+    ],
+    [
+     5.93,
+     7.451
+    ],
+    [
+     5.9,
+     8.631
+    ],
+    [
+     5.96,
+     8.751
+    ],
+    [
+     6.304,
+     8.909
+    ],
+    [
+     6.22,
+     9.253
+    ],
+    [
+     6.29,
+     9.467
+    ],
+    [
+     6.5,
+     9.547
+    ],
+    [
+     6.71,
+     9.467
+    ],
+    [
+     6.78,
+     9.253
+    ],
+    [
+     6.696,
+     8.909
+    ],
+    [
+     7.04,
+     8.751
+    ],
+    [
+     7.1,
+     8.631
+    ],
+    [
+     7.07,
+     7.451
+    ],
+    [
+     7.08,
+     5.25
+    ],
+    [
+     6.9,
+     4.98
+    ]
+   ],
+   "plane_X": -2.84,
+   "seen": "part",
+   "confidence": "low",
+   "note": "depth from the assumption that his eyes are about 4.2 above the landing (as the viewer's eye is above the pavement): eye at y 1381 px gives Zr 6.50. Top of head/headgear H 9.55, chin 8.96. Widths in Zr assumed. In the side view the parapet (top 7.69) hides him below H 7.69. Seen above the coping only (hat to chest), x 143-298 px. In the painting the coping hides him below H 8.10 at this depth (3.1 of his height). Head size (eye to chin 41 px against 47.5 for friar 1) would put him at 7.9; his right outline at x 298 px stays inside the parapet only at Zr 8.2 or more, past the landing's end 7.10. At 6.5 his right shoulder is at X -2.71, 0.13 out over the street face: he fits on the landing only by leaning over the parapet."
+  }
+ ],
+ "series": [
+  {
+   "id": "tread_tops",
+   "what": "Stair: tread tops (H), landing first",
+   "values": [
+    4.98,
+    4.61,
+    4.25,
+    3.9,
+    3.53,
+    3.13,
+    2.75,
+    2.31,
+    1.92
+   ],
+   "note": "read at the top edge of each grey slab end (two points per edge, lines through V); 2.31 and 1.92 are the top and foot of slab H. Rises 0.37 0.36 0.35 0.37 0.40 0.38 0.44 0.39"
+  },
+  {
+   "id": "risers",
+   "what": "Stair: riser depths (Zr), top first",
+   "values": [
+    5.13,
+    4.63,
+    4.19,
+    3.73,
+    3.25,
+    2.75
+   ],
+   "note": "white riser -> grey end transition at x 209.5 182 155.5 125.5 91 50.5 px; goings 0.50 0.44 0.46 0.48 0.50, mean 0.476"
+  },
+  {
+   "id": "slab_backs",
+   "what": "Stair: far ends of the slab ends (Zr), top first",
+   "values": [
+    5.66,
+    5.27,
+    4.8,
+    4.38,
+    3.94,
+    3.45,
+    3.08,
+    2.68
+   ],
+   "note": "each slab runs 0.14-0.21 under the next one up; slab ends grow from 0.53 (A) to 0.70 (F); G at least 0.56, H at least 0.16 inside the picture"
+  },
+  {
+   "id": "bed_joints",
+   "what": "Brick bed joints (H)",
+   "values": [
+    0.02,
+    0.15,
+    0.27,
+    0.41,
+    0.54,
+    0.66,
+    0.8,
+    0.91,
+    1.02,
+    1.14,
+    1.26,
+    1.37,
+    1.47,
+    1.58,
+    1.7,
+    1.8,
+    1.9,
+    2.02,
+    2.12,
+    2.23,
+    2.34,
+    2.44,
+    2.55,
+    2.65,
+    2.76,
+    2.88,
+    2.99,
+    3.13,
+    3.25,
+    3.34,
+    3.44,
+    3.54,
+    3.63,
+    3.72,
+    3.81,
+    3.9,
+    4.0,
+    4.09,
+    4.17,
+    4.26,
+    4.35,
+    4.44,
+    4.53,
+    4.62,
+    4.7,
+    4.79,
+    4.88
+   ],
+   "note": "peaks of the pale joint colour along four bands (Zr 5.4-6.9 at H 0-1.1, 2.6-3.4 at H 0-1.95, 5.8-7.0 and 4.5-5.5 above); 47 courses from the pavement to 4.98, mean 0.106. Course height 0.127 near the foot, 0.11 at H 1-3, 0.089 at H 3.5-4.9. The joints meet the tread tops 2.75, 3.13, 3.53, 3.90, 4.25, 4.61, 4.98: 4 courses per rise above 3.13, 3 below"
+  },
+  {
+   "id": "spikes",
+   "what": "Small window: spike heights (H)",
+   "values": [
+    3.4,
+    3.27,
+    3.13
+   ],
+   "note": "at the near jamb; spacing 0.13-0.14; 0.07 below the head, 0.15 above the sill"
+  },
+  {
+   "id": "foot_X",
+   "what": "X of the brick face from its foot on the pavement",
+   "values": [
+    -2.837,
+    -2.831,
+    -2.831,
+    -2.838,
+    -2.839,
+    -2.841,
+    -2.833,
+    -2.832,
+    -2.823
+   ],
+   "note": "nine points, Zr 2.51 ... 7.09; mean -2.834"
+  }
+ ],
+ "section": [
+  {
+   "id": "coping",
+   "what": "Coping of the parapet, street side, from its near-end silhouette (seen square-on at Zr 5.13)",
+   "profile": [
+    [
+     0,
+     7.507
+    ],
+    [
+     0.014,
+     7.511
+    ],
+    [
+     0.014,
+     7.528
+    ],
+    [
+     0.026,
+     7.536
+    ],
+    [
+     0.044,
+     7.565
+    ],
+    [
+     0.057,
+     7.596
+    ],
+    [
+     0.069,
+     7.62
+    ],
+    [
+     0.112,
+     7.627
+    ],
+    [
+     0.112,
+     7.693
+    ],
+    [
+     0,
+     7.693
+    ]
+   ],
+   "note": "p = how far out from the box's street face (X -2.84). Read on the coping's near end: x 212.5, 215, 218.75, 221.25, 223.75, 232.5 px against the box edge at 209.75 px; heights from y 1611 ... 1573.75 px at Zr 5.13. Checked along the street side: fascia top 7.685-7.692 on X -2.728, fillet foot 7.505 on X -2.826. On the landing side the coping does not overhang at the near end. Total height 0.186, overhang 0.112"
+  },
+  {
+   "id": "box_courses",
+   "what": "Parapet box: base and top course",
+   "profile": [
+    [
+     0,
+     4.98
+    ],
+    [
+     0,
+     7.507
+    ]
+   ],
+   "note": "flush: the box's near-face outline is straight from 4.98 to 7.51 (x 209.5-210 px and 161.5-162.5 px); no soffit of a projecting course is seen although the box is above the eye"
+  },
+  {
+   "id": "win_frame",
+   "what": "Small window frame",
+   "profile": [
+    [
+     0,
+     2.87
+    ],
+    [
+     0,
+     3.57
+    ]
+   ],
+   "note": "flush with the brick (no side or top face seen); taken as p 0"
+  }
+ ],
+ "checks": [
+  {
+   "what": "X of the brick face",
+   "main_session": "-2.84",
+   "yours": "-2.834 (-2.823 ... -2.841, 9 foot points)",
+   "agree": "yes",
+   "note": ""
+  },
+  {
+   "what": "Far end of the brick block",
+   "main_session": "7.12",
+   "yours": "7.10 (7.08 at H 3.5-7.5, 7.14-7.17 at the foot)",
+   "agree": "yes",
+   "note": "far end face not seen; the lowest 0.5 of the edge drifts 2-3 px"
+  },
+  {
+   "what": "Risers",
+   "main_session": "5.20 4.66 4.20 3.75 3.25 2.75",
+   "yours": "5.13 4.63 4.19 3.73 3.25 2.75",
+   "agree": "no",
+   "note": "all agree within 0.03 except the landing riser: 5.13 (x 209.5 px), the same depth as the box's near face"
+  },
+  {
+   "what": "Tread tops",
+   "main_session": "5.00 4.63 4.27 3.90 3.52 3.13 2.75",
+   "yours": "4.98 4.61 4.25 3.90 3.53 3.13 2.75 (+2.31, 1.92)",
+   "agree": "yes",
+   "note": "two more slab ends (G down to 2.31, H 1.92-2.31) are seen at the picture's edge"
+  },
+  {
+   "what": "Rise and going",
+   "main_session": "0.375, 0.49",
+   "yours": "0.37 (0.35-0.40; 0.44 between G and H), 0.476 (0.44-0.50)",
+   "agree": "yes",
+   "note": ""
+  },
+  {
+   "what": "Landing height",
+   "main_session": "5.00",
+   "yours": "4.98",
+   "agree": "yes",
+   "note": ""
+  },
+  {
+   "what": "Parapet near end",
+   "main_session": "5.15",
+   "yours": "5.13",
+   "agree": "yes",
+   "note": "box near face and landing riser lie in one frontal plane"
+  },
+  {
+   "what": "Parapet box top / coping top",
+   "main_session": "7.55 / 7.72",
+   "yours": "7.507 / 7.693",
+   "agree": "yes",
+   "note": "0.03-0.04 lower; the box top is the foot of the coping's fillet"
+  },
+  {
+   "what": "Parapet thickness",
+   "main_session": "0.24",
+   "yours": "0.233",
+   "agree": "yes",
+   "note": ""
+  },
+  {
+   "what": "Coping projection",
+   "main_session": "0.1",
+   "yours": "0.112 (fillet 0.014, curved member to 0.07)",
+   "agree": "yes",
+   "note": "no overhang on the landing side at the near end"
+  },
+  {
+   "what": "Coping far end",
+   "main_session": "7.8 (7.5 ... 7.9)",
+   "yours": "top member 7.47 (if its top keeps H 7.69), fillet 7.10",
+   "agree": "no",
+   "note": "the far end shows the profile from below as an S-curve"
+  },
+  {
+   "what": "Small window frame",
+   "main_session": "Zr 5.42-6.60, H 2.87-3.58",
+   "yours": "5.42-6.58, 2.87-3.57",
+   "agree": "yes",
+   "note": ""
+  },
+  {
+   "what": "Small window opening",
+   "main_session": "5.72-6.33 x 3.03-3.45",
+   "yours": "5.73-6.33 x 2.98-3.47",
+   "agree": "no",
+   "note": "3.03 is the inner edge of the sill seen from above; the opening's edge in the face is at 2.98; head 3.47"
+  },
+  {
+   "what": "Opening under the stair",
+   "main_session": "Zr 3.57-5.20, head 2.1 (Task II), form not read",
+   "yours": "3.54 (3.52-3.57) - 5.19; arched head springing at 1.90; crown hidden (about 2.3 segmental, 2.73 if semicircular)",
+   "agree": "no",
+   "note": "jambs agree; the head is an arch, not a flat head at 2.1"
+  },
+  {
+   "what": "Parapet panel",
+   "main_session": "Zr 5.72-6.55, H 5.28-7.20",
+   "yours": "5.72-6.55 marble (6.68 with its lit reveal), H 5.30-7.20",
+   "agree": "yes",
+   "note": ""
+  },
+  {
+   "what": "Left edge of the picture on X -2.84",
+   "main_session": "2.52",
+   "yours": "2.505 (foot at x 30 px)",
+   "agree": "yes",
+   "note": ""
+  },
+  {
+   "what": "Man in red on the landing",
+   "main_session": "would need Zr 8.2 (Task II), past the landing's end 7.15",
+   "yours": "6.5 from eye height, 7.9 from head size, 8.2 or more if his right outline (x 298 px) is inside the parapet",
+   "agree": "no",
+   "note": "not settled: he fits on the landing only if his shoulder reaches over the parapet"
+  }
+ ],
+ "consistent": [
+  "The foot of the brick face lies on X -2.834 at nine points from Zr 2.51 to 7.09 (spread 0.018): one straight upright plane.",
+  "The box's near-face edges are upright within 0.5 px from y 1700 to 2100 (lean 0), as the camera without lean assumes.",
+  "Every slanting top edge of a slab end gives the same H at its two ends within 0.01, so the edges run to V.",
+  "The coping's fascia top reads H 7.685-7.693 at the near end and at x 280-320 px; its fillet foot reads 7.505-7.511 at the near end and at x 280 and 300 px: the coping is level and runs to V.",
+  "The far reveal of the opening under the stair is a frontal face with level brick courses whose foot lies at H 0.01 on Zr 5.19 at X -2.841: it meets the face's foot exactly.",
+  "The brick bed joints meet the tread tops (2.75, 3.13, 3.53, 3.90, 4.25, 4.61, 4.98) and the feet of the slab ends: the stair and the brickwork were laid out together.",
+  "Lit and shaded faces agree with Task II's light from the front left: frontal faces (risers, box near face) are white or light grey, faces toward the street (step ends, box street face, brick) are darker, and the child's shadow falls to its right on the box's near face.",
+  "No cast shadow of the coping, the box or the step ends falls on the street face, which agrees with the whole street face being in shade under a front-left light.",
+  "The landing's front edge (y 2125 px) gives H 4.98 on the frontal plane Zr 5.13, the same as the top of slab A's end on the face plane."
+ ],
+ "inconsistent": [
+  "Brick course height falls with height on one upright plane at one depth: 0.127 at H 0-1, 0.11 at H 1-3, 0.089 at H 3.5-4.9 (Zr 5.4-7.0 in all three). In true perspective it would be constant.",
+  "The inside of the small window (far reveal and sill), the lit reveal of the sunk panel (Zr 6.55-6.68) and the far reveal of the opening under the stair are painted lit, but a light from the front left cannot reach faces inside openings that open toward the street (+X).",
+  "The coping's top member runs about 0.37 past the block's end (to Zr 7.47) while its fillet stops at the end (7.10); a square-cut end at one depth would put the fascia corner at x 320 px, not 327.5.",
+  "The near jamb of the opening under the stair and the block's far end drift 2-3 px to the right over their lowest 0.5-1.5 tiles (jamb Zr 3.52 at H 1.6, 3.57 at the foot; end 7.08 above, 7.15 at the foot) while the box edges are exactly upright.",
+  "The two jambs of the small window are unequal (0.31 and 0.25) and the stiles of the parapet panel are unequal (0.59 and 0.42): neither the window opening nor the panel is centred.",
+  "Slab ends grow longer going down (0.53 for A to 0.70 for F, at least 0.81 for G if its riser is at 2.27), and the step between G and H rises 0.44 against 0.35-0.40 elsewhere.",
+  "The man in red is too big or too far out for the landing: at the depth his eye height gives (6.5) his right outline reaches X -2.71, 0.13 beyond the parapet's street face; for him to stand inside the parapet he must be at Zr 8.2 or more, past the landing's end (7.10).",
+  "The extrados-like joint over the opening (apex near Zr 3.6, H 2.33) does not fit a ring concentric with any head that springs at 3.54 and spans to 5.19."
+ ],
+ "ambiguous": [
+  "Form of the head of the opening under the stair: only its springing is seen (H 1.90, rising about 40 degrees); segmental (crown about 2.29, drawn by rule) or semicircular (crown 2.73) is not settled; the wing hides the rest.",
+  "Depth of the opening under the stair: at least 0.48 (its far reveal is seen to X -3.32); whether it is a niche or a passage through the block is not shown.",
+  "Depth of the small window's reveal and what is behind it: the pale inside may be the far reveal alone or a back wall; the spikes may run along the wall or out of it.",
+  "What closes the landing at the far end: hidden below the parapet top; nothing taller than about H 9 stands there, because the stone front (Zr 7.8-13.4) is seen behind the people above the coping.",
+  "Width of the landing: at least 0.87 (riser A seen to the picture's edge at X -3.71), about 1.2 if friar 1 stands on it (X -3.31 ... -4.02); whether it runs to the stone front (X -4.2 as chosen in Task II, 1.36) is not settled.",
+  "Where the people stand in depth: their feet are hidden by the landing's edge (the eye is 0.8 below the landing). The depths given (child 5.25, friar 1 6.06, friar 2 6.35, man in red 6.5) rest on the assumption that adult eyes are about 4.2 above the landing; head sizes give 6.06 and 7.9 for friar 1 and the man in red instead.",
+  "The figures' widths in the side view are assumed (the painting shows them sideways or three-quarter): only their heights are measured.",
+  "Where the stair starts: 13 risers by rule put the first at Zr about -0.6; the picture shows nothing below slab H.",
+  "Coping far end: 7.47 if the top member keeps its height to the end; a larger projection there would bring it back toward 7.10.",
+  "Brick length is about 0.42 (0.38-0.48) in half bond; single vertical joints are hard to separate from the lighter ochre bricks, so it is not read brick by brick."
+ ],
+ "method": "Measured on the painting with edge profiles (column/row brightness differences) and tick-marked enlargements; converted with elev.on_wall / on_frontal / on_level, lean 0; checked on rectified views made with elev.py view. Scratch files in the survey/stair folder."
+}

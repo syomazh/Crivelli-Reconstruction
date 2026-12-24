@@ -1,0 +1,1517 @@
+{
+ "zone": "Stone-faced front of the left building behind and above the stair block: pavement to the main cornice, plane X -4.2 (Zr 6.58-15.46, H 0-18.97). Camera of Task I without lean.",
+ "summary": "The stone front is one plane for both storeys: its far corner is a single upright line at x 346 (Zr 15.46 for X -4.2) from under the main cornice down to H 0.36, where the wing hides the foot; the picture bounds X between -3.9 and -4.57, and -4.2 is kept. The lower storey is olive ashlar with 28 courses from 0.875 to 11.44 (alternating tall and short low down, taller higher up) in staggered bond; the blocks seem to lengthen with depth. Under the lower cornice runs a red band 11.44-11.565 projecting 0.045; the lower cornice is a fillet, a nearly level ogee soffit and a corona 11.62-11.77 projecting 0.40, read from its end profile at the far corner and checked against its long edges. In the upper storey the near pier (to 6.89) and the far pier (13.58-15.46) stand in the face plane, while bay 1, the middle pier and bay 2 lie in a field sunk 0.10 behind them (two independent readings); on that plane the bays are 2.44 and 2.68 wide with a 1.58 pier. Each bay holds a tall opening (heads 15.23 and 15.20, foot hidden) of which only the lit far reveal (a frontal face, at least 0.29 deep) and the shaded head underside are seen; the lighter inner panel is that reveal. Above them a flush red frieze 15.93-16.47 and the main cornice (two fillets, an ogee soffit, corona 16.63-16.89) projecting 0.59; all long edges run to V. The structure drawing read the band and cornice heights on the wall plane, 0.05-0.1 too high, and kept the bays on the wall plane. Inconsistencies: the middle pier's courses cannot both match the outer piers and sit in the sunk field; the far pier's near edge leans; the openings are unequal and bay 1's is off-centre.",
+ "elements": [
+  {
+   "id": "stone_front_wall",
+   "name": "Stone front, wall face of both storeys (plane P2)",
+   "kind": "wall",
+   "shape": "rect",
+   "zh": [
+    [
+     6.58,
+     0.0
+    ],
+    [
+     15.46,
+     16.47
+    ]
+   ],
+   "plane_X": -4.2,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "X = -4.2 kept as the choice. The picture bounds it to -3.9 ... -4.57 (see ambiguous). The lower storey and the piers of the upper storey share one far corner line (x 346.0 +-0.5 px from y 920 to 2697), so both storeys are in one plane. All Zr+5.953 and H-4.19 on this wall scale with |X0|/4.2."
+  },
+  {
+   "id": "far_corner",
+   "name": "Far corner of the stone front",
+   "kind": "outline",
+   "shape": "line",
+   "zh": [
+    [
+     15.46,
+     0.36
+    ],
+    [
+     15.46,
+     15.93
+    ]
+   ],
+   "plane_X": -4.2,
+   "seen": "part",
+   "confidence": "high",
+   "note": "Vertical edge at x 346.0 +-0.5 from y 920 (under the main cornice) to y 2697-2700 (wing). Upright to 1 px in 1780 px (lean 0). Zr 15.46 for X -4.2 (13.93 for -3.9, 17.34 for -4.57). Its foot (y 2735 for X -4.2) is hidden by the wing. No distinct quoins: the ordinary ashlar courses run to the arris, joints staggered as elsewhere. The far end face looks away from the viewer and is not seen; beyond the corner one sees far pavement (transverse joints at y 2661, 2679, 2697, i.e. Zr 19.7, 18.6, 17.5 at X about -4.7, not on whole rows), the man in brown and the background buildings."
+  },
+  {
+   "id": "picture_left_edge",
+   "name": "Picture left edge on the wall plane",
+   "kind": "outline",
+   "shape": "line",
+   "zh": [
+    [
+     6.58,
+     0.0
+    ],
+    [
+     6.58,
+     16.76
+    ]
+   ],
+   "plane_X": -4.2,
+   "seen": "all",
+   "confidence": "high",
+   "note": "x = 31 cuts X -4.2 at Zr 6.584; the sunk plane X -4.30 at 6.88; the lower cornice front (X -3.80) at 5.39; the main cornice front (X -3.61) at 4.82. The picture top edge (y 17) at Zr 6.58 on X -4.2 is at H 16.76; it reaches H 16.47 (frieze top) at Zr 6.30, so the left edge is the binding cut for the wall and frieze."
+  },
+  {
+   "id": "lower_wall_ashlar",
+   "name": "Lower storey, grey-green ashlar",
+   "kind": "wall",
+   "shape": "rect",
+   "zh": [
+    [
+     6.58,
+     0.0
+    ],
+    [
+     15.46,
+     11.44
+    ]
+   ],
+   "plane_X": -4.2,
+   "seen": "part",
+   "confidence": "high",
+   "note": "Seen only (a) in the strip between the far end of the stair block (Zr 13.38 on this plane) and the far corner, from H 0.36-0.95 (wing) up to the red band, and (b) above the parapet coping (H about 9.4-9.55 on this plane) from the picture edge to the corner, between the people. Colour median RGB (134,121,86) to (153,141,102): olive grey-green. Vertical joints carry a light stroke on one side (sunk joints lit from the front); scattered small white flecks (chips) on the faces."
+  },
+  {
+   "id": "crack_lower",
+   "name": "Crack across a course beside the stair block",
+   "kind": "relief",
+   "shape": "line",
+   "zh": [
+    [
+     13.72,
+     3.47
+    ],
+    [
+     13.95,
+     3.55
+    ],
+    [
+     14.05,
+     3.62
+    ],
+    [
+     14.15,
+     3.7
+    ],
+    [
+     14.4,
+     3.85
+    ],
+    [
+     14.55,
+     3.92
+    ]
+   ],
+   "plane_X": -4.2,
+   "seen": "all",
+   "confidence": "medium",
+   "note": "Jagged dark line with a lit broken lip at Zr 14.0-14.1, H 3.5-3.65 (a chipped piece), read on the rectified view; it runs from the joint at 3.50 to the joint at 3.925."
+  },
+  {
+   "id": "small_boss",
+   "name": "Small round mark (stud or pit) low on the wall",
+   "kind": "relief",
+   "shape": "points",
+   "zh": [
+    [
+     14.19,
+     1.08
+    ]
+   ],
+   "plane_X": -4.2,
+   "seen": "all",
+   "confidence": "low",
+   "note": "Pixel (318, 2641): a disc about 5 px (0.05 tile) across, light top and dark crescent below: a small stud, ring fixing or pit; cannot be settled."
+  },
+  {
+   "id": "red_band_lower",
+   "name": "Red band under the lower cornice (front face)",
+   "kind": "band",
+   "shape": "rect",
+   "zh": [
+    [
+     6.45,
+     11.44
+    ],
+    [
+     15.46,
+     11.565
+    ]
+   ],
+   "plane_X": -4.155,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "Projects p = 0.045 (its end beyond the corner at x 351.5 gives 0.047; the width of its dark underside gives 0.034). On its own plane: front 11.44-11.565 (0.125 high); on the wall plane it reads 11.50-11.65. Its underside shows as a dark strip (wall plane 11.44-11.50). Colour (138,82,45), darker than the frieze. Seen from the picture edge (Zr 6.45 on its plane) to the corner; the cap of the man in red reaches up to it at wall-plane Zr 10.4-11.3."
+  },
+  {
+   "id": "lower_cornice_fillet",
+   "name": "Lower cornice: small fillet over the red band (lit underside)",
+   "kind": "moulding",
+   "shape": "rect",
+   "zh": [
+    [
+     6.45,
+     11.555
+    ],
+    [
+     15.46,
+     11.565
+    ]
+   ],
+   "plane_X": -4.12,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "Seen from below as a thin cream strip (wall plane 11.69-11.755); its end at the corner x 354-355 gives p 0.07-0.08 at H 11.555."
+  },
+  {
+   "id": "lower_cornice_soffit",
+   "name": "Lower cornice: ogee soffit (olive, seen from below)",
+   "kind": "moulding",
+   "shape": "rect",
+   "zh": [
+    [
+     5.39,
+     11.555
+    ],
+    [
+     15.46,
+     11.645
+    ]
+   ],
+   "plane_X": -4.0,
+   "seen": "part",
+   "confidence": "high",
+   "note": "Nearly level ogee underside from p 0.08 (H 11.555) to p 0.40 (11.645 at p 0.30-0.37, small drip to 11.625 at p 0.40). End outline at the corner read pixel by pixel (x 355-391, y 1513-1501). On the wall plane it fills 11.78-12.38 (lit zone 11.90-12.06). plane_X is a mid value; see section."
+  },
+  {
+   "id": "lower_cornice_corona",
+   "name": "Lower cornice: corona front (outermost member)",
+   "kind": "moulding",
+   "shape": "rect",
+   "zh": [
+    [
+     5.39,
+     11.62
+    ],
+    [
+     15.46,
+     11.77
+    ]
+   ],
+   "plane_X": -3.8,
+   "seen": "part",
+   "confidence": "high",
+   "note": "Projects 0.40 (+-0.02). Front 11.62-11.77 (0.15 high): long edges at wall plane 12.37-12.40 and 12.57-12.60, level from Zr 7 to 16.5 (they run to V); end at the corner x 389-391, y 1504-1487. Colour (226,211,166), lit cream. Seen from the picture edge (Zr 5.39 on its plane) to the far corner, where it ends with its profile showing (cut square or returned; a return along the far end would change the silhouette by under 1 px). Its top is never seen (eye far below)."
+  },
+  {
+   "id": "hidden_by_lower_cornice",
+   "name": "Wall hidden behind the lower cornice from the low eye",
+   "kind": "hidden",
+   "shape": "rect",
+   "zh": [
+    [
+     6.58,
+     11.77
+    ],
+    [
+     15.46,
+     12.57
+    ]
+   ],
+   "plane_X": -4.2,
+   "seen": "none",
+   "confidence": "high",
+   "note": "The corona top arris (p 0.40, H 11.77) hides the wall face up to H 12.57 on X -4.2 and up to 12.77 on the sunk plane X -4.30. The foot of the upper storey, of its piers and of the bays lies in this band."
+  },
+  {
+   "id": "pier_0",
+   "name": "Upper storey: near pier (only its far part, at the picture edge)",
+   "kind": "pier",
+   "shape": "rect",
+   "zh": [
+    [
+     6.58,
+     11.77
+    ],
+    [
+     6.89,
+     15.93
+    ]
+   ],
+   "plane_X": -4.2,
+   "seen": "part",
+   "confidence": "high",
+   "note": "Grey-green ashlar strip between the picture edge and its far edge at Zr 6.875-6.90. Bed joints 12.98-13.0, 13.45, 13.93, 14.61-14.64, 15.15 (the far pier's courses to 0.05); top 15.93-15.95 under the frieze. Its far side face looks away and is not seen."
+  },
+  {
+   "id": "sunk_field",
+   "name": "Upper storey: sunk field between the near and far piers (plane P1)",
+   "kind": "wall",
+   "shape": "rect",
+   "zh": [
+    [
+     6.89,
+     11.77
+    ],
+    [
+     13.58,
+     15.9
+    ]
+   ],
+   "plane_X": -4.3,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "Bay 1, the middle pier and bay 2 lie in one plane set back s = 0.10 (+-0.015) behind the pier faces. Readings: (1) width of the far pier's lit side face (wall plane 13.08-13.53 at H 13.3, 13.12-13.60 at 14.3, 13.19-13.62 at 15.3: s 0.094-0.099); (2) the dark band 15.62-15.93 over the bays read as the underside of the frieze (s 0.103-0.112); (3) no side face shows at the middle pier's near edge, so the pier and bay 1 are in one plane. Seen from H 12.77 (cornice) to 15.90. True depths here are (wall-plane Zr + 5.953) x 1.0238 - 5.953, heights 4.19 + (wall-plane H - 4.19) x 1.0238."
+  },
+  {
+   "id": "soffit_over_sunk_field",
+   "name": "Underside of the frieze over the sunk field",
+   "kind": "moulding",
+   "shape": "rect",
+   "zh": [
+    [
+     6.89,
+     15.9
+    ],
+    [
+     13.58,
+     15.93
+    ]
+   ],
+   "plane_X": -4.3,
+   "seen": "all",
+   "confidence": "medium",
+   "note": "Level underside at H 15.90-15.93 from X -4.2 to -4.30; seen from below as a dark red band (112,63,43) at wall-plane 15.62-15.93 over both bays and the middle pier."
+  },
+  {
+   "id": "bay_1",
+   "name": "Bay 1: red field (near bay)",
+   "kind": "frame",
+   "shape": "rect",
+   "zh": [
+    [
+     6.89,
+     12.77
+    ],
+    [
+     9.325,
+     15.9
+    ]
+   ],
+   "plane_X": -4.3,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "Near edge = far edge of the near pier (6.89); far edge = near edge of the middle pier (wall plane 8.96-8.98 -> 9.325). Width 2.44. Red (193,118,72). A head line at wall plane 14.97 (true 15.23) runs across the whole bay: lintel band 15.23-15.90 above; below it near strip 6.89-7.81 | opening 7.81-8.74 | far strip 8.74-9.325. Foot hidden."
+  },
+  {
+   "id": "bay_1_opening",
+   "name": "Bay 1: tall opening (window or deep niche)",
+   "kind": "opening",
+   "shape": "rect",
+   "zh": [
+    [
+     7.81,
+     12.77
+    ],
+    [
+     8.74,
+     15.23
+    ]
+   ],
+   "plane_X": -4.3,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "Near jamb wall plane 7.47-7.505, far jamb 8.36-8.42 (where the lit reveal meets the red field; the reveal's top corner meets the head line at 8.43). 0.93 wide, head 15.23, foot hidden (below 12.77), so at least 2.46 high. Inside, only the FAR REVEAL is seen, filling the whole opening; its back is never seen. Not centred in the bay (strips 0.92 and 0.59)."
+  },
+  {
+   "id": "bay_1_far_reveal",
+   "name": "Bay 1: far reveal of the opening (the lighter salmon panel)",
+   "kind": "opening",
+   "shape": "line",
+   "zh": [
+    [
+     8.74,
+     12.77
+    ],
+    [
+     8.74,
+     15.23
+    ]
+   ],
+   "plane_X": -4.3,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "A frontal face at Zr 8.74 from X -4.30 to at least X -4.59 (as far as the near jamb lets one see): the opening is at least 0.29 deep behind the bay face (0.39 behind the pier face). It is frontal because its top edge on the wall plane runs from (7.50, 14.35) to (8.33, 14.92) and both ends lie on one line through the eye point (ratio (H-4.19)/(Zr+5.953) = 0.755 and 0.751), which a frontal line requires; with head 15.23 at Zr 8.74 it predicts 14.29 at the near jamb, read 14.30-14.35. Colour (215,160,116), lit. zh is the reveal's outer edge on the bay plane; its depth runs in X."
+  },
+  {
+   "id": "bay_1_head_soffit",
+   "name": "Bay 1: underside of the opening head (dark triangle)",
+   "kind": "moulding",
+   "shape": "line",
+   "zh": [
+    [
+     7.81,
+     15.23
+    ],
+    [
+     8.74,
+     15.23
+    ]
+   ],
+   "plane_X": -4.3,
+   "seen": "all",
+   "confidence": "medium",
+   "note": "Above the reveal's slanting top edge, up to the head line: the level underside of the head seen from below, in shade (110,61,41), at least 0.29 deep. Could also be read as a shadow cast on the reveal; the geometry fits the underside exactly."
+  },
+  {
+   "id": "pier_1",
+   "name": "Middle pier of the upper storey (ashlar, in the sunk plane)",
+   "kind": "pier",
+   "shape": "rect",
+   "zh": [
+    [
+     9.325,
+     12.77
+    ],
+    [
+     10.9,
+     15.9
+    ]
+   ],
+   "plane_X": -4.3,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "Wall-plane edges 8.96-8.98 and 10.505-10.53 -> true 9.325-10.90 (1.58 wide). Top at wall plane 15.63-15.64 = true 15.90, under the soffit band. Bed joints at wall plane 12.95, 13.435, 13.92, 14.63, 15.17 = true 13.18, 13.68, 14.175, 14.90, 15.46: the painter drew them on the same lines to V as the outer piers' joints, so in space they sit 0.25 higher (see inconsistent). Vertical joints at wall plane 9.315/10.14, 9.925, 9.77, 9.615/10.22, 9.515/10.06. Colour (173,158,120)."
+  },
+  {
+   "id": "bay_2",
+   "name": "Bay 2: red field (far bay)",
+   "kind": "frame",
+   "shape": "rect",
+   "zh": [
+    [
+     10.9,
+     12.77
+    ],
+    [
+     13.58,
+     15.9
+    ]
+   ],
+   "plane_X": -4.3,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "Near edge 10.90 (middle pier), far edge 13.58 (the far pier's side face; that line leans, 13.53 at H 13 to 13.65 at H 15.5). Width 2.68 (bay 1: 2.44). Head line wall plane 14.94 (true 15.20); strips 10.90-11.67 | opening 11.67-12.85 | 12.85-13.58."
+  },
+  {
+   "id": "bay_2_opening",
+   "name": "Bay 2: tall opening (window or deep niche)",
+   "kind": "opening",
+   "shape": "rect",
+   "zh": [
+    [
+     11.67,
+     12.77
+    ],
+    [
+     12.85,
+     15.2
+    ]
+   ],
+   "plane_X": -4.3,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "Near jamb wall plane 11.245-11.28, far jamb 12.37-12.44. 1.18 wide (bay 1: 0.93), head 15.20, foot hidden; centred in its bay (strips 0.77 and 0.73). Same kind as bay 1: only the lit far reveal (frontal at Zr 12.85, seen to X -4.59, top-edge ratios 0.587 and 0.583) and the shaded head underside are seen; at least 0.29 deep behind the bay face."
+  },
+  {
+   "id": "far_pier_side_face",
+   "name": "Far pier: its near side face (lit return of the sinking)",
+   "kind": "pier",
+   "shape": "line",
+   "zh": [
+    [
+     13.58,
+     12.77
+    ],
+    [
+     13.58,
+     15.93
+    ]
+   ],
+   "plane_X": -4.2,
+   "seen": "all",
+   "confidence": "medium",
+   "note": "Frontal face at Zr 13.58 from X -4.2 to -4.30, light (202,190,147), its bed joints drawn as lines through the eye point, as a frontal face requires. zh is its outer edge; its width runs in X (0.10)."
+  },
+  {
+   "id": "far_pier",
+   "name": "Far (corner) pier of the upper storey",
+   "kind": "pier",
+   "shape": "rect",
+   "zh": [
+    [
+     13.58,
+     11.77
+    ],
+    [
+     15.46,
+     15.93
+    ]
+   ],
+   "plane_X": -4.2,
+   "seen": "part",
+   "confidence": "high",
+   "note": "From its near edge (wall plane 13.53-13.62, leaning) to the corner; 1.88 wide. Bed joints 12.93, 13.42, 13.90, 14.62, 15.18, top 15.93 (partial joints at 13.70 and 14.30 split some courses). Vertical joints at 14.02/14.36, 14.405, 14.495, 14.76, 14.235/15.08: blocks 0.4-1.0 long. Colour (163,146,103)."
+  },
+  {
+   "id": "frieze_red",
+   "name": "Red frieze band under the main cornice",
+   "kind": "band",
+   "shape": "rect",
+   "zh": [
+    [
+     6.58,
+     15.93
+    ],
+    [
+     15.46,
+     16.47
+    ]
+   ],
+   "plane_X": -4.2,
+   "seen": "all",
+   "confidence": "high",
+   "note": "Flush with the pier faces (its end at the corner is at x 347, p 0.00-0.01). Bottom 15.93-15.95 (top of the outer piers), top 16.47-16.52 on the wall plane (16.466 from the end at the corner). Colour (186,108,70). Plain; no cornice shadow painted on it."
+  },
+  {
+   "id": "main_cornice_fillets",
+   "name": "Main cornice: two small fillets over the frieze",
+   "kind": "moulding",
+   "shape": "rect",
+   "zh": [
+    [
+     6.44,
+     16.47
+    ],
+    [
+     15.46,
+     16.57
+    ]
+   ],
+   "plane_X": -4.1,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "End outline at the corner: (p 0.05, H 16.50), (0.15, 16.51), (0.17, 16.53), (0.18, 16.555), (0.21, 16.57). Seen from below as the light strip at wall plane 16.56-16.65 (underside of the first) and the strips 16.72-17.05 and 17.14-17.19; the end points predict wall-plane heights 16.64, 16.95, 17.05, 17.12, 17.20, matching the edges read."
+  },
+  {
+   "id": "main_cornice_cyma",
+   "name": "Main cornice: ogee soffit (seen from below)",
+   "kind": "moulding",
+   "shape": "rect",
+   "zh": [
+    [
+     6.46,
+     16.57
+    ],
+    [
+     15.46,
+     16.675
+    ]
+   ],
+   "plane_X": -3.85,
+   "seen": "part",
+   "confidence": "high",
+   "note": "Ogee underside from p 0.21 (H 16.57) to p 0.50 (16.675), dipping to 16.64 at the corona (drip) at p 0.59. End outline read pixel by pixel at x 368-409, y 979-968. On the wall plane it fills 17.26-18.60. plane_X is a mid value; see section."
+  },
+  {
+   "id": "main_cornice_corona",
+   "name": "Main cornice: corona front (outermost member)",
+   "kind": "moulding",
+   "shape": "rect",
+   "zh": [
+    [
+     6.46,
+     16.63
+    ],
+    [
+     15.46,
+     16.89
+    ]
+   ],
+   "plane_X": -3.61,
+   "seen": "part",
+   "confidence": "high",
+   "note": "Projects 0.59 (0.56-0.60). Front 16.63 (+-0.03) to 16.89, 0.26 high. Long edges at wall plane 18.59-18.635 and 18.965-18.995, level from Zr 9.5 to 17.8 on the wall view, so they run to V. End at the corner: lower corner (406-408, 968-970), upper arris reaches the end near (409, 946). Colour (194,179,152). The picture top edge cuts its lower arris at Zr 6.46 and its top arris at 6.72 (x 131 and 145); the left edge would cut it only at 4.82, so the top edge sets its near end. Top surface never seen."
+  },
+  {
+   "id": "hidden_by_main_cornice",
+   "name": "Wall hidden above the main cornice from the low eye",
+   "kind": "hidden",
+   "shape": "rect",
+   "zh": [
+    [
+     6.58,
+     16.89
+    ],
+    [
+     15.46,
+     18.97
+    ]
+   ],
+   "plane_X": -4.2,
+   "seen": "none",
+   "confidence": "high",
+   "note": "The corona top arris (p 0.59, H 16.89) hides any face at X -4.2 up to H 18.97; a dovecote storey in this plane is seen only from there up."
+  },
+  {
+   "id": "hidden_stair_block",
+   "name": "Stair block, parapet and coping in front of the wall (projected onto X -4.2)",
+   "kind": "hidden",
+   "shape": "polygon",
+   "zh": [
+    [
+     6.58,
+     0.0
+    ],
+    [
+     6.58,
+     5.1
+    ],
+    [
+     9.17,
+     5.3
+    ],
+    [
+     9.17,
+     9.0
+    ],
+    [
+     11.2,
+     9.55
+    ],
+    [
+     14.55,
+     9.5
+    ],
+    [
+     14.55,
+     9.3
+    ],
+    [
+     13.38,
+     9.3
+    ],
+    [
+     13.38,
+     0.0
+    ]
+   ],
+   "plane_X": -4.2,
+   "seen": "none",
+   "confidence": "medium",
+   "note": "Far end edge of the brick block x 298-300 -> 13.34-13.38 on this plane; parapet coping top line at 9.50-9.55 here (H 7.72 on X -2.84 maps to 9.41; the coping overhangs a little and its moulded top runs on to 14.55 on this plane); the near end pier cap (x 160-208, y 1572) maps to Zr 9.15-10.4, H 8.98-9.37. Below H 5.1 at the left the landing and steps hide the wall."
+  },
+  {
+   "id": "hidden_monk_1",
+   "name": "First friar (white hood) in front of the wall",
+   "kind": "hidden",
+   "shape": "polygon",
+   "zh": [
+    [
+     6.58,
+     5.0
+    ],
+    [
+     6.58,
+     10.05
+    ],
+    [
+     7.0,
+     10.3
+    ],
+    [
+     7.6,
+     10.38
+    ],
+    [
+     8.2,
+     10.25
+    ],
+    [
+     8.6,
+     10.0
+    ],
+    [
+     9.4,
+     9.6
+    ],
+    [
+     9.4,
+     7.0
+    ],
+    [
+     8.3,
+     5.0
+    ]
+   ],
+   "plane_X": -4.2,
+   "seen": "none",
+   "confidence": "low",
+   "note": "Rough outline on the rectified wall view; the people stand well in front of this plane, so these are only the areas they cover."
+  },
+  {
+   "id": "hidden_monk_2",
+   "name": "Second friar (behind the first)",
+   "kind": "hidden",
+   "shape": "polygon",
+   "zh": [
+    [
+     8.5,
+     9.5
+    ],
+    [
+     8.6,
+     10.1
+    ],
+    [
+     9.0,
+     10.35
+    ],
+    [
+     9.5,
+     10.2
+    ],
+    [
+     9.6,
+     9.6
+    ]
+   ],
+   "plane_X": -4.2,
+   "seen": "none",
+   "confidence": "low",
+   "note": "Rough: his hooded head between the first friar and the man in red."
+  },
+  {
+   "id": "hidden_man_in_red",
+   "name": "Man in red and black, leaning on the parapet",
+   "kind": "hidden",
+   "shape": "polygon",
+   "zh": [
+    [
+     9.3,
+     9.55
+    ],
+    [
+     9.3,
+     10.1
+    ],
+    [
+     9.7,
+     10.6
+    ],
+    [
+     10.3,
+     11.2
+    ],
+    [
+     11.0,
+     11.45
+    ],
+    [
+     11.8,
+     11.35
+    ],
+    [
+     12.4,
+     11.05
+    ],
+    [
+     13.0,
+     10.9
+    ],
+    [
+     13.3,
+     10.5
+    ],
+    [
+     13.3,
+     9.55
+    ]
+   ],
+   "plane_X": -4.2,
+   "seen": "none",
+   "confidence": "low",
+   "note": "Rough outline: red cap up to the red band (wall plane 11.45 at Zr 10.4-11.3), black hair 9.3-10.0, red cape over the shoulder to Zr 13.3, black sleeve at 11.6-12.3 x 9.6-10.3."
+  },
+  {
+   "id": "hidden_child",
+   "name": "Child at the head of the stairs",
+   "kind": "hidden",
+   "shape": "polygon",
+   "zh": [
+    [
+     7.0,
+     5.2
+    ],
+    [
+     7.0,
+     6.3
+    ],
+    [
+     8.2,
+     7.0
+    ],
+    [
+     8.4,
+     7.7
+    ],
+    [
+     9.3,
+     7.75
+    ],
+    [
+     9.95,
+     7.2
+    ],
+    [
+     9.95,
+     6.9
+    ],
+    [
+     9.2,
+     6.4
+    ],
+    [
+     8.2,
+     5.2
+    ]
+   ],
+   "plane_X": -4.2,
+   "seen": "none",
+   "confidence": "low",
+   "note": "Rough outline on the rectified wall view."
+  },
+  {
+   "id": "hidden_wing",
+   "name": "Angel's wing over the foot of the wall",
+   "kind": "hidden",
+   "shape": "polygon",
+   "zh": [
+    [
+     13.38,
+     0.0
+    ],
+    [
+     13.38,
+     0.95
+    ],
+    [
+     14.0,
+     0.8
+    ],
+    [
+     14.6,
+     0.6
+    ],
+    [
+     15.46,
+     0.36
+    ],
+    [
+     15.46,
+     0.0
+    ]
+   ],
+   "plane_X": -4.2,
+   "seen": "none",
+   "confidence": "high",
+   "note": "The stone is seen down to y 2697-2700 at the corner (H 0.36); the foot of the wall is under the wing everywhere."
+  }
+ ],
+ "series": [
+  {
+   "id": "bed_joints_lower",
+   "what": "Bed joints of the lower ashlar, H on X -4.2, read beside the stair block (Zr 13.4-15.46) at four depths (agree to 0.01)",
+   "values": [
+    0.875,
+    1.215,
+    1.42,
+    1.83,
+    2.16,
+    2.58,
+    2.815,
+    3.245,
+    3.5,
+    3.925,
+    4.285,
+    4.515,
+    4.835,
+    5.215,
+    5.5,
+    5.84,
+    5.99,
+    6.36,
+    6.815,
+    7.205,
+    7.49,
+    8.045,
+    8.525,
+    8.905,
+    9.475,
+    10.09,
+    10.6,
+    10.98,
+    11.44
+   ],
+   "note": "28 courses from 0.875 to the red band underside 11.44; below 0.875 the wing. Courses alternate tall/short in the lower half (0.34, 0.205, 0.41, 0.33, 0.42, 0.235, 0.43, 0.255, 0.425, 0.36, 0.23, ...) and grow upward: mean about 0.32 below H 7.5, about 0.50 above (0.555, 0.48, 0.38, 0.57, 0.615, 0.51, 0.38, 0.46). The 5.84/5.99 pair makes a very thin course (0.15), perhaps a partial joint. Above the parapet at Zr 6.8-8.6 the joints read 9.84, 10.15, 10.385 (partial), 10.615, 10.995: 10.60 and 10.98 continue, 10.15 differs by 0.06 from 10.09 beside the block."
+  },
+  {
+   "id": "vertical_joints_lower",
+   "what": "Vertical joints of the lower ashlar: Zr per course (course = its H range)",
+   "values": [
+    {
+     "course": [
+      1.215,
+      1.42
+     ],
+     "Zr": [
+      14.105
+     ]
+    },
+    {
+     "course": [
+      1.83,
+      2.16
+     ],
+     "Zr": [
+      14.445
+     ]
+    },
+    {
+     "course": [
+      2.58,
+      2.815
+     ],
+     "Zr": [
+      13.98
+     ]
+    },
+    {
+     "course": [
+      3.245,
+      3.5
+     ],
+     "Zr": [
+      14.45
+     ]
+    },
+    {
+     "course": [
+      3.925,
+      4.285
+     ],
+     "Zr": [
+      13.94
+     ]
+    },
+    {
+     "course": [
+      4.515,
+      4.835
+     ],
+     "Zr": [
+      14.58
+     ]
+    },
+    {
+     "course": [
+      4.835,
+      5.215
+     ],
+     "Zr": [
+      13.815
+     ]
+    },
+    {
+     "course": [
+      5.215,
+      5.5
+     ],
+     "Zr": [
+      14.54
+     ]
+    },
+    {
+     "course": [
+      5.5,
+      5.84
+     ],
+     "Zr": [
+      13.735
+     ]
+    },
+    {
+     "course": [
+      5.99,
+      6.36
+     ],
+     "Zr": [
+      14.36
+     ]
+    },
+    {
+     "course": [
+      6.815,
+      7.205
+     ],
+     "Zr": [
+      13.94
+     ]
+    },
+    {
+     "course": [
+      7.49,
+      8.045
+     ],
+     "Zr": [
+      14.715
+     ]
+    },
+    {
+     "course": [
+      8.045,
+      8.525
+     ],
+     "Zr": [
+      14.105
+     ]
+    },
+    {
+     "course": [
+      8.525,
+      8.905
+     ],
+     "Zr": [
+      14.76
+     ]
+    },
+    {
+     "course": [
+      8.905,
+      9.475
+     ],
+     "Zr": [
+      14.15
+     ]
+    },
+    {
+     "course": [
+      9.475,
+      10.09
+     ],
+     "Zr": [
+      14.275,
+      14.76
+     ]
+    },
+    {
+     "course": [
+      10.09,
+      10.6
+     ],
+     "Zr": [
+      7.045,
+      7.375,
+      8.185,
+      14.19
+     ]
+    },
+    {
+     "course": [
+      10.6,
+      10.98
+     ],
+     "Zr": [
+      7.05,
+      7.915,
+      9.015,
+      14.625
+     ]
+    },
+    {
+     "course": [
+      10.98,
+      11.44
+     ],
+     "Zr": [
+      7.465,
+      8.42,
+      9.44,
+      12.765,
+      14.19
+     ]
+    }
+   ],
+   "note": "Staggered bond: joints alternate about 13.8-14.2 and 14.4-14.8 from course to course. Block lengths about 0.8-1.1 near Zr 7-9 (0.955, 1.02, 0.865, 1.10, 0.81) and 1.43 at Zr 12.8-14.2; each course has one joint in the 2.08-long strip beside the block. So blocks lengthen with depth when measured in tiles (in pixels about 46 px near Zr 8 and 36 px near Zr 13.5, less shortening than perspective needs). Few blocks: weak."
+  },
+  {
+   "id": "bed_joints_upper_outer_piers",
+   "what": "Bed joints of the near pier and the far pier (X -4.2)",
+   "values": [
+    12.93,
+    13.42,
+    13.9,
+    14.62,
+    15.18,
+    15.93
+   ],
+   "note": "Far pier at three depths, near pier at two: agree to 0.05. Courses 0.49, 0.48, 0.72, 0.56, 0.75; partial joints at 13.70 and 14.30 split some tall courses."
+  },
+  {
+   "id": "bed_joints_middle_pier",
+   "what": "Bed joints of the middle pier, true H on the sunk plane X -4.30",
+   "values": [
+    13.18,
+    13.68,
+    14.175,
+    14.9,
+    15.46,
+    15.9
+   ],
+   "note": "Wall-plane readings 12.95, 13.435, 13.92, 14.63, 15.17, top 15.63-15.64: in the picture identical to the outer piers' joints (same lines to V)."
+  },
+  {
+   "id": "upper_storey_rhythm",
+   "what": "Upper storey along Zr (true): near pier edge, bay 1 / middle pier, middle pier / bay 2, far pier edge, corner",
+   "values": [
+    6.89,
+    9.325,
+    10.9,
+    13.58,
+    15.46
+   ],
+   "note": "Bay 1 2.44, middle pier 1.58, bay 2 2.68, far pier 1.88. Openings 7.81-8.74 and 11.67-12.85. Read on the wall plane without the sinking: 6.89, 8.97, 10.51, 13.08 (side face to 13.53-13.62), 15.46."
+  },
+  {
+   "id": "horizontal_levels",
+   "what": "Levels of the stone front, true H",
+   "values": [
+    11.44,
+    11.565,
+    11.555,
+    11.645,
+    11.62,
+    11.77,
+    12.57,
+    15.2,
+    15.23,
+    15.9,
+    15.93,
+    16.47,
+    16.57,
+    16.675,
+    16.63,
+    16.89,
+    18.97
+   ],
+   "note": "Red band 11.44-11.565 | lower cornice soffit 11.555-11.645, corona 11.62-11.77 | wall seen again from 12.57 (12.77 on the sunk plane) | opening heads 15.20 / 15.23 | bay tops and soffit 15.90-15.93 | frieze 15.93-16.47 | main cornice fillets to 16.57, ogee to 16.675, corona 16.63-16.89 | wall above seen from 18.97."
+  }
+ ],
+ "section": [
+  {
+   "id": "lower_cornice",
+   "profile": [
+    [
+     0.0,
+     11.44
+    ],
+    [
+     0.045,
+     11.44
+    ],
+    [
+     0.045,
+     11.565
+    ],
+    [
+     0.08,
+     11.555
+    ],
+    [
+     0.11,
+     11.56
+    ],
+    [
+     0.15,
+     11.565
+    ],
+    [
+     0.18,
+     11.57
+    ],
+    [
+     0.22,
+     11.58
+    ],
+    [
+     0.26,
+     11.605
+    ],
+    [
+     0.3,
+     11.635
+    ],
+    [
+     0.335,
+     11.645
+    ],
+    [
+     0.37,
+     11.635
+    ],
+    [
+     0.4,
+     11.625
+    ],
+    [
+     0.4,
+     11.77
+    ]
+   ],
+   "how": "End outline at the far corner read in the image pixel by pixel (dark outline minima in columns x 349-391) and converted on the frontal plane of the corner (Zr 15.46: p = (x-346.5)/105.98, H = 4.19 + (2291-y)/105.98). Checked against the long edges on the wall view: an end point (p, H) predicts the wall-plane height 4.19 + (H-4.19)*4.2/(4.2-p); the corona front 11.62-11.77 at p 0.40 predicts 12.40-12.57 (read 12.37-12.40 and 12.57-12.60). Above 11.77 never seen. From its end it is a flat cornice 0.33 high projecting 0.40, mostly soffit. Includes the red band (first three points)."
+  },
+  {
+   "id": "red_band_lower",
+   "profile": [
+    [
+     0.0,
+     11.44
+    ],
+    [
+     0.045,
+     11.44
+    ],
+    [
+     0.045,
+     11.565
+    ],
+    [
+     0.0,
+     11.565
+    ]
+   ],
+   "how": "Projection from its end beyond the corner (x 351.5, p 0.047) and from the width of its dark underside (p 0.034); heights from its long edges (wall plane 11.50 and 11.645) moved to its own plane. The back line at 11.565 is assumed."
+  },
+  {
+   "id": "upper_storey_bays",
+   "profile": [
+    [
+     0.0,
+     12.57
+    ],
+    [
+     0.0,
+     15.93
+    ],
+    [
+     -0.1,
+     15.93
+    ],
+    [
+     -0.1,
+     12.77
+    ]
+   ],
+   "how": "p negative = sunk. Pier faces at p 0, the sunk field (both bays and the middle pier) at p -0.10, joined at the top by the underside at 15.90-15.93. The openings go at least 0.29 further in (to p <= -0.39). From the far pier's side face and the soffit band, see elements."
+  },
+  {
+   "id": "main_cornice",
+   "profile": [
+    [
+     0.0,
+     15.93
+    ],
+    [
+     0.0,
+     16.47
+    ],
+    [
+     0.05,
+     16.5
+    ],
+    [
+     0.15,
+     16.51
+    ],
+    [
+     0.17,
+     16.53
+    ],
+    [
+     0.18,
+     16.555
+    ],
+    [
+     0.21,
+     16.57
+    ],
+    [
+     0.29,
+     16.58
+    ],
+    [
+     0.34,
+     16.59
+    ],
+    [
+     0.37,
+     16.62
+    ],
+    [
+     0.41,
+     16.655
+    ],
+    [
+     0.44,
+     16.67
+    ],
+    [
+     0.5,
+     16.675
+    ],
+    [
+     0.56,
+     16.665
+    ],
+    [
+     0.59,
+     16.64
+    ],
+    [
+     0.59,
+     16.89
+    ]
+   ],
+   "how": "Frieze (p 0, 15.93-16.47) and the end outline of the cornice at the far corner, read pixel by pixel (x 347-409, y 990-946) on the frontal plane of the corner. Corona projection 0.59 from the end (x 406-409); the corona front 16.63-16.89 predicts wall-plane 18.62-18.97 (read 18.59-18.635 and 18.965-18.995, level over 8 tiles, so the edges run to V). Fillet end points predict the strips read at 16.56-16.65, 16.72-17.05, 17.14-17.19. Top never seen."
+  }
+ ],
+ "checks": [
+  {
+   "what": "Plane of the stone front",
+   "main_session": "-4.2, bounded -3.9 ... -4.6",
+   "yours": "-4.2 kept; bounded -3.9 ... -4.57",
+   "agree": "yes",
+   "note": "Upper bound from the stone seen at the corner itself down to y 2699 (|X0| <= 4.19*445.1/408 = 4.57); lower bound unchanged (landing and friar). Nothing found that fixes it."
+  },
+  {
+   "what": "Far corner depth",
+   "main_session": "15.48",
+   "yours": "15.46 (x 346.0)",
+   "agree": "yes",
+   "note": "Upright to 1 px."
+  },
+  {
+   "what": "Picture left edge on X -4.2",
+   "main_session": "6.58",
+   "yours": "6.584",
+   "agree": "yes",
+   "note": ""
+  },
+  {
+   "what": "Block hides the stone front below the parapet up to",
+   "main_session": "Zr about 13.4",
+   "yours": "13.34-13.38",
+   "agree": "yes",
+   "note": "Below the coping line at H 9.3-9.55 on this plane."
+  },
+  {
+   "what": "Red band under the lower cornice",
+   "main_session": "11.50-11.67",
+   "yours": "11.44-11.565 (front face, p 0.045)",
+   "agree": "no",
+   "note": "11.50-11.67 is the wall-plane reading (I read 11.50-11.645 there too). On the band's own plane, with its dark underside below it, it is 0.06-0.10 lower."
+  },
+  {
+   "what": "Lower cornice springs",
+   "main_session": "11.67",
+   "yours": "11.555 (soffit starts over the fillet at p 0.08)",
+   "agree": "no",
+   "note": "11.67 is a wall-plane height; the end profile puts the start of the soffit at 11.555."
+  },
+  {
+   "what": "Lower cornice front top edge",
+   "main_session": "11.85",
+   "yours": "11.77",
+   "agree": "no",
+   "note": "From the end at the corner (y 1487) and from the long edge (wall plane 12.57 at p 0.40); 0.08 lower."
+  },
+  {
+   "what": "Lower cornice stands out",
+   "main_session": "0.40",
+   "yours": "0.40 (0.38-0.42)",
+   "agree": "yes",
+   "note": ""
+  },
+  {
+   "what": "Wall seen again above the lower cornice from",
+   "main_session": "12.66",
+   "yours": "12.57 on X -4.2 (12.77 on the sunk plane)",
+   "agree": "no",
+   "note": "0.09."
+  },
+  {
+   "what": "Bay 1 near and far edge",
+   "main_session": "6.87-8.98",
+   "yours": "6.89-8.97 on the wall plane; true 6.89-9.325 on the sunk plane X -4.30",
+   "agree": "yes",
+   "note": "Same readings; the structure drawing kept the bay on the wall plane."
+  },
+  {
+   "what": "Bay 2 edges",
+   "main_session": "10.54-13.17",
+   "yours": "10.51-13.08 on the wall plane (+ side face 13.08-13.53/13.62); true 10.90-13.58",
+   "agree": "yes",
+   "note": "The side face starts at 13.08 (H 13.3) to 13.19 (H 15.3); 13.17 lies within this lean."
+  },
+  {
+   "what": "Far pier face from",
+   "main_session": "13.63",
+   "yours": "13.53 (H 13) to 13.62 (H 15.5)",
+   "agree": "yes",
+   "note": "The edge leans; mean 13.58."
+  },
+  {
+   "what": "Bays sunk behind the pier faces",
+   "main_session": "about 0.1",
+   "yours": "0.10 (0.094-0.112)",
+   "agree": "yes",
+   "note": "Two independent readings (side face, soffit band)."
+  },
+  {
+   "what": "Line under bay heads",
+   "main_session": "15.60",
+   "yours": "15.62 wall plane = true 15.90 on the sunk plane",
+   "agree": "yes",
+   "note": "Same line; it is the top of the sunk field, level in space with the pier tops."
+  },
+  {
+   "what": "Pier tops",
+   "main_session": "15.93",
+   "yours": "15.93 (near and far piers); middle pier 15.63 on the wall plane = 15.90 true",
+   "agree": "yes",
+   "note": ""
+  },
+  {
+   "what": "Bay widths",
+   "main_session": "2.11 and 2.63 (+0.46 side of the pier)",
+   "yours": "2.44 and 2.68 true (2.08 and 2.57 on the wall plane)",
+   "agree": "no",
+   "note": "On their sunk plane the bays come out nearly equal (difference 0.24, about 0.1 at the ends of the reading range)."
+  },
+  {
+   "what": "Upper storey: pier between the bays",
+   "main_session": "1.56",
+   "yours": "1.58 (true, sunk plane); 1.54 on the wall plane",
+   "agree": "yes",
+   "note": ""
+  },
+  {
+   "what": "Far pier width",
+   "main_session": "1.85",
+   "yours": "1.88",
+   "agree": "yes",
+   "note": ""
+  },
+  {
+   "what": "Red frieze band",
+   "main_session": "15.98-16.55",
+   "yours": "15.93-16.47",
+   "agree": "no",
+   "note": "Bottom agrees within 0.05; 16.55 is the dark junction line, the frieze face ends at 16.47-16.52."
+  },
+  {
+   "what": "Main cornice springs",
+   "main_session": "16.55",
+   "yours": "16.47 (top of frieze; first fillet 16.50)",
+   "agree": "no",
+   "note": "0.05-0.08."
+  },
+  {
+   "what": "Main cornice front top edge",
+   "main_session": "16.90",
+   "yours": "16.89",
+   "agree": "yes",
+   "note": ""
+  },
+  {
+   "what": "Main cornice stands out",
+   "main_session": "0.60",
+   "yours": "0.59 (0.56-0.60)",
+   "agree": "yes",
+   "note": ""
+  },
+  {
+   "what": "Main cornice seen height",
+   "main_session": "0.35",
+   "yours": "corona front 0.26 (16.63-16.89); whole cornice 0.42 (16.47-16.89)",
+   "agree": "no",
+   "note": ""
+  },
+  {
+   "what": "Lower cornice seen height",
+   "main_session": "0.18",
+   "yours": "corona front 0.15 (11.62-11.77); whole 0.33 with the red band (11.44-11.77)",
+   "agree": "yes",
+   "note": "Corona front alone agrees within 0.03."
+  },
+  {
+   "what": "Wall seen again above the main cornice from",
+   "main_session": "19.02",
+   "yours": "18.97 (on X -4.2)",
+   "agree": "yes",
+   "note": ""
+  }
+ ],
+ "consistent": [
+  "All long edges of both cornices, the red band and the frieze come out level on the rectified wall view over 8-10 tiles (main corona top 18.965-18.995 from Zr 9.5 to 17.8; lower corona top 12.57-12.60 from 7 to 16.5): they run to V = (791.1, 2291.0).",
+  "The far corner is one vertical line at x 346.0 +-0.5 from y 920 to 2697, through the lower cornice level: both storeys stand in one plane and the building's verticals are upright (lean 0).",
+  "Each cornice's end profile, taken on the frontal plane of the corner, predicts the heights of its long edges on the wall view to 0.03 (lower corona 12.40-12.57 predicted, 12.37-12.40 / 12.57-12.60 read; main corona 18.62-18.97 predicted, 18.59-18.635 / 18.965-18.995 read).",
+  "The sinking of the bays is given twice and agrees: the lit side face of the far pier, 0.45-0.48 wide on the wall view, gives s 0.094-0.099; the dark underside band 15.62-15.93 gives s 0.103-0.112.",
+  "The lighter panels in the bays are frontal faces: the two ends of each top edge lie on one line through the eye point (ratios 0.755 / 0.751 in bay 1, 0.587 / 0.583 in bay 2), and with the head heights they predict the edge heights at the near jambs to 0.05.",
+  "Bed joints of the near pier and of the far pier lie at the same heights (12.93-13.0, 13.42-13.46, 13.90-13.94, 14.61-14.64, 15.15-15.18) 7 tiles apart.",
+  "The lower ashlar bed joints agree to 0.01 at four depths beside the stair block, and the two top courses (10.60, 10.98) continue above the parapet at Zr 6.8-8.6.",
+  "Light: faces turned toward the viewer (far pier side face, opening reveals) are the brightest, the undersides (band and cornice soffits, opening heads, the underside over the sunk field) the darkest; no cast shadow of a cornice on the wall is painted.",
+  "Measured outlines projected back onto the painting (corner, bed joints, red band, both coronas, piers, bays, openings, frieze) land on the painted edges."
+ ],
+ "inconsistent": [
+  "If the middle pier is sunk with the bays (needed because no side face shows at its near edge while one shows at the far pier), its courses in space are 0.25 higher than the outer piers' (13.18, 13.68, 14.175, 14.90, 15.46 against 12.93, 13.42, 13.90, 14.62, 15.18): the painter drew all the piers' joints on the same lines to V. If instead it stood in the face plane, its top (15.63) would be 0.30 below the other piers' tops and bay 1 would need a return at its far edge that is not painted.",
+  "The far pier's near edge leans: 13.53 at H 13 to 13.62-13.65 at H 15.5 on the wall view, while the far corner is upright to 1 px.",
+  "The openings are unequal and bay 1's is off-centre: bay 1 opening 0.93 wide with strips 0.92 / 0.59; bay 2 opening 1.18 wide, strips 0.77 / 0.73; heads 15.23 and 15.20.",
+  "The lower ashlar blocks lengthen with depth in tiles (about 0.8-1.1 at Zr 7-9, about 1.4 at Zr 13-14): the painter shortened them less than perspective requires (weak, few blocks).",
+  "At Zr 6.8-8.6 above the parapet a bed joint reads 10.15 where beside the block it is 10.09, and a joint at 9.84 there has no partner beside the block (9.475): a small mismatch of the courses along the wall.",
+  "The red band's projection from its end (0.047) and from its underside (0.034) differ by 0.013, within reading error at this size."
+ ],
+ "ambiguous": [
+  "Plane of the stone front: its foot is hidden by the wing. The stone is seen at the corner down to y 2699, so |X0| <= 4.57; the landing front (to X -3.73) and the first friar's back (X -3.86) need |X0| >= 3.9. Pavement beyond the corner lies behind the building's far end and does not bound it; the dark floor beyond the block gives only |X0| > 3.24. Kept -4.2. Everything on this wall scales by |X0|/4.2 about the eye (far corner 13.93 to 17.34).",
+  "Ashlar courses grow taller upward (lower half 0.2-0.43, alternating tall/short; upper part 0.38-0.62): a design or a drawing habit; the picture does not say which.",
+  "Whether the cornices stop square at the far corner or return along the far end: a return would change the end silhouette by under 1 px, and the end face is never seen.",
+  "What the bays' openings are: only the lit far reveal (at least 0.29 deep behind the bay face) and the shaded head underside are seen; their back, sill and foot are hidden (the foot by the lower cornice below H 12.77). Windows or deep niches; no shutters, bars or frames are painted.",
+  "The foot of the upper storey, of its piers and bays, and anything between the lower cornice top (11.77) and H 12.57-12.77 is hidden by the cornice.",
+  "The dark triangle in each opening: read as the head underside in shade; it could also be a shadow cast on the reveal. The geometry fits the underside exactly.",
+  "Hidden bays before Zr 6.58: the near pier is seen only from the picture edge to 6.89. If it equals the middle pier (1.58) and the rhythm went on, a bay would lie at about 2.7-5.3; if instead the front is symmetric with two equal corner piers (1.88), its near corner would be at about Zr 5.0, close to the landing front (5.14). The picture does not settle it.",
+  "The tops of both cornices are never seen; the sections end at the top front arris (11.77, 16.89).",
+  "The small round mark at (14.19, 1.08): stud, ring fixing or pit.",
+  "The bay widths depend on where the far pier's leaning edge is taken (13.53-13.62) and on s (0.094-0.112): bay 2 is 0.1-0.25 wider than bay 1."
+ ]
+}

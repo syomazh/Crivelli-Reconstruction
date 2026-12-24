@@ -1,0 +1,523 @@
+{
+ "summary": "Blind re-measurement of the street side of the left building, done from the painting with the camera of Task I (lean 0). Every edge was read in my own crops and rectified views; I opened analysis/leftbuilding only after all values were fixed. The brick block (X -2.84), the stair (6 risers seen, rise 0.36, going 0.47), the landing (4.98), the parapet box and coping, the small window, the opening under the stair, the marble panel, the stone front's bands and bays, the dovecote (plane -4.2, holes, framed opening) and the three poles all agree with the drawing within the ranges. Four places differ. (1) The far end of the coping: 7.38 against 7.47, about 2 px plus a slightly different plane. (2) The lower cornice: the painted lines are the same, but I read the red band as flush and the cornice end as running about 0.25 past the corner. The drawing reads the band as standing 0.045 proud and the end as flush with the corner. That gives a bottom of 11.68 against 11.565 and a top of 11.86 against 11.77. The drawing's reading explains the end without an overrun and is probably the better one. (3) The man in red: Zr 7.4 and head 10.0 against 6.5 and 9.55. Both come from assumptions, and no position below Zr 8.2 keeps him clear of the parapet's thickness. (4) The opening under the stair: the drawing gives it a segmental head with its crown at 2.29, a rule the picture cannot check because the wing hides everything above the springing. My scratch crops and rectified views are in <scratch> = the p19\\left\\blind folder of the session scratchpad. Nothing in the repository was changed.",
+ "measurements": [
+  {
+   "key": "brick_face_X",
+   "what": "Plane of the brick block's street face",
+   "value": -2.84,
+   "low": -2.88,
+   "high": -2.8,
+   "plane_X": -2.84,
+   "how": "Foot on the pavement. Block B: near corner at pixel (212,3141) gives X -2.854 at Zr 5.23, far end of the foot (298,3025) gives X -2.814 at Zr 7.0. Near part A at its far end (114,3290) gives X -2.84 at Zr 3.56. Bed joints are level in the rectified view of X -2.84."
+  },
+  {
+   "key": "block_far_Zr",
+   "what": "Depth of the far end of the brick face",
+   "value": 7.1,
+   "low": 7.07,
+   "high": 7.13,
+   "plane_X": -2.84,
+   "how": "The brickwork ends at x 298-300 (upright edge) and gives Zr 7.09-7.12 on X -2.84. The box above ends at the same place (7.08-7.10)."
+  },
+  {
+   "key": "landing_H",
+   "what": "Height of the landing",
+   "value": 4.98,
+   "low": 4.95,
+   "high": 5.01,
+   "plane_X": -2.84,
+   "how": "Top edge of the highest riser at y 2128-2130 on the riser face at Zr 5.14 gives 4.98-4.99. The box's foot line reads 4.975 on X -2.84. The landing slab's end on the street face spans Zr 5.14-5.64, H 4.62-4.99."
+  },
+  {
+   "key": "parapet_box_top_H",
+   "what": "Top of the parapet box under the coping",
+   "value": 7.5,
+   "low": 7.47,
+   "high": 7.53,
+   "plane_X": -2.84,
+   "how": "The grey box face ends at 7.49-7.51 in the X -2.84 view. On the frontal near face the box top is at y 1606-1608 (Zr 5.14), which gives 7.52."
+  },
+  {
+   "key": "coping_top_H",
+   "what": "Top of the coping",
+   "value": 7.7,
+   "low": 7.67,
+   "high": 7.73,
+   "plane_X": -2.73,
+   "how": "The top of the cut end at the near face is at y 1573 (Zr 5.13), which gives 7.70. In the view of X -2.73 the top arris is level at 7.69-7.71."
+  },
+  {
+   "key": "coping_projection",
+   "what": "How far the coping stands out from the box face",
+   "value": 0.107,
+   "low": 0.095,
+   "high": 0.12,
+   "plane_X": -2.733,
+   "how": "At the near cut end the top slab runs from x 210 (box face) to x 232: 22 px at ze 11.08 is 0.107. The coping's left end is flush with the box's inner side (x 163)."
+  },
+  {
+   "key": "parapet_near_Zr",
+   "what": "Depth of the parapet box's near face",
+   "value": 5.14,
+   "low": 5.11,
+   "high": 5.17,
+   "plane_X": -2.84,
+   "how": "The near face corner at x 210 gives 5.14 on X -2.84, and the box's edge in the rectified view is at 5.12-5.14. The near face spans x 163-210, X -3.07 to -2.84, so the box is 0.23 thick. The highest riser is at the same depth, 5.14."
+  },
+  {
+   "key": "coping_far_Zr",
+   "what": "Far end of the coping",
+   "value": 7.38,
+   "low": 7.32,
+   "high": 7.44,
+   "plane_X": -2.733,
+   "how": "The top member ends at x 326-327 near y 1700-1707, which gives 7.37-7.40 on X -2.733. The cove below ends at the box's end (x 299, Zr 7.10). So the coping runs about 0.28 past the box's far end while it stands only 0.11 out of the street face."
+  },
+  {
+   "key": "risers_seen",
+   "what": "Risers seen",
+   "value": 6,
+   "low": 6,
+   "high": 8,
+   "plane_X": -2.84,
+   "how": "White frontal riser faces, read at the left edges of the grey slab ends: Zr 2.77, 3.27, 3.74, 4.18, 4.64, 5.14 (landing). Slab ends on the street face: 4.62-4.99/Zr 5.14-5.64, 4.23-4.61/4.64-5.23, 3.88-4.24/4.18-4.82, 3.51-3.89/3.74-4.39, 3.10-3.55/3.27-3.94, 2.70-3.17/2.77-3.48. Two more slab ends (tops about 2.75 and 2.3) appear at the picture's edge, partly under the wing, without their risers."
+  },
+  {
+   "key": "rise",
+   "what": "Rise of one step",
+   "value": 0.362,
+   "low": 0.34,
+   "high": 0.38,
+   "plane_X": -2.84,
+   "how": "Slab tops 4.98, 4.60, 4.235, 3.89, 3.55, 3.17 give steps of 0.38, 0.365, 0.345, 0.34, 0.38; the mean over 5 steps is 0.362."
+  },
+  {
+   "key": "going",
+   "what": "Going of one step",
+   "value": 0.474,
+   "low": 0.44,
+   "high": 0.5,
+   "plane_X": -2.84,
+   "how": "Risers at 5.14, 4.64, 4.18, 3.74, 3.27, 2.77 give goings of 0.50, 0.46, 0.44, 0.47, 0.50; the mean is 0.474."
+  },
+  {
+   "key": "first_riser_Zr",
+   "what": "Where the stair would start on the pavement",
+   "value": -1,
+   "low": -1.3,
+   "high": -0.5,
+   "plane_X": -2.84,
+   "how": "4.98/0.362 = 13.8 rises, so 14 (or 13). With 14 rises at the mean going the first riser is at 5.14 - 13x0.474 = -1.02; with 13 rises it is at -0.55. It lies outside the picture."
+  },
+  {
+   "key": "win_frame_z0",
+   "what": "Small window, stone frame, near edge",
+   "value": 5.41,
+   "low": 5.39,
+   "high": 5.44,
+   "plane_X": -2.84,
+   "how": "Read in a rectified view of X -2.84 at 360 px per tile. The frame is flush with the brick, with no return seen."
+  },
+  {
+   "key": "win_frame_z1",
+   "what": "Small window, frame, far edge",
+   "value": 6.6,
+   "low": 6.57,
+   "high": 6.63,
+   "plane_X": -2.84,
+   "how": "Same view. The opening inside the frame is Zr 5.75-6.33."
+  },
+  {
+   "key": "win_frame_h0",
+   "what": "Small window, frame, foot",
+   "value": 2.87,
+   "low": 2.85,
+   "high": 2.89,
+   "plane_X": -2.84,
+   "how": "Same view. The sill of the opening is at 2.98."
+  },
+  {
+   "key": "win_frame_h1",
+   "what": "Small window, frame, top",
+   "value": 3.57,
+   "low": 3.55,
+   "high": 3.59,
+   "plane_X": -2.84,
+   "how": "Same view. The head of the opening is at 3.46."
+  },
+  {
+   "key": "win_bars",
+   "what": "Bars in the small window",
+   "value": 3,
+   "plane_X": -2.84,
+   "how": "Three dark, tapered, level bars at H 3.39, 3.25 and 3.10. They run from the near jamb (5.75) to about the middle of the opening, like spikes. The lit part on the right is the far reveal of a thick wall."
+  },
+  {
+   "key": "under_open_z0",
+   "what": "Opening under the stair, near side",
+   "value": 3.55,
+   "low": 3.52,
+   "high": 3.58,
+   "plane_X": -2.84,
+   "how": "The far end of the near brick part A is an upright edge at x 112-115, which gives 3.54-3.57. A's foot lies on X -2.84."
+  },
+  {
+   "key": "under_open_z1",
+   "what": "Opening under the stair, far side (near face of block B)",
+   "value": 5.2,
+   "low": 5.16,
+   "high": 5.24,
+   "plane_X": -2.84,
+   "how": "B's near corner is upright at x 212-213 (5.17-5.19) and its foot corner gives 5.23. The lit frontal face of B is seen through the opening from X -3.34 to -2.84 with horizontal courses."
+  },
+  {
+   "key": "under_open_head_H",
+   "what": "Head of the opening under the stair",
+   "value": 1.93,
+   "low": 1.88,
+   "high": 2.05,
+   "plane_X": -2.84,
+   "how": "A's top or the springing is a level line at 1.92-1.95 at Zr 2.9-3.55, which reads as the head's soffit line. Beyond Zr 3.6 the wing hides the head, so a flat head and an arched one are equally possible. The visible top of B's face (y about 2775 at x 125-180, then feathers) only shows the head at Zr 4.3 is at least about 2.0."
+  },
+  {
+   "key": "panel_z0",
+   "what": "Marble panel, near edge",
+   "value": 5.71,
+   "low": 5.69,
+   "high": 5.74,
+   "plane_X": -2.84,
+   "how": "Read in a rectified view of X -2.84 at 280 px per tile."
+  },
+  {
+   "key": "panel_z1",
+   "what": "Marble panel, far edge (edge of the sunk opening)",
+   "value": 6.69,
+   "low": 6.66,
+   "high": 6.72,
+   "plane_X": -2.84,
+   "how": "The marble runs to 6.56. A lit strip from 6.56 to 6.69 is the far reveal, so the panel is sunk."
+  },
+  {
+   "key": "panel_h0",
+   "what": "Marble panel, foot",
+   "value": 5.28,
+   "low": 5.25,
+   "high": 5.31,
+   "plane_X": -2.84,
+   "how": "Same view."
+  },
+  {
+   "key": "panel_h1",
+   "what": "Marble panel, top",
+   "value": 7.2,
+   "low": 7.18,
+   "high": 7.23,
+   "plane_X": -2.84,
+   "how": "Same view."
+  },
+  {
+   "key": "stone_far_corner_Zr",
+   "what": "Far corner of the stone front",
+   "value": 15.5,
+   "low": 15.44,
+   "high": 15.56,
+   "plane_X": -4.2,
+   "how": "Column profiles at y 1150-2550 put the dark outline at x 346-347.5 at every height, which gives 15.46-15.55 on X -4.2. X -4.2 is taken from the brief; the image does not fix it."
+  },
+  {
+   "key": "lower_cornice_bottom_H",
+   "what": "Lower cornice, bottom where it meets the red band and the wall",
+   "value": 11.68,
+   "low": 11.62,
+   "high": 11.74,
+   "plane_X": -4.2,
+   "how": "The red band's top or the cornice's foot reads 11.72 in the X -4.2 view. The lowest point of the far-end silhouette (352,1513) gives 11.63 on X -4.2. This assumes the band is flush with the wall."
+  },
+  {
+   "key": "lower_cornice_top_H",
+   "what": "Lower cornice, top at the front",
+   "value": 11.86,
+   "low": 11.76,
+   "high": 11.95,
+   "plane_X": -3.84,
+   "how": "The outermost arris lies on the line through (390,1490) and V, so k = |X|/(H-4.19) = 0.4994. On the sunk field the bays are hidden below 12.80 by that line. If the far end is a frontal section at Zr 15.75 (its foot at x 352 reaches 0.25 beyond the corner), then p = 0.36 and the top is 11.85-11.88. If the end is flush with the corner (15.48), then p = 0.42 and the top is 11.75."
+  },
+  {
+   "key": "lower_cornice_projection",
+   "what": "How far the lower cornice stands out",
+   "value": 0.37,
+   "low": 0.3,
+   "high": 0.42,
+   "plane_X": -3.83,
+   "how": "Read from the far-end silhouette (352,1513) to (390,1490), 38 px wide at ze about 21.5. The value depends on where the end is taken (see the top)."
+  },
+  {
+   "key": "red_band1_bottom_H",
+   "what": "Bottom of the red band under the lower cornice",
+   "value": 11.47,
+   "low": 11.43,
+   "high": 11.52,
+   "plane_X": -4.2,
+   "how": "Read in the X -4.2 view. The band runs from 11.47 to 11.72 and ends at the far corner (x about 350)."
+  },
+  {
+   "key": "bay1_z0",
+   "what": "Bay 1, near edge",
+   "value": 6.87,
+   "low": 6.83,
+   "high": 7.22,
+   "plane_X": -4.3,
+   "how": "The upper storey's field between the near and far piers is sunk by about 0.10 (0.07-0.12): the soffit band is 15.62-15.95 on X -4.2, and the far pier's near reveal is lit. The near pier's edge on X -4.2 is at 6.85, where the sunk field begins. On X -4.30 bay 1's red frame is seen only from 7.19, because the pier corner hides the rest."
+  },
+  {
+   "key": "bay1_z1",
+   "what": "Bay 1, far edge",
+   "value": 9.32,
+   "low": 9.28,
+   "high": 9.37,
+   "plane_X": -4.3,
+   "how": "Read on X -4.31 at 9.36 and converted to X -4.30. Bay 1's opening is Zr 7.79-8.77; the lit far reveal shows the opening is at least 0.3 deep."
+  },
+  {
+   "key": "bay2_z0",
+   "what": "Bay 2, near edge",
+   "value": 10.91,
+   "low": 10.87,
+   "high": 10.96,
+   "plane_X": -4.3,
+   "how": "The middle pier (stone) spans 9.32-10.91 on X -4.30. Bay 2's opening is Zr 11.62-12.79."
+  },
+  {
+   "key": "bay2_z1",
+   "what": "Bay 2, far edge",
+   "value": 13.61,
+   "low": 13.55,
+   "high": 13.68,
+   "plane_X": -4.3,
+   "how": "Here the red meets the lit near reveal of the far pier. The far pier face on X -4.2 reads 13.49-13.58."
+  },
+  {
+   "key": "bay_head_H",
+   "what": "Head of the bay openings",
+   "value": 15.21,
+   "low": 15.17,
+   "high": 15.25,
+   "plane_X": -4.3,
+   "how": "Bay 1 reads 15.23 and bay 2 15.21 on X -4.30. The red heads above them reach 15.91."
+  },
+  {
+   "key": "pier_top_H",
+   "what": "Top of the middle pier and of the bay frames",
+   "value": 15.91,
+   "low": 15.87,
+   "high": 15.95,
+   "plane_X": -4.3,
+   "how": "On the sunk plane the middle pier and frames run up to the field's soffit at 15.91. Read on X -4.2 the same line is at 15.62. The outer piers reach 15.95 on X -4.2."
+  },
+  {
+   "key": "red_band2_bottom_H",
+   "what": "Bottom of the red band under the main cornice",
+   "value": 15.94,
+   "low": 15.9,
+   "high": 15.98,
+   "plane_X": -4.2,
+   "how": "The band is flush with the stone front and ends at the far corner. It runs from 15.94 to 16.45-16.48."
+  },
+  {
+   "key": "main_cornice_bottom_H",
+   "what": "Main cornice, bottom at the wall",
+   "value": 16.5,
+   "low": 16.45,
+   "high": 16.55,
+   "plane_X": -4.2,
+   "how": "The bottom of the far-end silhouette at (348,990) gives 16.52 on X -4.2. The red band's top reads 16.45-16.48."
+  },
+  {
+   "key": "main_cornice_top_H",
+   "what": "Main cornice, top at the front",
+   "value": 16.8,
+   "low": 16.7,
+   "high": 17,
+   "plane_X": -3.63,
+   "how": "The outermost arris lies on the line through (410,966) and V, so k = 0.2875. If the cut end is flush with the corner, p = 0.59 and the top is 16.75. If the cornice wraps the corner, p = 0.52 and the top is 17.0. The dovecote is seen from 18.8-19.0 on X -4.2, above that arris."
+  },
+  {
+   "key": "main_cornice_projection",
+   "what": "How far the main cornice stands out",
+   "value": 0.57,
+   "low": 0.5,
+   "high": 0.62,
+   "plane_X": -3.63,
+   "how": "Read from the far-end silhouette, (348,990) to (410,966), 62 px wide at ze about 21.5."
+  },
+  {
+   "key": "dovecote_plane_X",
+   "what": "Plane of the dovecote's street face",
+   "value": -4.2,
+   "low": -4.25,
+   "high": -4.15,
+   "plane_X": -4.2,
+   "how": "Its far edge is at x 345-346, the same upright line as the stone front's far corner. That holds only if the dovecote is flush with the stone front. The range is the one that keeps the far ends together. If they are not together, X is free, because hole spacing scales the same in any plane."
+  },
+  {
+   "key": "dovecote_near_Zr",
+   "what": "Dovecote near corner",
+   "value": 11.8,
+   "low": 11.76,
+   "high": 11.85,
+   "plane_X": -4.2,
+   "how": "The white lit frontal face ends at the corner line x 255, which gives 11.78-11.82."
+  },
+  {
+   "key": "dovecote_far_Zr",
+   "what": "Dovecote far end",
+   "value": 15.42,
+   "low": 15.38,
+   "high": 15.48,
+   "plane_X": -4.2,
+   "how": "Upright at 15.40-15.45 from H 19 to 21.6. Above that, a stepped edge with a brown timber verge or eave (pixel x 318-345) runs up toward Zr 14.0 at H 24.2."
+  },
+  {
+   "key": "pigeon_holes",
+   "what": "Pigeon holes on the street face",
+   "value": 6,
+   "low": 6,
+   "high": 7,
+   "plane_X": -4.2,
+   "how": "Five square holes in a row at H 21.08-21.46: Zr 12.18-12.60, 12.93-13.27, 13.59-13.90, 14.18-14.61, 14.81-15.13. One more above at Zr 13.60-14.01, H 22.50-23.14. The dovecote's frontal (near) face also has a square opening with a dove at H 21.18-21.53, X -4.83 to -4.44, on the same level as the row."
+  },
+  {
+   "key": "framed_opening_z0",
+   "what": "Dovecote framed opening, frame near edge",
+   "value": 13.13,
+   "low": 13.1,
+   "high": 13.17,
+   "plane_X": -4.2,
+   "how": "Read in a view of X -4.2 at 220 px per tile. The inner opening is 13.45-13.97."
+  },
+  {
+   "key": "framed_opening_z1",
+   "what": "Framed opening, frame far edge",
+   "value": 14.27,
+   "low": 14.23,
+   "high": 14.3,
+   "plane_X": -4.2,
+   "how": "Same view."
+  },
+  {
+   "key": "framed_opening_h0",
+   "what": "Framed opening, frame foot",
+   "value": 19.37,
+   "low": 19.33,
+   "high": 19.41,
+   "plane_X": -4.2,
+   "how": "Same view. The inner sill is at 19.66."
+  },
+  {
+   "key": "framed_opening_h1",
+   "what": "Framed opening, frame top",
+   "value": 20.69,
+   "low": 20.65,
+   "high": 20.72,
+   "plane_X": -4.2,
+   "how": "Same view. The inner head is at 20.35."
+  },
+  {
+   "key": "poles",
+   "what": "Number of poles",
+   "value": 3,
+   "plane_X": -4.2,
+   "how": "Butt ends at the wall: P1 (313,76) at Zr 13.99, H 23.66; P2 (278,307) at Zr 12.62, H 20.44; P3 (333,535) at Zr 14.86, H 20.29. The tips are at x 548, 625 and 640. The poles fall 2-6 px toward their tips, 0.02-0.06 tiles."
+  },
+  {
+   "key": "pole1_tip_X",
+   "what": "Upper pole, X of the tip",
+   "value": -2.13,
+   "low": -2.17,
+   "high": -2.1,
+   "plane_X": -2.13,
+   "how": "X_tip = -4.2 x (791 - 548)/(791 - 313). The root is assumed on X -4.2; the pole is 2.07 long."
+  },
+  {
+   "key": "pole2_tip_X",
+   "what": "Middle pole (H about 20.4, nearer), X of the tip",
+   "value": -1.36,
+   "low": -1.4,
+   "high": -1.32,
+   "plane_X": -1.36,
+   "how": "X_tip = -4.2 x (791 - 625)/(791 - 278). The pole is 2.84 long."
+  },
+  {
+   "key": "pole3_tip_X",
+   "what": "Lower-far pole (H about 20.3), X of the tip",
+   "value": -1.39,
+   "low": -1.42,
+   "high": -1.35,
+   "plane_X": -1.39,
+   "how": "X_tip = -4.2 x (791 - 640)/(791 - 333). The pole is 2.81 long."
+  },
+  {
+   "key": "man_in_red_Zr",
+   "what": "Man in red: depth where he stands (assumed)",
+   "value": 7.4,
+   "low": 6.4,
+   "high": 8.3,
+   "how": "His feet are hidden. Assumption: he stands on the landing with the centre of his body (x about 222) at X -3.35, just inside the parapet's inner face (-3.07); that gives ze 13.36. If he were as tall as the figure in the street (about 4.5), he would be at Zr 6.3-6.5 with his body centre on the parapet. Any Zr below 8.2 puts his right shoulder (x 298) inside the parapet's thickness."
+  },
+  {
+   "key": "man_in_red_H",
+   "what": "Man in red: level he stands on",
+   "value": 4.98,
+   "low": 4.98,
+   "high": 4.98,
+   "how": "Assumed to be the landing."
+  },
+  {
+   "key": "man_in_red_head_top_H",
+   "what": "Man in red: top of the hat",
+   "value": 10,
+   "low": 9.5,
+   "high": 10.4,
+   "how": "The hat top is at y 1302: H = 4.19 + 989 x ze/2269 with the assumed depth. That makes him 5.0 tall above the landing (4.6-5.4 across the range)."
+  },
+  {
+   "key": "child_Zr",
+   "what": "Child: depth where he stands",
+   "value": 5.2,
+   "low": 5.13,
+   "high": 5.35,
+   "how": "The soles meet the top riser's edge (y 2128), so he stands at or just behind Zr 5.14, at X about -3.3 (x 95-130). His hand is laid over the box's near face, so he is no deeper than about 5.3."
+  },
+  {
+   "key": "child_head_top_H",
+   "what": "Child: top of the bonnet",
+   "value": 6.76,
+   "low": 6.72,
+   "high": 6.82,
+   "how": "y 1766 at Zr 5.14-5.3 gives 6.75-6.80, so the child is about 1.8 tall above the landing at 4.98."
+  }
+ ],
+ "comparison": [
+  "Agree within ranges (my value / drawing): brick face X -2.84 / -2.84; block far end 7.10 / 7.10; landing 4.98 / 4.98; box top 7.50 / 7.507; coping top 7.70 / 7.693; coping out 0.107 / 0.11; parapet near end 5.14 / 5.13, thickness 0.23 / 0.233; risers seen 6 / 6; rise 0.362 / 0.37; going 0.474 / 0.48; window frame 5.41-6.60 x 2.87-3.57 / 5.42-6.58 x 2.87-3.57, 3 bars / 3 spikes; opening under the stair 3.55-5.20 / 3.54-5.19, springing 1.93 / 1.90; panel 5.71-6.69 x 5.28-7.20 / 5.72-6.68 x 5.30-7.20; stone far corner 15.50 / 15.46; red band 1 bottom 11.47 / 11.44; lower cornice projection 0.37 / 0.40; sunk field depth 0.10 / 0.10; bays on X -4.30: 6.87 (6.85, seen from 7.19)-9.32 / 6.89-9.325 and 10.91-13.61 / 10.9-13.58; bay heads 15.21 / 15.20-15.23; pier top 15.91 / 15.90; red band 2 15.94-16.47 / 15.93-16.47; main cornice bottom 16.50 / 16.47, top 16.80 / 16.89, projection 0.57 / 0.59; dovecote X -4.2 / -4.2, near 11.80 / 11.82, far 15.42 / 15.46; holes 21.08-21.46 and 22.50-23.14 / 21.09-21.46 and 22.5-23.14; framed opening 13.13-14.27 x 19.37-20.69 / 13.13-14.26 x 19.34-20.66; 3 poles, tips X -2.13 / -2.12, -1.36 / -1.35, -1.39 / -1.37, roots within 0.06; child bonnet 6.76 / 6.79 (1.81 above the landing), child Zr 5.2 / 5.25.",
+  "coping_far_Zr: 7.38 (7.32-7.44) / 7.47. They differ by 0.09: about 1.5 px in the end of the top member (x 326 against 327.5), plus a plane of -2.733 against -2.743. Both readings have the top member running on 0.3-0.4 past the box's far end (7.10).",
+  "lower_cornice_bottom_H: 11.68 (11.62-11.74) / 11.565 (bottom of the soffit; the red band's top at X -4.155). lower_cornice_top_H: 11.86 (11.76-11.95) / 11.77. Both read the same painted lines. I took the red band as flush and the far-end silhouette's foot at x 352 as the cornice running about 0.25 past the corner. The drawing takes the band as standing 0.045 proud, so its outer corner falls at x 351 with the end flush at 15.46; that lowers the same line by 0.08 and gives p 0.40 and top 11.77. The drawing's reading needs no overrun at the end and is probably the better one. My flush-end variant gives 11.75 and 0.42, close to the drawing.",
+  "man_in_red: Zr 7.4 (6.4-8.3) / 6.50; head top 10.0 (9.5-10.4) / 9.55. The drawing's values lie inside my wide range, but the central values differ by assumption: the drawing puts his eye 4.2 above the landing, I put his body centre just inside the parapet. At the drawing's Zr 6.5 his painted width (x 143-298) spans X -3.55 to -2.71, so his right side is inside the parapet and even outside the street face (-2.84).",
+  "under_open_head: the drawing gives the head a segmental arch with its crown at 2.29, by rule. The picture shows only the springing (1.90-1.93) and the wing hides the rest, so this is a drawn choice. A flat head at about 1.93 fits what is visible equally well.",
+  "first_riser_Zr: -1.0 (-1.3 to -0.5) / -0.59 (13 risers). The two ranges overlap; the difference is 14 against 13 rises (the measured mean gives 13.8).",
+  "pier_top_H: the same line reads 15.62 on X -4.2 and 15.91 on the sunk plane. The drawing uses the sunk plane, 15.90, which agrees with mine. A comparison made on X -4.2 would show a false difference of 0.3."
+ ],
+ "notes": [
+  "Coping: it stands out 0.11 from the street face, yet its top member runs 0.3-0.4 past the box's far end (box at 7.10, top member to 7.38-7.47). A coping that returned square around the corner would end at about 7.21. The painter may have overrun the end.",
+  "Lower cornice far end: the foot of the silhouette (x 352) lies beyond the stone corner's line (x 346.5). Either the red band stands slightly proud (0.045) or the cornice runs about 0.25 past the corner. The picture cannot tell the two apart. For the main cornice, the projection is 0.59 with the top at 16.75 if the cut end is at the corner, or 0.52 with the top at 17.0 if the cornice wraps around the corner.",
+  "Plane of the stone front: X -4.2 comes from the brief. Its foot is hidden by the block and the wing, so nothing fixes it. Every depth and height on that wall and on the dovecote (Zr + 5.953, H - 4.19) scales with |X|/4.2. The dovecote's plane is tied to the stone front only by their common far corner line (x about 346).",
+  "Upper storey: the field between the near pier (edge at 6.85) and the far pier (from about 13.5-13.6) is sunk by about 0.10. The near pier hides the first 0.35 of bay 1's frame. The bays' bottoms are hidden behind the lower cornice: the field is seen only from 12.80 up.",
+  "Man in red: no depth below Zr 8.2 keeps his whole body clear of the parapet's thickness (X -3.07 to -2.84). At a normal size he would be at Zr 6.3-6.5 and overlap the parapet. Fully behind it, he is 5.0-5.4 tall. The figure in the brown robe in the street (feet at y about 2645, hat at y about 2260) is about 4.6 tall if he stands on the pavement level, or about 3.5 on the raised level seen beyond the corner. The man in red is painted large, or the parapet geometry is not consistent with him.",
+  "Child: about 1.8 tall above the landing, against an adult of 4.5-5. He stands at the very head of the stair: the soles touch the riser edge and his hand is laid over the box's near face.",
+  "Stair: the mean rise (0.362) does not divide the landing height (4.98) into a whole number of rises (13.8). Either 13 rises of 0.383 or 14 of 0.356 fits within the reading error. The slab ends are about 0.6 long against a going of 0.47, so the slabs lap 0.1-0.2 under one another.",
+  "Opening under the stair: only its near springing is seen (H 1.92-1.95 at Zr 3.55). The wing hides the head and also the top of block B's lit face seen through the opening.",
+  "The window bars are three level, tapered spikes from the near jamb, not a full grille. The lit right half of the opening is the far reveal of a thick wall.",
+  "Poles: assuming their butt ends sit at the dovecote wall, they stand out 2.07, 2.84 and 2.81. All three drop slightly toward the tip (0.02-0.06), so they are not quite level.",
+  "Ground beyond the corner: the floor next to the stone front's far corner (around the brown-robed figure, y about 2650) is not at the near pavement's level. The street rises by steps there, so the stone front's foot at H 0 is only an assumption.",
+  "Not on the side view: the dovecote's frontal (near) face has a square opening with a dove at H 21.18-21.53, X -4.83 to -4.44, on the same level as the row of five holes, which supports that row's height."
+ ]
+}
