@@ -201,24 +201,23 @@ decide("The lighter salmon panels in the bays", "panels on the wall (main sessio
 # ------------------------------------------------------------------ dovecote storey (dovecote report)
 DV_NEAR, DV_FAR = 11.82, FAR
 EAVES_N, EAVES_F = 21.84, 21.78
-RAKE = DV["dv_roof_far_rake"]["zh"]              # (15.46, 21.78) -> (14.12, 24.22)
-SLOPE = (RAKE[1][1] - RAKE[0][1]) / (RAKE[0][0] - RAKE[1][0])     # 1.82 (61 degrees)
-RIDGE_Z = (DV_NEAR + DV_FAR) / 2
-RIDGE_H = EAVES_F + SLOPE * (DV_FAR - RIDGE_Z)  # about 25.1 if symmetric
+RIDGE_Z, RIDGE_H = 14.13, 24.20                   # apex of the gable on the wall plane: painted, 13 px below the picture's top edge (Prompt 22)
+SLOPE = (RIDGE_H - EAVES_F) / (DV_FAR - RIDGE_Z)  # 1.82 (61 degrees), the far rake
+SLOPE_N = (RIDGE_H - EAVES_N) / (RIDGE_Z - DV_NEAR)     # 1.02 (46 degrees), the near rake
 decide("Plane of the dovecote storey", "any X along the sight lines (its own edges cannot tell); flush with the stone front X -4.2; set forward to the cornice's edge X -3.61 "
        "(then Zr 9.33-12.45, eaves 19.4)", "flush, X -4.2: Zr 11.82-15.46", "Its far corner is the same pixel column (x 346) as the stone front's far corner; "
        "with any other plane the two would part. It moves with the stone front if that plane is changed.")
-decide("Roof of the dovecote", "edge of the roof stopping at (15.42, 22.14) (main session); a gable across the storey whose far rake runs down to the eaves at "
-       "(15.46, 21.78) (dovecote report)", f"gable: far rake as painted, slope {SLOPE:.2f} (61 degrees); near rake and ridge (Zr {RIDGE_Z:.2f}, H {RIDGE_H:.1f}) by symmetry, dashed",
-       "The ochre strip reaches down to 21.78 at the far corner, level with the front eaves band (21.84): both ends of the storey have their eaves at one height. "
-       "A near slope like the far one lies almost wholly above the picture's top edge (all but its first 0.2, where the front eaves band is painted), "
-       "which is why only the far slope is painted.")
-decide("Chain-patterned brown band along the top edge over the dovecote", "a painted border (dovecote report, first drawing); the dovecote's front eaves band "
-       "(verification)", "the front eaves band of the dovecote: level over its white front face (lower edge 21.84 at the near corner), running on past the near corner "
-       "toward the street to about X -3.49 on the frontal plane Zr 11.82 (lower edge 21.85-21.94), where it meets the verge board; drawn end-on, dashed, 0.1 thick (assumed)",
-       "It carries a chain ornament and stops exactly at the dovecote's outline (at the main cornice on the left, at the verge board on the right, meeting it in an L); "
-       "nothing like it runs over the sky. On the side face's own plane its lower edge would rise about 1 in 1, which fits no line of a wall; on the frontal plane "
-       "Zr 11.82 it is level within 0.09.")
+decide("Roof of the dovecote", "edge of the roof stopping at (15.42, 22.14) (main session); far rake painted, near rake and a ridge at (13.64, 25.09) by symmetry, "
+       "above the picture's top edge (dovecote report, first drawing); both rakes painted, apex just inside the picture (Prompt 22)",
+       f"the gable as painted: near rake from (11.82, 21.84) to the apex ({RIDGE_Z}, {RIDGE_H:.2f}), slope {SLOPE_N:.2f}; far rake down to (15.46, 21.78), slope {SLOPE:.2f}",
+       "The lower edge of the brown band is level over the white front face and bends exactly at the near corner (x 255 px); from there it runs dead straight (rms 0.2 px) over the "
+       "grey side wall and meets the far rake at x 316.8 px. On the wall plane that is a near slope that ends on the far rake: (14.13, 24.20) lies on both. The brick tower "
+       "behind shows the same roof whole: scalloped tile ends over its front, a tiled near slope narrowing to the ridge, an ochre underside on the far slope only. "
+       "A symmetrical gable would put the apex at Zr 13.64, H 25.1 (y -130 px), 147 px above the edge of the painted surface; nothing of it is painted.")
+decide("Chain-patterned brown band along the top edge over the dovecote", "a painted border (dovecote report, first drawing); an eaves band on the front (verification); "
+       "the tiled near slope of the roof (Prompt 22)", "the near slope: the chain is the row of tile ends over the front face, the part over the side wall is the edge of the tiles "
+       "(verge) with their joints; drawn 0.14 thick over the near rake, its top cut by the picture's edge (dashed)",
+       "It stops at the dovecote's outline at both ends, shows curved tile joints, and has the same form as the roof of the brick tower behind.")
 decide("Brick tower beyond the far corner", "part of the left building; another building", "another building, not drawn",
        "The coping of the terrace over the gate (Zr 31.8) runs unbroken in front of its base (dovecote report).")
 
@@ -227,7 +226,7 @@ HID = behind(BLOCK_FAR, BRICK_X, STONE_X)      # 13.35: in the painting the ston
 E = []
 ALL = ("main", "stair", "window", "parapet", "upper", "dovecote", "small")
 RED, BRICK, STONE, MARBLE, SLAB = [205, 120, 80, 120], [205, 110, 80, 40], [236, 232, 222], [150, 165, 95, 120], [200, 200, 196, 150]
-FIELD, PIERC, PLASTER = [215, 135, 95, 70], [170, 160, 120, 40], [225, 225, 228, 60]
+FIELD, PIERC, PLASTER = [215, 135, 95, 70], [170, 160, 120, 40], [205, 205, 208, 90]
 SRC = {"stair": "stair report", "stone": "stone report", "dovecote": "dovecote report"}
 
 
@@ -274,7 +273,10 @@ part("stone_foot", "Stone front: foot and lowest part of the far corner (hidden 
 part("stone_edge", "Stone front at the picture's left edge", "wall", "line", [(ZS, 7.693), (ZS, top(ZS))], STONE_X, seen="none", no_overlay=1, layers=("main", "upper"),
      note="Not an end of the building: the picture stops here (Zr 6.58 on X -4.2).")
 from_report("stone", "crack_lower", layers=("main",))
-from_report("stone", "small_boss", layers=("main",))
+part("wall_marks", "Stone front: round pits or studs (one mark each)", "band", "points",
+     [(14.19, 1.08), (14.15, 2.38), (14.71, 4.09), (14.58, 5.69), (14.49, 6.68), (14.49, 7.61), (13.94, 7.88), (8.46, 11.03), (8.98, 10.71)], STONE_X, conf="medium",
+     src="stone report small_boss; verification F03", layers=("main",), no_overlay=1,
+     note="About 0.05 across, light on one side and dark on the other; the stone also carries short slanting tool marks everywhere. The last two are chipped joints. The clearest ones only.")
 member("band1", "Red band under the lower cornice", "band", STONE_X + BAND1[2], BAND1[0], BAND1[1], RED, "stone report red_band_lower", conf="medium",
        note="0.125 high, standing out 0.045 (0.034-0.047). On the wall plane it reads 11.50-11.65. The picture's left edge cuts it at 6.45.")
 member("c1_soffit", "Lower cornice: fillet and ogee soffit (seen from below)", "moulding", STONE_X + 0.2, C1_SOFFIT, C1_CORONA, STONE, "stone report lower_cornice_fillet, lower_cornice_soffit",
@@ -282,29 +284,29 @@ member("c1_soffit", "Lower cornice: fillet and ogee soffit (seen from below)", "
 member("c1_corona", "Lower cornice: corona front", "moulding", STONE_X + C1_OUT, C1_CORONA, C1_TOP, STONE, "stone report lower_cornice_corona", conf="high",
        note="Stands out 0.40 (0.38-0.42), 0.15 high; level from Zr 7 to 16.5. Its top is never seen. The picture's left edge cuts it at 5.39.")
 # upper storey: the near and far piers in the wall plane, the field between them sunk 0.10 (bays and middle pier)
-rect("pier0", "Upper storey: near pier (only its far part, at the picture's edge)", "pier", (ZS, C1_TOP, UP[0], PIER_TOP), STONE_X, fill=PIERC, conf="high", src="stone report pier_0",
+rect("pier0", "Upper storey: near pier (only its far part, at the picture's edge)", "pier", (ZS, C1_TOP, UP[0], PIER_TOP), STONE_X, fill=PIERC, seen="part", conf="high", src="stone report pier_0",
      layers=UPPER, note="Its near part is outside the picture.")
-rect("field", "Upper storey: field sunk 0.10 behind the piers", "wall", (UP[0], C1_TOP, UP[3], FIELD_TOP), SUNK_X, nofill=1, width=2, conf="medium", src="stone report sunk_field",
+rect("field", "Upper storey: field sunk 0.10 behind the piers", "wall", (UP[0], C1_TOP, UP[3], FIELD_TOP), SUNK_X, nofill=1, width=2, seen="part", conf="medium", src="stone report sunk_field",
      layers=UPPER, note="Bays and middle pier in one plane set back 0.10 (0.094-0.112). Its foot is hidden behind the lower cornice (seen from 12.77).", no_overlay=1)
 rect("soffit_field", "Underside of the frieze over the sunk field", "band", (UP[0], FIELD_TOP, UP[3], PIER_TOP), SUNK_X, conf="medium", src="stone report soffit_over_sunk_field",
      layers=UPPER, fill=[110, 63, 43, 160], no_overlay=1)
 for i, ((a, b), (o0, o1, oh)) in enumerate(zip((BAY1, BAY2), (OPEN1, OPEN2))):
     n = i + 1
-    rect(f"bay{n}", f"Upper storey: red field of bay {n}", "frame", (a, C1_TOP, b, FIELD_TOP), SUNK_X, fill=FIELD, conf="medium", src=f"stone report bay_{n}", layers=UPPER,
+    rect(f"bay{n}", f"Upper storey: red field of bay {n}", "frame", (a, C1_TOP, b, FIELD_TOP), SUNK_X, fill=FIELD, seen="part", conf="medium", src=f"stone report bay_{n}", layers=UPPER,
          note=f"{b - a:.2f} wide on the sunk plane. Its foot is hidden behind the lower cornice.")
     rect(f"open{n}", f"Bay {n}: tall opening (window or deep niche)", "opening", (o0, SEEN1S, o1, oh), SUNK_X, seen="part", conf="medium", src=f"stone report bay_{n}_opening" if n == 1 else "stone report bay_2_opening",
          layers=UPPER, note=f"{o1 - o0:.2f} wide, head {oh}; at least 0.29 deep behind the bay face; foot hidden (below 12.77); its back is never seen.")
     part(f"open{n}_hidden", f"Bay {n}: opening, foot hidden behind the lower cornice", "opening", "polygon", [(o0, SEEN1S), (o0, C1_TOP), (o1, C1_TOP), (o1, SEEN1S)], SUNK_X,
          seen="none", conf="low", open=1, nofill=1, no_overlay=1, layers=UPPER)
-    part(f"reveal{n}", f"Bay {n}: far reveal of the opening, edge-on (lit salmon panel in the painting)", "frame", "line", [(o1, SEEN1S), (o1, oh)], SUNK_X - 0.29, conf="medium",
+    part(f"reveal{n}", f"Bay {n}: far reveal of the opening, edge-on (lit salmon panel in the painting)", "frame", "line", [(o1, SEEN1S), (o1, oh)], SUNK_X, conf="medium",
          src=f"stone report bay_{n}_far_reveal" if n == 1 else "stone report bay_2_opening", layers=UPPER, no_overlay=1,
          note="A face square to the wall at Zr " + f"{o1}" + ", from X -4.30 to at least -4.59.")
     part(f"head{n}", f"Bay {n}: head of the opening", "frame", "line", [(o0, oh), (o1, oh)], SUNK_X, conf="medium", width=1, src="stone report bay heads", layers=UPPER)
-rect("pier1", "Middle pier (sunk with the bays)", "pier", (PIER1[0], C1_TOP, PIER1[1], FIELD_TOP), SUNK_X, fill=PIERC, conf="medium", src="stone report pier_1", layers=UPPER,
+rect("pier1", "Middle pier (sunk with the bays)", "pier", (PIER1[0], C1_TOP, PIER1[1], FIELD_TOP), SUNK_X, fill=PIERC, seen="part", conf="medium", src="stone report pier_1", layers=UPPER,
      note="1.58 wide. Its painted courses lie on the same lines to V as the outer piers' courses, so on the sunk plane they come out 0.25 higher (an inconsistency).")
 part("pier2_side", "Far pier: its near side face (lit return of the sinking), edge-on", "pier", "line", [(UP[3], SEEN1), (UP[3], PIER_TOP)], STONE_X, conf="medium",
      src="stone report far_pier_side_face", layers=UPPER, note="Frontal face at Zr 13.58 from X -4.2 to -4.30; its painted near edge leans, 13.53 at H 13 to 13.65 at 15.5.")
-rect("pier2", "Upper storey: far (corner) pier", "pier", (UP[3], C1_TOP, FAR, PIER_TOP), STONE_X, fill=PIERC, conf="high", src="stone report far_pier", layers=UPPER,
+rect("pier2", "Upper storey: far (corner) pier", "pier", (UP[3], C1_TOP, FAR, PIER_TOP), STONE_X, fill=PIERC, seen="part", conf="high", src="stone report far_pier", layers=UPPER,
      note="1.88 wide; bed joints 12.93, 13.42, 13.90, 14.62, 15.18.")
 member("frieze", "Red frieze under the main cornice", "band", STONE_X, FRIEZE[0], FRIEZE[1], RED, "stone report frieze_red; dovecote report band2_end", conf="high",
        note="Flush with the pier faces, 0.54 high, plain.")
@@ -315,35 +317,37 @@ member("c2_cyma", "Main cornice: ogee soffit (seen from below)", "moulding", STO
 member("c2_corona", "Main cornice: corona front", "moulding", STONE_X + C2_OUT, C2_CORONA, C2_TOP, STONE, "stone report main_cornice_corona", conf="high",
        note="Stands out 0.59 (0.56-0.60), 0.26 high; level from Zr 9.5 to 17.8. The picture's top edge cuts its lower arris at 6.46, its top arris at 6.72. Its top is never seen.")
 # hidden parts of the stone front in the painting (outlines on the wall plane; masonry continued by rule there)
-HID_BLOCK = [(BLOCK_FAR, 0.0), (HID, 0.0), (HID, 9.3), (14.55, 9.3), (14.55, 9.6), (ZS, 9.6), (ZS, COP_TOP), (BLOCK_FAR, COP_TOP)]
+# (stone report: the block hides from Zr 9.17 on, the landing's front below H 5.1-5.3 nearer than that; the rest is covered by the people, below)
+HID_BLOCK = [(ZS, 0.0), (ZS, 5.1), (9.17, 5.3), (9.17, 9.0), (11.2, 9.55), (14.55, 9.55), (14.55, 9.3), (HID, 9.3), (HID, 0.0)]
 part("hid_block", "Stone front hidden in the painting by the stair block and its coping", "hidden", "polygon", HID_BLOCK, STONE_X, seen="none", conf="medium", nofill=1,
-     src="stone report hidden_stair_block", no_overlay=1, layers=("main",), note="In the side view this wall is not behind the block; the painting shows the block here. Courses continued by rule.")
+     src="stone report hidden_stair_block", no_overlay=1, layers=(), note="In the side view this wall is not behind the block; the painting shows the block here. Courses continued by rule.")
 from_report("stone", "hidden_wing", id="hid_wing_stone", nofill=1, no_overlay=1, layers=("main",))
 
 # ---- dovecote storey (X -4.2)
-DV_TOP_N = top(DV_NEAR)                            # 22.0: the picture's top edge at the near corner
-RAKE_CUT = (top_z(RAKE[1][1]), RAKE[1][1])
-# where the far rake meets the picture's top edge: solve EAVES_F + SLOPE (FAR - z) = top(z)
-_a = (elev.VY - elev.PAINTED[1]) / elev.D
-Z_RC = (EAVES_F + SLOPE * DV_FAR - elev.EYE_H - _a * elev.Z0) / (SLOPE + _a)
-H_RC = top(Z_RC)
-part("dv_wall", "Dovecote storey: side face, as painted", "wall", "polygon", [(DV_NEAR, EAVES_N), (DV_NEAR, SEEN2), (DV_FAR, SEEN2), (DV_FAR, EAVES_F), (Z_RC, H_RC)], STONE_X,
-     conf="high", open=1, fill=PLASTER, src="dovecote report dv_side_seen", layers=DOVE,
-     note="Grey plaster, flush with the stone front (its far corner is the stone front's far corner). Seen from 19.0 up to the picture's top edge and the far rake.")
+part("dv_wall", "Dovecote storey: side face with its gable, as painted", "wall", "polygon",
+     [(DV_NEAR, SEEN2), (DV_NEAR, EAVES_N), (RIDGE_Z, RIDGE_H), (DV_FAR, EAVES_F), (DV_FAR, SEEN2)], STONE_X,
+     conf="high", open=1, fill=PLASTER, src="dovecote report dv_side_seen; gable: Prompt 22", layers=DOVE,
+     note="Grey plaster, drawn flush with the stone front (its far corner is on the stone front's far corner line). Seen from 19.0 up to both rakes.")
 part("dv_foot", "Dovecote storey: foot hidden behind the main cornice", "wall", "polygon", [(DV_NEAR, SEEN2), (DV_NEAR, C2_TOP), (DV_FAR, C2_TOP), (DV_FAR, SEEN2)], STONE_X,
      seen="none", conf="medium", open=1, nofill=1, no_overlay=1, src="dovecote report dv_side_foot", layers=DOVE,
      note="Taken to stand on the main cornice, foot at about 16.9; its top surface is never seen.")
-part("dv_above", "Dovecote storey: near corner and gable above the picture's top edge (by symmetry)", "roof", "line",
-     [(DV_NEAR, EAVES_N), (RIDGE_Z, RIDGE_H), (Z_RC, H_RC)], STONE_X, seen="none", conf="low", no_overlay=1, layers=DOVE,
-     src="dovecote report dv_roof_near_rake", note="Not painted: the near slope like the far one, ridge at mid-length.")
-part("dv_rake", "Dovecote roof: far rake (underside of the far slope meets the side wall)", "roof", "line", [(DV_FAR, EAVES_F), (Z_RC, H_RC)], STONE_X, conf="medium",
-     src="dovecote report dv_roof_far_rake", layers=DOVE, width=3, note=f"Slope {SLOPE:.2f} (61-63 degrees), from the far eaves corner to the picture's top edge.")
+TILES = 0.14                                       # height of the tile layer seen over the near rake (0.16 at the corner, 0.12 at the apex: the picture ends there)
+part("dv_tiles", "Dovecote roof: tiled near slope, edge of the tiles", "roof", "polygon",
+     [(DV_NEAR - 0.1, EAVES_N - 0.1 * SLOPE_N), (RIDGE_Z, RIDGE_H), (RIDGE_Z, RIDGE_H + TILES), (DV_NEAR - 0.1, EAVES_N - 0.1 * SLOPE_N + TILES)], STONE_X, seen="part", conf="medium",
+     src="Prompt 22", layers=DOVE, no_overlay=1, dash=1, fill=[165, 100, 70, 150],
+     note="Its lower edge is painted; its top is cut by the picture's top edge, so the layer may be thicker. The overhang of the tile ends beyond the front face (0.1) is assumed.")
+part("dv_rake_near", "Dovecote roof: near rake (the tiles meet the side wall)", "roof", "line", [(DV_NEAR, EAVES_N), (RIDGE_Z, RIDGE_H)], STONE_X, conf="high",
+     src="Prompt 22", layers=DOVE, width=3, note=f"Slope {SLOPE_N:.2f} (46 degrees); straight to 0.2 px in the painting.")
+part("dv_rake", "Dovecote roof: far rake (underside of the far slope meets the side wall)", "roof", "line", [(DV_FAR, EAVES_F), (RIDGE_Z, RIDGE_H)], STONE_X, conf="medium",
+     src="dovecote report dv_roof_far_rake", layers=DOVE, width=3, note=f"Slope {SLOPE:.2f} (61-63 degrees), from the far eaves corner to the apex.")
 # verge board: stands 0.26-0.37 out toward the street; drawn 0.12 high above the rake
 VB = 0.12 * np.hypot(1, SLOPE)
 part("dv_verge", "Dovecote roof: verge board over the far rake (0.26-0.37 out)", "roof", "polygon",
-     [(DV_FAR, EAVES_F), (Z_RC, H_RC), (top_z(H_RC + VB) if top_z(H_RC + VB) < Z_RC else Z_RC, min(H_RC + VB, top(Z_RC))), (DV_FAR, EAVES_F + VB)], -3.9, conf="low",
-     src="dovecote report dv_verge", layers=DOVE, no_overlay=1, note="Ochre underside and a reddish board about 0.1 thick, standing out 0.26 at the eaves, 0.37 at the picture's edge.")
-from_report("dovecote", "dv_purlin_ends", id="dv_blocks", name="Dovecote roof: eight block ends under the verge", layers=DOVE)
+     [(DV_FAR, EAVES_F), (RIDGE_Z, RIDGE_H), (RIDGE_Z, RIDGE_H + VB), (DV_FAR, EAVES_F + VB)], -3.9, conf="low",
+     src="dovecote report dv_verge", layers=DOVE, no_overlay=1, note="Ochre underside and a reddish edge about 0.1 thick, standing out 0.26 at the eaves, 0.37 at the top. Its height above the rake is not seen.")
+for k, (z, h) in enumerate(SE["dovecote"]["purlin_ends"]["values"]):
+    rect(f"dv_block{k + 1}", "Dovecote roof: block end under the far slope", "roof", (z - 0.075, h - 0.05, z + 0.075, h + 0.05), STONE_X, width=1, conf="medium", fill=[190, 140, 60],
+         src="dovecote report dv_purlin_ends", layers=DOVE, note="One of eight, about 0.1 high and 0.12-0.2 long, as they appear on the wall plane; spacing 0.50 at the top to 0.22 at the foot.")
 for i in range(1, 6):
     from_report("dovecote", f"dv_hole{i}", layers=DOVE, fill=[70, 70, 75])
 from_report("dovecote", "dv_hole_upper", layers=DOVE, fill=[70, 70, 75])
@@ -365,6 +369,19 @@ for i, (z, h, xt) in enumerate(POLES):
          note=f"Fixed in the side face at (Zr {z}, H {h}); its tip at X {xt}: length {xt - STONE_X:.2f}. Thickness {2 * rad:.2f} at the wall, tapering to 0.04. "
               + {1: "One dove on it.", 2: "Three doves on it.", 3: "Three doves on it."}[n])
     part(f"pole{n}_root", f"Pole {n}: fixing point", "pole", "points", [(z, h)], STONE_X, conf="high", src=f"dovecote report pole{n}", layers=("main",))
+
+# the doves on the poles: painted from the front; from the street only their heights are known
+def dove(z, h0, h1, L=0.72):
+    """A sitting bird in profile, L long, from h0 (feet on the pole) to h1 (top of the head): a schematic outline."""
+    s = [(-.36, .02), (-.28, .16), (-.12, .34), (.04, .62), (.10, .86), (.17, 1.0), (.26, .97), (.30, .88), (.36, .84), (.29, .78), (.30, .55), (.24, .28), (.12, .08), (.02, .0), (-.12, .05)]
+    return [(z + a * L / 0.72, h0 + b * (h1 - h0)) for a, b in s]
+
+
+for n, (z, h, xt) in enumerate(POLES, 1):
+    h1, what = {1: (24.14, "one dove, H 23.55-24.14"), 2: (20.91, "three doves, H 20.2-20.9, the outermost with raised wings to 21.27"), 3: (20.76, "three doves, H 20.1-20.76")}[n]
+    part(f"doves{n}", f"Doves on pole {n}: {what}", "hidden", "polygon", dove(z, h + 0.05, h1), xt - 0.6, seen="part", conf="low", dash=1, fill=[225, 225, 215, 170],
+         no_overlay=1, src=f"dovecote report doves_pole{n}", layers=DOVE,
+         note="Height as painted; the outline in the side view is schematic (the painting shows the birds across the pole, not from the street). Birds on one pole stand behind one another here.")
 
 # ---- brick stair block, in front (X -2.84)
 BLOCK = [tuple(p) for p in ST["block_outline"]["zh"]]
@@ -406,9 +423,7 @@ rect("box", "Parapet: stone box on the landing (street face)", "pier", BOX, BRIC
 part("box_base", "Parapet box: joint over its base course", "band", "line", [(BOX[0], BOX_BASE), (BOX[2], BOX_BASE)], BRICK_X, conf="high", src="stair report box_base", layers=LOW)
 part("box_cap", "Parapet box: joint under its top course", "band", "line", [(BOX[0], BOX_CAP), (BOX[2], BOX_CAP)], BRICK_X, conf="high", src="stair report box_top", layers=LOW)
 rect("panel", "Parapet box: sunk marble panel (no frame moulding)", "relief", PANEL, BRICK_X, fill=MARBLE, conf="high", src="stair report box_panel", layers=LOW,
-     note="Opening in the face 0.96 x 1.90; sunk about 0.03 (the lit strip 6.55-6.68 is its far reveal). Stiles 0.59 and 0.42: not centred.")
-part("panel_reveal", "Parapet box: lit far reveal of the panel", "frame", "line", [(6.55, PANEL[1]), (6.55, PANEL[3])], BRICK_X, width=1, conf="high", src="stair report box_panel",
-     layers=("main", "stair", "parapet"), no_overlay=1)
+     note="Opening in the face 0.96 x 1.90; sunk about 0.03 (the lit strip that the painting shows at 6.55-6.68 on this plane is its far reveal, edge-on in a square view). Stiles 0.59 and 0.42: not centred.")
 rect("cop_fillet", "Coping: bottom fillet", "moulding", (BOX[0], 7.507, BLOCK_FAR, 7.528), -2.826, fill=STONE, width=1, conf="medium", src="stair report coping_fillet", layers=LOW)
 rect("cop_cyma", "Coping: curved member", "moulding", (BOX[0], 7.528, 7.2, 7.627), -2.79, fill=STONE, width=1, conf="medium", src="stair report coping_cyma", layers=LOW)
 rect("cop_fascia", "Coping: top member (fascia)", "moulding", (BOX[0], 7.627, COP_FAR, COP_TOP), -2.728, fill=STONE, conf="medium", src="stair report coping_fascia", layers=LOW,
@@ -419,29 +434,47 @@ from_report("stair", "coping_far_end", layers=("main", "stair", "parapet"), no_o
 from_report("stair", "wing", id="hid_wing", nofill=1, no_overlay=1, layers=("main", "stair"))
 
 # ---- the people on the landing: outlines at the depths the stair report gives (widths in Zr assumed)
-PEOPLE = [("child", "Child", [215, 160, 140, 110], lambda z, h: BOX[0] - z),
-          ("friar1", "Friar 1", [190, 185, 170, 130], lambda z, h: h - COP_TOP),
-          ("friar2", "Friar 2", [170, 165, 150, 130], lambda z, h: h - COP_TOP),
-          ("man_red", "Man in red", [215, 80, 60, 120], lambda z, h: h - COP_TOP)]
-for pid, pname, tint, seen_f in PEOPLE:
-    e = ST[pid]
-    poly = [tuple(p) for p in e["zh"]]
-    part(pid + "_hidden", pname + ": hidden in the side view by the parapet", "person", "polygon", poly, BRICK_X, seen="none", conf="low", nofill=1, no_overlay=1,
+def moved(poly, z_old, z_new, foot=LANDING):
+    """An outline given at depth z_old, taken to z_new: the painted heights above the eye's level scale with the distance; the feet stay on the landing."""
+    k = (z_new + elev.Z0) / (z_old + elev.Z0)
+    return [(z - z_old + z_new, h if abs(h - foot) < 1e-6 else elev.EYE_H + (h - elev.EYE_H) * k) for z, h in poly]
+
+
+def z_from_eye(y_eye, eye=4.2):
+    """Depth at which an eye painted at y_eye is `eye` above the landing."""
+    return elev.D * (LANDING + eye - elev.EYE_H) / (elev.VY - y_eye) - elev.Z0
+
+
+F1_Z, F2_Z, MAN_Z = z_from_eye(1344.5), z_from_eye(1367), z_from_eye(1381)     # 6.01, 6.30, 6.49
+# the child: shoes behind the landing's edge, body behind the box's inner edge (the box cuts the apron at x 163 px), head and hand in front of the box's near face
+CHILD = [(5.16, 4.98), (5.2, 5.41), (5.13, 5.42), (5.17, 5.85), (5.06, 6.0), (4.98, 6.04), (4.98, 6.12), (5.08, 6.15), (5.1, 6.27), (5.02, 6.37), (4.93, 6.42), (4.89, 6.58), (4.95, 6.72),
+         (5.09, 6.78), (5.23, 6.72), (5.29, 6.58), (5.25, 6.42), (5.3, 6.33), (5.5, 6.26), (5.55, 5.85), (5.66, 5.41), (5.48, 5.41), (5.46, 4.98)]
+PEOPLE = [("child", "Child", [215, 160, 140, 110], CHILD, lambda z, h: BOX[0] - z, -3.05),
+          ("friar1", "Friar 1", [190, 185, 170, 130], moved(ST["friar1"]["zh"], 6.06, F1_Z), lambda z, h: h - COP_TOP, -3.65),
+          ("friar2", "Friar 2", [170, 165, 150, 130], moved(ST["friar2"]["zh"], 6.35, F2_Z), lambda z, h: h - COP_TOP, -3.55),
+          ("man_red", "Man in red", [215, 80, 60, 120], moved(ST["man_red"]["zh"], 6.50, MAN_Z), lambda z, h: h - COP_TOP, -3.13)]
+NOTE = {"child": "Peeps round the box: the shoes meet the landing's edge from behind (Zr 5.13 or more) and the box cuts off the apron, but head and hand are painted over the box's near face, "
+                 "so they are nearer than 5.13. Top of the bonnet H 6.79, 1.81 above the landing. The outline is schematic.",
+        "friar1": f"Depth {F1_Z:.2f} from the assumption that his eyes are 4.2 above the landing. Heights as painted; he faces the street, so the outline is a front view with the painted breadth, schematic.",
+        "friar2": f"Depth {F2_Z:.2f} from the same assumption. Only his hooded face is painted; the rest of the outline is schematic.",
+        "man_red": f"Depth {MAN_Z:.2f} from the same assumption; there his right shoulder is at X -2.71, 0.13 out over the street face. Outline schematic."}
+for pid, pname, tint, poly, seen_f, px_ in PEOPLE:
+    part(pid + "_hidden", pname + ": hidden in the side view by the parapet", "person", "polygon", poly, px_, seen="none", conf="low", nofill=1, no_overlay=1,
          src=f"stair report {pid}", layers=("stair",))
-    part(pid, pname + " on the landing (outline; depth from an assumed eye height)", "person", "polygon", clip(poly, seen_f), BRICK_X, conf="low", fill=tint, width=2,
-         no_overlay=1, src=f"stair report {pid}", layers=("main", "stair"), note=e["note"])
+    part(pid, pname + " on the landing (schematic outline at the measured height; depth from an assumed eye height)", "person", "polygon", clip(poly, seen_f), px_, seen="part", conf="low",
+         fill=tint, width=2, dash=1, no_overlay=1, src=f"stair report {pid}", layers=("main", "stair"), note=NOTE[pid])
 
 # ------------------------------------------------------------------ what the picture does not show (hatched)
 STAIR_UP = [tuple(p) for p in ST["stair_outline"]["zh"]][::-1]      # (2.52, 2.75) ... (7.1, 4.98)
-H1 = 26.4
+H1 = 25.6
+EC, EB = edge(STONE_X + C1_OUT), edge(STONE_X + BAND1[2])      # 5.39 and 6.45: where the picture's left edge cuts the lower corona and the red band
 not_seen = [
-    dict(zh=[[FIRST - 0.9, -0.5], [ZB, -0.5]] + [list(p) for p in STAIR_UP[:-1]] + [[BOX[0], COP_TOP], [ZS, COP_TOP], [ZS, BAND1[0]], [5.39, BAND1[0]], [5.39, C1_TOP],
-         [ZS, C1_TOP], [ZS, H1], [FIRST - 0.9, H1]], step=11, label="left of the picture's edge:\nnot painted", label_at=[0.9, 13.5]),
-    dict(zh=[[ZS, top(ZS)], [DV_NEAR, DV_TOP_N], [DV_NEAR, EAVES_N], [RIDGE_Z, RIDGE_H], [Z_RC, H_RC], [FAR, top(FAR)], [FAR, H1], [ZS, H1]], step=11,
-         label="above the top edge\nof the picture", label_at=[9.0, 24.6]),
+    dict(zh=[[FIRST - 0.9, -0.5], [ZB, -0.5]] + [list(p) for p in STAIR_UP[:-1]] + [[BOX[0], COP_TOP], [ZS, COP_TOP], [ZS, BAND1[0]], [EB, BAND1[0]], [EB, C1_CORONA], [EC, C1_CORONA],
+         [EC, C1_TOP], [ZS, C1_TOP], [ZS, H1], [FIRST - 0.9, H1]], step=11, label="left of the picture's edge:\nnot painted", label_at=[0.9, 13.5]),
+    dict(zh=[[ZS, top(ZS)], [FAR, top(FAR)], [FAR, H1], [ZS, H1]], step=11, label="above the top edge\nof the picture", label_at=[9.0, 24.2]),
     dict(zh=[[ZS, C1_TOP], [FAR, C1_TOP], [FAR, SEEN1], [UP[3], SEEN1], [UP[3], SEEN1S], [UP[0], SEEN1S], [UP[0], SEEN1], [ZS, SEEN1]], step=5),
-    dict(zh=[[top_z(C2_TOP), C2_TOP], [FAR, C2_TOP], [FAR, SEEN2], [DV_NEAR, SEEN2], [DV_NEAR, DV_TOP_N]], step=6,
-         label="hidden behind the main cornice", label_at=[9.6, 17.6]),
+    dict(zh=[[top_z(C2_TOP), C2_TOP], [FAR, C2_TOP], [FAR, SEEN2], [top_z(SEEN2), SEEN2]], step=6,
+         label="hidden behind the main cornice", label_at=[9.9, 17.6]),
 ]
 
 # ------------------------------------------------------------------ faces for the straightened painting, each in its own plane
@@ -461,8 +494,8 @@ surfaces = [
 ]
 
 # outline of the building in the side view: the straightened painting is kept inside it
-silhouette = [[ZB, 0], [FAR, 0], [FAR, EAVES_F], [Z_RC, H_RC], [DV_NEAR, DV_TOP_N], [DV_NEAR, C2_TOP], [top_z(C2_TOP), C2_TOP], [ZS, top(ZS)], [ZS, C1_TOP], [5.39, C1_TOP],
-              [5.39, BAND1[0]], [ZS, BAND1[0]], [ZS, COP_TOP], [BOX[0], COP_TOP]] + [list(p) for p in STAIR_UP[::-1][1:]] + [[ZB, 2.75]]
+silhouette = [[ZB, 0], [FAR, 0], [FAR, EAVES_F], [RIDGE_Z, RIDGE_H], [DV_NEAR, EAVES_N], [DV_NEAR, C2_TOP], [top_z(C2_TOP), C2_TOP], [ZS, top(ZS)], [ZS, C1_TOP], [EC, C1_TOP],
+              [EC, C1_CORONA], [EB, C1_CORONA], [EB, BAND1[0]], [ZS, BAND1[0]], [ZS, COP_TOP], [BOX[0], COP_TOP]] + [list(p) for p in STAIR_UP[::-1][1:]] + [[ZB, 2.75]]
 
 
 def streak(z, h, x_tip, half=0.09):
@@ -481,14 +514,16 @@ def streak(z, h, x_tip, half=0.09):
 # places where the straightened painting shows something that is not the surface there
 false_regions = [
     dict(poly=[list(p) for p in ST["wing"]["zh"]], why="the angel's wing is in front of the brick face", fill="brick"),
-    dict(poly=[list(p) for p in HID_BLOCK], why="the stair block and its coping are in front of the stone front", fill="lower"),
+    dict(poly=[[BLOCK_FAR, 0], [HID, 0], [HID, 9.3], [14.6, 9.3], [14.6, 9.6], [ZS, 9.6], [ZS, COP_TOP], [BLOCK_FAR, COP_TOP]],
+         why="the stair block, its coping and the people are in front of the stone front", fill="lower"),
 ] + [dict(poly=SN[eid]["zh"], why="a person is in front of the stone front", fill="lower") for eid in ("hidden_monk_1", "hidden_monk_2", "hidden_man_in_red", "hidden_child")] + [
     dict(poly=SN["hidden_wing"]["zh"], why="the angel's wing is in front of the foot of the stone front", fill="lower"),
     dict(poly=[[ZS - 1, C1_TOP], [FAR, C1_TOP], [FAR, SEEN1], [UP[3], SEEN1], [UP[3], SEEN1S], [UP[0], SEEN1S], [UP[0], SEEN1], [ZS - 1, SEEN1]],
          why="the soffit of the lower cornice, seen from below, falls here on the wall plane"),
     dict(poly=[[5.0, C2_TOP], [FAR, C2_TOP], [FAR, SEEN2], [5.0, SEEN2]], why="the soffit and corona of the main cornice, seen from below, fall here on the wall plane"),
     dict(poly=[[DV_NEAR - 0.1, top(DV_NEAR - 0.1) - 0.2], [FAR + 0.2, top(FAR + 0.2) - 0.2], [FAR + 0.2, top(FAR + 0.2) + 0.1], [DV_NEAR - 0.1, top(DV_NEAR - 0.1) + 0.1]],
-         why="a painted brown border along the picture's top edge (no line of the building)"),
+         why="the brown tiles of the near slope, drawn as a part"),
+    dict(poly=[[6.5, PANEL[1]], [PANEL[2], PANEL[1]], [PANEL[2], PANEL[3]], [6.5, PANEL[3]]], why="the lit far reveal of the marble panel, edge-on in a square view"),
 ] + [dict(poly=streak(z, h, xt), why=f"displaced picture of pole {i + 1}") for i, (z, h, xt) in enumerate(POLES)]
 
 # masonry continued by rule where the painting does not show the wall
@@ -496,9 +531,9 @@ masonry = {
     "brick": {"joints_H": SE["stair"]["bed_joints"]["values"], "top": LANDING,
               "perpends": [round(ZB + 0.21 + 0.42 * k, 3) for k in range(12)],
               "note": "Bed joints as measured (47 courses). Upright joints schematic: bricks 0.42 long (0.38-0.48) in half bond."},
-    "lower": {"joints_H": SE["stone"]["bed_joints_lower"]["values"], "top": BAND1[0],
+    "lower": {"joints_H": [0.0, 0.44] + SE["stone"]["bed_joints_lower"]["values"], "top": BAND1[0],
               "perpends": [6.95, 7.95, 9.0, 10.1, 11.25, 12.45, 13.75, 15.1],
-              "note": "Bed joints as measured (28 courses beside the block). Upright joints schematic, fitted to the joints read in the top three courses "
+              "note": "Bed joints as measured (28 courses beside the block); the wing hides the wall below 0.875, two courses put there by rule. Upright joints schematic, fitted to the joints read in the top three courses "
                       "(7.05-9.44 and 12.77-14.63); the alternate courses half a block on."},
 }
 
@@ -507,10 +542,10 @@ dimensions = {
     "main": [
         dict(t="hchain", z=[ZB, UNDER[0], UNDER[2], BLOCK_FAR], at_h=0, off=30, above=False),
         dict(t="hchain", z=[FIRST, ZB, BLOCK_FAR, FAR], at_h=0, off=64, above=False),
-        dict(t="hchain", z=[UP[0], UP[1], UP[2], UP[3], FAR], at_h=C1_TOP, off=-62),
+        dict(t="hchain", z=[UP[0], UP[1], UP[2], UP[3], FAR], at_h=12.25),
         dict(t="hchain", z=[DV_NEAR, DV_FAR], at_h=SEEN2, off=36, above=False),
         dict(t="vchain", h=[0, BAND1[0], C1_TOP, FRIEZE[0], C2_TOP, EAVES_F], at_z=FAR, off=26),
-        dict(t="v", h=[0, RIDGE_H], at_z=FAR, off=92, text=f"{f2(RIDGE_H)} (ridge assumed)"),
+        dict(t="v", h=[0, RIDGE_H], at_z=FAR, off=92, text=f"{f2(RIDGE_H)} to the apex\nof the gable"),
         dict(t="vchain", h=[0, LANDING, COP_TOP], at_z=ZB, off=-40, left=True),
     ],
     "stair": [
@@ -532,7 +567,7 @@ dimensions = {
     "parapet": [
         dict(t="hchain", z=[BOX[0], PANEL[0], PANEL[2], BOX[2]], at_h=LANDING, off=24, above=False),
         dict(t="hchain", z=[BOX[0], BOX[2], COP_FAR], at_h=COP_TOP, off=-40),
-        dict(t="vchain", h=[LANDING, BOX_BASE, BOX_CAP, BOX[3], COP_TOP], at_z=COP_FAR, off=30),
+        dict(t="vchain", h=[LANDING, BOX_BASE, BOX_CAP, BOX[3], COP_TOP], at_z=COP_FAR, off=78),
     ],
     "upper": [
         dict(t="hchain", z=[ZS, UP[0], OPEN1[0], OPEN1[1], UP[1], UP[2], OPEN2[0], OPEN2[1], UP[3], FAR], at_h=12.3, off=0),
@@ -543,8 +578,8 @@ dimensions = {
     "dovecote": [
         dict(t="hchain", z=[DV_NEAR, DV_FAR], at_h=SEEN2, off=56, above=False),
         dict(t="hchain", z=[13.13, 14.26], at_h=19.34, off=20, above=False),
-        dict(t="vchain", h=[C2_TOP, SEEN2, 19.34, 20.66, 21.09, 21.46, EAVES_F], at_z=DV_FAR, off=124),
-        dict(t="v", h=[22.5, 23.14], at_z=14.0, off=10),
+        dict(t="vchain", h=[C2_TOP, SEEN2, 19.34, 20.66, 21.09, 21.46, EAVES_F, RIDGE_H], at_z=DV_FAR, off=124),
+        dict(t="v", h=[22.5, 23.14], at_z=13.6, off=-8, left=True),
     ],
 }
 
@@ -557,15 +592,15 @@ labels = {
         dict(at=[6.1, 6.2], text="parapet box\nwith marble panel", leader=[120, -10], anchor="lm"),
         dict(at=[10.2, 5.0], text="stone front, X -4.2 (a choice):\nhidden in the painting by the stair\nblock; courses continued by rule", anchor="mm", colour=[110, 110, 110]),
         dict(at=[14.4, 6.0], text="stone front,\nashlar seen", anchor="mm"),
-        dict(at=[9.0, C1_TOP], text="lower cornice, 0.40 out", leader=[30, -40], anchor="lm"),
-        dict(at=[8.27, 14.0], text="bay 1", anchor="mm", bare=1),
-        dict(at=[12.26, 14.0], text="bay 2", anchor="mm", bare=1),
+        dict(at=[12.0, 11.7], text="lower cornice, 0.40 out", leader=[-20, 34], anchor="ma"),
+        dict(at=[8.1, 15.56], text="bay 1", anchor="mm", bare=1),
+        dict(at=[12.26, 15.56], text="bay 2", anchor="mm", bare=1),
         dict(at=[9.0, C2_TOP], text="main cornice, 0.59 out", leader=[40, 40], anchor="lm"),
         dict(at=[12.4, 20.0], text="dovecote storey,\nflush with the stone front", leader=[-110, 30], anchor="rm"),
-        dict(at=[12.61, 20.38], text="three poles, end-on:\n2.08, 2.85, 2.83 long", leader=[-120, -36], anchor="rm"),
-        dict(at=[6.5, 9.4], text="man in red: fits on the\nlanding only by leaning\nover the parapet", leader=[150, -64], anchor="lm", colour=[160, 50, 40]),
+        dict(at=[12.61, 20.38], text="three poles, end-on, with doves:\n2.08, 2.85, 2.83 long", leader=[-120, -36], anchor="rm"),
+        dict(at=[6.5, 9.4], text="man in red: fits on the\nlanding only by leaning\nover the parapet", leader=[150, -26], anchor="lm", colour=[160, 50, 40]),
         dict(at=[5.25, 6.6], text="child", leader=[-60, -10], anchor="rm", colour=[150, 70, 60]),
-        dict(at=[5.7, 9.2], text="friars", leader=[-80, -20], anchor="rm", colour=[150, 70, 60]),
+        dict(at=[5.65, 9.2], text="friars", leader=[-80, -20], anchor="rm", colour=[150, 70, 60]),
     ],
     "stair": [
         dict(at=[4.5, 0.9], text="opening\nunder the stair", anchor="mm", colour=[255, 255, 255], bare=1),
@@ -574,8 +609,8 @@ labels = {
         dict(at=[5.95, 0.32], text="angel's wing in front:\nbrick by rule", anchor="mm", colour=[90, 90, 90]),
         dict(at=[6.0, 6.25], text="marble\npanel", anchor="mm", bare=1),
         dict(at=[5.25, 6.4], text="child", leader=[-50, -30], anchor="rm", colour=[150, 70, 60]),
-        dict(at=[6.06, 9.0], text="friar 1", leader=[-70, -10], anchor="rm", colour=[150, 70, 60]),
-        dict(at=[6.35, 9.3], text="friar 2", leader=[-60, -34], anchor="rm", colour=[150, 70, 60]),
+        dict(at=[6.01, 9.0], text="friar 1", leader=[-70, -10], anchor="rm", colour=[150, 70, 60]),
+        dict(at=[6.30, 9.3], text="friar 2", leader=[-60, -34], anchor="rm", colour=[150, 70, 60]),
         dict(at=[6.8, 8.9], text="man in red", leader=[50, -50], anchor="lm", colour=[150, 70, 60]),
     ],
     "window": [
@@ -584,14 +619,13 @@ labels = {
     ],
     "parapet": [
         dict(at=[6.135, 6.25], text="sunk marble\npanel, no frame", anchor="mm", bare=1),
-        dict(at=[6.6, 6.0], text="lit far reveal\nof the panel", leader=[60, 40], anchor="lm"),
-        dict(at=[7.3, 7.66], text="fascia runs on to 7.43", leader=[-40, -20], anchor="rm"),
+        dict(at=[7.38, 7.63], text="top member runs\non to 7.43", leader=[14, 60], anchor="ma"),
     ],
     "upper": [
         dict(at=[8.27, 14.1], text="opening", anchor="mm", bare=1, colour=[255, 255, 255]),
         dict(at=[12.26, 14.1], text="opening", anchor="mm", bare=1, colour=[255, 255, 255]),
-        dict(at=[10.11, 15.3], text="middle\npier", anchor="mm", bare=1),
-        dict(at=[14.52, 14.2], text="far pier", anchor="mm", bare=1),
+        dict(at=[10.11, 15.3], text="middle\npier", anchor="mm"),
+        dict(at=[14.6, 12.95], text="far pier", anchor="mm"),
         dict(at=[UP[3], 13.3], text="side face of the\nfar pier: field\nsunk 0.10", leader=[46, -60], anchor="ld"),
         dict(at=[OPEN1[1], 13.6], text="far reveal,\nedge-on", leader=[40, 0], anchor="lm"),
         dict(at=[7.5, 11.5], text="red band, 0.045 out", leader=[30, 40], anchor="la"),
@@ -600,36 +634,39 @@ labels = {
         dict(at=[11.0, 16.2], text="red frieze", anchor="mm", bare=1),
     ],
     "dovecote": [
-        dict(at=[12.4, 21.28], text="5 pigeon holes", leader=[-10, -44], anchor="md"),
-        dict(at=[13.8, 22.82], text="upper hole", leader=[-40, -30], anchor="rd"),
+        dict(at=[12.25, 21.4], text="5 pigeon\nholes", leader=[-56, -44], anchor="rm"),
+        dict(at=[13.9, 22.7], text="upper\nhole", leader=[136, 0], anchor="lm"),
+        dict(at=[12.5, 22.62], text="tiled near slope\n(top cut by the\npicture's edge)", leader=[-34, -34], anchor="rm"),
         dict(at=[14.26, 19.8], text="framed\nopening", leader=[64, 30], anchor="lm"),
-        dict(at=[12.61, 20.38], text="pole 2,\n2.85 out", leader=[-40, 50], anchor="rm"),
+        dict(at=[12.61, 20.38], text="pole 2,\n2.85 out", leader=[-76, 30], anchor="rm"),
+        dict(at=[12.4, 20.75], text="doves (outline\nschematic)", leader=[-60, -6], anchor="rm", colour=[110, 110, 110]),
         dict(at=[14.86, 20.31], text="pole 3, 2.83 out", leader=[60, -12], anchor="lm"),
-        dict(at=[13.98, 23.62], text="pole 1, 2.08 out", leader=[-60, -10], anchor="rm"),
+        dict(at=[13.98, 23.62], text="pole 1,\n2.08 out", leader=[-130, -52], anchor="rm"),
         dict(at=[14.8, 23.1], text="verge board,\n0.26-0.37 out", leader=[40, -30], anchor="ld"),
     ],
 }
 details = [
     dict(layer="stair", title="A. Stair block: stair, landing, parapet, people", z=[1.3, 8.0], h=[-0.6, 9.9], s=92, tick=0.5, tick_label=1.0,
-         sub="8 slab ends seen (G and H at the picture's edge); rise 0.37, going 0.48; people: depth assumed, dashed where the parapet hides them"),
+         sub="8 slab ends seen (G and H at the picture's edge); rise 0.37, going 0.48; people: heights measured,\ndepths assumed, outlines schematic; the friars and the man in red stand behind the parapet"),
     dict(layer="window", title="B. Small window", z=[5.2, 6.85], h=[2.72, 3.88], s=300, tick=0.1, tick_label=0.5, sub="flush stone frame 1.16 x 0.70; opening 0.60 x 0.49"),
-    dict(layer="parapet", title="C. Parapet box and coping", z=[4.95, 8.25], h=[4.6, 8.0], s=170, tick=0.5, tick_label=0.5, sub="box 1.97 x 2.53, 0.23 thick; coping 0.19 high, 0.11 out"),
+    dict(layer="parapet", title="C. Parapet box and coping", z=[4.95, 8.25], h=[4.6, 8.1], s=170, tick=0.5, tick_label=0.5, sub="box 1.97 x 2.53, 0.23 thick; coping 0.19 high, 0.11 out"),
     dict(layer="upper", title="D. Upper storey between the cornices", z=[5.2, 16.4], h=[10.55, 17.5], s=74, tick=0.5, tick_label=1.0,
          sub="near and far piers in the wall plane; bays and middle pier sunk 0.10; openings at least 0.29 deep"),
-    dict(layer="dovecote", title="E. Dovecote storey", z=[10.6, 18.0], h=[16.6, 25.6], s=72, tick=0.5, tick_label=1.0, sub="flush with the stone front; poles seen end-on"),
+    dict(layer="dovecote", title="E. Dovecote storey", z=[9.3, 18.0], h=[16.6, 25.3], s=72, tick=0.5, tick_label=1.0, sub="both slopes of the gable are painted, the apex is just inside the picture; poles seen end-on"),
 ]
 P_BLOCK = BRICK_X - STONE_X        # 1.36: the brick face stands this far in front of the stone front
 across = ([[P_BLOCK, 0], [P_BLOCK, 7.507]] + [[P_BLOCK + p, h] for p, h in COP[1:-1]] + [[P_BLOCK - BOX_T, COP_TOP], [P_BLOCK - BOX_T, LANDING], [0, LANDING]]
           + [[p, h] for p, h in SEC1 if h > 11.0] + [[0, C1_TOP], [0, FRIEZE[0]]] + [[p, h] for p, h in SEC2 if h > 16.0] + [[0, C2_TOP], [0, EAVES_F], [0.26, EAVES_F],
-          [0.37, 24.2], [0.37, RIDGE_H]])
+          [0.37, RIDGE_H]])
 sections = [
-    dict(title="F. Coping", sub="from its near end, seen square-on;\nblue: how far out from the box face", h=[7.44, 7.76], s=520, profile=COP,
+    dict(title="F. Coping", sub="from its near end, seen square-on;\nblue: how far out from the box face", h=[7.44, 7.76], s=520, profile=COP, back=BOX_T, zero="box face",
          marks=[[7.52, 0.014], [7.62, 0.069], [7.66, COP_P]]),
     dict(title="G. Lower cornice", sub="from its cut end at the far corner;\nblue: how far out from the wall", h=[11.36, 11.86], s=400, profile=SEC1,
-         marks=[[11.5, BAND1[2]], [11.6, 0.26], [11.7, C1_OUT]]),
+         marks=[[11.5, BAND1[2]], [11.645, 0.335], [11.7, C1_OUT]]),
     dict(title="H. Main cornice", sub="from its cut end at the far corner;\nblue: how far out from the wall", h=[15.85, 16.97], s=250, profile=SEC2,
-         marks=[[16.53, 0.17], [16.65, 0.44], [16.8, C2_OUT]]),
-    dict(title="I. Across", sub="street at the right;\nblue: out from\nthe stone front.\nTops not seen:\ndrawn square", h=[-0.6, 25.4], s=33, profile=across,
+         marks=[[16.57, 0.21], [16.675, 0.50], [16.8, C2_OUT]]),
+    dict(title="I. Across", sub="street at the right;\nblue: out from\nthe stone front.\nTops not seen:\ndrawn square.\nHatched: landing\nand block not seen\nthat far in", h=[-0.6, 25.0], s=33, tick=1.0, profile=across,
+         unknown=[[[0, 0], [P_BLOCK - 0.87, 0], [P_BLOCK - 0.87, LANDING], [0, LANDING]]],
          marks=[[3.0, P_BLOCK], [C1_TOP, C1_OUT], [C2_TOP, C2_OUT]]),
 ]
 plane_views = [
@@ -637,8 +674,15 @@ plane_views = [
     dict(title="Corona of the lower cornice: plane 0.40 in front of the wall", X=STONE_X + C1_OUT, z=[5.2, 16.0], h=[11.2, 12.0], s=62, grid=1.0),
     dict(title="Sunk field of the upper storey: plane 0.10 behind the wall", X=SUNK_X, z=[6.6, 16.0], h=[12.4, 16.2], s=62, grid=1.0),
     dict(title="Corona of the main cornice: plane 0.59 in front of the wall", X=STONE_X + C2_OUT, z=[6.3, 16.0], h=[16.2, 17.2], s=62, grid=1.0),
+    dict(title="Stair block and parapet: the brick face, enlarged", X=BRICK_X, z=[2.4, 7.6], h=[0.0, 7.8], s=118, grid=1.0),
+    dict(title="Dovecote storey: the side face, enlarged", X=STONE_X, z=[11.4, 16.0], h=[18.8, 24.6], s=135, grid=1.0),
 ]
-overlay_crops = [dict(crop=[31, 17, 520, 1560], scale=1.25, title="upper part"), dict(crop=[31, 1480, 520, 3440], scale=1.0, title="lower part")]
+plane_rows = [[1, 3, 2, 0], [4, 5]]      # columns of the painting sheet beside the main view
+painting_masks = [dict(poly=[[BLOCK_FAR, 0], [BLOCK_FAR, 5.14]] + [list(p) for p in HID_BLOCK[2:]], label="here the painting shows the stair block,\nwhich stands in front of this wall:\nmasked", label_at=[10.6, 4.2])]
+overlay_crops = [dict(crop=[31, 17, 440, 1560], scale=1.5, title="upper part"), dict(crop=[31, 1480, 400, 3440], scale=1.18, title="lower part"),
+                 dict(crop=[180, 17, 440, 640], scale=3.7, title="dovecote, enlarged")]
+overlay_rows = [[0, 1, 2], [3, 4]]
+overlay_crops += [dict(crop=[31, 1250, 400, 2170], scale=2.5, title="parapet and people, enlarged"), dict(crop=[31, 2080, 360, 3000], scale=2.5, title="stair and window, enlarged")]
 front_crop = dict(crop=[240, 860, 470, 1060], scale=2.2, title="J. Cut end of the main cornice",
                   sub="As painted: the end of the main cornice at the far corner,\nseen square-on against the brick tower beyond.",
                   sheet_title="J. Cut end of the main cornice at the far corner, as painted",
@@ -648,20 +692,20 @@ front_crop = dict(crop=[240, 860, 470, 1060], scale=2.2, title="J. Cut end of th
 M = []
 
 
-def meas(key, what, value, sure="", group=""):
-    M.append(dict(key=key, what=what, value=round(float(value), 3), sure=sure, group=group))
+def meas(key, what, value, sure="", group="", **kw):
+    M.append(dict(key=key, what=what, value=round(float(value), 3), sure=sure, group=group, **kw))
 
 
-meas("ahead", "Brick face in front of the stone front", P_BLOCK, "1.06-1.73 (plane)", "planes")
+meas("ahead", "Brick face in front of the stone front", P_BLOCK, f"{X_NEAR + BRICK_X:.2f}-{X_DEEP + BRICK_X:.2f} (plane)", "planes")
 meas("block_seen", "Brick block: length seen (picture's edge to its far end)", BLOCK_FAR - ZB, "+-0.04", "stair block")
 meas("block_far", "Brick block: depth of its far end", BLOCK_FAR, "7.08-7.17", "stair block")
 meas("landing_h", "Landing: height above the pavement", LANDING, "+-0.02", "stair block")
 meas("landing_l", "Landing: length (top riser to the block's end)", BLOCK_FAR - BOX[0], "+-0.04", "stair block")
 meas("rise", "Stair: rise of one step (A to G)", RISE, "0.35-0.40 (G-H 0.44)", "stair block")
 meas("going", "Stair: going of one step", GOING, "0.44-0.50", "stair block")
-meas("risers", "Stair: risers from the pavement to the landing (6 seen)", N_RISERS, "13 or 14", "stair block")
+meas("risers", "Stair: risers from the pavement to the landing (6 seen)", N_RISERS, "13 or 14", "stair block", nd=0)
 meas("first", "Stair: depth of the first riser (outside the picture)", FIRST, "-0.4 ... -0.9", "stair block")
-meas("slab", "Stair: end of a step slab, length (A to F)", 0.61, "0.53 (A) to 0.70 (F)", "stair block")
+meas("slab", "Stair: end of a step slab, length (A to F)", float(np.mean(np.array(BACKS[:6]) - np.array(RISERS))), "0.53 (A) to 0.70 (F)", "stair block")
 meas("course_b", "Brickwork: mean course (47 courses to the landing)", LANDING / 47, "0.089-0.127", "stair block")
 meas("brick_l", "Brickwork: length of a brick", 0.42, "0.38-0.48", "stair block")
 meas("box_h", "Parapet box: height above the landing", BOX[3] - LANDING, "+-0.02", "stair block")
@@ -680,9 +724,9 @@ meas("win_oh", "Small window: opening, height", WIN_O[3] - WIN_O[1], "+-0.02", "
 meas("win_sill", "Small window: foot of the frame above the pavement", WIN[1], "+-0.01", "stair block")
 meas("under_w", "Opening under the stair: span", UNDER[2] - UNDER[0], "1.62-1.67", "stair block")
 meas("under_s", "Opening under the stair: springing of the head", UNDER[3], "+-0.03", "stair block")
-meas("under_c", "Opening under the stair: crown (segmental, by rule)", CROWN, "2.29 (2.73 if round)", "stair block")
-meas("far", "Stone front: depth of the far corner", FAR, "13.93-17.34 (plane)", "stone front")
-meas("stone_seen", "Stone front: length seen (picture's edge to the far corner)", FAR - ZS, "scales with the plane", "stone front")
+meas("under_c", "Opening under the stair: crown (segmental, by rule)", CROWN, "1.90 (flat) to 2.73 (round)", "stair block")
+meas("far", "Stone front: depth of the far corner", FAR, zr_range(FAR) + " (plane)", "stone front")
+meas("stone_seen", "Stone front: length seen (picture's edge to the far corner)", FAR - ZS, "+-0.05 (plane)", "stone front")
 meas("lower_h", "Lower storey: pavement to the top of the lower cornice", C1_TOP, "+-0.03", "stone front")
 meas("band1", "Red band under the lower cornice: height", BAND1[1] - BAND1[0], "+-0.02", "stone front")
 meas("c1_h", "Lower cornice: height (band to corona top)", C1_TOP - BAND1[0], "+-0.03", "stone front")
@@ -701,10 +745,11 @@ meas("c2_h", "Main cornice: height (frieze top to corona top)", C2_TOP - FRIEZE[
 meas("c2_out", "Main cornice: stands out", C2_OUT, "0.56-0.60", "stone front")
 meas("c2_top", "Main cornice: top front edge above the pavement", C2_TOP, "+-0.02", "stone front")
 meas("dv_l", "Dovecote storey: length", DV_FAR - DV_NEAR, "+-0.05 (plane)", "dovecote")
-meas("dv_near", "Dovecote storey: depth of its near end", DV_NEAR, "10.55-13.52 (plane)", "dovecote")
-meas("dv_h", "Dovecote storey: main cornice top to the eaves", (EAVES_N + EAVES_F) / 2 - C2_TOP, "+-0.05", "dovecote")
-meas("eaves", "Dovecote storey: eaves above the pavement", (EAVES_N + EAVES_F) / 2, "21.78-21.84", "dovecote")
-meas("ridge", "Dovecote storey: ridge above the pavement (assumed symmetric)", RIDGE_H, "24.9-25.4", "dovecote")
+meas("dv_near", "Dovecote storey: depth of its near end", DV_NEAR, zr_range(DV_NEAR) + " (plane)", "dovecote")
+meas("dv_h", "Dovecote storey: main cornice top to the far eaves", EAVES_F - C2_TOP, "+-0.05", "dovecote")
+meas("eaves", "Dovecote storey: far eaves above the pavement (near 21.84)", EAVES_F, "+-0.03", "dovecote")
+meas("ridge", "Dovecote storey: apex of the gable above the pavement", RIDGE_H, "24.15-24.30", "dovecote")
+meas("ridge_z", "Dovecote storey: near corner to the apex", RIDGE_Z - DV_NEAR, "2.26-2.41", "dovecote")
 meas("dv_frame_w", "Dovecote: framed opening, frame width", 14.26 - 13.13, "+-0.03", "dovecote")
 meas("dv_frame_h", "Dovecote: framed opening, frame height", 20.66 - 19.34, "+-0.03", "dovecote")
 meas("dv_hole_row", "Dovecote: row of five holes, height of a hole", 21.46 - 21.09, "+-0.02", "dovecote")
@@ -712,7 +757,10 @@ meas("pole2", "Pole 2 (middle), length out from the wall", POLES[1][2] - STONE_X
 meas("pole1", "Pole 1 (upper), length out from the wall", POLES[0][2] - STONE_X, "+-0.1", "dovecote")
 meas("pole_h", "Poles 2 and 3: height above the pavement", (POLES[1][1] + POLES[2][1]) / 2, "20.31-20.38", "dovecote")
 meas("people_child", "Child: top of the bonnet above the landing", 6.79 - LANDING, "+-0.03", "people")
-meas("people_friar", "Friar 1: top of the head above the landing (depth assumed)", 9.57 - LANDING, "depends on the depth", "people")
+meas("people_friar", "Friar 1: top of the head above the landing (depth assumed)", max(h for z, h in PEOPLE[1][3]) - LANDING, "depends on the depth", "people")
+for m_ in M:         # every length and height on the stone front and the dovecote scales with the choice of their plane
+    if m_["group"] in ("stone front", "dovecote") and "(plane)" not in m_["sure"]:
+        m_["sure"] += " (plane)"
 proportions = [
     dict(what="Stair: going : rise", a="going", b="rise", near=""),
     dict(what="Lower storey : upper storey (cornice tops)", a="lower_h", b="upper_h", near="7 : 3"),
@@ -727,6 +775,7 @@ proportions = [
     dict(what="Main cornice out : lower cornice out", a="c2_out", b="c1_out", near="3 : 2"),
     dict(what="Main cornice, height : projection", a="c2_h", b="c2_out", near=""),
     dict(what="Dovecote storey, length : height to the eaves", a="dv_l", b="dv_h", near="3 : 4"),
+    dict(what="Gable: near corner to apex : length (0.50 if symmetric)", a="ridge_z", b="dv_l", near=""),
     dict(what="Stone front seen : height to the main cornice top", a="stone_seen", b="c2_top", near=""),
 ]
 _val = {d["key"]: d["value"] for d in M}
@@ -738,12 +787,12 @@ for p_ in proportions:          # each stated "close to" must hold within 2 per 
             p_["near"] = ""
 decide("Hidden parts continued by rule", "leave blank; continue the masonry", "continued by rule in light grey: the brick courses under the angel's wing (measured bed joints, "
        "bricks 0.42 in half bond), the stone courses where the stair block, the coping, the people and the wing hide the stone front in the painting (measured bed joints, "
-       "upright joints fitted to the top three courses); the stair below the picture's edge; the head of the opening under the stair; the dovecote's gable above the picture",
+       "upright joints fitted to the top three courses); the stair below the picture's edge; the head of the opening under the stair; the cornices beyond the picture's edge",
        "So the side view shows a whole wall; the lighter line and the dashes mark what is not painted.")
-decide("Where the people stand", "their feet are hidden by the landing's edge (the eye is 0.8 below the landing)", "child 5.25; friar 1 6.06, friar 2 6.35, man in red 6.5, "
-       "from the assumption that adult eyes are about 4.2 above the landing; outlines with measured heights and assumed widths",
-       "Head sizes would give 6.06 for friar 1 and 7.9 for the man in red instead (stair report). The parapet hides them below 7.69 in the side view: dashed there.")
-decide("The man in red", "on the landing at 6.5 (eye height), 7.9 (head size), 8.2 or more (if his whole body stays inside the parapet)", "6.5, with the remark that he fits "
+decide("Where the people stand", "their feet are hidden by the landing's edge (the eye is 0.8 below the landing)", f"child: feet at 5.16 or more, head and hand in front of 5.13; "
+       f"friar 1 {F1_Z:.2f}, friar 2 {F2_Z:.2f}, man in red {MAN_Z:.2f}, from the assumption that adult eyes are 4.2 above the landing; schematic outlines at the measured heights, dashed",
+       "Head sizes would give 6.06 for friar 1 and 7.9 for the man in red instead (stair report). The parapet hides them below 7.69 in the side view.")
+decide("The man in red", "on the landing at 6.5 (eye height), 7.9 (head size), 8.2 or more (if his whole body stays inside the parapet)", "6.49, with the remark that he fits "
        "on the landing only by leaning over the parapet", "At 6.5 his right shoulder is at X -2.71, 0.13 beyond the parapet's street face; at 8.2 he would stand past the "
        "landing's end (7.10).")
 decide("Tops of the cornices, the coping, the foot of the dovecote", "not seen from the low eye", "drawn square in the sections; the hidden bands hatched",
@@ -757,7 +806,7 @@ out = dict(
     subtitle="From the painting alone, drawn as a person standing in the street sees it: the near end (toward the viewer of the painting) is at the left, depth Zr runs to the right. "
              "Depth and height as in the floor plan. Camera of Task I; this building's verticals are upright, so no lean is taken out.",
     subtitle2="Black: measured outlines. Grey line work: joints and ornament traced from the painting after straightening, each face in its own plane. Light grey joints: "
-              "continued by rule where the painting hides the wall. Hatched or dashed: not shown by the picture.",
+              "continued by rule where the painting hides the wall. Hatched or dashed: not shown by the picture, or schematic. (plane): scales with the chosen plane of the stone front.",
     main_title="Street side of the left building, seen square-on from the street: the near end is at the left, depth Zr runs to the right, height H up; blue: lengths in tiles",
     camera=dict(V=[elev.VX, elev.VY], focal_px=elev.D, eye_height=elev.EYE_H, eye_to_row0=elev.Z0, lean=0.0, wall_X=STONE_X, out=OUT), mirror=False, traced=True,
     planes=dict(brick_face=BRICK_X, stone_front=STONE_X, sunk_field=SUNK_X, dovecote=STONE_X, left_edge_on_brick=round(ZB, 2), left_edge_on_stone=round(ZS, 2),
@@ -765,15 +814,18 @@ out = dict(
     far_corner=FAR, surfaces=surfaces, silhouette=[[round(float(a), 3), round(float(b), 3)] for a, b in silhouette], masonry=masonry, elements=E,
     not_seen=not_seen, false_regions=false_regions, dimensions=dimensions, labels=labels, details=details, sections=sections,
     main=dict(z=[-1.4, 17.6], h=[-1.5, H1], s=60, margin=[60, 16, 150, 44]),
-    painting_main=dict(z=[1.8, 17.0], h=[-0.6, 26.0], s=56, title="The painting redrawn as a side view of the left building, seen from the street (near end at the left)",
+    painting_main=dict(z=[1.8, 17.0], h=[-0.6, 25.0], s=56, title="The painting redrawn as a side view of the left building, seen from the street (near end at the left)",
                        sub="Each face is straightened in its own plane: brick block X -2.84, stone front and dovecote X -4.2, sunk field -4.30, cornice members and coping each in theirs.\n"
                            "Yellow: grid of one tile. Red: measured outlines that lie in those planes. Grey: outside the painted surface. People, poles and the verge stand\n"
                            "off these planes and come out displaced; the projecting parts are shown at the right, each in its own plane."),
     sheet_rows=[["stair", "parapet", "sec:3"], ["window", "sec:0", "sec:1"], ["upper", "sec:2"], ["dovecote", "front"]], sheet_left=[["dims", "props"]],
-    plane_views=plane_views, overlay_crops=overlay_crops, front_crop=front_crop, measures=M, proportions=proportions, decisions=DECISIONS,
-    overlay_legend="red: walls, frames, piers · yellow: openings · green: cornice members, bands, steps · cyan: spikes, pole roots · magenta: panel, crack · brown: roof",
+    plane_views=plane_views, plane_rows=plane_rows, painting_masks=painting_masks, overlay_rows=overlay_rows, overlay_people=[
+        dict(name=n_, Zr=round(z_, 3), X=x_, H=h_) for n_, z_, x_, h_ in (
+            ("child", 5.13, [-3.42, -2.90], [LANDING, 6.77]), ("friar 1", F1_Z, [-4.02, -3.31], [LANDING, max(h for z, h in PEOPLE[1][3])]),
+            ("man in red", MAN_Z, [-3.55, -2.71], [LANDING, max(h for z, h in PEOPLE[3][3])]))], overlay_crops=overlay_crops, front_crop=front_crop, measures=M, proportions=proportions, decisions=DECISIONS,
+    overlay_legend="red: walls, frames, piers · yellow: openings · green: cornice members, bands, steps · cyan: spikes, pole roots · magenta: panel, crack · brown: roof · orange boxes: people, from the height and depth given to them",
 )
 (HERE / "elevation.json").write_text(json.dumps(out, indent=1), encoding="utf-8", newline="\n")
 print(len(E), "parts;", len(M), "measures;", len(proportions), "proportions;", len(DECISIONS), "decisions")
-print(f"left edge on brick {ZB:.2f}, on stone {ZS:.2f}; stone hidden to {HID:.2f}; rake meets the top edge at ({Z_RC:.2f}, {H_RC:.2f}); ridge ({RIDGE_Z:.2f}, {RIDGE_H:.2f}); "
+print(f"left edge on brick {ZB:.2f}, on stone {ZS:.2f}; stone hidden to {HID:.2f}; top edge of the picture over the apex {top(RIDGE_Z):.2f}; apex ({RIDGE_Z:.2f}, {RIDGE_H:.2f}); "
       f"rise {RISE:.3f} going {GOING:.3f}; seen again {over(C1_TOP, C1_OUT):.2f} {over(C2_TOP, C2_OUT):.2f}")

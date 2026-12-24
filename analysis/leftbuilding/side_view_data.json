@@ -1,6 +1,5 @@
 {
  "unit": "one pavement tile",
- "camera_as_is": "the same painted points read without taking the lean of the house out",
  "dimensions": [
   {
    "what": "Brick face in front of the stone front",
@@ -48,7 +47,8 @@
    "what": "Stair: risers from the pavement to the landing (6 seen)",
    "tiles": 13.0,
    "range": "13 or 14",
-   "group": "stair block"
+   "group": "stair block",
+   "decimals": 0
   },
   {
    "what": "Stair: depth of the first riser (outside the picture)",
@@ -58,7 +58,7 @@
   },
   {
    "what": "Stair: end of a step slab, length (A to F)",
-   "tiles": 0.61,
+   "tiles": 0.64,
    "range": "0.53 (A) to 0.70 (F)",
    "group": "stair block"
   },
@@ -173,121 +173,121 @@
   {
    "what": "Opening under the stair: crown (segmental, by rule)",
    "tiles": 2.29,
-   "range": "2.29 (2.73 if round)",
+   "range": "1.90 (flat) to 2.73 (round)",
    "group": "stair block"
   },
   {
    "what": "Stone front: depth of the far corner",
    "tiles": 15.46,
-   "range": "13.93-17.34 (plane)",
+   "range": "13.93-17.35 (plane)",
    "group": "stone front"
   },
   {
    "what": "Stone front: length seen (picture's edge to the far corner)",
    "tiles": 8.88,
-   "range": "scales with the plane",
+   "range": "+-0.05 (plane)",
    "group": "stone front"
   },
   {
    "what": "Lower storey: pavement to the top of the lower cornice",
    "tiles": 11.77,
-   "range": "+-0.03",
+   "range": "+-0.03 (plane)",
    "group": "stone front"
   },
   {
    "what": "Red band under the lower cornice: height",
    "tiles": 0.13,
-   "range": "+-0.02",
+   "range": "+-0.02 (plane)",
    "group": "stone front"
   },
   {
    "what": "Lower cornice: height (band to corona top)",
    "tiles": 0.33,
-   "range": "+-0.03",
+   "range": "+-0.03 (plane)",
    "group": "stone front"
   },
   {
    "what": "Lower cornice: stands out",
    "tiles": 0.4,
-   "range": "0.38-0.42",
+   "range": "0.38-0.42 (plane)",
    "group": "stone front"
   },
   {
    "what": "Upper storey: lower cornice top to main cornice top",
    "tiles": 5.12,
-   "range": "+-0.04",
+   "range": "+-0.04 (plane)",
    "group": "stone front"
   },
   {
    "what": "Upper storey: bay 1, width (sunk plane)",
    "tiles": 2.44,
-   "range": "+-0.1",
+   "range": "+-0.1 (plane)",
    "group": "stone front"
   },
   {
    "what": "Upper storey: middle pier, width",
    "tiles": 1.58,
-   "range": "+-0.05",
+   "range": "+-0.05 (plane)",
    "group": "stone front"
   },
   {
    "what": "Upper storey: bay 2, width (sunk plane)",
    "tiles": 2.68,
-   "range": "+-0.1",
+   "range": "+-0.1 (plane)",
    "group": "stone front"
   },
   {
    "what": "Upper storey: far pier, width",
    "tiles": 1.88,
-   "range": "+-0.05",
+   "range": "+-0.05 (plane)",
    "group": "stone front"
   },
   {
    "what": "Upper storey: field sunk behind the piers",
    "tiles": 0.1,
-   "range": "0.094-0.112",
+   "range": "0.094-0.112 (plane)",
    "group": "stone front"
   },
   {
    "what": "Bay 1: opening, width",
    "tiles": 0.93,
-   "range": "+-0.04",
+   "range": "+-0.04 (plane)",
    "group": "stone front"
   },
   {
    "what": "Bay 2: opening, width",
    "tiles": 1.18,
-   "range": "+-0.04",
+   "range": "+-0.04 (plane)",
    "group": "stone front"
   },
   {
    "what": "Bay openings: head above the pavement",
    "tiles": 15.22,
-   "range": "15.20-15.23",
+   "range": "15.20-15.23 (plane)",
    "group": "stone front"
   },
   {
    "what": "Red frieze under the main cornice: height",
    "tiles": 0.54,
-   "range": "+-0.03",
+   "range": "+-0.03 (plane)",
    "group": "stone front"
   },
   {
    "what": "Main cornice: height (frieze top to corona top)",
    "tiles": 0.42,
-   "range": "+-0.03",
+   "range": "+-0.03 (plane)",
    "group": "stone front"
   },
   {
    "what": "Main cornice: stands out",
    "tiles": 0.59,
-   "range": "0.56-0.60",
+   "range": "0.56-0.60 (plane)",
    "group": "stone front"
   },
   {
    "what": "Main cornice: top front edge above the pavement",
    "tiles": 16.89,
-   "range": "+-0.02",
+   "range": "+-0.02 (plane)",
    "group": "stone front"
   },
   {
@@ -299,61 +299,67 @@
   {
    "what": "Dovecote storey: depth of its near end",
    "tiles": 11.82,
-   "range": "10.55-13.52 (plane)",
+   "range": "10.55-13.39 (plane)",
    "group": "dovecote"
   },
   {
-   "what": "Dovecote storey: main cornice top to the eaves",
-   "tiles": 4.92,
-   "range": "+-0.05",
+   "what": "Dovecote storey: main cornice top to the far eaves",
+   "tiles": 4.89,
+   "range": "+-0.05 (plane)",
    "group": "dovecote"
   },
   {
-   "what": "Dovecote storey: eaves above the pavement",
-   "tiles": 21.81,
-   "range": "21.78-21.84",
+   "what": "Dovecote storey: far eaves above the pavement (near 21.84)",
+   "tiles": 21.78,
+   "range": "+-0.03 (plane)",
    "group": "dovecote"
   },
   {
-   "what": "Dovecote storey: ridge above the pavement (assumed symmetric)",
-   "tiles": 25.09,
-   "range": "24.9-25.4",
+   "what": "Dovecote storey: apex of the gable above the pavement",
+   "tiles": 24.2,
+   "range": "24.15-24.30 (plane)",
+   "group": "dovecote"
+  },
+  {
+   "what": "Dovecote storey: near corner to the apex",
+   "tiles": 2.31,
+   "range": "2.26-2.41 (plane)",
    "group": "dovecote"
   },
   {
    "what": "Dovecote: framed opening, frame width",
    "tiles": 1.13,
-   "range": "+-0.03",
+   "range": "+-0.03 (plane)",
    "group": "dovecote"
   },
   {
    "what": "Dovecote: framed opening, frame height",
    "tiles": 1.32,
-   "range": "+-0.03",
+   "range": "+-0.03 (plane)",
    "group": "dovecote"
   },
   {
    "what": "Dovecote: row of five holes, height of a hole",
    "tiles": 0.37,
-   "range": "+-0.02",
+   "range": "+-0.02 (plane)",
    "group": "dovecote"
   },
   {
    "what": "Pole 2 (middle), length out from the wall",
    "tiles": 2.85,
-   "range": "+-0.1",
+   "range": "+-0.1 (plane)",
    "group": "dovecote"
   },
   {
    "what": "Pole 1 (upper), length out from the wall",
    "tiles": 2.08,
-   "range": "+-0.1",
+   "range": "+-0.1 (plane)",
    "group": "dovecote"
   },
   {
    "what": "Poles 2 and 3: height above the pavement",
    "tiles": 20.35,
-   "range": "20.31-20.38",
+   "range": "20.31-20.38 (plane)",
    "group": "dovecote"
   },
   {
@@ -364,7 +370,7 @@
   },
   {
    "what": "Friar 1: top of the head above the landing (depth assumed)",
-   "tiles": 4.59,
+   "tiles": 4.57,
    "range": "depends on the depth",
    "group": "people"
   }
@@ -374,70 +380,70 @@
    "what": "Stair: going : rise",
    "a": 0.48,
    "b": 0.37,
-   "ratio": 1.28,
+   "ratio": 1.27957,
    "close_to": ""
   },
   {
    "what": "Lower storey : upper storey (cornice tops)",
    "a": 11.77,
    "b": 5.12,
-   "ratio": 2.299,
+   "ratio": 2.298828,
    "close_to": "7 : 3"
   },
   {
    "what": "Parapet with coping : landing height",
    "a": 2.71,
    "b": 4.98,
-   "ratio": 0.545,
+   "ratio": 0.544779,
    "close_to": "6 : 11"
   },
   {
    "what": "Landing length : parapet height",
    "a": 1.97,
    "b": 2.71,
-   "ratio": 0.726,
+   "ratio": 0.726133,
    "close_to": ""
   },
   {
    "what": "Marble panel, height : width",
    "a": 1.9,
    "b": 0.96,
-   "ratio": 1.979,
+   "ratio": 1.979167,
    "close_to": "2 : 1"
   },
   {
    "what": "Small window frame, width : height",
    "a": 1.16,
    "b": 0.7,
-   "ratio": 1.657,
+   "ratio": 1.657143,
    "close_to": "5 : 3"
   },
   {
    "what": "Small window opening, width : height",
    "a": 0.6,
    "b": 0.49,
-   "ratio": 1.224,
+   "ratio": 1.22449,
    "close_to": ""
   },
   {
    "what": "Opening under the stair, span : springing",
    "a": 1.65,
    "b": 1.9,
-   "ratio": 0.868,
+   "ratio": 0.868421,
    "close_to": ""
   },
   {
    "what": "Bay 2 : bay 1, width",
    "a": 2.68,
    "b": 2.44,
-   "ratio": 1.101,
+   "ratio": 1.100616,
    "close_to": ""
   },
   {
    "what": "Bay 2 opening : bay 1 opening, width",
    "a": 1.18,
    "b": 0.93,
-   "ratio": 1.269,
+   "ratio": 1.268817,
    "close_to": "5 : 4"
   },
   {
@@ -451,21 +457,28 @@
    "what": "Main cornice, height : projection",
    "a": 0.42,
    "b": 0.59,
-   "ratio": 0.712,
+   "ratio": 0.711864,
    "close_to": ""
   },
   {
    "what": "Dovecote storey, length : height to the eaves",
    "a": 3.64,
-   "b": 4.92,
-   "ratio": 0.74,
+   "b": 4.89,
+   "ratio": 0.744376,
    "close_to": "3 : 4"
+  },
+  {
+   "what": "Gable: near corner to apex : length (0.50 if symmetric)",
+   "a": 2.31,
+   "b": 3.64,
+   "ratio": 0.634615,
+   "close_to": ""
   },
   {
    "what": "Stone front seen : height to the main cornice top",
    "a": 8.88,
    "b": 16.89,
-   "ratio": 0.525,
+   "ratio": 0.525459,
    "close_to": ""
   }
  ]

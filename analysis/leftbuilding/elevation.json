@@ -2,7 +2,7 @@
  "about": "Side view (street elevation) of the left building: the measured parts. Zr (depth) across, H (height above the pavement) up, in tiles. plane_X is the plane the part lies in (brick face -2.84, stone front -4.2, sunk field -4.30; a larger X is further out into the street). seen: all, part or none (not shown by the picture). source names the survey report and the element it comes from.",
  "title": "Side view of the left building: the street side, in units of one pavement tile",
  "subtitle": "From the painting alone, drawn as a person standing in the street sees it: the near end (toward the viewer of the painting) is at the left, depth Zr runs to the right. Depth and height as in the floor plan. Camera of Task I; this building's verticals are upright, so no lean is taken out.",
- "subtitle2": "Black: measured outlines. Grey line work: joints and ornament traced from the painting after straightening, each face in its own plane. Light grey joints: continued by rule where the painting hides the wall. Hatched or dashed: not shown by the picture.",
+ "subtitle2": "Black: measured outlines. Grey line work: joints and ornament traced from the painting after straightening, each face in its own plane. Light grey joints: continued by rule where the painting hides the wall. Hatched or dashed: not shown by the picture, or schematic. (plane): scales with the chosen plane of the stone front.",
  "main_title": "Street side of the left building, seen square-on from the street: the near end is at the left, depth Zr runs to the right, height H up; blue: lengths in tiles",
  "camera": {
   "V": [
@@ -334,11 +334,11 @@
      7.627
     ],
     [
-     7.47,
+     7.43,
      7.627
     ],
     [
-     7.47,
+     7.43,
      7.693
     ],
     [
@@ -362,12 +362,12 @@
    21.78
   ],
   [
-   14.089,
-   24.276
+   14.13,
+   24.2
   ],
   [
    11.82,
-   22.002
+   21.84
   ],
   [
    11.82,
@@ -386,11 +386,19 @@
    11.77
   ],
   [
-   5.39,
+   5.391,
    11.77
   ],
   [
-   5.39,
+   5.391,
+   11.62
+  ],
+  [
+   6.45,
+   11.62
+  ],
+  [
+   6.45,
    11.44
   ],
   [
@@ -532,6 +540,8 @@
   },
   "lower": {
    "joints_H": [
+    0.0,
+    0.44,
     0.875,
     1.215,
     1.42,
@@ -573,7 +583,7 @@
     13.75,
     15.1
    ],
-   "note": "Bed joints as measured (28 courses beside the block). Upright joints schematic, fitted to the joints read in the top three courses (7.05-9.44 and 12.77-14.63); the alternate courses half a block on."
+   "note": "Bed joints as measured (28 courses beside the block); the wing hides the wall below 0.875, two courses put there by rule. Upright joints schematic, fitted to the joints read in the top three courses (7.05-9.44 and 12.77-14.63); the alternate courses half a block on."
   }
  },
  "elements": [
@@ -701,44 +711,85 @@
    ]
   },
   {
-   "id": "small_boss",
-   "name": "Small round mark (stud or pit) low on the wall",
-   "kind": "relief",
+   "id": "wall_marks",
+   "name": "Stone front: round pits or studs (one mark each)",
+   "kind": "band",
    "shape": "points",
    "zh": [
     [
      14.19,
      1.08
+    ],
+    [
+     14.15,
+     2.38
+    ],
+    [
+     14.71,
+     4.09
+    ],
+    [
+     14.58,
+     5.69
+    ],
+    [
+     14.49,
+     6.68
+    ],
+    [
+     14.49,
+     7.61
+    ],
+    [
+     13.94,
+     7.88
+    ],
+    [
+     8.46,
+     11.03
+    ],
+    [
+     8.98,
+     10.71
     ]
    ],
    "plane_X": -4.2,
    "seen": "all",
-   "confidence": "low",
-   "note": "Pixel (318, 2641): a disc about 5 px (0.05 tile) across, light top and dark crescent below: a small stud, ring fixing or pit; cannot be settled.",
-   "source": "stone report small_boss",
+   "confidence": "medium",
+   "note": "About 0.05 across, light on one side and dark on the other; the stone also carries short slanting tool marks everywhere. The last two are chipped joints. The clearest ones only.",
+   "source": "stone report small_boss; verification F03",
    "layers": [
     "main"
-   ]
+   ],
+   "no_overlay": 1
   },
   {
    "id": "band1",
    "name": "Red band under the lower cornice",
    "kind": "band",
-   "shape": "rect",
+   "shape": "polygon",
    "zh": [
     [
      6.45,
-     11.44
+     11.565
     ],
     [
      15.46,
      11.565
+    ],
+    [
+     15.46,
+     11.44
+    ],
+    [
+     6.45,
+     11.44
     ]
    ],
    "plane_X": -4.155,
-   "seen": "all",
+   "seen": "part",
    "confidence": "medium",
-   "note": "0.125 high, standing out 0.045 (0.034-0.047). On the wall plane it reads 11.50-11.65.",
+   "note": "0.125 high, standing out 0.045 (0.034-0.047). On the wall plane it reads 11.50-11.65. The picture's left edge cuts it at 6.45.",
    "source": "stone report red_band_lower",
    "layers": [
     "main",
@@ -749,27 +800,114 @@
     120,
     80,
     120
-   ]
+   ],
+   "open": 1
+  },
+  {
+   "id": "band1_cut",
+   "name": "Red band under the lower cornice: cut by the picture's edge (not an end)",
+   "kind": "hidden",
+   "shape": "line",
+   "zh": [
+    [
+     6.45,
+     11.44
+    ],
+    [
+     6.45,
+     11.565
+    ]
+   ],
+   "plane_X": -4.155,
+   "seen": "none",
+   "confidence": "medium",
+   "note": "",
+   "source": "",
+   "layers": [
+    "main",
+    "upper"
+   ],
+   "no_overlay": 1
+  },
+  {
+   "id": "band1_on",
+   "name": "Red band under the lower cornice: continued by rule beyond the picture's edge",
+   "kind": "hidden",
+   "shape": "line",
+   "zh": [
+    [
+     6.45,
+     11.44
+    ],
+    [
+     5.45,
+     11.44
+    ]
+   ],
+   "plane_X": -4.155,
+   "seen": "none",
+   "confidence": "medium",
+   "note": "",
+   "source": "",
+   "layers": [
+    "main",
+    "upper"
+   ],
+   "no_overlay": 1
+  },
+  {
+   "id": "band1_on2",
+   "name": "Red band under the lower cornice: continued by rule beyond the picture's edge",
+   "kind": "hidden",
+   "shape": "line",
+   "zh": [
+    [
+     6.45,
+     11.565
+    ],
+    [
+     5.45,
+     11.565
+    ]
+   ],
+   "plane_X": -4.155,
+   "seen": "none",
+   "confidence": "medium",
+   "note": "",
+   "source": "",
+   "layers": [
+    "main",
+    "upper"
+   ],
+   "no_overlay": 1
   },
   {
    "id": "c1_soffit",
    "name": "Lower cornice: fillet and ogee soffit (seen from below)",
    "kind": "moulding",
-   "shape": "rect",
+   "shape": "polygon",
    "zh": [
     [
-     5.39,
-     11.565
+     5.988,
+     11.62
     ],
     [
      15.46,
      11.62
+    ],
+    [
+     15.46,
+     11.565
+    ],
+    [
+     5.988,
+     11.565
     ]
    ],
    "plane_X": -4.0,
-   "seen": "all",
+   "seen": "part",
    "confidence": "medium",
-   "note": "From p 0.08 at 11.555 to p 0.40 at 11.645; seen from below, in square-on view it fills 11.565-11.62. See section G.",
+   "note": "From p 0.08 at 11.555 to p 0.40 at 11.645; seen from below, in square-on view it fills 11.565-11.62. Drawn on X -4.0 (0.20 out, the middle of the soffit). See section G.",
    "source": "stone report lower_cornice_fillet, lower_cornice_soffit",
    "layers": [
     "main",
@@ -780,28 +918,115 @@
     232,
     222
    ],
+   "open": 1,
    "width": 1,
+   "no_overlay": 1
+  },
+  {
+   "id": "c1_soffit_cut",
+   "name": "Lower cornice: fillet and ogee soffit (seen from below): cut by the picture's edge (not an end)",
+   "kind": "hidden",
+   "shape": "line",
+   "zh": [
+    [
+     5.988,
+     11.565
+    ],
+    [
+     5.988,
+     11.62
+    ]
+   ],
+   "plane_X": -4.0,
+   "seen": "none",
+   "confidence": "medium",
+   "note": "",
+   "source": "",
+   "layers": [
+    "main",
+    "upper"
+   ],
+   "no_overlay": 1
+  },
+  {
+   "id": "c1_soffit_on",
+   "name": "Lower cornice: fillet and ogee soffit (seen from below): continued by rule beyond the picture's edge",
+   "kind": "hidden",
+   "shape": "line",
+   "zh": [
+    [
+     5.988,
+     11.565
+    ],
+    [
+     4.988,
+     11.565
+    ]
+   ],
+   "plane_X": -4.0,
+   "seen": "none",
+   "confidence": "medium",
+   "note": "",
+   "source": "",
+   "layers": [
+    "main",
+    "upper"
+   ],
+   "no_overlay": 1
+  },
+  {
+   "id": "c1_soffit_on2",
+   "name": "Lower cornice: fillet and ogee soffit (seen from below): continued by rule beyond the picture's edge",
+   "kind": "hidden",
+   "shape": "line",
+   "zh": [
+    [
+     5.988,
+     11.62
+    ],
+    [
+     4.988,
+     11.62
+    ]
+   ],
+   "plane_X": -4.0,
+   "seen": "none",
+   "confidence": "medium",
+   "note": "",
+   "source": "",
+   "layers": [
+    "main",
+    "upper"
+   ],
    "no_overlay": 1
   },
   {
    "id": "c1_corona",
    "name": "Lower cornice: corona front",
    "kind": "moulding",
-   "shape": "rect",
+   "shape": "polygon",
    "zh": [
     [
-     5.39,
-     11.62
+     5.391,
+     11.77
     ],
     [
      15.46,
      11.77
+    ],
+    [
+     15.46,
+     11.62
+    ],
+    [
+     5.391,
+     11.62
     ]
    ],
    "plane_X": -3.8,
-   "seen": "all",
+   "seen": "part",
    "confidence": "high",
-   "note": "Stands out 0.40 (0.38-0.42), 0.15 high; level from Zr 7 to 16.5. Its top is never seen.",
+   "note": "Stands out 0.40 (0.38-0.42), 0.15 high; level from Zr 7 to 16.5. Its top is never seen. The picture's left edge cuts it at 5.39.",
    "source": "stone report lower_cornice_corona",
    "layers": [
     "main",
@@ -811,7 +1036,86 @@
     236,
     232,
     222
-   ]
+   ],
+   "open": 1
+  },
+  {
+   "id": "c1_corona_cut",
+   "name": "Lower cornice: corona front: cut by the picture's edge (not an end)",
+   "kind": "hidden",
+   "shape": "line",
+   "zh": [
+    [
+     5.391,
+     11.62
+    ],
+    [
+     5.391,
+     11.77
+    ]
+   ],
+   "plane_X": -3.8,
+   "seen": "none",
+   "confidence": "medium",
+   "note": "",
+   "source": "",
+   "layers": [
+    "main",
+    "upper"
+   ],
+   "no_overlay": 1
+  },
+  {
+   "id": "c1_corona_on",
+   "name": "Lower cornice: corona front: continued by rule beyond the picture's edge",
+   "kind": "hidden",
+   "shape": "line",
+   "zh": [
+    [
+     5.391,
+     11.62
+    ],
+    [
+     4.391,
+     11.62
+    ]
+   ],
+   "plane_X": -3.8,
+   "seen": "none",
+   "confidence": "medium",
+   "note": "",
+   "source": "",
+   "layers": [
+    "main",
+    "upper"
+   ],
+   "no_overlay": 1
+  },
+  {
+   "id": "c1_corona_on2",
+   "name": "Lower cornice: corona front: continued by rule beyond the picture's edge",
+   "kind": "hidden",
+   "shape": "line",
+   "zh": [
+    [
+     5.391,
+     11.77
+    ],
+    [
+     4.391,
+     11.77
+    ]
+   ],
+   "plane_X": -3.8,
+   "seen": "none",
+   "confidence": "medium",
+   "note": "",
+   "source": "",
+   "layers": [
+    "main",
+    "upper"
+   ],
+   "no_overlay": 1
   },
   {
    "id": "pier0",
@@ -829,7 +1133,7 @@
     ]
    ],
    "plane_X": -4.2,
-   "seen": "all",
+   "seen": "part",
    "confidence": "high",
    "note": "Its near part is outside the picture.",
    "source": "stone report pier_0",
@@ -861,7 +1165,7 @@
     ]
    ],
    "plane_X": -4.3,
-   "seen": "all",
+   "seen": "part",
    "confidence": "medium",
    "note": "Bays and middle pier in one plane set back 0.10 (0.094-0.112). Its foot is hidden behind the lower cornice (seen from 12.77).",
    "source": "stone report sunk_field",
@@ -923,7 +1227,7 @@
     ]
    ],
    "plane_X": -4.3,
-   "seen": "all",
+   "seen": "part",
    "confidence": "medium",
    "note": "2.43 wide on the sunk plane. Its foot is hidden behind the lower cornice.",
    "source": "stone report bay_1",
@@ -1017,7 +1321,7 @@
      15.23
     ]
    ],
-   "plane_X": -4.59,
+   "plane_X": -4.3,
    "seen": "all",
    "confidence": "medium",
    "note": "A face square to the wall at Zr 8.74, from X -4.30 to at least -4.59.",
@@ -1072,7 +1376,7 @@
     ]
    ],
    "plane_X": -4.3,
-   "seen": "all",
+   "seen": "part",
    "confidence": "medium",
    "note": "2.68 wide on the sunk plane. Its foot is hidden behind the lower cornice.",
    "source": "stone report bay_2",
@@ -1166,7 +1470,7 @@
      15.2
     ]
    ],
-   "plane_X": -4.59,
+   "plane_X": -4.3,
    "seen": "all",
    "confidence": "medium",
    "note": "A face square to the wall at Zr 12.85, from X -4.30 to at least -4.59.",
@@ -1221,7 +1525,7 @@
     ]
    ],
    "plane_X": -4.3,
-   "seen": "all",
+   "seen": "part",
    "confidence": "medium",
    "note": "1.58 wide. Its painted courses lie on the same lines to V as the outer piers' courses, so on the sunk plane they come out 0.25 higher (an inconsistency).",
    "source": "stone report pier_1",
@@ -1279,7 +1583,7 @@
     ]
    ],
    "plane_X": -4.2,
-   "seen": "all",
+   "seen": "part",
    "confidence": "high",
    "note": "1.88 wide; bed joints 12.93, 13.42, 13.90, 14.62, 15.18.",
    "source": "stone report far_pier",
@@ -1299,19 +1603,27 @@
    "id": "frieze",
    "name": "Red frieze under the main cornice",
    "kind": "band",
-   "shape": "rect",
+   "shape": "polygon",
    "zh": [
     [
      6.585,
-     15.93
+     16.47
     ],
     [
      15.46,
      16.47
+    ],
+    [
+     15.46,
+     15.93
+    ],
+    [
+     6.585,
+     15.93
     ]
    ],
    "plane_X": -4.2,
-   "seen": "all",
+   "seen": "part",
    "confidence": "high",
    "note": "Flush with the pier faces, 0.54 high, plain.",
    "source": "stone report frieze_red; dovecote report band2_end",
@@ -1324,27 +1636,114 @@
     120,
     80,
     120
-   ]
+   ],
+   "open": 1
+  },
+  {
+   "id": "frieze_cut",
+   "name": "Red frieze under the main cornice: cut by the picture's edge (not an end)",
+   "kind": "hidden",
+   "shape": "line",
+   "zh": [
+    [
+     6.585,
+     15.93
+    ],
+    [
+     6.585,
+     16.47
+    ]
+   ],
+   "plane_X": -4.2,
+   "seen": "none",
+   "confidence": "medium",
+   "note": "",
+   "source": "",
+   "layers": [
+    "main",
+    "upper"
+   ],
+   "no_overlay": 1
+  },
+  {
+   "id": "frieze_on",
+   "name": "Red frieze under the main cornice: continued by rule beyond the picture's edge",
+   "kind": "hidden",
+   "shape": "line",
+   "zh": [
+    [
+     6.585,
+     15.93
+    ],
+    [
+     5.585,
+     15.93
+    ]
+   ],
+   "plane_X": -4.2,
+   "seen": "none",
+   "confidence": "medium",
+   "note": "",
+   "source": "",
+   "layers": [
+    "main",
+    "upper"
+   ],
+   "no_overlay": 1
+  },
+  {
+   "id": "frieze_on2",
+   "name": "Red frieze under the main cornice: continued by rule beyond the picture's edge",
+   "kind": "hidden",
+   "shape": "line",
+   "zh": [
+    [
+     6.585,
+     16.47
+    ],
+    [
+     5.585,
+     16.47
+    ]
+   ],
+   "plane_X": -4.2,
+   "seen": "none",
+   "confidence": "medium",
+   "note": "",
+   "source": "",
+   "layers": [
+    "main",
+    "upper"
+   ],
+   "no_overlay": 1
   },
   {
    "id": "c2_fillets",
    "name": "Main cornice: two fillets",
    "kind": "moulding",
-   "shape": "rect",
+   "shape": "polygon",
    "zh": [
     [
-     6.44,
-     16.47
+     6.4,
+     16.57
     ],
     [
      15.46,
      16.57
+    ],
+    [
+     15.46,
+     16.47
+    ],
+    [
+     6.3,
+     16.47
     ]
    ],
    "plane_X": -4.07,
-   "seen": "all",
+   "seen": "part",
    "confidence": "medium",
-   "note": "p 0.05 at 16.50 to 0.21 at 16.57; see section H.",
+   "note": "p 0.05 at 16.50 to 0.21 at 16.57; drawn on X -4.07 (0.13 out, the middle of the fillets); see section H.",
    "source": "stone report main_cornice_fillets",
    "layers": [
     "main",
@@ -1355,28 +1754,115 @@
     232,
     222
    ],
+   "open": 1,
    "width": 1,
+   "no_overlay": 1
+  },
+  {
+   "id": "c2_fillets_cut",
+   "name": "Main cornice: two fillets: cut by the picture's edge (not an end)",
+   "kind": "hidden",
+   "shape": "line",
+   "zh": [
+    [
+     6.3,
+     16.47
+    ],
+    [
+     6.4,
+     16.57
+    ]
+   ],
+   "plane_X": -4.07,
+   "seen": "none",
+   "confidence": "medium",
+   "note": "",
+   "source": "",
+   "layers": [
+    "main",
+    "upper"
+   ],
+   "no_overlay": 1
+  },
+  {
+   "id": "c2_fillets_on",
+   "name": "Main cornice: two fillets: continued by rule beyond the picture's edge",
+   "kind": "hidden",
+   "shape": "line",
+   "zh": [
+    [
+     6.3,
+     16.47
+    ],
+    [
+     5.3,
+     16.47
+    ]
+   ],
+   "plane_X": -4.07,
+   "seen": "none",
+   "confidence": "medium",
+   "note": "",
+   "source": "",
+   "layers": [
+    "main",
+    "upper"
+   ],
+   "no_overlay": 1
+  },
+  {
+   "id": "c2_fillets_on2",
+   "name": "Main cornice: two fillets: continued by rule beyond the picture's edge",
+   "kind": "hidden",
+   "shape": "line",
+   "zh": [
+    [
+     6.4,
+     16.57
+    ],
+    [
+     5.3,
+     16.57
+    ]
+   ],
+   "plane_X": -4.07,
+   "seen": "none",
+   "confidence": "medium",
+   "note": "",
+   "source": "",
+   "layers": [
+    "main",
+    "upper"
+   ],
    "no_overlay": 1
   },
   {
    "id": "c2_cyma",
    "name": "Main cornice: ogee soffit (seen from below)",
    "kind": "moulding",
-   "shape": "rect",
+   "shape": "polygon",
    "zh": [
     [
      6.46,
-     16.57
+     16.63
     ],
     [
      15.46,
      16.63
+    ],
+    [
+     15.46,
+     16.57
+    ],
+    [
+     6.4,
+     16.57
     ]
    ],
    "plane_X": -3.85,
-   "seen": "all",
+   "seen": "part",
    "confidence": "medium",
-   "note": "",
+   "note": "p 0.21 at 16.57 to 0.50 at 16.675 (the drip); drawn on X -3.85 (0.35 out, the middle of the ogee); see section H.",
    "source": "stone report main_cornice_cyma",
    "layers": [
     "main",
@@ -1387,26 +1873,113 @@
     232,
     222
    ],
+   "open": 1,
    "width": 1,
    "no_overlay": 1
   },
   {
-   "id": "c2_corona",
-   "name": "Main cornice: corona front",
-   "kind": "moulding",
-   "shape": "rect",
+   "id": "c2_cyma_cut",
+   "name": "Main cornice: ogee soffit (seen from below): cut by the picture's edge (not an end)",
+   "kind": "hidden",
+   "shape": "line",
+   "zh": [
+    [
+     6.4,
+     16.57
+    ],
+    [
+     6.46,
+     16.63
+    ]
+   ],
+   "plane_X": -3.85,
+   "seen": "none",
+   "confidence": "medium",
+   "note": "",
+   "source": "",
+   "layers": [
+    "main",
+    "upper"
+   ],
+   "no_overlay": 1
+  },
+  {
+   "id": "c2_cyma_on",
+   "name": "Main cornice: ogee soffit (seen from below): continued by rule beyond the picture's edge",
+   "kind": "hidden",
+   "shape": "line",
+   "zh": [
+    [
+     6.4,
+     16.57
+    ],
+    [
+     5.4,
+     16.57
+    ]
+   ],
+   "plane_X": -3.85,
+   "seen": "none",
+   "confidence": "medium",
+   "note": "",
+   "source": "",
+   "layers": [
+    "main",
+    "upper"
+   ],
+   "no_overlay": 1
+  },
+  {
+   "id": "c2_cyma_on2",
+   "name": "Main cornice: ogee soffit (seen from below): continued by rule beyond the picture's edge",
+   "kind": "hidden",
+   "shape": "line",
    "zh": [
     [
      6.46,
      16.63
     ],
     [
+     5.4,
+     16.63
+    ]
+   ],
+   "plane_X": -3.85,
+   "seen": "none",
+   "confidence": "medium",
+   "note": "",
+   "source": "",
+   "layers": [
+    "main",
+    "upper"
+   ],
+   "no_overlay": 1
+  },
+  {
+   "id": "c2_corona",
+   "name": "Main cornice: corona front",
+   "kind": "moulding",
+   "shape": "polygon",
+   "zh": [
+    [
+     6.719,
+     16.89
+    ],
+    [
      15.46,
      16.89
+    ],
+    [
+     15.46,
+     16.63
+    ],
+    [
+     6.46,
+     16.63
     ]
    ],
    "plane_X": -3.61,
-   "seen": "all",
+   "seen": "part",
    "confidence": "high",
    "note": "Stands out 0.59 (0.56-0.60), 0.26 high; level from Zr 9.5 to 17.8. The picture's top edge cuts its lower arris at 6.46, its top arris at 6.72. Its top is never seen.",
    "source": "stone report main_cornice_corona",
@@ -1418,7 +1991,86 @@
     236,
     232,
     222
-   ]
+   ],
+   "open": 1
+  },
+  {
+   "id": "c2_corona_cut",
+   "name": "Main cornice: corona front: cut by the picture's edge (not an end)",
+   "kind": "hidden",
+   "shape": "line",
+   "zh": [
+    [
+     6.46,
+     16.63
+    ],
+    [
+     6.719,
+     16.89
+    ]
+   ],
+   "plane_X": -3.61,
+   "seen": "none",
+   "confidence": "medium",
+   "note": "",
+   "source": "",
+   "layers": [
+    "main",
+    "upper"
+   ],
+   "no_overlay": 1
+  },
+  {
+   "id": "c2_corona_on",
+   "name": "Main cornice: corona front: continued by rule beyond the picture's edge",
+   "kind": "hidden",
+   "shape": "line",
+   "zh": [
+    [
+     6.46,
+     16.63
+    ],
+    [
+     5.46,
+     16.63
+    ]
+   ],
+   "plane_X": -3.61,
+   "seen": "none",
+   "confidence": "medium",
+   "note": "",
+   "source": "",
+   "layers": [
+    "main",
+    "upper"
+   ],
+   "no_overlay": 1
+  },
+  {
+   "id": "c2_corona_on2",
+   "name": "Main cornice: corona front: continued by rule beyond the picture's edge",
+   "kind": "hidden",
+   "shape": "line",
+   "zh": [
+    [
+     6.719,
+     16.89
+    ],
+    [
+     5.46,
+     16.89
+    ]
+   ],
+   "plane_X": -3.61,
+   "seen": "none",
+   "confidence": "medium",
+   "note": "",
+   "source": "",
+   "layers": [
+    "main",
+    "upper"
+   ],
+   "no_overlay": 1
   },
   {
    "id": "hid_block",
@@ -1427,36 +2079,40 @@
    "shape": "polygon",
    "zh": [
     [
-     7.1,
+     6.585,
      0.0
     ],
     [
-     13.351,
-     0.0
+     6.585,
+     5.1
     ],
     [
-     13.351,
-     9.3
+     9.17,
+     5.3
+    ],
+    [
+     9.17,
+     9.0
+    ],
+    [
+     11.2,
+     9.55
+    ],
+    [
+     14.55,
+     9.55
     ],
     [
      14.55,
      9.3
     ],
     [
-     14.55,
-     9.6
+     13.351,
+     9.3
     ],
     [
-     6.585,
-     9.6
-    ],
-    [
-     6.585,
-     7.693
-    ],
-    [
-     7.1,
-     7.693
+     13.351,
+     0.0
     ]
    ],
    "plane_X": -4.2,
@@ -1464,9 +2120,7 @@
    "confidence": "medium",
    "note": "In the side view this wall is not behind the block; the painting shows the block here. Courses continued by rule.",
    "source": "stone report hidden_stair_block",
-   "layers": [
-    "main"
-   ],
+   "layers": [],
    "nofill": 1,
    "no_overlay": 1
   },
@@ -1514,36 +2168,36 @@
   },
   {
    "id": "dv_wall",
-   "name": "Dovecote storey: side face, as painted",
+   "name": "Dovecote storey: side face with its gable, as painted",
    "kind": "wall",
    "shape": "polygon",
    "zh": [
     [
      11.82,
-     21.84
+     19.0
     ],
     [
      11.82,
-     19.0
+     21.84
     ],
     [
-     15.46,
-     19.0
+     14.13,
+     24.2
     ],
     [
      15.46,
      21.78
     ],
     [
-     14.089,
-     24.276
+     15.46,
+     19.0
     ]
    ],
    "plane_X": -4.2,
    "seen": "all",
    "confidence": "high",
-   "note": "Grey plaster, flush with the stone front (its far corner is the stone front's far corner). Seen from 19.0 up to the picture's top edge and the far rake.",
-   "source": "dovecote report dv_side_seen",
+   "note": "Grey plaster, drawn flush with the stone front (its far corner is on the stone front's far corner line). Seen from 19.0 up to both rakes.",
+   "source": "dovecote report dv_side_seen; gable: Prompt 22",
    "layers": [
     "main",
     "dovecote",
@@ -1551,10 +2205,10 @@
    ],
    "open": 1,
    "fill": [
-    225,
-    225,
-    228,
-    60
+    205,
+    205,
+    208,
+    90
    ]
   },
   {
@@ -1595,8 +2249,50 @@
    "no_overlay": 1
   },
   {
-   "id": "dv_above",
-   "name": "Dovecote storey: near corner and gable above the picture's top edge (by symmetry)",
+   "id": "dv_tiles",
+   "name": "Dovecote roof: tiled near slope, edge of the tiles",
+   "kind": "roof",
+   "shape": "polygon",
+   "zh": [
+    [
+     11.72,
+     21.738
+    ],
+    [
+     14.13,
+     24.2
+    ],
+    [
+     14.13,
+     24.34
+    ],
+    [
+     11.72,
+     21.878
+    ]
+   ],
+   "plane_X": -4.2,
+   "seen": "part",
+   "confidence": "medium",
+   "note": "Its lower edge is painted; its top is cut by the picture's top edge, so the layer may be thicker. The overhang of the tile ends beyond the front face (0.1) is assumed.",
+   "source": "Prompt 22",
+   "layers": [
+    "main",
+    "dovecote",
+    "small"
+   ],
+   "no_overlay": 1,
+   "dash": 1,
+   "fill": [
+    165,
+    100,
+    70,
+    150
+   ]
+  },
+  {
+   "id": "dv_rake_near",
+   "name": "Dovecote roof: near rake (the tiles meet the side wall)",
    "kind": "roof",
    "shape": "line",
    "zh": [
@@ -1605,25 +2301,21 @@
      21.84
     ],
     [
-     13.64,
-     25.094
-    ],
-    [
-     14.089,
-     24.276
+     14.13,
+     24.2
     ]
    ],
    "plane_X": -4.2,
-   "seen": "none",
-   "confidence": "low",
-   "note": "Not painted: the near slope like the far one, ridge at mid-length.",
-   "source": "dovecote report dv_roof_near_rake",
+   "seen": "all",
+   "confidence": "high",
+   "note": "Slope 1.02 (46 degrees); straight to 0.2 px in the painting.",
+   "source": "Prompt 22",
    "layers": [
     "main",
     "dovecote",
     "small"
    ],
-   "no_overlay": 1
+   "width": 3
   },
   {
    "id": "dv_rake",
@@ -1636,14 +2328,14 @@
      21.78
     ],
     [
-     14.089,
-     24.276
+     14.13,
+     24.2
     ]
    ],
    "plane_X": -4.2,
    "seen": "all",
    "confidence": "medium",
-   "note": "Slope 1.82 (61-63 degrees), from the far eaves corner to the picture's top edge.",
+   "note": "Slope 1.82 (61-63 degrees), from the far eaves corner to the apex.",
    "source": "dovecote report dv_roof_far_rake",
    "layers": [
     "main",
@@ -1663,12 +2355,12 @@
      21.78
     ],
     [
-     14.089,
-     24.276
+     14.13,
+     24.2
     ],
     [
-     14.089,
-     24.276
+     14.13,
+     24.449
     ],
     [
      15.46,
@@ -1678,7 +2370,7 @@
    "plane_X": -3.9,
    "seen": "all",
    "confidence": "low",
-   "note": "Ochre underside and a reddish board about 0.1 thick, standing out 0.26 at the eaves, 0.37 at the picture's edge.",
+   "note": "Ochre underside and a reddish edge about 0.1 thick, standing out 0.26 at the eaves, 0.37 at the top. Its height above the rake is not seen.",
    "source": "dovecote report dv_verge",
    "layers": [
     "main",
@@ -1688,53 +2380,259 @@
    "no_overlay": 1
   },
   {
-   "id": "dv_blocks",
-   "name": "Dovecote roof: eight block ends under the verge",
-   "kind": "relief",
-   "shape": "points",
+   "id": "dv_block1",
+   "name": "Dovecote roof: block end under the far slope",
+   "kind": "roof",
+   "shape": "rect",
    "zh": [
     [
-     14.19,
-     24.21
+     14.115,
+     24.16
     ],
     [
-     14.43,
-     23.77
-    ],
-    [
-     14.62,
-     23.35
-    ],
-    [
-     14.81,
-     23.01
-    ],
-    [
-     14.94,
-     22.66
-    ],
-    [
-     15.13,
-     22.39
-    ],
-    [
-     15.27,
-     22.21
-    ],
-    [
-     15.41,
-     22.04
+     14.265,
+     24.26
     ]
    ],
    "plane_X": -4.2,
    "seen": "all",
    "confidence": "medium",
-   "note": "Small rectangular blocks along the left edge of the ochre strip, each about 0.1 high and 0.12-0.2 long, at painting y 35, 112, 178, 234, 285, 331, 364, 395. Positions are as seen on the wall plane; if they stand out by q they move toward the eye by the factor (4.2-q)/4.2. Spacing along the rake falls from 0.50 to 0.22 (unequal).",
+   "note": "One of eight, about 0.1 high and 0.12-0.2 long, as they appear on the wall plane; spacing 0.50 at the top to 0.22 at the foot.",
    "source": "dovecote report dv_purlin_ends",
    "layers": [
     "main",
     "dovecote",
     "small"
+   ],
+   "width": 1,
+   "fill": [
+    190,
+    140,
+    60
+   ]
+  },
+  {
+   "id": "dv_block2",
+   "name": "Dovecote roof: block end under the far slope",
+   "kind": "roof",
+   "shape": "rect",
+   "zh": [
+    [
+     14.355,
+     23.72
+    ],
+    [
+     14.505,
+     23.82
+    ]
+   ],
+   "plane_X": -4.2,
+   "seen": "all",
+   "confidence": "medium",
+   "note": "One of eight, about 0.1 high and 0.12-0.2 long, as they appear on the wall plane; spacing 0.50 at the top to 0.22 at the foot.",
+   "source": "dovecote report dv_purlin_ends",
+   "layers": [
+    "main",
+    "dovecote",
+    "small"
+   ],
+   "width": 1,
+   "fill": [
+    190,
+    140,
+    60
+   ]
+  },
+  {
+   "id": "dv_block3",
+   "name": "Dovecote roof: block end under the far slope",
+   "kind": "roof",
+   "shape": "rect",
+   "zh": [
+    [
+     14.545,
+     23.3
+    ],
+    [
+     14.695,
+     23.4
+    ]
+   ],
+   "plane_X": -4.2,
+   "seen": "all",
+   "confidence": "medium",
+   "note": "One of eight, about 0.1 high and 0.12-0.2 long, as they appear on the wall plane; spacing 0.50 at the top to 0.22 at the foot.",
+   "source": "dovecote report dv_purlin_ends",
+   "layers": [
+    "main",
+    "dovecote",
+    "small"
+   ],
+   "width": 1,
+   "fill": [
+    190,
+    140,
+    60
+   ]
+  },
+  {
+   "id": "dv_block4",
+   "name": "Dovecote roof: block end under the far slope",
+   "kind": "roof",
+   "shape": "rect",
+   "zh": [
+    [
+     14.735,
+     22.96
+    ],
+    [
+     14.885,
+     23.06
+    ]
+   ],
+   "plane_X": -4.2,
+   "seen": "all",
+   "confidence": "medium",
+   "note": "One of eight, about 0.1 high and 0.12-0.2 long, as they appear on the wall plane; spacing 0.50 at the top to 0.22 at the foot.",
+   "source": "dovecote report dv_purlin_ends",
+   "layers": [
+    "main",
+    "dovecote",
+    "small"
+   ],
+   "width": 1,
+   "fill": [
+    190,
+    140,
+    60
+   ]
+  },
+  {
+   "id": "dv_block5",
+   "name": "Dovecote roof: block end under the far slope",
+   "kind": "roof",
+   "shape": "rect",
+   "zh": [
+    [
+     14.865,
+     22.61
+    ],
+    [
+     15.015,
+     22.71
+    ]
+   ],
+   "plane_X": -4.2,
+   "seen": "all",
+   "confidence": "medium",
+   "note": "One of eight, about 0.1 high and 0.12-0.2 long, as they appear on the wall plane; spacing 0.50 at the top to 0.22 at the foot.",
+   "source": "dovecote report dv_purlin_ends",
+   "layers": [
+    "main",
+    "dovecote",
+    "small"
+   ],
+   "width": 1,
+   "fill": [
+    190,
+    140,
+    60
+   ]
+  },
+  {
+   "id": "dv_block6",
+   "name": "Dovecote roof: block end under the far slope",
+   "kind": "roof",
+   "shape": "rect",
+   "zh": [
+    [
+     15.055,
+     22.34
+    ],
+    [
+     15.205,
+     22.44
+    ]
+   ],
+   "plane_X": -4.2,
+   "seen": "all",
+   "confidence": "medium",
+   "note": "One of eight, about 0.1 high and 0.12-0.2 long, as they appear on the wall plane; spacing 0.50 at the top to 0.22 at the foot.",
+   "source": "dovecote report dv_purlin_ends",
+   "layers": [
+    "main",
+    "dovecote",
+    "small"
+   ],
+   "width": 1,
+   "fill": [
+    190,
+    140,
+    60
+   ]
+  },
+  {
+   "id": "dv_block7",
+   "name": "Dovecote roof: block end under the far slope",
+   "kind": "roof",
+   "shape": "rect",
+   "zh": [
+    [
+     15.195,
+     22.16
+    ],
+    [
+     15.345,
+     22.26
+    ]
+   ],
+   "plane_X": -4.2,
+   "seen": "all",
+   "confidence": "medium",
+   "note": "One of eight, about 0.1 high and 0.12-0.2 long, as they appear on the wall plane; spacing 0.50 at the top to 0.22 at the foot.",
+   "source": "dovecote report dv_purlin_ends",
+   "layers": [
+    "main",
+    "dovecote",
+    "small"
+   ],
+   "width": 1,
+   "fill": [
+    190,
+    140,
+    60
+   ]
+  },
+  {
+   "id": "dv_block8",
+   "name": "Dovecote roof: block end under the far slope",
+   "kind": "roof",
+   "shape": "rect",
+   "zh": [
+    [
+     15.335,
+     21.99
+    ],
+    [
+     15.485,
+     22.09
+    ]
+   ],
+   "plane_X": -4.2,
+   "seen": "all",
+   "confidence": "medium",
+   "note": "One of eight, about 0.1 high and 0.12-0.2 long, as they appear on the wall plane; spacing 0.50 at the top to 0.22 at the foot.",
+   "source": "dovecote report dv_purlin_ends",
+   "layers": [
+    "main",
+    "dovecote",
+    "small"
+   ],
+   "width": 1,
+   "fill": [
+    190,
+    140,
+    60
    ]
   },
   {
@@ -2326,6 +3224,264 @@
    "layers": [
     "main"
    ]
+  },
+  {
+   "id": "doves1",
+   "name": "Doves on pole 1: one dove, H 23.55-24.14",
+   "kind": "hidden",
+   "shape": "polygon",
+   "zh": [
+    [
+     13.62,
+     23.679
+    ],
+    [
+     13.7,
+     23.745
+    ],
+    [
+     13.86,
+     23.83
+    ],
+    [
+     14.02,
+     23.961
+    ],
+    [
+     14.08,
+     24.074
+    ],
+    [
+     14.15,
+     24.14
+    ],
+    [
+     14.24,
+     24.126
+    ],
+    [
+     14.28,
+     24.084
+    ],
+    [
+     14.34,
+     24.065
+    ],
+    [
+     14.27,
+     24.037
+    ],
+    [
+     14.28,
+     23.928
+    ],
+    [
+     14.22,
+     23.802
+    ],
+    [
+     14.1,
+     23.708
+    ],
+    [
+     14.0,
+     23.67
+    ],
+    [
+     13.86,
+     23.694
+    ]
+   ],
+   "plane_X": -2.72,
+   "seen": "part",
+   "confidence": "low",
+   "note": "Height as painted; the outline in the side view is schematic (the painting shows the birds across the pole, not from the street). Birds on one pole stand behind one another here.",
+   "source": "dovecote report doves_pole1",
+   "layers": [
+    "main",
+    "dovecote",
+    "small"
+   ],
+   "dash": 1,
+   "fill": [
+    225,
+    225,
+    215,
+    170
+   ],
+   "no_overlay": 1
+  },
+  {
+   "id": "doves2",
+   "name": "Doves on pole 2: three doves, H 20.2-20.9, the outermost with raised wings to 21.27",
+   "kind": "hidden",
+   "shape": "polygon",
+   "zh": [
+    [
+     12.25,
+     20.44
+    ],
+    [
+     12.33,
+     20.507
+    ],
+    [
+     12.49,
+     20.593
+    ],
+    [
+     12.65,
+     20.728
+    ],
+    [
+     12.71,
+     20.843
+    ],
+    [
+     12.78,
+     20.91
+    ],
+    [
+     12.87,
+     20.896
+    ],
+    [
+     12.91,
+     20.852
+    ],
+    [
+     12.97,
+     20.833
+    ],
+    [
+     12.9,
+     20.804
+    ],
+    [
+     12.91,
+     20.694
+    ],
+    [
+     12.85,
+     20.564
+    ],
+    [
+     12.73,
+     20.468
+    ],
+    [
+     12.63,
+     20.43
+    ],
+    [
+     12.49,
+     20.454
+    ]
+   ],
+   "plane_X": -1.95,
+   "seen": "part",
+   "confidence": "low",
+   "note": "Height as painted; the outline in the side view is schematic (the painting shows the birds across the pole, not from the street). Birds on one pole stand behind one another here.",
+   "source": "dovecote report doves_pole2",
+   "layers": [
+    "main",
+    "dovecote",
+    "small"
+   ],
+   "dash": 1,
+   "fill": [
+    225,
+    225,
+    215,
+    170
+   ],
+   "no_overlay": 1
+  },
+  {
+   "id": "doves3",
+   "name": "Doves on pole 3: three doves, H 20.1-20.76",
+   "kind": "hidden",
+   "shape": "polygon",
+   "zh": [
+    [
+     14.5,
+     20.368
+    ],
+    [
+     14.58,
+     20.424
+    ],
+    [
+     14.74,
+     20.496
+    ],
+    [
+     14.9,
+     20.608
+    ],
+    [
+     14.96,
+     20.704
+    ],
+    [
+     15.03,
+     20.76
+    ],
+    [
+     15.12,
+     20.748
+    ],
+    [
+     15.16,
+     20.712
+    ],
+    [
+     15.22,
+     20.696
+    ],
+    [
+     15.15,
+     20.672
+    ],
+    [
+     15.16,
+     20.58
+    ],
+    [
+     15.1,
+     20.472
+    ],
+    [
+     14.98,
+     20.392
+    ],
+    [
+     14.88,
+     20.36
+    ],
+    [
+     14.74,
+     20.38
+    ]
+   ],
+   "plane_X": -1.97,
+   "seen": "part",
+   "confidence": "low",
+   "note": "Height as painted; the outline in the side view is schematic (the painting shows the birds across the pole, not from the street). Birds on one pole stand behind one another here.",
+   "source": "dovecote report doves_pole3",
+   "layers": [
+    "main",
+    "dovecote",
+    "small"
+   ],
+   "dash": 1,
+   "fill": [
+    225,
+    225,
+    215,
+    170
+   ],
+   "no_overlay": 1
   },
   {
    "id": "block",
@@ -3566,7 +4722,7 @@
    "plane_X": -2.84,
    "seen": "all",
    "confidence": "high",
-   "note": "Opening in the face 0.96 x 1.90; sunk about 0.03 (the lit strip 6.55-6.68 is its far reveal). Stiles 0.59 and 0.42: not centred.",
+   "note": "Opening in the face 0.96 x 1.90; sunk about 0.03 (the lit strip that the painting shows at 6.55-6.68 on this plane is its far reveal, edge-on in a square view). Stiles 0.59 and 0.42: not centred.",
    "source": "stair report box_panel",
    "layers": [
     "main",
@@ -3581,34 +4737,6 @@
     95,
     120
    ]
-  },
-  {
-   "id": "panel_reveal",
-   "name": "Parapet box: lit far reveal of the panel",
-   "kind": "frame",
-   "shape": "line",
-   "zh": [
-    [
-     6.55,
-     5.3
-    ],
-    [
-     6.55,
-     7.2
-    ]
-   ],
-   "plane_X": -2.84,
-   "seen": "all",
-   "confidence": "high",
-   "note": "",
-   "source": "stair report box_panel",
-   "layers": [
-    "main",
-    "stair",
-    "parapet"
-   ],
-   "width": 1,
-   "no_overlay": 1
   },
   {
    "id": "cop_fillet",
@@ -3689,14 +4817,14 @@
      7.627
     ],
     [
-     7.47,
+     7.43,
      7.693
     ]
    ],
    "plane_X": -2.728,
    "seen": "all",
    "confidence": "medium",
-   "note": "Stands out 0.112; runs on 0.37 past the block's end while the fillet stops at it (painted so).",
+   "note": "Stands out 0.112; runs on 0.33 past the block's end (7.43; readings 7.38-7.47) while the fillet stops at it (painted so).",
    "source": "stair report coping_fascia",
    "layers": [
     "main",
@@ -3730,15 +4858,15 @@
      7.58
     ],
     [
-     7.38,
+     7.37,
      7.62
     ],
     [
-     7.45,
+     7.41,
      7.63
     ],
     [
-     7.47,
+     7.43,
      7.693
     ]
    ],
@@ -3840,75 +4968,99 @@
    "shape": "polygon",
    "zh": [
     [
-     4.99,
+     5.16,
      4.98
     ],
     [
-     4.85,
-     5.405
+     5.2,
+     5.41
     ],
     [
-     4.946,
-     5.824
+     5.13,
+     5.42
+    ],
+    [
+     5.17,
+     5.85
+    ],
+    [
+     5.06,
+     6.0
+    ],
+    [
+     4.98,
+     6.04
+    ],
+    [
+     4.98,
+     6.12
+    ],
+    [
+     5.08,
+     6.15
+    ],
+    [
+     5.1,
+     6.27
+    ],
+    [
+     5.02,
+     6.37
     ],
     [
      4.93,
-     6.149
+     6.42
     ],
     [
-     4.962,
-     6.269
+     4.89,
+     6.58
     ],
     [
-     5.096,
-     6.357
+     4.95,
+     6.72
     ],
     [
-     5.03,
-     6.599
+     5.09,
+     6.78
     ],
     [
-     5.085,
-     6.712
+     5.23,
+     6.72
+    ],
+    [
+     5.29,
+     6.58
     ],
     [
      5.25,
-     6.792
+     6.42
     ],
     [
-     5.415,
-     6.712
+     5.3,
+     6.33
     ],
     [
-     5.47,
-     6.599
+     5.5,
+     6.26
     ],
     [
-     5.404,
-     6.357
+     5.55,
+     5.85
     ],
     [
-     5.538,
-     6.269
+     5.66,
+     5.41
     ],
     [
-     5.57,
-     6.149
+     5.48,
+     5.41
     ],
     [
-     5.554,
-     5.824
-    ],
-    [
-     5.65,
-     5.405
-    ],
-    [
-     5.51,
+     5.46,
      4.98
     ]
    ],
-   "plane_X": -2.84,
+   "plane_X": -3.05,
    "seen": "none",
    "confidence": "low",
    "note": "",
@@ -3921,55 +5073,75 @@
   },
   {
    "id": "child",
-   "name": "Child on the landing (outline; depth from an assumed eye height)",
+   "name": "Child on the landing (schematic outline at the measured height; depth from an assumed eye height)",
    "kind": "person",
    "shape": "polygon",
    "zh": [
     [
-     4.99,
-     4.98
+     5.13,
+     5.42
     ],
     [
-     4.85,
-     5.405
+     5.13,
+     5.42
     ],
     [
-     4.946,
-     5.824
+     5.13,
+     5.42
+    ],
+    [
+     5.13,
+     5.905
+    ],
+    [
+     5.06,
+     6.0
+    ],
+    [
+     4.98,
+     6.04
+    ],
+    [
+     4.98,
+     6.12
+    ],
+    [
+     5.08,
+     6.15
+    ],
+    [
+     5.1,
+     6.27
+    ],
+    [
+     5.02,
+     6.37
     ],
     [
      4.93,
-     6.149
+     6.42
     ],
     [
-     4.962,
-     6.269
+     4.89,
+     6.58
     ],
     [
-     5.096,
-     6.357
+     4.95,
+     6.72
     ],
     [
-     5.03,
-     6.599
-    ],
-    [
-     5.085,
-     6.712
+     5.09,
+     6.78
     ],
     [
      5.13,
-     6.734
-    ],
-    [
-     5.13,
-     4.98
+     6.763
     ]
    ],
-   "plane_X": -2.84,
-   "seen": "all",
+   "plane_X": -3.05,
+   "seen": "part",
    "confidence": "low",
-   "note": "stands at the landing's front edge, X about -3.3 (x 95-195 px), Zr 5.13-5.4 (taken 5.25): the hand lies over the box's near face, so it is in front of Zr 5.13, and the soles meet the landing edge. Top of bonnet H 6.79 (1.81 tall); chin 6.41, tunic hem 5.40. In the painting nothing hides it. In the side view the box (X -3.07 ... -2.84) stands between the street and the child and hides the part of the child behind Zr 5.13 up to H 7.51: the far half of it. Widths in Zr are assumed (the painting shows the child's side)",
+   "note": "Peeps round the box: the shoes meet the landing's edge from behind (Zr 5.13 or more) and the box cuts off the apron, but head and hand are painted over the box's near face, so they are nearer than 5.13. Top of the bonnet H 6.79, 1.81 above the landing. The outline is schematic.",
    "source": "stair report child",
    "layers": [
     "main",
@@ -3982,6 +5154,7 @@
     110
    ],
    "width": 2,
+   "dash": 1,
    "no_overlay": 1
   },
   {
@@ -3991,75 +5164,75 @@
    "shape": "polygon",
    "zh": [
     [
-     5.66,
+     5.609,
      4.98
     ],
     [
-     5.46,
-     5.25
+     5.409,
+     5.246
     ],
     [
-     5.509,
-     7.343
+     5.458,
+     7.33
     ],
     [
-     5.48,
-     8.523
+     5.429,
+     8.505
     ],
     [
-     5.538,
-     8.643
+     5.487,
+     8.624
     ],
     [
-     5.836,
-     8.9
+     5.785,
+     8.88
     ],
     [
-     5.74,
-     9.262
+     5.689,
+     9.241
     ],
     [
-     5.82,
-     9.494
+     5.769,
+     9.472
     ],
     [
-     6.06,
-     9.574
+     6.009,
+     9.551
     ],
     [
-     6.3,
-     9.494
+     6.249,
+     9.472
     ],
     [
-     6.38,
-     9.262
+     6.329,
+     9.241
     ],
     [
-     6.284,
-     8.9
+     6.233,
+     8.88
     ],
     [
-     6.582,
-     8.643
+     6.531,
+     8.624
     ],
     [
-     6.64,
-     8.523
+     6.589,
+     8.505
     ],
     [
-     6.611,
-     7.343
+     6.56,
+     7.33
     ],
     [
-     6.66,
-     5.25
+     6.609,
+     5.246
     ],
     [
-     6.46,
+     6.409,
      4.98
     ]
    ],
-   "plane_X": -2.84,
+   "plane_X": -3.65,
    "seen": "none",
    "confidence": "low",
    "note": "",
@@ -4072,67 +5245,67 @@
   },
   {
    "id": "friar1",
-   "name": "Friar 1 on the landing (outline; depth from an assumed eye height)",
+   "name": "Friar 1 on the landing (schematic outline at the measured height; depth from an assumed eye height)",
    "kind": "person",
    "shape": "polygon",
    "zh": [
     [
-     5.5,
+     5.449,
      7.693
     ],
     [
-     5.48,
-     8.523
+     5.429,
+     8.505
     ],
     [
-     5.538,
-     8.643
+     5.487,
+     8.624
     ],
     [
-     5.836,
-     8.9
+     5.785,
+     8.88
     ],
     [
-     5.74,
-     9.262
+     5.689,
+     9.241
     ],
     [
-     5.82,
-     9.494
+     5.769,
+     9.472
     ],
     [
-     6.06,
-     9.574
+     6.009,
+     9.551
     ],
     [
-     6.3,
-     9.494
+     6.249,
+     9.472
     ],
     [
-     6.38,
-     9.262
+     6.329,
+     9.241
     ],
     [
-     6.284,
-     8.9
+     6.233,
+     8.88
     ],
     [
-     6.582,
-     8.643
+     6.531,
+     8.624
     ],
     [
-     6.64,
-     8.523
+     6.589,
+     8.505
     ],
     [
-     6.62,
+     6.569,
      7.693
     ]
    ],
-   "plane_X": -2.84,
-   "seen": "all",
+   "plane_X": -3.65,
+   "seen": "part",
    "confidence": "low",
-   "note": "depth from the assumption that his eyes are about 4.2 above the landing (as the viewer's eye is above the pavement): eye at y 1344.5 px gives Zr 6.06. Top of head/headgear H 9.57, chin 8.95. Widths in Zr assumed. In the side view the parapet (top 7.69) hides him below H 7.69. Seen from hood (y 1274 px) to the landing edge, x 31-165 px = X -4.02 (cut by the picture's edge) ... -3.31; nothing of the parapet hides him in the painting; his hem is hidden by the landing's edge.",
+   "note": "Depth 6.01 from the assumption that his eyes are 4.2 above the landing. Heights as painted; he faces the street, so the outline is a front view with the painted breadth, schematic.",
    "source": "stair report friar1",
    "layers": [
     "main",
@@ -4145,6 +5318,7 @@
     130
    ],
    "width": 2,
+   "dash": 1,
    "no_overlay": 1
   },
   {
@@ -4154,75 +5328,75 @@
    "shape": "polygon",
    "zh": [
     [
-     5.95,
+     5.901,
      4.98
     ],
     [
-     5.77,
-     5.25
+     5.721,
+     5.246
     ],
     [
-     5.818,
-     7.423
+     5.769,
+     7.41
     ],
     [
-     5.79,
-     8.603
+     5.741,
+     8.585
     ],
     [
-     5.846,
-     8.723
+     5.797,
+     8.705
     ],
     [
-     6.14,
-     8.928
+     6.091,
+     8.909
     ],
     [
-     6.05,
-     9.23
+     6.001,
+     9.21
     ],
     [
-     6.125,
-     9.402
+     6.076,
+     9.381
     ],
     [
-     6.35,
-     9.482
+     6.301,
+     9.461
     ],
     [
-     6.575,
-     9.402
+     6.526,
+     9.381
     ],
     [
-     6.65,
-     9.23
+     6.601,
+     9.21
     ],
     [
-     6.56,
-     8.928
+     6.511,
+     8.909
     ],
     [
-     6.854,
-     8.723
+     6.805,
+     8.705
     ],
     [
-     6.91,
-     8.603
+     6.861,
+     8.585
     ],
     [
-     6.882,
-     7.423
+     6.833,
+     7.41
     ],
     [
-     6.93,
-     5.25
+     6.881,
+     5.246
     ],
     [
-     6.75,
+     6.701,
      4.98
     ]
    ],
-   "plane_X": -2.84,
+   "plane_X": -3.55,
    "seen": "none",
    "confidence": "low",
    "note": "",
@@ -4235,67 +5409,67 @@
   },
   {
    "id": "friar2",
-   "name": "Friar 2 on the landing (outline; depth from an assumed eye height)",
+   "name": "Friar 2 on the landing (schematic outline at the measured height; depth from an assumed eye height)",
    "kind": "person",
    "shape": "polygon",
    "zh": [
     [
-     5.812,
+     5.762,
      7.693
     ],
     [
-     5.79,
-     8.603
+     5.741,
+     8.585
     ],
     [
-     5.846,
-     8.723
+     5.797,
+     8.705
     ],
     [
-     6.14,
-     8.928
+     6.091,
+     8.909
     ],
     [
-     6.05,
-     9.23
+     6.001,
+     9.21
     ],
     [
-     6.125,
-     9.402
+     6.076,
+     9.381
     ],
     [
-     6.35,
-     9.482
+     6.301,
+     9.461
     ],
     [
-     6.575,
-     9.402
+     6.526,
+     9.381
     ],
     [
-     6.65,
-     9.23
+     6.601,
+     9.21
     ],
     [
-     6.56,
-     8.928
+     6.511,
+     8.909
     ],
     [
-     6.854,
-     8.723
+     6.805,
+     8.705
     ],
     [
-     6.91,
-     8.603
+     6.861,
+     8.585
     ],
     [
-     6.888,
+     6.839,
      7.693
     ]
    ],
-   "plane_X": -2.84,
-   "seen": "all",
+   "plane_X": -3.55,
+   "seen": "part",
    "confidence": "low",
-   "note": "depth from the assumption that his eyes are about 4.2 above the landing (as the viewer's eye is above the pavement): eye at y 1367 px gives Zr 6.35. Top of head/headgear H 9.48, chin 8.98. Widths in Zr assumed. In the side view the parapet (top 7.69) hides him below H 7.69. Only his hooded face (x 125-150 px, X about -3.55) shows between friar 1 and the man in red; the rest is hidden by them.",
+   "note": "Depth 6.30 from the same assumption. Only his hooded face is painted; the rest of the outline is schematic.",
    "source": "stair report friar2",
    "layers": [
     "main",
@@ -4308,6 +5482,7 @@
     130
    ],
    "width": 2,
+   "dash": 1,
    "no_overlay": 1
   },
   {
@@ -4317,75 +5492,75 @@
    "shape": "polygon",
    "zh": [
     [
-     6.1,
+     6.089,
      4.98
     ],
     [
-     5.92,
-     5.25
+     5.909,
+     5.249
     ],
     [
-     5.93,
-     7.451
+     5.919,
+     7.448
     ],
     [
-     5.9,
-     8.631
+     5.889,
+     8.627
     ],
     [
-     5.96,
-     8.751
+     5.949,
+     8.747
     ],
     [
-     6.304,
-     8.909
+     6.293,
+     8.905
     ],
     [
-     6.22,
-     9.253
+     6.209,
+     9.249
     ],
     [
-     6.29,
-     9.467
+     6.279,
+     9.462
     ],
     [
-     6.5,
-     9.547
+     6.489,
+     9.542
     ],
     [
-     6.71,
-     9.467
+     6.699,
+     9.462
     ],
     [
-     6.78,
-     9.253
+     6.769,
+     9.249
     ],
     [
-     6.696,
-     8.909
+     6.685,
+     8.905
     ],
     [
-     7.04,
-     8.751
+     7.029,
+     8.747
     ],
     [
-     7.1,
-     8.631
+     7.089,
+     8.627
     ],
     [
-     7.07,
-     7.451
+     7.059,
+     7.448
     ],
     [
-     7.08,
-     5.25
+     7.069,
+     5.249
     ],
     [
-     6.9,
+     6.889,
      4.98
     ]
    ],
-   "plane_X": -2.84,
+   "plane_X": -3.13,
    "seen": "none",
    "confidence": "low",
    "note": "",
@@ -4398,67 +5573,67 @@
   },
   {
    "id": "man_red",
-   "name": "Man in red on the landing (outline; depth from an assumed eye height)",
+   "name": "Man in red on the landing (schematic outline at the measured height; depth from an assumed eye height)",
    "kind": "person",
    "shape": "polygon",
    "zh": [
     [
-     5.924,
+     5.913,
      7.693
     ],
     [
-     5.9,
-     8.631
+     5.889,
+     8.627
     ],
     [
-     5.96,
-     8.751
+     5.949,
+     8.747
     ],
     [
-     6.304,
-     8.909
+     6.293,
+     8.905
     ],
     [
-     6.22,
-     9.253
+     6.209,
+     9.249
     ],
     [
-     6.29,
-     9.467
+     6.279,
+     9.462
     ],
     [
-     6.5,
-     9.547
+     6.489,
+     9.542
     ],
     [
-     6.71,
-     9.467
+     6.699,
+     9.462
     ],
     [
-     6.78,
-     9.253
+     6.769,
+     9.249
     ],
     [
-     6.696,
-     8.909
+     6.685,
+     8.905
     ],
     [
-     7.04,
-     8.751
+     7.029,
+     8.747
     ],
     [
-     7.1,
-     8.631
+     7.089,
+     8.627
     ],
     [
-     7.076,
+     7.065,
      7.693
     ]
    ],
-   "plane_X": -2.84,
-   "seen": "all",
+   "plane_X": -3.13,
+   "seen": "part",
    "confidence": "low",
-   "note": "depth from the assumption that his eyes are about 4.2 above the landing (as the viewer's eye is above the pavement): eye at y 1381 px gives Zr 6.50. Top of head/headgear H 9.55, chin 8.96. Widths in Zr assumed. In the side view the parapet (top 7.69) hides him below H 7.69. Seen above the coping only (hat to chest), x 143-298 px. In the painting the coping hides him below H 8.10 at this depth (3.1 of his height). Head size (eye to chin 41 px against 47.5 for friar 1) would put him at 7.9; his right outline at x 298 px stays inside the parapet only at Zr 8.2 or more, past the landing's end 7.10. At 6.5 his right shoulder is at X -2.71, 0.13 out over the street face: he fits on the landing only by leaning over the parapet.",
+   "note": "Depth 6.49 from the same assumption; there his right shoulder is at X -2.71, 0.13 out over the street face. Outline schematic.",
    "source": "stair report man_red",
    "layers": [
     "main",
@@ -4471,6 +5646,7 @@
     120
    ],
    "width": 2,
+   "dash": 1,
    "no_overlay": 1
   }
  ],
@@ -4550,11 +5726,19 @@
      11.44
     ],
     [
-     5.39,
+     6.450229838179186,
      11.44
     ],
     [
-     5.39,
+     6.450229838179186,
+     11.62
+    ],
+    [
+     5.390507433232469,
+     11.62
+    ],
+    [
+     5.390507433232469,
      11.77
     ],
     [
@@ -4563,11 +5747,11 @@
     ],
     [
      6.584560847256941,
-     26.4
+     25.6
     ],
     [
      -1.49,
-     26.4
+     25.6
     ]
    ],
    "step": 11,
@@ -4584,39 +5768,23 @@
      16.755188790948562
     ],
     [
-     11.82,
-     22.00216483032173
-    ],
-    [
-     11.82,
-     21.84
-    ],
-    [
-     13.64,
-     25.094029850746264
-    ],
-    [
-     14.089100219956382,
-     24.276265271124203
-    ],
-    [
      15.46,
      25.65018598501543
     ],
     [
      15.46,
-     26.4
+     25.6
     ],
     [
      6.584560847256941,
-     26.4
+     25.6
     ]
    ],
    "step": 11,
    "label": "above the top edge\nof the picture",
    "label_at": [
     9.0,
-    24.6
+    24.2
    ]
   },
   {
@@ -4671,18 +5839,14 @@
      19.0
     ],
     [
-     11.82,
+     8.824436235708003,
      19.0
-    ],
-    [
-     11.82,
-     22.00216483032173
     ]
    ],
    "step": 6,
    "label": "hidden behind the main cornice",
    "label_at": [
-    9.6,
+    9.9,
     17.6
    ]
   }
@@ -4758,22 +5922,22 @@
    "poly": [
     [
      7.1,
-     0.0
+     0
     ],
     [
      13.3507323943662,
-     0.0
+     0
     ],
     [
      13.3507323943662,
      9.3
     ],
     [
-     14.55,
+     14.6,
      9.3
     ],
     [
-     14.55,
+     14.6,
      9.6
     ],
     [
@@ -4789,7 +5953,7 @@
      7.693
     ]
    ],
-   "why": "the stair block and its coping are in front of the stone front",
+   "why": "the stair block, its coping and the people are in front of the stone front",
    "fill": "lower"
   },
   {
@@ -5055,7 +6219,28 @@
      22.001944468929047
     ]
    ],
-   "why": "a painted brown border along the picture's top edge (no line of the building)"
+   "why": "the brown tiles of the near slope, drawn as a part"
+  },
+  {
+   "poly": [
+    [
+     6.5,
+     5.3
+    ],
+    [
+     6.68,
+     5.3
+    ],
+    [
+     6.68,
+     7.2
+    ],
+    [
+     6.5,
+     7.2
+    ]
+   ],
+   "why": "the lit far reveal of the marble panel, edge-on in a square view"
   },
   {
    "poly": [
@@ -5156,8 +6341,7 @@
      13.58,
      15.46
     ],
-    "at_h": 11.77,
-    "off": -62
+    "at_h": 12.25
    },
    {
     "t": "hchain",
@@ -5186,11 +6370,11 @@
     "t": "v",
     "h": [
      0,
-     25.094029850746264
+     24.2
     ],
     "at_z": 15.46,
     "off": 92,
-    "text": "25.09 (ridge assumed)"
+    "text": "24.20 to the apex\nof the gable"
    },
    {
     "t": "vchain",
@@ -5357,24 +6541,22 @@
     "z": [
      5.13,
      7.1,
-     7.47
+     7.43
     ],
     "at_h": 7.693,
-    "off": -26
+    "off": -40
    },
    {
     "t": "vchain",
     "h": [
      4.98,
      5.27,
-     5.3,
-     7.2,
      7.21,
      7.507,
      7.693
     ],
-    "at_z": 7.47,
-    "off": 30
+    "at_z": 7.43,
+    "off": 78
    }
   ],
   "upper": [
@@ -5458,7 +6640,8 @@
      20.66,
      21.09,
      21.46,
-     21.78
+     21.78,
+     24.2
     ],
     "at_z": 15.46,
     "off": 124
@@ -5469,8 +6652,9 @@
      22.5,
      23.14
     ],
-    "at_z": 14.0,
-    "off": 10
+    "at_z": 13.6,
+    "off": -8,
+    "left": true
    }
   ]
  },
@@ -5564,20 +6748,20 @@
    },
    {
     "at": [
-     9.0,
-     11.77
+     12.0,
+     11.7
     ],
     "text": "lower cornice, 0.40 out",
     "leader": [
-     30,
-     -40
+     -20,
+     34
     ],
-    "anchor": "lm"
+    "anchor": "ma"
    },
    {
     "at": [
-     8.27,
-     14.0
+     8.1,
+     15.56
     ],
     "text": "bay 1",
     "anchor": "mm",
@@ -5586,7 +6770,7 @@
    {
     "at": [
      12.26,
-     14.0
+     15.56
     ],
     "text": "bay 2",
     "anchor": "mm",
@@ -5621,7 +6805,7 @@
      12.61,
      20.38
     ],
-    "text": "three poles, end-on:\n2.08, 2.85, 2.83 long",
+    "text": "three poles, end-on, with doves:\n2.08, 2.85, 2.83 long",
     "leader": [
      -120,
      -36
@@ -5636,7 +6820,7 @@
     "text": "man in red: fits on the\nlanding only by leaning\nover the parapet",
     "leader": [
      150,
-     -64
+     -26
     ],
     "anchor": "lm",
     "colour": [
@@ -5664,7 +6848,7 @@
    },
    {
     "at": [
-     5.7,
+     5.65,
      9.2
     ],
     "text": "friars",
@@ -5760,7 +6944,7 @@
    },
    {
     "at": [
-     6.06,
+     6.01,
      9.0
     ],
     "text": "friar 1",
@@ -5777,7 +6961,7 @@
    },
    {
     "at": [
-     6.35,
+     6.3,
      9.3
     ],
     "text": "friar 2",
@@ -5850,27 +7034,15 @@
    },
    {
     "at": [
-     6.6,
-     6.0
+     7.38,
+     7.63
     ],
-    "text": "lit far reveal\nof the panel",
+    "text": "top member runs\non to 7.43",
     "leader": [
-     60,
-     40
+     14,
+     60
     ],
-    "anchor": "lm"
-   },
-   {
-    "at": [
-     7.3,
-     7.66
-    ],
-    "text": "fascia runs on\nto 7.47",
-    "leader": [
-     10,
-     -40
-    ],
-    "anchor": "md"
+    "anchor": "ma"
    }
   ],
   "upper": [
@@ -5908,17 +7080,15 @@
      15.3
     ],
     "text": "middle\npier",
-    "anchor": "mm",
-    "bare": 1
+    "anchor": "mm"
    },
    {
     "at": [
-     14.52,
-     14.2
+     14.6,
+     12.95
     ],
     "text": "far pier",
-    "anchor": "mm",
-    "bare": 1
+    "anchor": "mm"
    },
    {
     "at": [
@@ -5993,27 +7163,39 @@
   "dovecote": [
    {
     "at": [
-     12.4,
-     21.28
+     12.25,
+     21.4
     ],
-    "text": "5 pigeon holes",
+    "text": "5 pigeon\nholes",
     "leader": [
-     -10,
+     -56,
      -44
     ],
-    "anchor": "md"
+    "anchor": "rm"
    },
    {
     "at": [
-     13.8,
-     22.82
+     13.9,
+     22.7
     ],
-    "text": "upper hole",
+    "text": "upper\nhole",
     "leader": [
-     -40,
-     -30
+     136,
+     0
     ],
-    "anchor": "rd"
+    "anchor": "lm"
+   },
+   {
+    "at": [
+     12.5,
+     22.62
+    ],
+    "text": "tiled near slope\n(top cut by the\npicture's edge)",
+    "leader": [
+     -34,
+     -34
+    ],
+    "anchor": "rm"
    },
    {
     "at": [
@@ -6034,10 +7216,27 @@
     ],
     "text": "pole 2,\n2.85 out",
     "leader": [
-     -40,
-     50
+     -76,
+     30
     ],
     "anchor": "rm"
+   },
+   {
+    "at": [
+     12.4,
+     20.75
+    ],
+    "text": "doves (outline\nschematic)",
+    "leader": [
+     -60,
+     -6
+    ],
+    "anchor": "rm",
+    "colour": [
+     110,
+     110,
+     110
+    ]
    },
    {
     "at": [
@@ -6056,10 +7255,10 @@
      13.98,
      23.62
     ],
-    "text": "pole 1, 2.08 out",
+    "text": "pole 1,\n2.08 out",
     "leader": [
-     -60,
-     -10
+     -130,
+     -52
     ],
     "anchor": "rm"
    },
@@ -6092,7 +7291,7 @@
    "s": 92,
    "tick": 0.5,
    "tick_label": 1.0,
-   "sub": "8 slab ends seen (G and H at the picture's edge); rise 0.37, going 0.48; people: depth assumed, dashed where the parapet hides them"
+   "sub": "8 slab ends seen (G and H at the picture's edge); rise 0.37, going 0.48; people: heights measured,\ndepths assumed, outlines schematic; the friars and the man in red stand behind the parapet"
   },
   {
    "layer": "window",
@@ -6119,7 +7318,7 @@
    ],
    "h": [
     4.6,
-    8.0
+    8.1
    ],
    "s": 170,
    "tick": 0.5,
@@ -6146,17 +7345,17 @@
    "layer": "dovecote",
    "title": "E. Dovecote storey",
    "z": [
-    10.6,
+    9.3,
     18.0
    ],
    "h": [
     16.6,
-    25.6
+    25.3
    ],
    "s": 72,
    "tick": 0.5,
    "tick_label": 1.0,
-   "sub": "flush with the stone front; poles seen end-on"
+   "sub": "both slopes of the gable are painted, the apex is just inside the picture; poles seen end-on"
   }
  ],
  "sections": [
@@ -6210,6 +7409,8 @@
      7.693
     ]
    ],
+   "back": 0.233,
+   "zero": "box face",
    "marks": [
     [
      7.52,
@@ -6297,8 +7498,8 @@
      0.045
     ],
     [
-     11.6,
-     0.26
+     11.645,
+     0.335
     ],
     [
      11.7,
@@ -6382,12 +7583,12 @@
    ],
    "marks": [
     [
-     16.53,
-     0.17
+     16.57,
+     0.21
     ],
     [
-     16.65,
-     0.44
+     16.675,
+     0.5
     ],
     [
      16.8,
@@ -6397,12 +7598,13 @@
   },
   {
    "title": "I. Across",
-   "sub": "street at the right;\nblue: out from\nthe stone front.\nTops not seen:\ndrawn square",
+   "sub": "street at the right;\nblue: out from\nthe stone front.\nTops not seen:\ndrawn square.\nHatched: landing\nand block not seen\nthat far in",
    "h": [
     -0.6,
-    25.4
+    25.0
    ],
    "s": 33,
+   "tick": 1.0,
    "profile": [
     [
      1.3600000000000003,
@@ -6595,10 +7797,26 @@
     [
      0.37,
      24.2
-    ],
+    ]
+   ],
+   "unknown": [
     [
-     0.37,
-     25.094029850746264
+     [
+      0,
+      0
+     ],
+     [
+      0.4900000000000003,
+      0
+     ],
+     [
+      0.4900000000000003,
+      4.98
+     ],
+     [
+      0,
+      4.98
+     ]
     ]
    ],
    "marks": [
@@ -6624,7 +7842,7 @@
   ],
   "h": [
    -1.5,
-   26.4
+   25.6
   ],
   "s": 60,
   "margin": [
@@ -6641,7 +7859,7 @@
   ],
   "h": [
    -0.6,
-   26.0
+   25.0
   ],
   "s": 56,
   "title": "The painting redrawn as a side view of the left building, seen from the street (near end at the left)",
@@ -6729,6 +7947,142 @@
    ],
    "s": 62,
    "grid": 1.0
+  },
+  {
+   "title": "Stair block and parapet: the brick face, enlarged",
+   "X": -2.84,
+   "z": [
+    2.4,
+    7.6
+   ],
+   "h": [
+    0.0,
+    7.8
+   ],
+   "s": 118,
+   "grid": 1.0
+  },
+  {
+   "title": "Dovecote storey: the side face, enlarged",
+   "X": -4.2,
+   "z": [
+    11.4,
+    16.0
+   ],
+   "h": [
+    18.8,
+    24.6
+   ],
+   "s": 135,
+   "grid": 1.0
+  }
+ ],
+ "plane_rows": [
+  [
+   1,
+   3,
+   2,
+   0
+  ],
+  [
+   4,
+   5
+  ]
+ ],
+ "painting_masks": [
+  {
+   "poly": [
+    [
+     7.1,
+     0
+    ],
+    [
+     7.1,
+     5.14
+    ],
+    [
+     9.17,
+     5.3
+    ],
+    [
+     9.17,
+     9.0
+    ],
+    [
+     11.2,
+     9.55
+    ],
+    [
+     14.55,
+     9.55
+    ],
+    [
+     14.55,
+     9.3
+    ],
+    [
+     13.3507323943662,
+     9.3
+    ],
+    [
+     13.3507323943662,
+     0.0
+    ]
+   ],
+   "label": "here the painting shows the stair block,\nwhich stands in front of this wall:\nmasked",
+   "label_at": [
+    10.6,
+    4.2
+   ]
+  }
+ ],
+ "overlay_rows": [
+  [
+   0,
+   1,
+   2
+  ],
+  [
+   3,
+   4
+  ]
+ ],
+ "overlay_people": [
+  {
+   "name": "child",
+   "Zr": 5.13,
+   "X": [
+    -3.42,
+    -2.9
+   ],
+   "H": [
+    4.98,
+    6.77
+   ]
+  },
+  {
+   "name": "friar 1",
+   "Zr": 6.009,
+   "X": [
+    -4.02,
+    -3.31
+   ],
+   "H": [
+    4.98,
+    9.551273925425654
+   ]
+  },
+  {
+   "name": "man in red",
+   "Zr": 6.489,
+   "X": [
+    -3.55,
+    -2.71
+   ],
+   "H": [
+    4.98,
+    9.542310592884188
+   ]
   }
  ],
  "overlay_crops": [
@@ -6736,21 +8090,51 @@
    "crop": [
     31,
     17,
-    520,
+    440,
     1560
    ],
-   "scale": 1.25,
+   "scale": 1.5,
    "title": "upper part"
   },
   {
    "crop": [
     31,
     1480,
-    520,
+    400,
     3440
    ],
-   "scale": 1.0,
+   "scale": 1.18,
    "title": "lower part"
+  },
+  {
+   "crop": [
+    180,
+    17,
+    440,
+    640
+   ],
+   "scale": 3.7,
+   "title": "dovecote, enlarged"
+  },
+  {
+   "crop": [
+    31,
+    1250,
+    400,
+    2170
+   ],
+   "scale": 2.5,
+   "title": "parapet and people, enlarged"
+  },
+  {
+   "crop": [
+    31,
+    2080,
+    360,
+    3000
+   ],
+   "scale": 2.5,
+   "title": "stair and window, enlarged"
   }
  ],
  "front_crop": {
@@ -6821,7 +8205,8 @@
    "what": "Stair: risers from the pavement to the landing (6 seen)",
    "value": 13.0,
    "sure": "13 or 14",
-   "group": "stair block"
+   "group": "stair block",
+   "nd": 0
   },
   {
    "key": "first",
@@ -6833,7 +8218,7 @@
   {
    "key": "slab",
    "what": "Stair: end of a step slab, length (A to F)",
-   "value": 0.61,
+   "value": 0.637,
    "sure": "0.53 (A) to 0.70 (F)",
    "group": "stair block"
   },
@@ -6967,140 +8352,140 @@
    "key": "under_c",
    "what": "Opening under the stair: crown (segmental, by rule)",
    "value": 2.285,
-   "sure": "2.29 (2.73 if round)",
+   "sure": "1.90 (flat) to 2.73 (round)",
    "group": "stair block"
   },
   {
    "key": "far",
    "what": "Stone front: depth of the far corner",
    "value": 15.46,
-   "sure": "13.93-17.34 (plane)",
+   "sure": "13.93-17.35 (plane)",
    "group": "stone front"
   },
   {
    "key": "stone_seen",
    "what": "Stone front: length seen (picture's edge to the far corner)",
    "value": 8.875,
-   "sure": "scales with the plane",
+   "sure": "+-0.05 (plane)",
    "group": "stone front"
   },
   {
    "key": "lower_h",
    "what": "Lower storey: pavement to the top of the lower cornice",
    "value": 11.77,
-   "sure": "+-0.03",
+   "sure": "+-0.03 (plane)",
    "group": "stone front"
   },
   {
    "key": "band1",
    "what": "Red band under the lower cornice: height",
    "value": 0.125,
-   "sure": "+-0.02",
+   "sure": "+-0.02 (plane)",
    "group": "stone front"
   },
   {
    "key": "c1_h",
    "what": "Lower cornice: height (band to corona top)",
    "value": 0.33,
-   "sure": "+-0.03",
+   "sure": "+-0.03 (plane)",
    "group": "stone front"
   },
   {
    "key": "c1_out",
    "what": "Lower cornice: stands out",
    "value": 0.4,
-   "sure": "0.38-0.42",
+   "sure": "0.38-0.42 (plane)",
    "group": "stone front"
   },
   {
    "key": "upper_h",
    "what": "Upper storey: lower cornice top to main cornice top",
    "value": 5.12,
-   "sure": "+-0.04",
+   "sure": "+-0.04 (plane)",
    "group": "stone front"
   },
   {
    "key": "bay1",
    "what": "Upper storey: bay 1, width (sunk plane)",
    "value": 2.435,
-   "sure": "+-0.1",
+   "sure": "+-0.1 (plane)",
    "group": "stone front"
   },
   {
    "key": "pier1",
    "what": "Upper storey: middle pier, width",
    "value": 1.575,
-   "sure": "+-0.05",
+   "sure": "+-0.05 (plane)",
    "group": "stone front"
   },
   {
    "key": "bay2",
    "what": "Upper storey: bay 2, width (sunk plane)",
    "value": 2.68,
-   "sure": "+-0.1",
+   "sure": "+-0.1 (plane)",
    "group": "stone front"
   },
   {
    "key": "pier2",
    "what": "Upper storey: far pier, width",
    "value": 1.88,
-   "sure": "+-0.05",
+   "sure": "+-0.05 (plane)",
    "group": "stone front"
   },
   {
    "key": "sunk",
    "what": "Upper storey: field sunk behind the piers",
    "value": 0.1,
-   "sure": "0.094-0.112",
+   "sure": "0.094-0.112 (plane)",
    "group": "stone front"
   },
   {
    "key": "open1",
    "what": "Bay 1: opening, width",
    "value": 0.93,
-   "sure": "+-0.04",
+   "sure": "+-0.04 (plane)",
    "group": "stone front"
   },
   {
    "key": "open2",
    "what": "Bay 2: opening, width",
    "value": 1.18,
-   "sure": "+-0.04",
+   "sure": "+-0.04 (plane)",
    "group": "stone front"
   },
   {
    "key": "open_head",
    "what": "Bay openings: head above the pavement",
    "value": 15.215,
-   "sure": "15.20-15.23",
+   "sure": "15.20-15.23 (plane)",
    "group": "stone front"
   },
   {
    "key": "frieze",
    "what": "Red frieze under the main cornice: height",
    "value": 0.54,
-   "sure": "+-0.03",
+   "sure": "+-0.03 (plane)",
    "group": "stone front"
   },
   {
    "key": "c2_h",
    "what": "Main cornice: height (frieze top to corona top)",
    "value": 0.42,
-   "sure": "+-0.03",
+   "sure": "+-0.03 (plane)",
    "group": "stone front"
   },
   {
    "key": "c2_out",
    "what": "Main cornice: stands out",
    "value": 0.59,
-   "sure": "0.56-0.60",
+   "sure": "0.56-0.60 (plane)",
    "group": "stone front"
   },
   {
    "key": "c2_top",
    "what": "Main cornice: top front edge above the pavement",
    "value": 16.89,
-   "sure": "+-0.02",
+   "sure": "+-0.02 (plane)",
    "group": "stone front"
   },
   {
@@ -7114,70 +8499,77 @@
    "key": "dv_near",
    "what": "Dovecote storey: depth of its near end",
    "value": 11.82,
-   "sure": "10.55-13.52 (plane)",
+   "sure": "10.55-13.39 (plane)",
    "group": "dovecote"
   },
   {
    "key": "dv_h",
-   "what": "Dovecote storey: main cornice top to the eaves",
-   "value": 4.92,
-   "sure": "+-0.05",
+   "what": "Dovecote storey: main cornice top to the far eaves",
+   "value": 4.89,
+   "sure": "+-0.05 (plane)",
    "group": "dovecote"
   },
   {
    "key": "eaves",
-   "what": "Dovecote storey: eaves above the pavement",
-   "value": 21.81,
-   "sure": "21.78-21.84",
+   "what": "Dovecote storey: far eaves above the pavement (near 21.84)",
+   "value": 21.78,
+   "sure": "+-0.03 (plane)",
    "group": "dovecote"
   },
   {
    "key": "ridge",
-   "what": "Dovecote storey: ridge above the pavement (assumed symmetric)",
-   "value": 25.094,
-   "sure": "24.9-25.4",
+   "what": "Dovecote storey: apex of the gable above the pavement",
+   "value": 24.2,
+   "sure": "24.15-24.30 (plane)",
+   "group": "dovecote"
+  },
+  {
+   "key": "ridge_z",
+   "what": "Dovecote storey: near corner to the apex",
+   "value": 2.31,
+   "sure": "2.26-2.41 (plane)",
    "group": "dovecote"
   },
   {
    "key": "dv_frame_w",
    "what": "Dovecote: framed opening, frame width",
    "value": 1.13,
-   "sure": "+-0.03",
+   "sure": "+-0.03 (plane)",
    "group": "dovecote"
   },
   {
    "key": "dv_frame_h",
    "what": "Dovecote: framed opening, frame height",
    "value": 1.32,
-   "sure": "+-0.03",
+   "sure": "+-0.03 (plane)",
    "group": "dovecote"
   },
   {
    "key": "dv_hole_row",
    "what": "Dovecote: row of five holes, height of a hole",
    "value": 0.37,
-   "sure": "+-0.02",
+   "sure": "+-0.02 (plane)",
    "group": "dovecote"
   },
   {
    "key": "pole2",
    "what": "Pole 2 (middle), length out from the wall",
    "value": 2.85,
-   "sure": "+-0.1",
+   "sure": "+-0.1 (plane)",
    "group": "dovecote"
   },
   {
    "key": "pole1",
    "what": "Pole 1 (upper), length out from the wall",
    "value": 2.08,
-   "sure": "+-0.1",
+   "sure": "+-0.1 (plane)",
    "group": "dovecote"
   },
   {
    "key": "pole_h",
    "what": "Poles 2 and 3: height above the pavement",
    "value": 20.345,
-   "sure": "20.31-20.38",
+   "sure": "20.31-20.38 (plane)",
    "group": "dovecote"
   },
   {
@@ -7190,7 +8582,7 @@
   {
    "key": "people_friar",
    "what": "Friar 1: top of the head above the landing (depth assumed)",
-   "value": 4.59,
+   "value": 4.571,
    "sure": "depends on the depth",
    "group": "people"
   }
@@ -7275,6 +8667,12 @@
    "near": "3 : 4"
   },
   {
+   "what": "Gable: near corner to apex : length (0.50 if symmetric)",
+   "a": "ridge_z",
+   "b": "dv_l",
+   "near": ""
+  },
+  {
    "what": "Stone front seen : height to the main cornice top",
    "a": "stone_seen",
    "b": "c2_top",
@@ -7286,7 +8684,7 @@
    "what": "Plane of the stone front",
    "options": "anything from X -3.9 (the landing front and the first friar must lie in front of it) to X -4.57 (the stone is seen at the far corner down to y 2699); nothing in the picture fixes it",
    "chosen": "X -4.2, as in Task II",
-   "why": "No reading settles it (stone report). Every depth (Zr + 5.95) and height (H - 4.19) on this wall and on the dovecote scales by |X|/4.2: the far corner moves from 13.93 to 17.34 across the range. Proportions within the wall do not change."
+   "why": "No reading settles it (stone report). Every depth (Zr + 5.95) and height (H - 4.19) on this wall and on the dovecote scales by |X|/4.2: the far corner moves from 13.93 to 17.35 across the range. Ratios of lengths within the wall do not change; ratios that involve heights measured from the pavement do."
   },
   {
    "what": "Plane of the brick face",
@@ -7320,9 +8718,9 @@
   },
   {
    "what": "Far end of the coping",
-   "options": "Zr 7.8 (7.5 ... 7.9, main session); top member to 7.47, fillet to 7.10 (survey)",
-   "chosen": "fascia to 7.47, curved member to 7.2, fillet to 7.10, with the S-shaped end outline of the survey",
-   "why": "Checked on a view straightened on the fascia's plane X -2.728: its lit top strip ends at 7.42-7.47. That the top member runs 0.37 past the block's end is painted so (an inconsistency, listed)."
+   "options": "Zr 7.8 (7.5 ... 7.9, main session); top member to 7.47, fillet to 7.10 (survey); 7.38 (blind re-measurement); 7.40-7.45 (code check); 7.43 (the end of the lit top strip at x 328.6 px, Prompt 19 check)",
+   "chosen": "fascia to 7.43 (7.38-7.47), curved member to 7.2, fillet to 7.10, with the S-shaped end outline of the survey drawn to 7.43",
+   "why": "Four readings on the fascia's plane X -2.728 give 7.38 to 7.47; 7.43 is their middle. That the top member runs 0.33 past the block's end (0.22 more than a return of its 0.11 overhang) is painted so (an inconsistency, listed)."
   },
   {
    "what": "Foot and head of the small window's opening",
@@ -7380,15 +8778,15 @@
   },
   {
    "what": "Roof of the dovecote",
-   "options": "edge of the roof stopping at (15.42, 22.14) (main session); a gable across the storey whose far rake runs down to the eaves at (15.46, 21.78) (dovecote report)",
-   "chosen": "gable: far rake as painted, slope 1.82 (61 degrees); near rake and ridge (Zr 13.64, H 25.1) by symmetry, dashed",
-   "why": "The ochre strip reaches down to 21.78 at the far corner, level with the front eaves band (21.84): both ends of the storey have their eaves at one height. A near slope like the far one lies wholly above the picture's top edge, which is why only the far slope is painted."
+   "options": "edge of the roof stopping at (15.42, 22.14) (main session); far rake painted, near rake and a ridge at (13.64, 25.09) by symmetry, above the picture's top edge (dovecote report, first drawing); both rakes painted, apex just inside the picture (Prompt 22)",
+   "chosen": "the gable as painted: near rake from (11.82, 21.84) to the apex (14.13, 24.20), slope 1.02; far rake down to (15.46, 21.78), slope 1.82",
+   "why": "The lower edge of the brown band is level over the white front face and bends exactly at the near corner (x 255 px); from there it runs dead straight (rms 0.2 px) over the grey side wall and meets the far rake at x 316.8 px. On the wall plane that is a near slope that ends on the far rake: (14.13, 24.20) lies on both. The brick tower behind shows the same roof whole: scalloped tile ends over its front, a tiled near slope narrowing to the ridge, an ochre underside on the far slope only. A symmetrical gable would put the apex at Zr 13.64, H 25.1 (y -130 px), 147 px above the edge of the painted surface; nothing of it is painted."
   },
   {
-   "what": "Brown strip along the top edge over the dovecote",
-   "options": "a part of the building; a painted border",
-   "chosen": "a painted border: not drawn",
-   "why": "It rises with the picture's edge and fits no line of the building (dovecote report)."
+   "what": "Chain-patterned brown band along the top edge over the dovecote",
+   "options": "a painted border (dovecote report, first drawing); an eaves band on the front (verification); the tiled near slope of the roof (Prompt 22)",
+   "chosen": "the near slope: the chain is the row of tile ends over the front face, the part over the side wall is the edge of the tiles (verge) with their joints; drawn 0.14 thick over the near rake, its top cut by the picture's edge (dashed)",
+   "why": "It stops at the dovecote's outline at both ends, shows curved tile joints, and has the same form as the roof of the brick tower behind."
   },
   {
    "what": "Brick tower beyond the far corner",
@@ -7399,19 +8797,19 @@
   {
    "what": "Hidden parts continued by rule",
    "options": "leave blank; continue the masonry",
-   "chosen": "continued by rule in light grey: the brick courses under the angel's wing (measured bed joints, bricks 0.42 in half bond), the stone courses where the stair block, the coping, the people and the wing hide the stone front in the painting (measured bed joints, upright joints fitted to the top three courses); the stair below the picture's edge; the head of the opening under the stair; the dovecote's gable above the picture",
+   "chosen": "continued by rule in light grey: the brick courses under the angel's wing (measured bed joints, bricks 0.42 in half bond), the stone courses where the stair block, the coping, the people and the wing hide the stone front in the painting (measured bed joints, upright joints fitted to the top three courses); the stair below the picture's edge; the head of the opening under the stair; the cornices beyond the picture's edge",
    "why": "So the side view shows a whole wall; the lighter line and the dashes mark what is not painted."
   },
   {
    "what": "Where the people stand",
    "options": "their feet are hidden by the landing's edge (the eye is 0.8 below the landing)",
-   "chosen": "child 5.25; friar 1 6.06, friar 2 6.35, man in red 6.5, from the assumption that adult eyes are about 4.2 above the landing; outlines with measured heights and assumed widths",
-   "why": "Head sizes would give 6.06 for friar 1 and 7.9 for the man in red instead (stair report). The parapet hides them below 7.69 in the side view: dashed there."
+   "chosen": "child: feet at 5.16 or more, head and hand in front of 5.13; friar 1 6.01, friar 2 6.30, man in red 6.49, from the assumption that adult eyes are 4.2 above the landing; schematic outlines at the measured heights, dashed",
+   "why": "Head sizes would give 6.06 for friar 1 and 7.9 for the man in red instead (stair report). The parapet hides them below 7.69 in the side view."
   },
   {
    "what": "The man in red",
    "options": "on the landing at 6.5 (eye height), 7.9 (head size), 8.2 or more (if his whole body stays inside the parapet)",
-   "chosen": "6.5, with the remark that he fits on the landing only by leaning over the parapet",
+   "chosen": "6.49, with the remark that he fits on the landing only by leaning over the parapet",
    "why": "At 6.5 his right shoulder is at X -2.71, 0.13 beyond the parapet's street face; at 8.2 he would stand past the landing's end (7.10)."
   },
   {
@@ -7421,5 +8819,5 @@
    "why": "The eye (H 4.19) is below every one of them."
   }
  ],
- "overlay_legend": "red: walls, frames, piers \u00b7 yellow: openings \u00b7 green: cornice members, bands, steps \u00b7 cyan: spikes, pole roots \u00b7 magenta: panel, crack \u00b7 brown: roof"
+ "overlay_legend": "red: walls, frames, piers \u00b7 yellow: openings \u00b7 green: cornice members, bands, steps \u00b7 cyan: spikes, pole roots \u00b7 magenta: panel, crack \u00b7 brown: roof \u00b7 orange boxes: people, from the height and depth given to them"
 }

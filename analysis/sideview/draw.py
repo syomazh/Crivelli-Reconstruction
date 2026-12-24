@@ -20,6 +20,7 @@ Usage: python draw.py [folder with elevation.json; default: this folder]
 """
 import json
 import math
+from concurrent.futures import ProcessPoolExecutor
 from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
@@ -447,12 +448,18 @@ def section(data, sc, fonts):
     pmax = max(p for p, H in sec if h[0] <= H <= h[1]) + 0.25
     panel = Panel((-pmax, 0.6) if o < 0 else (-0.6, pmax), tuple(h), s, margin=(46, 12, 16 if o < 0 else 50, 34))
     pts = [(o * p, H) for p, H in sec]
-    panel.poly(pts + [(-o * 0.45, sec[-1][1]), (-o * 0.45, sec[0][1])], fill=(226, 221, 211), outline=None)
+    back = sc.get("back", 0.45)                 # a part whose back face is known (a parapet) is closed there
+    panel.poly(pts + [(-o * back, sec[-1][1]), (-o * back, sec[0][1])], fill=(226, 221, 211), outline=None)
+    for r in sc.get("unknown", []):             # drawn, but not seen by the picture
+        panel.poly([(o * p, H) for p, H in r], fill=(255, 255, 255), outline=None)
+        panel.hatch([(o * p, H) for p, H in r], step=6)
     panel.line(pts, INK, 2)
+    if "back" in sc:
+        panel.line([pts[-1], (-o * back, sec[-1][1]), (-o * back, sec[0][1])], INK, 2)
     panel.line([(0, h[0]), (0, h[1])], GREY, 1, dash=(4, 4))
     panel.frame()
-    panel.ticks(font(12), every=0.5, label_every=0.5)
-    panel.d.text((panel.P(0, h[0])[0] + (4 if o < 0 else -4), panel.P(0, h[0])[1] - 16), "wall plane", font=font(12), fill=GREY, anchor="la" if o < 0 else "ra")
+    panel.ticks(font(12), every=sc.get("tick", 0.5), label_every=sc.get("tick", 0.5))
+    panel.d.text((panel.P(0, h[0])[0] + (4 if o < 0 else -4), panel.P(0, h[0])[1] - 16), sc.get("zero", "wall plane"), font=font(12), fill=GREY, anchor="la" if o < 0 else "ra")
     for H, p in sc.get("marks", []):
         q = panel.P(o * p, H)
         panel.d.ellipse([q[0] - 3, q[1] - 3, q[0] + 3, q[1] + 3], fill=BLUE + (255,))
@@ -487,6 +494,10 @@ def painting_view(data, z, h, s, fonts, outlines=True, X=None, grid=1.0, margin=
     f_dim, f_lab = fonts
     panel = Panel(z, h, s, margin, mirror=CAM["mirror"])
     panel.paste(face_texture(data, z, h, min(s, 220)) if X is None else texture(z, h, min(s, 220), X0=X))
+    for r in data.get("painting_masks", []) if X is None else []:      # where the painting shows something else than this face
+        panel.poly([tuple(p) for p in r["poly"]], fill=(235, 235, 235, 215), outline=None)
+        if r.get("label"):
+            panel.text(r["label_at"][0], r["label_at"][1], r["label"], f_lab, fill=(90, 90, 90), anchor="mm")
     if grid:
         n = math.ceil(z[0] / grid)
         while n * grid <= z[1]:
@@ -555,6 +566,11 @@ def overlay(data, crop, scale, fnt, title=None):
                 dashed(d, a, b, colour + (230,), 2, 6, 5)
         else:
             d.line(q, fill=colour + (235,), width=2)
+    for p in data.get("overlay_people", []):    # a frontal box at the depth given to a figure: feet, head and breadth
+        (xa, ya), (xb, yb) = (project(p["X"][k], p["Zr"], p["H"][k], CAM["lean"]) for k in (0, 1))
+        q = [((x - x0) * scale, (y - y0) * scale) for x, y in ((xa, ya), (xb, ya), (xb, yb), (xa, yb), (xa, ya))]
+        for a, b in zip(q[:-1], q[1:]):
+            dashed(d, a, b, (255, 150, 0, 255), 2, 6, 5)
     if title:
         tag(d, (8, 8), title, fnt, anchor="la")
     return im
@@ -626,11 +642,15 @@ def numbers(data):
     """Dimensions and proportions (all in tiles), as given in elevation.json."""
     out = {"unit": "one pavement tile", "camera_as_is": "the same painted points read without taking the lean of the house out",
            "dimensions": [], "proportions": []}
+    if not any("camera_as_is" in m for m in data["measures"]):
+        del out["camera_as_is"]
     val = {}
     for m in data["measures"]:
         row = {"what": m["what"], "tiles": float(fmt(m["value"])), "range": m["sure"], "group": m["group"]}
         if "camera_as_is" in m:
             row["camera_as_is"] = m["camera_as_is"]
+        if "nd" in m:                           # a count: printed without decimals
+            row["decimals"] = m["nd"]
         out["dimensions"].append(row)
         val[m["key"]] = m["value"]
     for p in data["proportions"]:
@@ -669,7 +689,7 @@ def sheet_drawing(data, nums):
     as_is = any("camera_as_is" in r for r in nums["dimensions"])
     rows = [["Dimension", "tiles", "range"] + (["camera as is"] if as_is else [])]
     for r in nums["dimensions"]:
-        rows.append([r["what"], fmt(r["tiles"]), r["range"].replace("+-", "\u00b1")] + ([fmt(r["camera_as_is"]) if "camera_as_is" in r else ""] if as_is else []))
+        rows.append([r["what"], fmt(r["tiles"], r.get("decimals", 2)), r["range"].replace("+-", "\u00b1")] + ([fmt(r["camera_as_is"]) if "camera_as_is" in r else ""] if as_is else []))
     t1 = table(rows, f_small, bold, [400, 54, 160] + ([96] if as_is else []),
                "Dimensions in tiles" + (" (last column: the same points without taking the lean out)" if as_is else ""))
     rows = [["Proportion", "a : b", "ratio", "close to"]] + [[r["what"], f"{fmt(r['a'])} : {fmt(r['b'])}", fmt(r["ratio"]), r["close_to"]] for r in nums["proportions"]]
@@ -708,7 +728,11 @@ def sheet_painting(data):
         crop = Image.fromarray(elev.painting()[y0:y1, x0:x1].astype(np.uint8))
         col.append(titled(crop, data["front_crop"]["title"], fh, data["front_crop"]["sub"], fs))
     parts = [main]
-    if col:
+    if data.get("plane_rows"):                  # columns of plane views, given by their numbers
+        parts += [stacked([col[i] for i in c], 22) for c in data["plane_rows"]]
+        if "front_crop" in data:
+            parts[1] = stacked([parts[1], col[-1]], 22)
+    elif col:
         parts.append(side_by_side([col[0], stacked(col[1:], 22)], 26) if len(col) > 1 else col[0])
     out = side_by_side(parts, 30)
     canvas = Image.new("RGB", (out.size[0] + 40, out.size[1] + 40), (255, 255, 255))
@@ -719,8 +743,21 @@ def sheet_painting(data):
 def sheet_overlay(data):
     f = font(18)
     parts = [overlay(data, tuple(c["crop"]), c["scale"], f, c["title"]) for c in data["overlay_crops"]]
-    return titled(side_by_side(parts, 14), "Check: the measured side view projected back onto the painting", font(22, True),
+    rows = data.get("overlay_rows")
+    body = stacked([side_by_side([parts[i] for i in r], 14) for r in rows], 14) if rows else side_by_side(parts, 14)
+    return titled(body, "Check: the measured side view projected back onto the painting", font(22, True),
                   data.get("overlay_legend", "red: walls, frames, sills, piers \u00b7 yellow: openings \u00b7 green: mouldings and courses \u00b7 cyan: iron bars, pole, brackets \u00b7 magenta: gilded parts \u00b7 orange: jar and plant"), font(15))
+
+
+def draw_sheet(folder, name):
+    """One sheet, drawn and saved (each runs in its own process)."""
+    data = load(folder)
+    if name == "side_view":
+        sheet_drawing(data, numbers(data)).save(Path(folder) / "side_view.jpg", quality=90)
+    elif name == "side_view_painting":
+        sheet_painting(data).save(Path(folder) / "side_view_painting.jpg", quality=88)
+    else:
+        sheet_overlay(data).save(Path(folder) / "side_view_overlay.jpg", quality=88)
 
 
 def main(folder=HERE):
@@ -728,9 +765,9 @@ def main(folder=HERE):
     data = load(folder)
     nums = numbers(data)
     (folder / "side_view_data.json").write_text(json.dumps(nums, indent=1), encoding="utf-8")
-    sheet_drawing(data, nums).save(folder / "side_view.jpg", quality=90)
-    sheet_painting(data).save(folder / "side_view_painting.jpg", quality=88)
-    sheet_overlay(data).save(folder / "side_view_overlay.jpg", quality=88)
+    with ProcessPoolExecutor(max_workers=3) as pool:        # the three sheets at the same time
+        for job in [pool.submit(draw_sheet, folder, n) for n in ("side_view", "side_view_painting", "side_view_overlay")]:
+            job.result()
     for r in nums["dimensions"]:
         print(f"  {r['what']:58s} {r['tiles']:6.2f}  {r.get('camera_as_is', '')}")
     for r in nums["proportions"]:
