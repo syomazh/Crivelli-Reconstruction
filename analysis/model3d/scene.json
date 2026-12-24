@@ -247,8 +247,8 @@
     2.0
    ]
   },
-  "m_linen": {
-   "file": "m_linen.jpg",
+  "o_linen": {
+   "file": "o_linen.jpg",
    "size": [
     2.0,
     2.0
@@ -263,6 +263,111 @@
   },
   "m_observer": {
    "file": "m_observer.jpg",
+   "size": [
+    2.0,
+    2.0
+   ]
+  },
+  "m_house_light": {
+   "file": "m_house_light.jpg",
+   "size": [
+    2.0,
+    2.0
+   ]
+  },
+  "m_house_grey": {
+   "file": "m_house_grey.jpg",
+   "size": [
+    2.0,
+    2.0
+   ]
+  },
+  "m_house_dark": {
+   "file": "m_house_dark.jpg",
+   "size": [
+    2.0,
+    2.0
+   ]
+  },
+  "m_cane": {
+   "file": "m_cane.jpg",
+   "size": [
+    2.0,
+    2.0
+   ]
+  },
+  "m_shaft_grey": {
+   "file": "m_shaft_grey.jpg",
+   "size": [
+    2.0,
+    2.0
+   ]
+  },
+  "m_stone_light": {
+   "file": "m_stone_light.jpg",
+   "size": [
+    2.0,
+    2.0
+   ]
+  },
+  "m_stone_shade": {
+   "file": "m_stone_shade.jpg",
+   "size": [
+    2.0,
+    2.0
+   ]
+  },
+  "m_soffit_grey": {
+   "file": "m_soffit_grey.jpg",
+   "size": [
+    2.0,
+    2.0
+   ]
+  },
+  "m_fillet_grey": {
+   "file": "m_fillet_grey.jpg",
+   "size": [
+    2.0,
+    2.0
+   ]
+  },
+  "m_reveal": {
+   "file": "m_reveal.jpg",
+   "size": [
+    2.0,
+    2.0
+   ]
+  },
+  "m_reveal_brown": {
+   "file": "m_reveal_brown.jpg",
+   "size": [
+    2.0,
+    2.0
+   ]
+  },
+  "m_reveal_dark": {
+   "file": "m_reveal_dark.jpg",
+   "size": [
+    2.0,
+    2.0
+   ]
+  },
+  "m_lintel": {
+   "file": "m_lintel.jpg",
+   "size": [
+    2.0,
+    2.0
+   ]
+  },
+  "m_red_dark": {
+   "file": "m_red_dark.jpg",
+   "size": [
+    2.0,
+    2.0
+   ]
+  },
+  "m_greenery": {
+   "file": "m_greenery.jpg",
    "size": [
     2.0,
     2.0
@@ -310,8 +415,36 @@
     2.4
    ]
   },
+  "m_wood_h": {
+   "file": "m_wood_h.jpg",
+   "size": [
+    2.4,
+    1.35
+   ]
+  },
+  "m_marble_veined": {
+   "file": "m_marble_veined.jpg",
+   "size": [
+    2.2,
+    2.2
+   ]
+  },
+  "o_bed_top": {
+   "file": "o_bed_top.jpg",
+   "size": [
+    4.4,
+    2.2
+   ]
+  },
   "m_roof_tiles": {
    "file": "m_roof_tiles.jpg",
+   "size": [
+    1.6,
+    1.6
+   ]
+  },
+  "m_roof_tan": {
+   "file": "m_roof_tan.jpg",
    "size": [
     1.6,
     1.6
@@ -349,7 +482,7 @@
    "file": "o_eggs_high.jpg",
    "size": [
     1.6631578947368422,
-    0.0730000000000004
+    0.11699999999999999
    ]
   },
   "o_shaft_left": {
@@ -370,7 +503,18 @@
    "file": "o_jamb.jpg",
    "size": [
     0.45,
-    5.6
+    5.71
+   ]
+  },
+  "o_desk": {
+   "file": "o_desk.jpg",
+   "size": [
+    0.85,
+    2.235
+   ],
+   "origin": [
+    2.95,
+    0.095
    ]
   },
   "o_gate_frieze": {
@@ -512,7 +656,7 @@
     2158,
     577,
     2668,
-    1710
+    1712
    ],
    "zr": -0.7,
    "floor": null,
@@ -535,11 +679,11 @@
    "zr": [
     [
      640,
-     0.0
+     0.06
     ],
     [
      672,
-     0.0
+     0.06
     ],
     [
      690,
@@ -629,7 +773,7 @@
     2159,
     686
    ],
-   "zr": 0.0,
+   "zr": 0.02,
    "floor": null,
    "confidence": "medium",
    "note": "A cut-out: the painter drew it round, without the stretching that a true projection gives near the picture's edge.",
@@ -647,7 +791,7 @@
     2790,
     691
    ],
-   "zr": 0.0,
+   "zr": 0.02,
    "floor": null,
    "confidence": "medium",
    "note": "A cut-out, for the same reason as the bowl.",
@@ -672,6 +816,60 @@
    "kind": "thing",
    "soft": false,
    "copy_dx": 2.99
+  },
+  {
+   "id": "winged_head_1",
+   "name": "Gilded winged head",
+   "group": "House",
+   "file": "c_winged_head_1.png",
+   "box": [
+    1165,
+    199,
+    1229,
+    386
+   ],
+   "zr": 4.7,
+   "floor": null,
+   "confidence": "medium",
+   "note": "A relief on the wall, 13.5 up; here a cut-out that stands out from it.",
+   "kind": "thing",
+   "soft": false
+  },
+  {
+   "id": "winged_head_2",
+   "name": "Gilded winged head",
+   "group": "House",
+   "file": "c_winged_head_2.png",
+   "box": [
+    1110,
+    491,
+    1171,
+    663
+   ],
+   "zr": 6.42,
+   "floor": null,
+   "confidence": "medium",
+   "note": "A relief on the wall, 13.5 up; here a cut-out that stands out from it.",
+   "kind": "thing",
+   "soft": false
+  },
+  {
+   "id": "winged_head_3",
+   "name": "Gilded winged head",
+   "group": "House",
+   "file": "c_winged_head_3.png",
+   "box": [
+    1059,
+    765,
+    1111,
+    898
+   ],
+   "zr": 8.62,
+   "floor": null,
+   "confidence": "medium",
+   "note": "A relief on the wall, 13.5 up; here a cut-out that stands out from it.",
+   "kind": "thing",
+   "soft": false
   },
   {
    "id": "curtain",
@@ -774,7 +972,7 @@
     1998,
     2263
    ],
-   "zr": 6.9,
+   "zr": 6.94,
    "floor": null,
    "confidence": "medium",
    "note": "",
@@ -792,7 +990,7 @@
     2155,
     2260
    ],
-   "zr": 6.9,
+   "zr": 6.98,
    "floor": null,
    "confidence": "medium",
    "note": "",
@@ -810,7 +1008,43 @@
     2392,
     2262
    ],
-   "zr": 6.9,
+   "zr": 6.86,
+   "floor": null,
+   "confidence": "medium",
+   "note": "",
+   "kind": "thing",
+   "soft": false
+  },
+  {
+   "id": "book_desk",
+   "name": "Open book on the desk",
+   "group": "Room",
+   "file": "c_book_desk.png",
+   "box": [
+    1828,
+    2870,
+    1981,
+    3047
+   ],
+   "zr": 0.485,
+   "floor": null,
+   "confidence": "medium",
+   "note": "A cut-out, standing at the front edge of the desk.",
+   "kind": "thing",
+   "soft": false
+  },
+  {
+   "id": "book_terrace",
+   "name": "Open book on the terrace carpet",
+   "group": "Gate",
+   "file": "c_book_terrace.png",
+   "box": [
+    549,
+    1269,
+    657,
+    1310
+   ],
+   "zr": 31.44,
    "floor": null,
    "confidence": "medium",
    "note": "",
@@ -828,7 +1062,7 @@
     2037,
     2501
    ],
-   "zr": 1.24,
+   "zr": 1.16,
    "floor": null,
    "confidence": "low",
    "note": "Its depth follows from the ray.",
@@ -1189,7 +1423,7 @@
     3731
    ],
    "zr": 1.1,
-   "floor": 0.095,
+   "floor": 0.1,
    "confidence": "low",
    "note": "kneeling, head bowed; without halo",
    "kind": "person",
@@ -1284,7 +1518,7 @@
     125,
     1307,
     309,
-    1771
+    1772
    ],
    "zr": 6.49,
    "floor": null,

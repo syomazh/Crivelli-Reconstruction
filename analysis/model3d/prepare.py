@@ -15,13 +15,13 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
-from scipy.ndimage import binary_dilation, binary_erosion, binary_opening, distance_transform_edt, gaussian_filter, gaussian_gradient_magnitude, map_coordinates, median_filter, watershed_ift
+from scipy.ndimage import binary_dilation, binary_erosion, binary_opening, distance_transform_edt, gaussian_filter, gaussian_gradient_magnitude, label, map_coordinates, median_filter, watershed_ift
 
 HERE = Path(__file__).resolve().parent
 for p in ("sideview", "heights"):
     sys.path.insert(0, str(HERE.parent / p))
 import elev  # noqa: E402
-from cutouts import CARDS, PEOPLE  # noqa: E402
+from cutouts import CARDS, EXTRA, PEOPLE  # noqa: E402
 from elev import D, EYE_H, LEAN, VX, VY, Z0  # noqa: E402
 from readings import FIGURES, OUTLINES  # noqa: E402
 
@@ -133,12 +133,12 @@ dq = ImageDraw.Draw(q)
 for e in HOUSE["elements"]:
     if e["id"] in ("quoins_near", "quoins_far"):
         pts = [(p[0] * 128, (5.7 - p[1]) * 128) for p in e["zh"]]
-        dq.polygon(pts, fill=(226, 208, 170))
-        dq.line(pts + [pts[0]], fill=(120, 104, 78), width=2)
+        dq.polygon(pts, fill=(208, 182, 150))
+        dq.line(pts + [pts[0]], fill=(240, 230, 206), width=3)
         zs = sorted({p[0] for p in e["zh"]})
         for hh in sorted({p[1] for p in e["zh"]}):
             x0, x1 = (0, zs[1] if e["id"] == "quoins_near" else 0) if e["id"] == "quoins_near" else (zs[1], 11.2)
-            dq.line([(x0 * 128, (5.7 - hh) * 128), (x1 * 128, (5.7 - hh) * 128)], fill=(120, 104, 78), width=2)
+            dq.line([(x0 * 128, (5.7 - hh) * 128), (x1 * 128, (5.7 - hh) * 128)], fill=(240, 230, 206), width=3)
 save("m_ashlar_house", np.asarray(q, float) + noise(a.shape[0], a.shape[1], 1.2, seed=15)[..., None] * 1.5, (11.2, 5.7), origin=[0.0, 0.0])
 save("m_ashlar_house_up", blocks(11.2, 6.6, 110, [h - 8.15 for h in [8.35, 8.55, 8.75, 8.95] + mu["joints_H"]], listed(mu["perpends"], 0, 11.2), CREAM, (248, 242, 218), 0.022, seed=16), (11.2, 6.6), origin=[0.0, 8.15])
 save("m_brick_far", blocks(7.6, 4.48, 90, np.arange(0.56, 4.4, 0.56), bond(1.9, 0, 9, 0.03), [(168, 104, 72), (156, 92, 64), (178, 116, 82), (160, 98, 70), (186, 128, 90)], (214, 190, 160), 0.07, seed=17), (7.6, 4.48))
@@ -155,14 +155,14 @@ def plain(name, colour, amp=3.0, s=14, seed=0, size=(2, 2), px=256):
 plain("m_stone_grey", (170, 168, 160), 4, seed=31)
 plain("m_stone_dark", (134, 131, 123), 4, seed=32)
 plain("m_stone_white", (238, 232, 210), 3, seed=33)
-plain("m_stone_beige", (196, 182, 154), 5, seed=34)
+plain("m_stone_beige", (204, 188, 164), 5, seed=34)
 plain("m_ledge", (206, 200, 182), 5, seed=35)
 plain("m_terracotta", (200, 116, 76), 4, seed=36)
-plain("m_red_field", (204, 112, 72), 6, seed=37)
-plain("m_red_reveal", (222, 158, 118), 5, seed=38)
+plain("m_red_field", (184, 98, 64), 6, seed=37)
+plain("m_red_reveal", (206, 138, 100), 5, seed=38)
 plain("m_cream", (226, 204, 160), 4, seed=39)
-plain("m_orange", (218, 142, 98), 4, seed=40)
-plain("m_brown_slab", (142, 90, 62), 5, seed=41)
+plain("m_orange", (190, 120, 80), 4, seed=40)
+plain("m_brown_slab", (166, 118, 80), 5, seed=41)
 plain("m_plaster_grey", (172, 166, 154), 5, seed=42)
 plain("m_plaster_white", (232, 228, 208), 4, seed=43)
 plain("m_gold", (190, 142, 56), 8, seed=44)
@@ -176,29 +176,65 @@ plain("m_dark", (52, 46, 40), 2, seed=51, px=64)
 plain("m_wall_blue_grey", (124, 122, 118), 3, seed=52)
 plain("m_pink_plinth", (214, 164, 128), 6, seed=53)
 plain("m_green_cloth", (38, 72, 30), 5, seed=54)
-plain("m_linen", (222, 218, 202), 4, seed=55)
+plain("o_linen", (222, 218, 202), 4, seed=55)
 plain("m_assumed", (186, 188, 192), 1, s=5, seed=56, px=64, size=(8, 8))
 plain("m_observer", (72, 98, 152), 2, seed=57, px=64)
-plain("m_gourd", (206, 188, 110), 10, s=10, seed=58)
+plain("m_house_light", (166, 163, 154), 3, seed=112)
+plain("m_house_grey", (140, 137, 130), 4, seed=113)
+plain("m_house_dark", (100, 97, 93), 3, seed=114)
+plain("m_cane", (172, 134, 84), 7, seed=115, px=128)
+plain("m_shaft_grey", (117, 113, 105), 4, seed=101)
+plain("m_stone_light", (190, 186, 175), 3, seed=102)
+plain("m_stone_shade", (176, 160, 132), 4, seed=103)
+plain("m_soffit_grey", (112, 110, 110), 3, seed=104)
+plain("m_fillet_grey", (208, 200, 190), 3, seed=105)
+plain("m_reveal", (157, 153, 138), 4, seed=106)
+plain("m_reveal_brown", (152, 124, 100), 4, seed=107)
+plain("m_reveal_dark", (112, 104, 97), 4, seed=108)
+plain("m_lintel", (110, 72, 48), 5, seed=109)
+plain("m_red_dark", (128, 62, 42), 5, seed=110)
+plain("m_greenery", (92, 104, 62), 16, s=9, seed=111)
+plain("m_gourd", (204, 178, 104), 9, s=10, seed=58)
 plain("m_apple", (206, 168, 104), 8, s=20, seed=59)
 v = noise(512, 512, 15, seed=61) + 0.55 * noise(512, 512, 5, seed=62) + 0.2 * noise(512, 512, 1.5, seed=63)
 save("m_marble_brown", ramp(v, [(-2.4, (112, 72, 28)), (-1.0, (142, 98, 42)), (0.0, (166, 122, 58)), (0.9, (182, 144, 82)), (1.7, (208, 184, 130)), (2.6, (228, 214, 172))]), (4.5, 4.5))
 v = noise(512, 512, 18, seed=64) + 0.6 * noise(512, 512, 5, seed=65)
 save("m_marble_green", ramp(v, [(-2.0, (44, 28, 6)), (-0.7, (86, 58, 16)), (0.1, (118, 88, 28)), (0.8, (92, 96, 32)), (1.6, (146, 128, 60)), (2.2, (70, 92, 30))]), (1.6, 1.6))
-for nm, c0, c1, seed, planks in (("m_wood", (166, 120, 62), (112, 74, 34), 71, 0), ("m_wood_panel", (118, 86, 48), (70, 46, 22), 75, 0.9)):
+for nm, c0, c1, seed, planks in (("m_wood", (166, 120, 62), (112, 74, 34), 71, 0), ("m_wood_panel", (150, 110, 64), (96, 66, 34), 75, 0.9)):
     g = noise(512, 512, 60, 2.4, seed=seed) + 0.8 * noise(512, 512, 90, 6, seed=seed + 1)
     a = ramp(np.sin(g * 4.0), [(-1, c1), (0.2, tuple((np.array(c0) + np.array(c1)) / 2)), (1, c0)])
     if planks:
         px = np.arange(512) % 256
         a *= np.where((px < 3)[None, :, None], 0.55, 1.0)
     save(nm, a, (1.8, 2.4))
+g = noise(512, 512, 2.4, 60, seed=121) + 0.8 * noise(512, 512, 6, 90, seed=122)                   # boards laid level, for the lower part of the bed
+a = ramp(np.sin(g * 4.0), [(-1, (100, 64, 30)), (0.2, (134, 90, 44)), (1, (166, 116, 58))])
+a *= np.where((np.arange(512) % 171 < 4)[:, None, None], 0.45, 1.0)
+save("m_wood_h", a, (2.4, 1.35))
+crack = np.minimum(np.abs(noise(512, 512, 11, seed=123)), np.abs(noise(512, 512, 15, seed=124)))
+v = (np.clip(1.2 - crack / 0.10, 0, 1) * np.clip(noise(512, 512, 40, seed=125) * 0.5 + 0.5, 0, 1))[..., None] * 0.6
+save("m_marble_veined", (np.array([204, 184, 144]) + SPECK(512, 512, 20, 4, 126)) * (1 - v) + np.array([186, 98, 64]) * v, (2.2, 2.2))
+im = Image.new("RGB", (1024, 512), (34, 58, 20))                                                      # top of the bed's cover: rows of gilt sprays on green, drawn after the painted ones
+d = ImageDraw.Draw(im)
+GOLD = (206, 156, 56)
+for r, y in enumerate((64, 192, 320, 448)):
+    d.line([(0, y), (1024, y)], fill=GOLD, width=7)
+    for i in range(16):
+        x, up_ = i * 64 + 32 * (r % 2), (-1) ** i
+        t = np.linspace(0, 1, 12)
+        d.line([(x + 44 * u, y - up_ * 46 * u ** 1.6) for u in t], fill=GOLD, width=7)
+        d.line([(x + 40 * u, y + up_ * 26 * np.sin(u * 2.6)) for u in t], fill=GOLD, width=5)
+        for dx, dy in ((44, -46), (30, -40), (54, -34)):
+            d.ellipse([x + dx - 7, y + up_ * dy - 6, x + dx + 7, y + up_ * dy + 6], fill=GOLD)
+save("o_bed_top", np.asarray(im, float) + SPECK(512, 1024, 14, 6, 127), (4.4, 2.2))
 g = np.zeros((256, 256, 3))
 yy, xx = np.mgrid[:256, :256]
 lit = 0.72 + 0.28 * np.cos((xx % 32) / 32 * 2 * np.pi - 0.8)
 row = ((yy % 64) < 5) * 0.35
 save("m_roof_tiles", (np.array([176, 112, 74]) * (lit - row)[..., None]) + SPECK(256, 256, 9, 6, 81), (1.6, 1.6))
+save("m_roof_tan", (np.array([204, 152, 108]) * (lit - row)[..., None]) + SPECK(256, 256, 9, 6, 82), (1.6, 1.6))
 v = np.sin(np.arange(256) / 256 * 2 * np.pi * 16)[None, :] * np.ones((256, 1)) + 0.4 * noise(256, 256, 20, 1.5, seed=83)
-save("m_reed", ramp(v, [(-1.4, (128, 96, 66)), (0, (184, 160, 126)), (1.4, (214, 198, 170))]), (2, 2))
+save("m_reed", ramp(v, [(-1.4, (156, 112, 76)), (0, (212, 176, 134)), (1.4, (242, 222, 190))]), (2, 2))
 
 
 # ------------------------------------------------------------------ ornament from the painting
@@ -246,7 +282,7 @@ ppt = 380
 Xa, Xb = px_X(1558, -0.03, 6.6, LEAN), px_X(1558 + 605 + 12, -0.03, 6.6, LEAN)
 a = soft_wrap(even(frontal(Xa, Xb, 6.352, 6.915, -0.03, ppt, LEAN)), 12)
 save("o_frieze_main", a, (a.shape[1] / ppt, 0.563))
-for nm, h0, h1, zr, pa, pb, lo, hi in (("o_frieze_small", 5.826, 6.006, -0.146, 1885, 2225, 60, 220), ("o_eggs_low", 6.036, 6.112, -0.245, 1560, 2250, 50, 130), ("o_eggs_high", 6.946, 7.019, -0.205, 1600, 2280, 50, 130)):
+for nm, h0, h1, zr, pa, pb, lo, hi in (("o_frieze_small", 5.826, 6.006, -0.146, 1885, 2225, 60, 220), ("o_eggs_low", 6.036, 6.112, -0.245, 1560, 2250, 50, 130), ("o_eggs_high", 6.882, 6.999, -0.205, 1600, 2280, 50, 130)):
     a = even(frontal(px_X(pa, zr, h0, LEAN), px_X(pb, zr, h0, LEAN), h0, h1, zr, ppt, LEAN), 0.5)
     s = period(a, lo, hi)
     m = max(1, (a.shape[1] - 14) // s)
@@ -259,9 +295,13 @@ for nm, x0 in (("o_shaft_left", 2.08), ("o_shaft_right", 5.07)):
         cut = int((px_X(2962, -0.088, 2.7, LEAN) - x0) * 300)
         a[:, cut:] = a[:, :a.shape[1] - cut][:, ::-1]
     save(nm, a, (0.57, 4.78))
-h, w = int(5.6 * 260), int(0.45 * 260)
-Z, H = np.meshgrid((np.arange(w) + 0.5) / 260, 5.7 - (np.arange(h) + 0.5) / 260)
-save("o_jamb", even(sample(4.99, Z, H, LEAN), 0.06, 0.5), (0.45, 5.6))
+h, w = int(5.71 * 260), int(0.45 * 260)
+Z, H = np.meshgrid((np.arange(w) + 0.5) / 260, 5.81 - (np.arange(h) + 0.5) / 260)
+save("o_jamb", even(sample(4.99, Z, H, LEAN), 0.06, 0.5), (0.45, 5.71))
+a = frontal(2.95, 3.80, 0.095, 2.33, 0.5, 340, LEAN)                                                  # front of the reading desk; the strip behind the jamb is the next one turned round
+k = int(0.045 * 340)
+a[:, :k] = a[:, k:2 * k][:, ::-1]
+save("o_desk", a, (0.85, 2.235), origin=[2.95, 0.095])
 gz = 31.8
 for nm, h0, h1, pa, pb, lo, hi in (("o_gate_frieze", 18.33, 19.40, 690, 1032, 60, 230), ("o_gate_eggs", 19.40, 19.93, 690, 1032, 14, 60), ("o_gate_leaves", 19.93, 20.42, 690, 1032, 20, 80), ("o_gate_laurel", 17.70, 18.30, 690, 1032, 60, 200)):
     a = even(frontal(px_X(pa, gz, h0), px_X(pb, gz, h0), h0, h1, gz, 90), 0.5)
@@ -397,17 +437,22 @@ def cut(polys, key):
         mark[inn], mark[out] = 1, 2
         lab = watershed_ift((np.clip(grad / max(grad.max(), 1), 0, 1) * 65000).astype(np.uint16), mark, structure=np.ones((3, 3))) if inn.any() else np.where(m0, 1, 2)
         thin = m0 & ~binary_opening(m0, iterations=wi + 1)
-        alpha = gaussian_filter(((lab == 1) | thin).astype(float), 0.8)
-        alpha = np.clip((alpha - 0.5) * 2.2 + 0.5, 0, 1)
+        body = lab == 1
+        alpha = gaussian_filter((body | thin).astype(float), 0.8)
+        cutoff = np.where(gaussian_filter(thin.astype(float), 2) > 0.1, 0.5, 0.80 if size > 90 else 0.62)      # drawn in by about a pixel, so that no light rim of the ground is left
+        alpha = np.clip((alpha - cutoff) * 2.4 + 0.5, 0, 1)
     elif key == "green":                                        # leaves: darker and greener than what is behind them
         green = np.clip((g - np.maximum(r * 0.93, b * 1.04)) / 10, 0, 1)
         dark = np.clip((118 - lum) / 24, 0, 1) if y0 < 1400 or y0 > 1700 else np.clip((150 - lum) / 24, 0, 1)
         warm = np.clip((r - g * 1.22) / 12, 0, 1)
         if x0 > 1700:                                           # the plant in the bowl hangs before a dark ceiling: only what is green counts
-            alpha = np.clip((g - np.maximum(r * 1.0, b * 1.12)) / 7, 0, 1) * soft
+            alpha = np.clip((g - np.maximum(r * 0.97, b * 1.08)) / 6, 0, 1) * soft
         else:
             alpha = np.clip(np.maximum(green * (lum < 150), dark * (1 - warm)), 0, 1) * soft
         alpha = np.clip(gaussian_filter(alpha, 0.6) * 1.5, 0, 1)
+        lab, n = label(alpha > 0.35)                            # loose specks are dropped
+        big = np.concatenate([[False], np.bincount(lab.ravel(), minlength=n + 1)[1:] > 45])
+        alpha *= binary_dilation(big[lab], iterations=2)
     elif key == "gold":                                         # the white dove and its gilt rays before the brown panelling
         alpha = np.clip((lum - 92) / 26, 0, 1) * soft
         alpha = np.clip(gaussian_filter(alpha, 0.5) * 1.4, 0, 1)
@@ -433,18 +478,18 @@ H = {r["id"]: r for r in json.loads((HERE.parent / "heights" / "heights.json").r
 for f in FIGURES:
     p, h = PEOPLE[f["id"]], H[f["id"]]
     zr = p["zr"] if p["zr"] is not None else round(h["distance"] - Z0, 3)
-    card(f["id"], f["name"], "Figures", zr, OUTLINES[f["id"]], floor=p.get("floor"), kind="person", conf={"good": "high"}.get("", "medium" if f["foot"] else "low"), note=f["note"], number=f["no"],
+    card(f["id"], f["name"], "Figures", zr, OUTLINES[f["id"]] + EXTRA.get(f["id"], []), floor=p.get("floor"), kind="person", conf={"good": "high"}.get("", "medium" if f["foot"] else "low"), note=f["note"], number=f["no"],
          height=round(h["height"], 2), height_range=[round(v, 2) for v in h["range"]], floor_H=h["floor_H"], body_px=f["body"],
          hidden_body=bool(f["foot"] is None and f["id"] != "virgin") or bool(f.get("ghost")))
 # the sky: the colours of the painted one from the horizon up, with long streaks of cloud; a full panorama
-sh, sw = 768, 1536
+sh, sw = 1536, 3072
 el_ = np.linspace(90, -90, sh)[:, None] * np.ones((1, sw))
-sky = ramp(el_, [(-90, (170, 168, 156)), (-3, (206, 206, 190)), (0, (228, 231, 214)), (8, (214, 224, 212)), (18, (176, 194, 186)), (30, (118, 144, 146)), (45, (70, 100, 110)), (90, (40, 68, 84))])
-cl = noise(sh, sw, 5, 46, seed=95) + 0.55 * noise(sh, sw, 2.2, 16, seed=96)
-puff = noise(sh, sw, 10, 22, seed=97) + 0.6 * noise(sh, sw, 4, 6, seed=98)
-w = np.clip((cl - 0.35) / 1.6, 0, 1) * 0.6 * np.clip(el_ / 6, 0, 1) + np.clip((puff - 1.25) / 1.3, 0, 1) * 0.55 * np.clip((el_ - 14) / 12, 0, 1)
+sky = ramp(el_, [(-90, (170, 168, 156)), (-3, (206, 206, 190)), (0, (222, 226, 210)), (12, (215, 219, 201)), (27, (199, 212, 195)), (32, (162, 176, 163)), (39, (103, 126, 120)), (43.5, (51, 79, 82)), (46, (41, 71, 71)), (90, (34, 60, 66))])
+cl = noise(sh, sw, 7, 80, seed=95) + 0.7 * noise(sh, sw, 3, 30, seed=96) + 0.45 * noise(sh, sw, 1.2, 9, seed=99)
+puff = noise(sh, sw, 16, 34, seed=97) + 0.7 * noise(sh, sw, 7, 11, seed=98) + 0.4 * noise(sh, sw, 2.5, 4, seed=94)
+w = np.clip((cl - 0.1) / 2.0, 0, 1) * 0.62 * np.clip(el_ / 6, 0, 1) + np.clip((puff - 1.6) / 1.5, 0, 1) * 0.5 * np.clip((el_ - 14) / 12, 0, 1)
 sky = sky * (1 - w[..., None]) + np.array([232, 230, 214]) * w[..., None]
-Image.fromarray(sky.clip(0, 255).astype(np.uint8)).save(T / "sky.jpg", quality=86)
+Image.fromarray(sky.clip(0, 255).astype(np.uint8)).save(T / "sky.jpg", quality=82)
 scene["observer"] = json.loads((HERE.parent / "heights" / "heights.json").read_text(encoding="utf-8"))["observer"]
 im = Image.open(elev.IMAGE).convert("RGB").crop((31, 17, 2970, 4190))
 im.resize((1100, int(4173 * 1100 / 2939)), Image.LANCZOS).save(T / "painting.jpg", quality=84)

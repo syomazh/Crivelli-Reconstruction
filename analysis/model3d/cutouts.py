@@ -6,12 +6,12 @@ key: how the outline is refined: "edge" lets it settle on the nearest painted ed
 """
 CARDS = [
     dict(id="peacock", name="Peacock", group="House", zr=-0.70, key="edge", conf="medium", note="Stands on the edge of the cornice slab, its tail in front of the entablature.", polys=[[
-        (2535, 595), (2548, 583), (2566, 586), (2573, 600), (2562, 616), (2580, 640), (2592, 680), (2585, 720), (2602, 762), (2632, 796), (2652, 815), (2661, 850), (2656, 900), (2636, 950), (2611, 990), (2580, 1013),
-        (2555, 1016), (2535, 1006), (2512, 1012), (2511, 1050), (2502, 1100), (2478, 1190), (2458, 1290), (2443, 1350), (2422, 1430), (2407, 1500), (2387, 1560), (2367, 1600), (2347, 1650), (2350, 1702), (2320, 1692),
+        (2535, 595), (2548, 583), (2566, 586), (2573, 600), (2562, 616), (2580, 640), (2589, 680), (2584, 700), (2583, 718), (2587, 733), (2595, 744), (2608, 759), (2621, 775), (2632, 794), (2652, 815), (2661, 850), (2656, 900), (2636, 950), (2611, 990), (2580, 1013),
+        (2555, 1016), (2535, 1006), (2512, 1012), (2511, 1050), (2502, 1100), (2478, 1190), (2458, 1290), (2443, 1350), (2422, 1430), (2407, 1500), (2387, 1560), (2360, 1600), (2346, 1630), (2339, 1652), (2335, 1672), (2338, 1688), (2348, 1704), (2342, 1705), (2331, 1690), (2322, 1701), (2310, 1692),
         (2280, 1696), (2220, 1692), (2170, 1703), (2164, 1695), (2200, 1664), (2238, 1640), (2258, 1600), (2283, 1530), (2298, 1460), (2308, 1400), (2318, 1320), (2328, 1250), (2333, 1180), (2348, 1100), (2358, 1050),
         (2368, 1035), (2378, 1000), (2383, 960), (2403, 920), (2418, 880), (2448, 838), (2490, 808), (2540, 795), (2552, 770), (2535, 740), (2538, 700), (2555, 660), (2553, 650), (2540, 645), (2525, 657), (2513, 678),
         (2510, 665), (2518, 635), (2535, 616), (2543, 612)]]),
-    dict(id="carpet_loggia", name="Carpet over the loggia parapet", group="House", zr=[[640, 0.0], [672, 0.0], [690, -0.36], [760, -0.38], [1000, -0.70], [1140, -0.71]], key="edge", conf="medium",
+    dict(id="carpet_loggia", name="Carpet over the loggia parapet", group="House", zr=[[640, 0.06], [672, 0.06], [690, -0.36], [760, -0.38], [1000, -0.70], [1140, -0.71]], key="edge", conf="medium",
          note="Hangs over the parapet and the cornice slab.", polys=[[
         (1678, 647), (1700, 650), (1760, 659), (1770, 674), (1860, 674), (1900, 665), (1930, 663), (1950, 674), (1990, 680), (2060, 672), (2070, 665), (2110, 649), (2150, 651), (2181, 680), (2206, 740), (2219, 800),
         (2220, 836), (2236, 880), (2262, 940), (2302, 985), (2309, 1010), (2306, 1055), (2306, 1096), (2280, 1101), (2270, 1096), (2245, 1116), (2230, 1099), (2180, 1101), (2100, 1101), (2030, 1113), (2000, 1131),
@@ -25,9 +25,9 @@ CARDS = [
     dict(id="tree_jug", name="Small tree in the jug", group="House", zr=-0.02, key="edge", conf="medium", polys=[[
         (2570, 440), (2562, 420), (2572, 390), (2590, 340), (2598, 318), (2625, 296), (2655, 283), (2690, 280), (2720, 290), (2756, 302), (2770, 325), (2790, 355), (2806, 385), (2796, 412), (2803, 432), (2785, 455),
         (2760, 462), (2730, 455), (2705, 470), (2700, 480), (2668, 480), (2668, 474), (2640, 474), (2612, 474), (2590, 452)]]),
-    dict(id="bowl", name="Speckled bowl", group="House", zr=0.0, key="edge", conf="medium", note="A cut-out: the painter drew it round, without the stretching that a true projection gives near the picture's edge.", polys=[[
+    dict(id="bowl", name="Speckled bowl", group="House", zr=0.02, key="edge", conf="medium", note="A cut-out: the painter drew it round, without the stretching that a true projection gives near the picture's edge.", polys=[[
         (1866, 588), (1890, 580), (1930, 560), (1990, 545), (2060, 548), (2110, 565), (2152, 592), (2110, 632), (2062, 672), (1985, 679), (1945, 672), (1915, 640), (1885, 607)]]),
-    dict(id="jug", name="Clay jug", group="House", zr=0.0, key="edge", conf="medium", note="A cut-out, for the same reason as the bowl.", polys=[[
+    dict(id="jug", name="Clay jug", group="House", zr=0.02, key="edge", conf="medium", note="A cut-out, for the same reason as the bowl.", polys=[[
         (2612, 520), (2618, 500), (2640, 485), (2680, 478), (2710, 480), (2712, 470), (2730, 463), (2760, 466), (2771, 480), (2768, 540), (2783, 580), (2779, 610), (2765, 640), (2748, 684), (2632, 684), (2624, 650),
         (2605, 620), (2590, 590), (2592, 565), (2610, 545)]]),
     dict(id="capital", name="Gilded capital", group="House", zr=-0.30, key="edge", conf="medium", copy_dx=2.99, note="The right capital is cut by the picture's edge; it is the left one again.", polys=[[
@@ -36,6 +36,12 @@ CARDS = [
         (1827, 1800), (1825, 1818), (1839, 1826), (1847, 1846), (1833, 1836), (1825, 1836), (1823, 1870), (1815, 1923), (1567, 1923), (1565, 1890), (1560, 1875), (1565, 1860), (1563, 1838), (1555, 1835), (1545, 1851),
         (1537, 1832), (1545, 1821), (1562, 1813), (1563, 1790), (1557, 1776), (1550, 1771), (1544, 1785), (1534, 1768), (1540, 1757), (1547, 1756), (1534, 1735), (1520, 1700), (1522, 1682), (1545, 1671), (1555, 1663),
         (1545, 1650), (1538, 1626), (1520, 1629)]]),
+    dict(id="winged_head_1", name="Gilded winged head", group="House", zr=4.7, key="edge", conf="medium", note="A relief on the wall, 13.5 up; here a cut-out that stands out from it.", polys=[[
+        (1219, 205), (1221, 235), (1222, 250), (1220, 275), (1216, 300), (1212, 325), (1207, 335), (1195, 350), (1188, 365), (1185, 379), (1181, 365), (1175, 353), (1174, 335), (1180, 326), (1188, 328), (1186, 318), (1175, 318), (1171, 310), (1173, 295), (1178, 283), (1192, 281), (1197, 278), (1195, 270), (1191, 258), (1192, 240), (1197, 228), (1206, 221), (1213, 213)]]),
+    dict(id="winged_head_2", name="Gilded winged head", group="House", zr=6.42, key="edge", conf="medium", note="A relief on the wall, 13.5 up; here a cut-out that stands out from it.", polys=[[
+        (1161, 497), (1161, 522), (1164, 545), (1162, 565), (1160, 585), (1155, 605), (1150, 620), (1141, 632), (1135, 645), (1132, 656), (1127, 646), (1121, 636), (1119, 622), (1124, 612), (1130, 610), (1120, 598), (1116, 588), (1120, 575), (1128, 564), (1141, 559), (1138, 548), (1134, 535), (1138, 518), (1146, 510), (1155, 506)]]),
+    dict(id="winged_head_3", name="Gilded winged head", group="House", zr=8.62, key="edge", conf="medium", note="A relief on the wall, 13.5 up; here a cut-out that stands out from it.", polys=[[
+        (1100, 771), (1102, 795), (1104, 815), (1101, 838), (1097, 853), (1093, 865), (1086, 878), (1083, 891), (1078, 884), (1071, 875), (1070, 863), (1074, 854), (1066, 850), (1065, 836), (1072, 825), (1083, 821), (1080, 812), (1082, 798), (1090, 787)]]),
     dict(id="curtain", name="Red curtain in front of the bed", group="Room", zr=3.32, key="edge", conf="medium", polys=[[
         (2183, 1795), (2200, 1789), (2549, 1792), (2549, 2388), (2520, 2375), (2490, 2345), (2470, 2325), (2440, 2310), (2400, 2256), (2370, 2215), (2330, 2170), (2290, 2121), (2250, 2060), (2234, 2010), (2224, 1950),
         (2204, 1880), (2189, 1830)]]),
@@ -49,14 +55,18 @@ CARDS = [
     dict(id="shelf_candle", name="Candlestick on a book", group="Room", zr=6.9, key="edge", conf="medium", polys=[[
         (1860, 2046), (1875, 2048), (1879, 2085), (1886, 2090), (1879, 2125), (1885, 2130), (1876, 2150), (1882, 2165), (1877, 2185), (1897, 2192), (1886, 2202), (1901, 2216), (1916, 2221), (1917, 2245), (1905, 2252),
         (1831, 2252), (1831, 2215), (1845, 2212), (1858, 2200), (1837, 2192), (1859, 2186), (1861, 2165), (1856, 2160), (1863, 2150), (1865, 2135), (1854, 2130), (1861, 2124), (1851, 2092), (1861, 2085)]]),
-    dict(id="shelf_jar", name="Glazed jar", group="Room", zr=6.9, key="edge", conf="medium", polys=[[
+    dict(id="shelf_jar", name="Glazed jar", group="Room", zr=6.94, key="edge", conf="medium", polys=[[
         (1924, 2130), (1940, 2121), (1970, 2121), (1983, 2135), (1981, 2150), (1991, 2160), (1991, 2235), (1979, 2256), (1929, 2256), (1917, 2235), (1916, 2165), (1929, 2150)]]),
-    dict(id="shelf_plates", name="Plates and bowl on a box", group="Room", zr=6.9, key="edge", conf="medium", polys=[[
+    dict(id="shelf_plates", name="Plates and bowl on a box", group="Room", zr=6.98, key="edge", conf="medium", polys=[[
         (2002, 2150), (2040, 2141), (2110, 2141), (2148, 2155), (2148, 2175), (2139, 2188), (2131, 2191), (2121, 2206), (2143, 2215), (2143, 2253), (1999, 2253), (1996, 2220), (2039, 2205), (2029, 2188), (2001, 2178)]]),
-    dict(id="shelf_books", name="Flask and books", group="Room", zr=6.9, key="edge", conf="medium", polys=[[
+    dict(id="shelf_books", name="Flask and books", group="Room", zr=6.86, key="edge", conf="medium", polys=[[
         (2200, 2049), (2219, 2049), (2221, 2070), (2223, 2110), (2246, 2130), (2253, 2155), (2241, 2177), (2260, 2177), (2298, 2146), (2311, 2155), (2385, 2250), (2350, 2255), (2200, 2255), (2139, 2241), (2134, 2215),
         (2139, 2194), (2180, 2179), (2190, 2177), (2175, 2160), (2177, 2130), (2199, 2110), (2204, 2075)]]),
-    dict(id="dove_ray", name="White dove on the golden ray", group="Light", zr=1.24, key="gold", conf="low", note="Its depth follows from the ray.", polys=[[
+    dict(id="book_desk", name="Open book on the desk", group="Room", zr=0.485, key="edge", conf="medium", note="A cut-out, standing at the front edge of the desk.", polys=[[
+        (1834, 2876), (1850, 2893), (1880, 2921), (1920, 2961), (1955, 2996), (1965, 3008), (1967, 3022), (1974, 3036), (1968, 3040), (1945, 3037), (1925, 3029), (1880, 3000), (1850, 2981), (1836, 2972)]]),
+    dict(id="book_terrace", name="Open book on the terrace carpet", group="Gate", zr=31.44, key="edge", conf="medium", polys=[[
+        (555, 1296), (560, 1284), (567, 1275), (575, 1277), (585, 1281), (594, 1286), (600, 1291), (606, 1286), (615, 1282), (634, 1279), (641, 1287), (650, 1303), (562, 1303)]]),
+    dict(id="dove_ray", name="White dove on the golden ray", group="Light", zr=1.16, key="gold", conf="low", note="Its depth follows from the ray.", polys=[[
         (1884, 2438), (1905, 2428), (1935, 2424), (1960, 2420), (1990, 2424), (2012, 2436), (2030, 2440), (2024, 2456), (2010, 2475), (1985, 2490), (1955, 2494), (1930, 2490), (1905, 2475), (1892, 2455)]]),
     dict(id="carpet_gate", name="Carpet over the terrace parapet", group="Gate", zr=31.45, key="edge", conf="medium", polys=[[
         (463, 1301), (683, 1301), (685, 1430), (687, 1448), (660, 1456), (620, 1456), (600, 1449), (560, 1449), (520, 1456), (480, 1451), (455, 1451), (461, 1440)]]),
@@ -101,8 +111,15 @@ CARDS = [
 ]
 # depth of the people's cards. "fold": below this painted row the card lies on the floor (mantles and hems spread toward the viewer)
 PEOPLE = {
-    "angel": dict(zr=1.45, floor=0.0), "bishop": dict(zr=2.2, floor=0.0), "virgin": dict(zr=1.1, floor=0.095),
+    "angel": dict(zr=1.45, floor=0.0), "bishop": dict(zr=2.2, floor=0.0), "virgin": dict(zr=1.1, floor=0.10),
     "child": dict(zr=[[1760, 5.09], [1930, 5.09], [2060, 5.17], [2135, 5.17]]), "monk_front": dict(zr=6.01), "man_red": dict(zr=6.49), "monk_back": dict(zr=6.70),
     "man_far_pavement": dict(zr=None, floor=0.0), "man_platform": dict(zr=None, floor=1.5), "man_terrace_black": dict(zr=32.8), "man_terrace_brown": dict(zr=32.8),
     "woman_blue": dict(zr=None, floor=1.5), "figure_red_hood": dict(zr=None, floor=1.5), "man_green": dict(zr=None, floor=1.5), "man_cloak": dict(zr=None, floor=1.5), "woman_vessel": dict(zr=None, floor=1.5),
+}
+# pieces of the people that the outlines of Task VI leave out (they do not touch the heights): the angel's upper lily flowers, the red man's sleeve behind the parapet
+EXTRA = {
+    "angel": [[(760, 2806), (761, 2785), (768, 2761), (776, 2761), (781, 2790), (773, 2809)], [(771, 2807), (779, 2775), (787, 2750), (796, 2748), (794, 2785), (785, 2809)],
+              [(735, 2796), (746, 2794), (757, 2812), (766, 2835), (758, 2838), (745, 2820)],
+              [(763, 2906), (766, 2865), (780, 2849), (806, 2846), (832, 2856), (846, 2877), (822, 2881), (817, 2908), (795, 2895), (782, 2883), (772, 2889)]],
+    "man_red": [[(136, 1640), (150, 1636), (163, 1632), (163, 1765), (143, 1765), (138, 1700)]],
 }

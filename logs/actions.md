@@ -423,3 +423,30 @@ Commits carry a `Prompt: N` trailer, so `git log --grep "^Prompt: N$"` lists the
 - **Did:** Handled with Prompt 25.
 - **Files:** none of its own.
 - **Result:** The report is saved as `analysis/heights/verification/blind_readings.md`.
+
+## Prompt 27 — 3D model of the painting (Task VII)
+
+- **When / who:** 2026-12-23 21:50 -06:00 · Claude Opus 5.6 (Claude Code desktop) · session `acd72183`
+- **Took:** 79 min (prompt arrived 20:31:49, entry written 21:50; includes the time the owner took to answer four questions).
+- **Asked:** Make a 3D model of the painting from the earlier findings, faithful to its look and accurate to the measurements, and ask what is needed first.
+- **Did:**
+  - Asked four questions. The owner chose: a browser page and a Blender file; clean materials in the painting's colours; people as flat cut-outs; unseen parts filled in, but marked.
+  - Wrote `prepare.py` (materials drawn with the measured courses, ornament and cut-outs taken from the painting), `cutouts.py` (outlines traced by hand) and `build_blender.py` (builds everything from the data of Tasks II, III, V and VI, in tiles). Every part carries its size, source and certainty.
+  - Made the browser page: opens at the observer's eye with a slider that lays the painting over the model, ten views, a click on any part for its details, walking, measuring, and switches for grey parts, people, ray and observer. It loads three.js from the internet when it is opened; nothing was downloaded into the repository.
+  - Wrote two checks: 42 sizes of the model against the data, and the distance of its edges from the painted edges with a shifted control. Changed the second one early on, because comparing with the strongest edge near a line picked the wrong lines.
+  - Committed a first complete version, then had one subagent check it against the painting and the data (Prompt 28). It found 20 faults, among them painted materials on surfaces that the painting does not show. Corrected all of them, some only by simplifying or by a note, and compared the new renders with the painting again.
+  - While correcting, found that the dark surface in the side opening of the loggia is the underside of its arch: the painted joints lie at even steps of about 18 degrees.
+  - Took the folders of this computer out of the `.blend` file, which Blender writes into it. The first version of the file, already pushed, still has them in the history (a folder path with the user name, nothing else).
+  - Added the later tasks to the list in the root `README.md`.
+  - Choices made for the owner, all in the README: the house stands upright (it leans in the painting, and in the page while one stands at the observer's place); the first reading wherever the plan gives two; bowl and jug as cut-outs; the left building and the gate throw no shadow, because the painter shows the street sunlit.
+- **Files:** `analysis/model3d/` (new), `.claude/launch.json` (new), `.gitignore`, `AGENTS.md`, `TODO.md`, `README.md` (changed).
+- **Result:** 193 parts, 43 of them grey. Sizes agree with the findings to 0.001 tile. The edges lie 1.2 px (median) from the nearest painted edge, 64 per cent within 2 px and 85 per cent within 4; shifted by 20 px the same lines give 2.8 px, 39 and 60 per cent. Page tested in the app's browser at desktop and phone size: all ten views, details, measuring, walking, switches and overlay work without errors. Two findings of its own: the golden ray would have to pass through the cornice slab to reach its hole, and the left building would shade the street that is painted sunlit. Not done: a second independent check of the corrected model; the page was tested in one browser only, and not opened as a local file with a double click in a full browser.
+
+## Prompt 28 — Not an owner prompt: the check of the 3D model by the subagent
+
+- **When / who:** 2026-12-23 21:50 -06:00 · Claude Opus 5.6 (Claude Code desktop) · session `acd72183`
+- **Took:** 26 min (arrived 21:24:27, corrections finished 21:50; overlaps with Prompt 27).
+- **Asked:** Nothing. The hook logged the subagent's report as a prompt, as it did with Prompts 23 and 26.
+- **Did:** Handled with Prompt 27.
+- **Files:** none of its own.
+- **Result:** The report, with what was done about each of its 20 findings, is saved as `analysis/model3d/verification/check.md`.

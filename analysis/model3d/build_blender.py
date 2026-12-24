@@ -13,6 +13,7 @@ from pathlib import Path
 
 import bmesh
 import bpy
+import zstandard
 from mathutils import Vector
 from mathutils.geometry import tessellate_polygon
 
@@ -121,7 +122,7 @@ class Mesh:
         for k, r in enumerate(rings):
             mm = (side or mat) if k == 0 else (hole_side or side or mat)
             for p, q in zip(r, r[1:] + r[:1]):
-                self.face([P(p, a), P(q, a), P(q, b), P(p, b)], mm)
+                self.face([P(p, a), P(q, a), P(q, b), P(p, b)], mm(p, q) if callable(mm) else mm)
         return self
 
     def sweep(self, profile, path, mats, bands=None, caps=True, cap_back=0.0, out=1):
@@ -168,7 +169,7 @@ class Mesh:
                 ring += [(cap_back, ring[-1][1]), (cap_back, ring[0][1])]
                 clean = [q for k, q in enumerate(ring) if k == 0 or math.dist(q, ring[k - 1]) > 1e-6]
                 mm = mats(0.0, (profile[0][1] + profile[-1][1]) / 2)
-                mm = "m_stone_grey" if mm.startswith("o_") else mm
+                mm = "m_house_grey" if mm.startswith("o_") else mm
                 for tri in tessellate_polygon([[Vector((p, h, 0)) for p, h in clean]]):
                     self.face([V(i, *clean[j]) for j in tri], mm)
         return self
@@ -242,6 +243,9 @@ class Mesh:
         for a, b in dict(label=label or name, size=size, source=source, sure=conf, note=note, group=group, assumed=int(assumed), **props).items():
             if b != "" and b is not None:
                 o[a] = b
+        if (group in ("Left building", "Gate") and "cutout" not in props and "pole" not in name) or (assumed and "house" not in o):
+            o["noshadow"] = 1                                   # the painter lets the left building and the gate throw no shadow on the street: it lies in full light
+            o.visible_shadow = False
         return o
 
 
@@ -254,18 +258,32 @@ def arc(cx, cy, r, a0, a1, n=24):
     return [(cx + r * math.cos(math.radians(a0 + (a1 - a0) * i / n)), cy + r * math.sin(math.radians(a0 + (a1 - a0) * i / n))) for i in range(n + 1)]
 
 
+def by_dir(prof, light, shade, other, base=None):
+    """Mouldings as the painter shows them: upright fillets light, undersides dark, curves in between. base(p, h) can settle a piece beforehand."""
+    segs = {}
+    for (p0, h0), (p1, h1) in zip(prof[:-1], prof[1:]):
+        dp, dh = p1 - p0, abs(h1 - h0)
+        segs[round((p0 + p1) / 2, 4), round((h0 + h1) / 2, 4)] = light if dh > 1.8 * abs(dp) or dp < -4 * dh else shade if dp > 1.2 * dh else other
+    return lambda p, h: (base(p, h) if base else None) or segs.get((round(p, 4), round(h, 4)), other)
+
+
+def reveal(top="m_soffit_grey", sides="m_reveal"):
+    """The inner faces of an opening: its sides grey, its head darker."""
+    return lambda p, q: top if abs(p[1] - q[1]) < 1e-6 and p[1] > 2.6 else sides
+
+
 # ================================================================ GROUND
 Mesh().prism([(-2.84, 0), (2.0, 0), (2.0, 11.2), (3.3, 22.34), (-5.54, 22.34), (-4.2, 15.46), (-4.2, 7.1), (-2.84, 7.1)], "z", -0.2, 0.0, "m_pavement", side=GREY, no_cap="a").done(
     "pavement", "Ground", "Pavement of the street", "tiles 1 x 1; the street is 4.84 wide", PLAN, "high", "The unit of the whole model. The painted joints in the far strip stand 1.0 to 1.25 apart; here they are even.")
-Mesh().face([(-4.2, 3.54, 0.002), (-2.84, 3.54, 0.002), (-2.84, 5.19, 0.002), (-4.2, 5.19, 0.002)], "m_pavement").done("pavement_under_stair", "Ground", "Pavement in the opening under the stair", "", PLAN, "medium")
+Mesh().face([(-4.2, 3.54, 0.002), (-2.80, 3.54, 0.002), (-2.80, 5.19, 0.002), (-4.2, 5.19, 0.002)], "m_pavement").done("pavement_under_stair", "Ground", "Pavement in the opening under the stair", "", PLAN, "medium")
 Mesh().prism([(-16, 15.46), (-4.2, 15.46), (-5.54, 22.34), (-16, 22.34)], "z", -0.2, -0.004, GREY).prism([(2.0, 11.2), (16, 11.2), (16, 22.34), (3.3, 22.34)], "z", -0.2, -0.004, GREY).done(
     "pavement_beyond", "Ground", "Cross street, beyond what is seen", source="assumed: the pavement runs on to both sides", assumed=True)
 w = 2939 * (Z0 - 0.28) / D
 x0 = (31 - VX) * (Z0 - 0.28) / D
-m = Mesh().box(x0, x0 + w, -0.28, 0.0, -0.545, 0.0, "m_ledge", ym=None)
-m.face([(x0, -0.28, -0.545), (x0 + w, -0.28, -0.545), (x0 + w, -0.28, 0), (x0, -0.28, 0)], "o_ledge_front", [(0, 0), (1, 0), (1, 1), (0, 1)])
+m = Mesh().prism([(x0, -0.28), (x0 + w, -0.28), (5.72, 0.0), (-1.995, 0.0)], "z", -0.545, 0.0, "m_ledge", side=lambda p, q: GREY)
+m.face([(x0, -0.281, -0.545), (x0 + w, -0.281, -0.545), (x0 + w, -0.281, 0), (x0, -0.281, 0)], "o_ledge_front", [(0, 0), (1, 0), (1, 1), (0, 1)])
 m.done("ledge", "Ground", "Ledge with the inscription LIBERTAS ECCLESIASTICA", "0.28 deep, 7.35 long as painted", PLAN, "high", "Its front face is the plane of the picture. Letters and arms are lifted from the painting.")
-Mesh().box(-9.4, x0, -0.28, 0, -0.545, 0, GREY).box(x0 + w, 11.15, -0.28, 0, -0.545, 0, GREY).done("ledge_on", "Ground", "Ledge beyond the picture's edges", source="assumed", assumed=True)
+Mesh().prism([(-9.4, -0.28), (x0, -0.28), (-1.995, 0.0), (-9.4, 0.0)], "z", -0.545, 0.0, GREY).prism([(x0 + w, -0.28), (11.15, -0.28), (11.15, 0.0), (5.72, 0.0)], "z", -0.545, 0.0, GREY).done("ledge_on", "Ground", "Ledge beyond the picture's edges", source="assumed", assumed=True)
 sx = [(-6.85, 4.0), (-6.85, 4.0), (-6.85, 4.07)]
 for i, (z0, z1, h0, h1, nm) in enumerate(((22.34, 25.62, 0, 0.59, "first"), (25.62, 29.05, 0, 1.07, "second"), (29.05, 31.8, 0, 1.50, "third"))):
     a, b = sx[i]
@@ -277,23 +295,23 @@ for a, b, mt in ((31.8, 33.05, "m_stone_white"), (33.05, 45.12, "m_brown_floor")
     m.face([(-4.03, a, 1.5), (4.07, a, 1.5), (4.07, b, 1.5), (-4.03, b, 1.5)], mt)
 m.done("platform", "Ground", "Platform under the gate", "1.50 above the pavement, 18 deep", PLAN, "medium")
 Mesh().box(-14, 14, 31.8, 49.8, -0.2, 1.495, GREY).done("platform_body", "Ground", "Platform beside the passage", source="assumed", assumed=True)
-Mesh().face([(-13, 49.8, 1.5), (13, 49.8, 1.5), (13, 148.7, 1.5), (-13, 148.7, 1.5)], "m_earth").done("ground_behind", "Ground", "Ground behind the gate", "99 deep on level ground", PLAN, "low",
+Mesh().face([(-4.4, 49.8, 1.5), (4.4, 49.8, 1.5), (12.2, 148.7, 1.5), (-12.2, 148.7, 1.5)], "m_earth").done("ground_behind", "Ground", "Ground behind the gate", "99 deep on level ground", PLAN, "low",
                                                                                                      "Assumed level with the platform. The painting does not settle this; the figures on it come out 1.5 to 1.65 times as tall as the observer.")
-Mesh().face([(-34, 49.8, 1.49), (-13, 49.8, 1.49), (-13, 150, 1.49), (-34, 150, 1.49)], "m_earth").done("ground_behind_left", "Ground", "Ground behind the side arch", source=PLAN, conf="low")
-Mesh().face([(13, 49.8, 1.49), (26, 49.8, 1.49), (26, 150, 1.49), (13, 150, 1.49)], GREY).done("ground_behind_on", "Ground", "Ground beyond what is seen", source="assumed", assumed=True)
+Mesh().face([(-11.1, 49.8, 1.5), (-10.0, 49.8, 1.5), (-27.6, 148.7, 1.5), (-30.8, 148.7, 1.5)], "m_earth").done("ground_behind_left", "Ground", "Ground behind the side arch", source=PLAN, conf="low")
+Mesh().face([(-34, 49.8, 1.44), (26, 49.8, 1.44), (26, 150, 1.44), (-34, 150, 1.44)], GREY).done("ground_behind_on", "Ground", "Ground beyond what is seen", source="assumed", assumed=True)
 
 # ================================================================ HOUSE
 WIN, WINF, DOOR, DOORF = R(1.49, 2.31, 2.33, 5.239), R(0.99, 2.31, 2.83, 5.559), R(7.15, 0.13, 8.24, 5.3), R(6.29, 0.0, 8.87, 5.55)
-Mesh().prism(R(0.45, 0, 11.2, 5.696), "x", 2.0, 2.45, "m_cream", cap_a="m_ashlar_house", holes=[WIN, DOOR], hole_side="m_stone_white").done(
+Mesh().prism(R(0.45, 0, 11.2, 5.696), "x", 2.0, 2.45, "m_cream", cap_a="m_ashlar_house", cap_b=GREY, side=GREY, holes=[WIN, DOOR], hole_side=reveal()).done(
     "house_street_wall", "House", "House: street wall, ground storey", "11.20 long, 5.70 high", SIDE, "high", "35 courses of ashlar at their measured heights. In the painting the wall leans by 0.34 degrees; here it stands upright.")
-Mesh().box(2.0, 2.75, 0, 0.45, 0, 5.696, "m_cream", xm="m_ashlar_house", ym="m_orange").done("house_front_left", "House", "House: front wall left of the doorway", "0.75 wide, 0.45 thick", PLAN, "high")
-m = Mesh().box(4.99, 5.72, 0, 0.45, 0, 5.696, "m_cream", ym="m_orange", xm=None)
-m.face([(4.99, 0, 0.1), (4.99, 0.45, 0.1), (4.99, 0.45, 5.696), (4.99, 0, 5.696)], "o_jamb", [(0, 0), (1, 0), (1, 1), (0, 1)])
+Mesh().box(2.0, 2.75, 0, 0.45, 0, 5.81, "m_cream", xm="m_ashlar_house", ym="m_orange", xp=GREY, yp=GREY).done("house_front_left", "House", "House: front wall left of the doorway", "0.75 wide, 0.45 thick", PLAN, "high")
+m = Mesh().box(4.99, 5.72, 0, 0.45, 0, 5.81, GREY, ym="m_orange", xm=None)
+m.face([(4.99, 0, 0.1), (4.99, 0.45, 0.1), (4.99, 0.45, 5.81), (4.99, 0, 5.81)], "o_jamb", [(0, 0), (1, 0), (1, 1), (0, 1)])
 m.done("house_front_right", "House", "House: front wall right of the doorway", "seen to the picture's edge", PLAN, "high", "The carved reveal is straightened from the painting.")
-Mesh().box(5.72, 11.15, 0, 0.45, 0, 5.696, GREY).box(10.7, 11.15, 0.45, 11.2, 0, 16.78, GREY).box(2.0, 11.15, 11.2, 11.65, 0, 16.78, GREY, xm="m_assumed").box(2.45, 10.7, 7.42, 7.6, 0.0, 6.4, GREY).done(
+Mesh().box(5.72, 11.15, 0, 0.45, 0, 5.81, GREY).box(10.7, 11.15, 0.45, 11.2, 0, 16.7, GREY).box(2.46, 11.15, 10.75, 11.19, 0, 16.7, GREY).box(2.45, 10.7, 7.42, 7.6, 0.0, 6.4, GREY).done(
     "house_body", "House", "House: right side, far end and inner walls", source="assumed: how far the house goes is not shown", assumed=True)
-Mesh().prism(WINF, "x", 1.985, 2.0, "m_stone_white", holes=[WIN]).done("window_frame", "House", "Street window: stone frame", "1.84 x 3.25, opening 0.84 x 2.93", SIDE, "high")
-Mesh().prism(DOORF, "x", 1.985, 2.0, "m_stone_white", holes=[DOOR]).done("door_frame", "House", "Street door: stone frame", "2.58 x 5.55, opening 1.09 x 5.17", SIDE, "medium")
+Mesh().prism(WINF, "x", 1.985, 2.0, "m_stone_white", holes=[WIN], hole_side=reveal()).done("window_frame", "House", "Street window: stone frame", "1.84 x 3.25, opening 0.84 x 2.93", SIDE, "high")
+Mesh().prism(DOORF, "x", 1.985, 2.0, "m_stone_white", holes=[DOOR], hole_side=reveal()).done("door_frame", "House", "Street door: stone frame", "2.58 x 5.55, opening 1.09 x 5.17", SIDE, "medium")
 Mesh().box(2.44, 2.46, 7.62, 8.4, 0.0, 5.4, "m_dark").done("door_dark", "House", "Street door: what lies behind is not shown", source="assumed", assumed=True)
 Mesh().box(1.98, 2.0, 0.505, 6.29, 0, 0.391, "m_stone_beige").box(1.98, 2.0, 8.87, 9.88, 0, 0.391, "m_stone_beige").done("plinth_course", "House", "House: plinth course", "0.39 high", SIDE, "high")
 m = Mesh().box(1.613, 2.0, 0.856, 2.95, 2.258, 2.31, "m_stone_white").prism([tuple(p) for p in EH["win_ovolo"]["zh"]], "x", 1.66, 2.0, "m_stone_grey")
@@ -310,11 +328,11 @@ for z in UP:
 m.done("window_grille", "House", "Street window: iron grille", "5 uprights, 9 bars 0.31 apart, 0.30 out", SIDE, "high")
 hh = [p[1] for p in EH["jar"]["zh"]]
 m = Mesh().lathe([(0.0, 2.31), (0.131, 2.31), (0.131, 2.46), (0.145, 2.504), (0.145, 2.735), (0.146, 2.7351), (0.146, 2.788), (0.145, 2.7881), (0.145, 2.839), (0.135, 2.86), (0.135, 2.929), (0.14, 2.975), (0.12, 2.975), (0.12, 2.94), (0, 2.94)], (1.93, 1.78), "m_bowl",
-                 mat_fn=lambda h: "m_gold" if 2.735 < h < 2.788 else "m_jug" if h < 2.46 else "m_bowl")
+                 mat_fn=lambda h: "m_gold" if 2.735 < h < 2.788 else "m_pink_plinth" if h < 2.46 else "m_bowl")
 m.tube([(1.93, 1.78, 2.94), (1.93, 1.78, 3.2)], 0.02, "m_wood", 6)
 m.done("window_jar", "House", "Jar with a plant in the street window", "0.67 high", SIDE, "medium")
 
-# the entablature, the parapet and the roof cornice: sections of Task III carried round the corner
+# the entablature, the parapet and the roof cornice: sections of Task III; the bed moulding under the small frieze runs along the street only
 SEC = [tuple(p) for p in HOUSE["section"]]
 ENT = [p for p in SEC if 5.69 < p[1] <= 7.151 and p != (0.0, 5.696)][:]
 ENT = [q for q in ENT if not (q[0] == 0.05 and q[1] == 7.15)] + [(0.0, 7.15)]
@@ -332,17 +350,20 @@ def ent_mat(p, h):
         return "o_eggs_high"
     if h > 7.06 and p > 0.3:
         return "m_brown_slab"
-    return "m_stone_grey"
+    return "m_house_grey"
 
 
 path_seen, path_on = [(2.0, 11.2), (2.0, 0.0), (5.72, 0.0)], [(5.72, 0.0), (11.15, 0.0)]
-Mesh().sweep(ENT, path_seen, ent_mat, BANDS, caps=(0,), out=-1 * -1).done("entablature", "House", "House: entablature", "1.45 high, 0.68 out at the slab", SIDE, "high",
-                                                                          "The section measured on the street side, carried round the corner. The carved friezes are taken from the front, where they are painted square-on, and repeated along the street.")
+LOW, ENT = [q for q in ENT if q[1] <= 5.824], [(0.0, 5.824)] + [q for q in ENT if q[1] >= 5.824]
+ent_low = by_dir(LOW, "m_house_light", "m_house_dark", "m_house_grey")
+ent_up = by_dir(ENT, "m_house_light", "m_house_dark", "m_house_grey", lambda p, h: "m_lintel" if h < 5.83 else next((v for v in [ent_mat(p, h)] if v != "m_house_grey"), None))
+Mesh().sweep(LOW, [(2.0, 11.2), (2.0, 0.2)], ent_low, caps=True).sweep(ENT, path_seen, ent_up, BANDS, caps=(0,)).done("entablature", "House", "House: entablature", "1.45 high, 0.68 out at the slab", SIDE, "high",
+                                                                          "The section measured on the street side. Above the bed moulding, which the painter ends 0.2 short of the corner, it is carried round to the front. The carved friezes are taken from the front, where they are painted square-on, and repeated along the street.")
 Mesh().sweep(ENT, path_on, lambda p, h: GREY, caps=(1,)).done("entablature_on", "House", "Entablature beyond the picture's edge", source="assumed", assumed=True)
-Mesh().box(2.0, 5.72, 0.0, 0.45, 5.696, 7.15, "m_brown_slab").box(2.0, 2.45, 0.45, 11.2, 5.696, 8.15, "m_cream").done("entablature_core", "House", "Lintel over the doorway", "the doorway is 2.24 wide, 5.70 high", PLAN, "high")
-Mesh().box(2.45, 10.7, 0.45, 11.2, 6.42, 7.15, GREY).box(5.72, 11.15, 0, 0.45, 5.696, 7.15, GREY).done("floor_between", "House", "Between the room and the loggia", source="assumed", assumed=True)
+Mesh().box(2.002, 5.72, 0.002, 0.45, 5.81, 7.15, "m_lintel", yp=GREY).box(2.002, 2.45, 0.45, 11.2, 5.696, 8.15, "m_cream", xp=GREY, yp=GREY).done("entablature_core", "House", "Lintel over the doorway", "the doorway is 2.24 wide, 5.81 high", PLAN, "high")
+Mesh().box(2.45, 10.7, 0.45, 11.2, 6.42, 7.15, GREY).box(5.72, 11.15, 0, 0.45, 5.81, 7.15, GREY).done("floor_between", "House", "Between the room and the loggia", source="assumed", assumed=True)
 PAR = [(0.05, 7.15), (0.05, 8.065), (0.13, 8.07), (0.14, 8.08), (0.27, 8.084), (0.335, 8.09), (0.345, 8.15), (0.0, 8.15)]
-Mesh().sweep(PAR, path_seen, lambda p, h: "m_stone_grey", caps=(0,)).box(2.0, 5.72, 0.0, 0.29, 7.15, 8.15, "m_stone_grey").done("parapet_house", "House", "Loggia: parapet with its coping", "1.00 high, coping 0.35 out", SIDE, "high")
+Mesh().sweep(PAR, path_seen, by_dir(PAR, "m_house_light", "m_house_dark", "m_house_grey", lambda p, h: "m_house_grey" if h < 8.06 else None), caps=(0,)).box(2.0, 5.72, 0.0, 0.29, 7.15, 8.15, "m_house_grey", yp=GREY).done("parapet_house", "House", "Loggia: parapet with its coping", "1.00 high, coping 0.35 out", SIDE, "high")
 Mesh().sweep(PAR, path_on, lambda p, h: GREY, caps=(1,)).done("parapet_on", "House", "Parapet beyond the picture's edge", source="assumed", assumed=True)
 m = Mesh()
 for a, b in ((2.42, 3.62), (4.045, 5.28)):
@@ -356,10 +377,10 @@ m.done("parapet_panels", "House", "Loggia: panels of the parapet", "", READ, "me
 m = Mesh()
 for i, (x, sh) in enumerate(((2.08, "o_shaft_left"), (5.07, "o_shaft_right"))):
     base = [(0.135, 0.0), (0.135, 0.095), (0.115, 0.1), (0.115, 0.13), (0.095, 0.15), (0.1, 0.166), (0.1, 0.19), (0.115, 0.22), (0.093, 0.245), (0.093, 0.277), (0.088, 0.33)]
-    m.box(x, x + 0.57, -0.088, 0.0, 0.33, 5.11, "m_stone_grey", ym=None)
+    m.box(x, x + 0.57, -0.088, 0.0, 0.33, 5.11, "m_shaft_grey", ym=None)
     m.face([(x, -0.088, 0.33), (x + 0.57, -0.088, 0.33), (x + 0.57, -0.088, 5.11), (x, -0.088, 5.11)], sh, [(0, 0), (1, 0), (1, 1), (0, 1)])
-    m.sweep([(p - 0.045, h) for p, h in base] + [(0.0, 0.34)], [(x, 0.0), (x, -0.045), (x + 0.57, -0.045), (x + 0.57, 0.0)], lambda p, h: "m_stone_grey", caps=False)
-    m.box(x - 0.02, x + 0.59, -0.10, 0.0, 5.11, 5.15, "m_stone_grey")
+    m.sweep([(p - 0.045, h) for p, h in base] + [(0.0, 0.34)], [(x, 0.0), (x, -0.045), (x + 0.57, -0.045), (x + 0.57, 0.0)], lambda p, h: "m_shaft_grey", caps=False)
+    m.box(x - 0.02, x + 0.59, -0.10, 0.0, 5.11, 5.15, "m_shaft_grey")
     m.box(x + 0.05, x + 0.52, -0.12, 0.0, 5.15, 5.80, "m_gold")
 m.done("pilasters", "House", "Pilasters of the doorway", "0.57 wide, 0.09 proud, 5.11 to the capital", PLAN, "high", "Shafts with candelabra ornament and Crivelli's signature, lifted from the painting.")
 
@@ -371,35 +392,43 @@ for a, b in ((1.97, 2.37), (3.66, 4.07), (5.36, 5.76)):
     m.prism(R(a + 0.02, 8.2, b - 0.02, 9.8), "y", -0.012, 0.0, "m_orange", holes=[R(a + 0.27 * w, 8.3, b - 0.27 * w, 9.68)])
     m.face([(a + 0.27 * w, -0.004, 8.3), (b - 0.27 * w, -0.004, 8.3), (b - 0.27 * w, -0.004, 9.68), (a + 0.27 * w, -0.004, 9.68)], "m_marble_brown")
     ring = [(a, 0.0), (b, 0.0), (b, 0.29), (a, 0.29), (a, 0.0)]
-    imp.sweep([(0.0, 9.84), (0.035, 9.845), (0.035, 9.87), (0.05, 9.89), (0.1, 9.93), (0.11, 9.95), (0.11, 10.04), (0.0, 10.04)], ring[:1] + ring[1:], lambda p, h: "m_stone_grey", caps=False)
-    imp.box(a, b, 0.0, 0.29, 9.84, 10.04, "m_stone_grey")
+    imp.sweep([(0.0, 9.84), (0.035, 9.845), (0.035, 9.87), (0.05, 9.89), (0.1, 9.93), (0.11, 9.95), (0.11, 10.04), (0.0, 10.04)], ring[:1] + ring[1:], lambda p, h: "m_house_grey", caps=False)
+    imp.box(a, b, 0.0, 0.29, 9.84, 10.04, "m_house_grey")
 m.box(1.97, 2.27, 1.27, 1.52, 8.15, 9.95, "m_cream", ym="m_orange")
-m.face([(2.05, 1.266, 8.3), (2.19, 1.266, 8.3), (2.19, 1.266, 9.78), (2.05, 1.266, 9.78)], "m_marble_brown")
-imp.sweep([(0.0, 9.95), (0.05, 9.96), (0.1, 10.0), (0.12, 10.02), (0.12, 10.06), (0.0, 10.06)], [(1.97, 1.52), (1.97, 1.27), (2.27, 1.27), (2.27, 1.52)], lambda p, h: "m_stone_grey", caps=False)
-imp.box(1.97, 2.27, 1.27, 1.52, 9.95, 10.06, "m_stone_grey")
+m.face([(2.075, 1.266, 8.3), (2.26, 1.266, 8.3), (2.26, 1.266, 9.80), (2.075, 1.266, 9.80)], "m_marble_brown").face([(2.05, 1.268, 8.27), (2.27, 1.268, 8.27), (2.27, 1.268, 9.83), (2.05, 1.268, 9.83)], "m_lintel")
+imp.sweep([(0.0, 9.95), (0.05, 9.96), (0.1, 10.0), (0.12, 10.02), (0.12, 10.06), (0.0, 10.06)], [(1.97, 1.52), (1.97, 1.27), (2.27, 1.27), (2.27, 1.52)], lambda p, h: "m_house_grey", caps=False)
+imp.box(1.97, 2.27, 1.27, 1.52, 9.95, 10.06, "m_house_grey")
 m.done("loggia_piers", "House", "Loggia: piers", "0.40 x 0.29, 1.69 from middle to middle", PLAN, "high")
 imp.done("loggia_imposts", "House", "Loggia: imposts of the piers", "top at 10.04", SIDE, "medium")
 CUT = lambda z: 10.156 + 1.0022 * z      # noqa: E731    the picture's top edge on the street wall
-band = [(z, h) for z, h in arc(0.78, 10.40, 0.74, 0, 78, 20) if h < CUT(z)]
-inner = [(z, h) for z, h in arc(0.78, 10.40, 0.49, 0, 78, 20) if h < CUT(z)]
-Mesh().prism([(1.27, 10.06), (1.52, 10.06)] + band + inner[::-1], "x", 1.965, 2.27, "m_stone_white").done("loggia_side_arch", "House", "Loggia: arch toward the street, as far as it is painted", "opening 0.98 wide", SIDE, "medium")
-Mesh().prism([(0, 10.04), (0.29, 10.04), (0.29, 10.40)] + arc(0.78, 10.40, 0.49, 180, 0, 20)[1:] + [(1.27, 10.06), (1.52, 10.06), (1.52, 11.68), (4.584, 14.75), (0, 14.75)], "x", 1.98, 2.26, GREY).done(
+outer, inner = arc(0.78, 10.40, 0.74, 0, 75.9, 20), arc(0.78, 10.40, 0.49, 0, 95.8, 24)
+JOINTS = (0.0, 22.0, 41.5, 57.0, 73.0, 88.5)                    # joints of the arch stones, read on its underside
+m = Mesh().prism([(1.27, 10.06), (1.52, 10.06)] + outer + inner[::-1], "x", 1.965, 2.27, "m_stone_white", side="m_reveal_dark").prism([(0, 10.04), (0.29, 10.04), (0.29, CUT(0.29)), (0, CUT(0))], "x", 1.965, 2.27, "m_stone_white")
+m.prism([(1.52, 10.40)] + outer + [(1.52, CUT(1.52))], "x", 1.985, 2.26, "m_cream", cap_a="m_ashlar_house_up", side=GREY)
+for t in JOINTS:
+    p, q = [(0.78 + 0.488 * math.cos(math.radians(u)), 10.40 + 0.488 * math.sin(math.radians(u))) for u in (t - 0.6, t + 0.6)]
+    m.face([(1.966, *p), (2.27, *p), (2.27, *q), (1.966, *q)], "m_dark")
+    p, q = [(0.78 + r * math.cos(math.radians(t)), 10.40 + r * math.sin(math.radians(t))) for r in (0.49, 0.74)]
+    if t < 75:
+        m.tube([(1.964, *p), (1.964, *q)], 0.004, "m_soffit_grey", 4)
+m.done("loggia_side_arch", "House", "Loggia: arch toward the street, as far as it is painted", "opening 0.98 wide", SIDE, "medium", "Its dark underside with the joints of the arch stones is what shows through the opening.")
+Mesh().prism([(0, CUT(0)), (0.29, CUT(0.29)), (0.29, 10.40)] + arc(0.78, 10.40, 0.49, 180, 95.8, 14)[1:] + [(4.584, 14.75), (0, 14.75)], "x", 1.98, 2.26, GREY).done(
     "upper_wall_near", "House", "House: upper street wall above the picture's edge", source="assumed", assumed=True)
-Mesh().prism([(1.97, 10.04), (2.37, 10.04), (2.37, 10.40)] + arc(3.015, 10.40, 0.645, 180, 0, 20)[1:] + [(3.66, 10.04), (4.07, 10.04), (4.07, 10.40)] + arc(4.715, 10.40, 0.645, 180, 0, 20)[1:] +
-             [(5.36, 10.04), (5.76, 10.04), (5.76, 8.15), (11.15, 8.15), (11.15, 14.75), (1.97, 14.75)], "y", 0.0, 0.28, GREY).done(
+TOP = CUT(0.0)
+m = Mesh()
+for a, b in ((1.97, 2.37), (3.66, 4.07), (5.36, 5.76)):         # over each impost: a grey arch band, brick, a grey arch band; the inner side of each arch is white
+    m.box(a, a + 0.115, -0.002, 0.28, 10.04, TOP, "m_stone_grey", xm="m_stone_white", zp=GREY).box(a + 0.115, b - 0.12, 0.0, 0.28, 10.04, TOP, "m_orange", zp=GREY).box(b - 0.12, b, -0.002, 0.28, 10.04, TOP, "m_stone_grey", zp=GREY)
+    m.box(a + 0.115, b - 0.12, -0.001, 0.0, 10.095, 10.101, "m_stone_white").box((a + b) / 2 - 0.004, (a + b) / 2 + 0.004, -0.001, 0.0, 10.101, TOP, "m_stone_white")
+m.done("arch_springings", "House", "Loggia: springing of the front arches", "0.12 of it seen, up to the picture's edge", READ, "medium")
+Mesh().prism([(1.97, TOP), (2.37, TOP), (2.37, 10.40)] + arc(3.015, 10.40, 0.645, 180, 0, 20)[1:] + [(3.66, TOP), (4.07, TOP), (4.07, 10.40)] + arc(4.715, 10.40, 0.645, 180, 0, 20)[1:] +
+             [(5.36, TOP), (5.76, TOP), (5.76, 8.15), (11.15, 8.15), (11.15, 14.75), (1.97, 14.75)], "y", 0.0, 0.28, GREY).done(
     "upper_front", "House", "House: front above the loggia", source="assumed: only the springing of the arches is painted", assumed=True)
 W1, W2 = R(2.75, 9.0, 5.15, 12.7), R(6.31, 9.0, 9.23, 12.68)
-Mesh().prism([(1.52, 8.15), (11.2, 8.15), (11.2, 14.75), (4.584, 14.75), (1.52, 11.68)], "x", 2.0, 2.45, "m_cream", cap_a="m_ashlar_house_up", holes=[W1, W2], hole_side="m_stone_white").done(
+Mesh().prism([(1.52, 8.15), (11.2, 8.15), (11.2, 14.75), (4.584, 14.75), (1.52, 11.68)], "x", 2.0, 2.45, "m_cream", cap_a="m_ashlar_house_up", cap_b=GREY, side=GREY, holes=[W1, W2], hole_side="m_reveal_brown").done(
     "upper_street_wall", "House", "House: street wall, upper storey", "6.60 high", SIDE, "medium")
-Mesh().prism(W1, "x", 2.06, 2.12, "m_stone_white", holes=[R(3.61, 9.134, 4.56, 11.81)]).prism(W2, "x", 2.06, 2.12, "m_stone_white", holes=[R(7.44, 9.134, 8.63, 11.81)]).done(
+Mesh().prism(W1, "x", 2.06, 2.43, "m_stone_white", holes=[R(3.61, 9.134, 4.56, 11.81)], hole_side=reveal()).prism(W2, "x", 2.06, 2.43, "m_stone_white", holes=[R(7.44, 9.134, 8.63, 11.81)], hole_side=reveal()).done(
     "upper_windows", "House", "Upper windows: frames", "2.40 and 2.92 wide, openings 0.95 and 1.19", SIDE, "medium", "The far window is 1.2 times as wide as the near one: painted so.")
 Mesh().box(2.44, 2.46, 2.7, 9.3, 8.9, 12.8, "m_dark").done("upper_windows_dark", "House", "Upper windows: dark inside", source="assumed", assumed=True)
-m = Mesh()
-for i in (1, 2, 3):
-    m.prism([tuple(p) for p in EH[f"relief_{i}"]["zh"]], "x", 1.95, 2.0, "m_gold")
-    c = EH[f"relief_head_{i}"]["zh"]
-    m.ball((1.95, sum(p[0] for p in c) / len(c), 13.5), 0.12, "m_gold", 12)
-m.done("winged_heads", "House", "Three gilded winged heads", "centres at 13.50", SIDE, "medium")
 m = Mesh().tube([(1.72, 1.71, 9.89), (1.72, 11.18, 9.97)], 0.045, "m_bamboo", 8)
 for z in (2.43, 5.87, 9.64):
     m.tube([(2.0, z, 9.93), (1.66, z, 9.86), (1.66, z, 9.99)], 0.014, "m_iron", 6).tube([(2.0, z, 9.70), (1.72, z, 9.87)], 0.012, "m_iron", 6)
@@ -408,18 +437,33 @@ m = Mesh().tube([(1.35, -0.2, 9.47), (5.76, -0.2, 9.47)], 0.034, "m_bamboo", 8)
 for x in (2.1, 3.83, 5.55):
     m.tube([(x + 0.05, 0.0, 9.62), (x + 0.03, -0.12, 9.60), (x, -0.2, 9.43), (x - 0.03, -0.24, 9.47)], 0.014, "m_iron", 6)
 m.done("front_pole", "House", "Pole across the loggia", "on iron hooks, 0.20 in front of the piers", PLAN, "medium")
-ROOF = [p for p in SEC if p[1] >= 14.75 and p != (0.0, 14.75)]
-Mesh().sweep(ROOF, [(2.0, 11.2), (2.0, 5.6)], lambda p, h: "m_stone_beige", caps=True).done("roof_cornice", "House", "House: roof cornice", "2.03 high, 0.95 out", SIDE, "medium")
-Mesh().sweep(ROOF, [(2.0, 5.6), (2.0, 0.0), (11.15, 0.0)], lambda p, h: GREY, caps=(2,)).box(2.0, 11.15, 0.0, 11.2, 16.7, 16.78, GREY).done("roof_cornice_on", "House", "Roof cornice above the picture's edge, and roof", source="assumed", assumed=True)
+ROOF = [p for k, p in enumerate(SEC) if p[1] >= 14.75 and SEC.index(p) == k]
+rm = by_dir(ROOF, "m_fillet_grey", "m_soffit_grey", "m_stone_beige")
+m, mo = Mesh(), Mesh()
+START = lambda h: 4.55 if h < 14.98 else 4.82 if h < 15.72 else 5.55 if h < 15.80 else 5.61      # noqa: E731    where the picture's top edge cuts each member
+runs = {}
+for p, q in zip(ROOF[:-1], ROOF[1:]):
+    runs.setdefault(START((p[1] + q[1]) / 2), []).append([p, q])
+for y0, segs in runs.items():
+    for seg in segs:
+        m.sweep(seg, [(2.0, 11.2), (2.0, y0)], rm, caps=False)
+        mo.sweep(seg, [(2.0, y0), (2.0, 0.0), (11.15, 0.0)], lambda p, h: GREY, caps=False)
+m.sweep(ROOF, [(2.0, 11.2), (2.0, 11.19)], rm, caps=(0,))
+m.done("roof_cornice", "House", "House: roof cornice", "2.03 high, 0.95 out", SIDE, "medium", "Painted from 4.6 to 5.6 tiles behind the front on, where the picture's top edge cuts its members.")
+mo.box(2.0, 11.15, 0.0, 11.2, 16.7, 16.78, GREY).box(2.002, 2.45, 0.0, 11.2, 14.75, 16.7, GREY).box(2.45, 11.15, 0.0, 0.45, 14.75, 16.7, GREY).done("roof_cornice_on", "House", "Roof cornice above the picture's edge, and roof", source="assumed", assumed=True)
 # inside the loggia
-Mesh().face([(3.6, 3.64, 7.25), (7.31, 3.64, 7.25), (7.31, 3.64, 11.39), (3.6, 3.64, 11.39)], "m_wall_blue_grey").face([(7.31, 0.29, 7.25), (7.31, 3.64, 7.25), (7.31, 3.64, 11.39), (7.31, 0.29, 11.39)], "m_wall_blue_grey")
 m = Mesh()
 m.face([(3.6, 3.64, 7.25), (7.31, 3.64, 7.25), (7.31, 3.64, 11.39), (3.6, 3.64, 11.39)], "m_wall_blue_grey")
 m.face([(7.31, 0.29, 7.25), (7.31, 3.64, 7.25), (7.31, 3.64, 11.39), (7.31, 0.29, 11.39)], "m_stone_grey")
 m.done("loggia_walls", "House", "Loggia: back and right wall", "3.35 deep as drawn", PLAN, "low", "5.0 deep if its coffers are meant as squares.")
-Mesh().face([(2.27, 0.29, 11.39), (7.31, 0.29, 11.39), (7.31, 3.64, 11.39), (2.27, 3.64, 11.39)], "m_coffers_loggia").done("loggia_ceiling", "House", "Loggia: coffered ceiling", "coffers 0.84 wide, 0.50 deep on average", PLAN, "low",
-                                                                                                                      "Pink and blue-green fields with flowers, drawn after the painted ones. The painted coffers shrink faster than perspective allows; here they are even.")
-Mesh().face([(2.27, 3.65, 7.25), (3.6, 3.65, 7.25), (3.6, 3.65, 11.39), (2.27, 3.65, 11.39)], GREY).face([(2.27, 0.29, 7.24), (7.31, 0.29, 7.24), (7.31, 3.65, 7.24), (2.27, 3.65, 7.24)], GREY).done("loggia_rest", "House", "Loggia: floor and hidden wall", source="assumed", assumed=True)
+SPLIT = 3.97 - 0.015 + 0.845                                    # a line between two coffers, behind the middle pier: left of it the painter changes the two colours over
+m = Mesh()
+for poly, sh in (([(2.75, 1.2), (SPLIT, 1.2), (SPLIT, 3.64), (3.7, 3.64)], 0.5), ([(SPLIT, 1.2), (7.31, 1.2), (7.31, 3.64), (SPLIT, 3.64)], 0.0)):
+    m.face([(x, y, 11.39) for x, y in poly], "m_coffers_loggia", [(tex_uv("m_coffers_loggia", x, y)[0] + sh, tex_uv("m_coffers_loggia", x, y)[1]) for x, y in poly])
+m.done("loggia_ceiling", "House", "Loggia: coffered ceiling", "coffers 0.84 wide, 0.50 deep on average", PLAN, "low",
+       "Pink and blue-green fields with flowers, drawn after the painted ones, with the break in their alternation behind the middle pier. The painted coffers shrink faster than perspective allows; here they are even.")
+Mesh().face([(2.27, 0.29, 11.40), (7.31, 0.29, 11.40), (7.31, 3.64, 11.40), (2.27, 3.64, 11.40)], GREY).face([(2.27, 3.65, 7.25), (3.6, 3.65, 7.25), (3.6, 3.65, 11.39), (2.27, 3.65, 11.39)], GREY).face(
+    [(2.27, 0.29, 7.24), (7.31, 0.29, 7.24), (7.31, 3.65, 7.24), (2.27, 3.65, 7.24)], GREY).done("loggia_rest", "House", "Loggia: floor, hidden wall and hidden ceiling", source="assumed", assumed=True)
 
 
 def cage(m, x0, x1, y0, y1, z0, z1, rails, nx, ny, r=0.008, t=0.03, mat="m_bamboo"):
@@ -436,7 +480,7 @@ def cage(m, x0, x1, y0, y1, z0, z1, rails, nx, ny, r=0.008, t=0.03, mat="m_bambo
 
 
 m = Mesh()
-cage(m, 2.14, 2.64, -0.2, 0.1, 8.79, 9.17, (8.79, 8.98, 9.17), 7, 5)
+cage(m, 2.14, 2.64, -0.2, 0.1, 8.79, 9.17, (8.79, 8.98, 9.17), 7, 5, mat="m_cane")
 m.tube([(2.36, -0.05, 9.17), (2.33, -0.2, 9.46)], 0.006, "m_bamboo", 4)
 m.done("cage", "House", "Bird cage on the pole", "0.50 x 0.30 x 0.38", READ, "medium", "The goldfinch inside is left out.")
 m = Mesh()
@@ -450,36 +494,39 @@ for a, b in zip(el[:-1], el[1:]):
 m.done("ray_hole", "House", "Gilded hole for the golden ray", "0.39 across, centre 1.82 from the front, 6.60 up", SIDE, "high")
 
 # ================================================================ THE VIRGIN'S ROOM
-Mesh().box(2.75, 4.99, 0.0, 0.45, 0.0, 0.095, "m_pink_plinth").done("sill", "Room", "Marble sill of the doorway", "0.095 high", PLAN, "high")
-Mesh().face([(2.45, 0.45, 0.094), (10.7, 0.45, 0.094), (10.7, 7.42, 0.094), (2.45, 7.42, 0.094)], "m_brown_floor").done("room_floor", "Room", "Floor of the Virgin's room", "6.95 deep", PLAN, "medium")
-Mesh().face([(3.79, 0.46, 0.099), (7.4, 0.46, 0.099), (7.4, 3.1, 0.099), (3.79, 3.1, 0.099)], "m_carpet_room").done("room_carpet", "Room", "Carpet on the floor", "2.65 deep", PLAN, "medium", "Only edges of it show beside the mantle; the pattern is drawn in their manner.")
-Mesh().face([(6.1, 7.4, 0.095), (10.3, 7.4, 0.095), (10.3, 7.4, 6.3), (6.1, 7.4, 6.3)], "m_wood_panel").done("room_back_wall", "Room", "Back wall: wooden panelling", "7.40 deep, 6.2 high", PLAN, "medium",
+Mesh().box(2.75, 4.99, 0.0, 0.45, 0.0, 0.095, "m_marble_veined", ym="m_orange").done("sill", "Room", "Marble sill of the doorway", "0.095 high", PLAN, "high")
+Mesh().face([(3.75, 0.45, 0.094), (5.02, 0.45, 0.094), (7.48, 3.63, 0.094), (3.75, 3.63, 0.094)], "m_brown_floor").done("room_floor", "Room", "Floor of the Virgin's room", "the room is 6.95 deep", PLAN, "medium", "Only edges of it show beside the mantle and the desk.")
+Mesh().face([(2.45, 0.45, 0.086), (10.7, 0.45, 0.086), (10.7, 7.42, 0.086), (2.45, 7.42, 0.086)], GREY).face([(2.45, 0.45, 6.312), (10.7, 0.45, 6.312), (10.7, 7.4, 6.312), (2.45, 7.4, 6.312)], GREY).done("room_rest", "Room", "Floor and ceiling of the room, hidden parts", source="assumed", assumed=True)
+Mesh().face([(3.79, 0.46, 0.097), (5.0, 0.46, 0.097), (7.04, 3.1, 0.097), (3.79, 3.1, 0.097)], "m_carpet_room").done("room_carpet", "Room", "Carpet on the floor", "2.65 deep", PLAN, "medium", "Only edges of it show beside the mantle; the pattern is drawn in their manner.")
+Mesh().face([(6.1, 7.4, 0.095), (10.5, 7.4, 0.095), (10.5, 7.4, 6.3), (6.1, 7.4, 6.3)], "m_wood_panel").done("room_back_wall", "Room", "Back wall: wooden panelling", "7.40 deep, 6.2 high", PLAN, "medium",
                                                                                                          "4.2 if the ceiling is level with the lintel: the painting supports both.")
 m = Mesh()
 for nm in ("o_cherubs", "o_green_leaves"):
     s = scene_d["materials"][nm]
     a, b = s["H"]
     p = 0.04 if nm == "o_cherubs" else 0.10
-    m.box(6.1, 10.3, 7.4 - p, 7.4, a, b, "m_wood", ym=None)
-    m.face([(6.1, 7.4 - p, a), (10.3, 7.4 - p, a), (10.3, 7.4 - p, b), (6.1, 7.4 - p, b)], nm, [(0, 0), (4.2 / s["size"][0], 0), (4.2 / s["size"][0], 1), (0, 1)])
+    m.box(6.1, 10.5, 7.4 - p, 7.4, a, b, "m_wood", ym=None)
+    m.face([(6.1, 7.4 - p, a), (10.5, 7.4 - p, a), (10.5, 7.4 - p, b), (6.1, 7.4 - p, b)], nm, [(0, 0), (4.4 / s["size"][0], 0), (4.4 / s["size"][0], 1), (0, 1)])
 m.done("room_frieze", "Room", "Frieze with cherubs and garlands", "", READ, "medium")
-Mesh().face([(2.45, 7.405, 0.095), (6.1, 7.405, 0.095), (6.1, 7.405, 6.3), (2.45, 7.405, 6.3)], GREY).face([(10.3, 7.405, 0.095), (10.7, 7.405, 0.095), (10.7, 7.405, 6.3), (10.3, 7.405, 6.3)], GREY).done("room_back_rest", "Room", "Back wall, hidden parts", source="assumed", assumed=True)
-Mesh().face([(2.45, 0.45, 6.3), (10.7, 0.45, 6.3), (10.7, 7.4, 6.3), (2.45, 7.4, 6.3)], "m_coffer_room").done("room_ceiling", "Room", "Coffered ceiling of the room", "coffers 1.19 x 1.60, 6.30 up", PLAN, "low", "5.8 if it is level with the lintel.")
-Mesh().prism([(2.95, 0.2), (2.95, 2.30), (3.72, 1.63), (3.72, 0.2)], "y", 0.5, 1.45, "m_wood").box(2.90, 3.79, 0.47, 1.48, 0.095, 0.2, "m_wood").prism(R(3.08, 0.35, 3.62, 1.55), "y", 0.485, 0.5, "m_wood", holes=[R(3.16, 0.43, 3.54, 1.47)]).done(
-    "desk", "Room", "Reading desk", "0.63 of it seen, 0.95 deep", PLAN, "medium", "Its left end is hidden behind the jamb.")
-Mesh().prism([(2.99, 2.28), (3.33, 1.985), (3.37, 2.05), (3.18, 2.27), (3.03, 2.36)], "y", 0.6, 1.3, "m_linen").prism([(3.36, 1.965), (3.68, 1.69), (3.70, 1.74), (3.54, 1.93), (3.40, 2.02)], "y", 0.6, 1.3, "m_linen").done("book", "Room", "Open book on the desk", "", READ, "low")
+Mesh().face([(2.45, 7.405, 0.095), (6.1, 7.405, 0.095), (6.1, 7.405, 6.3), (2.45, 7.405, 6.3)], GREY).face([(10.5, 7.405, 0.095), (10.7, 7.405, 0.095), (10.7, 7.405, 6.3), (10.5, 7.405, 6.3)], GREY).done("room_back_rest", "Room", "Back wall, hidden parts", source="assumed", assumed=True)
+Mesh().face([(3.8, 2.4, 6.3), (6.6, 2.4, 6.3), (10.5, 7.4, 6.3), (6.1, 7.4, 6.3)], "m_coffer_room").done("room_ceiling", "Room", "Coffered ceiling of the room", "coffers 1.19 x 1.60, 6.30 up", PLAN, "low", "5.8 if it is level with the lintel.")
+Mesh().prism([(2.95, 0.2), (2.95, 2.30), (3.72, 1.63), (3.72, 0.2)], "y", 0.5, 1.45, "m_wood", cap_a="o_desk").prism(R(2.95, 0.095, 3.79, 0.2), "y", 0.5, 1.48, "m_wood", cap_a="o_desk").done(
+    "desk", "Room", "Reading desk with a niche for books", "0.63 of it seen, 0.95 deep", PLAN, "medium", "Its front is taken from the painting. Its left end is hidden behind the jamb.")
 bh = scene_d["materials"]["o_bed_front"]
-m = Mesh().box(4.38, 9.6, 3.63, 7.4, 0.095, bh["H"][0], "m_wood").box(4.38, 9.6, 3.64, 7.4, bh["H"][0], 2.785, "m_green_cloth")
-m.face([(4.38, 3.625, bh["H"][0]), (9.6, 3.625, bh["H"][0]), (9.6, 3.625, 2.79), (4.38, 3.625, 2.79)], "o_bed_front", [(0, 0), (5.22 / bh["size"][0], 0), (5.22 / bh["size"][0], 1), (0, 1)])
-m.done("bed", "Room", "Bed", "3.77 deep, 2.69 above the floor", PLAN, "medium", "Both ends are hidden. The border of the cover is taken from the painting.")
+XB = 7.45                                                       # how far to the right the doorway lets one see the front of the bed
+m = Mesh().box(4.38, XB, 3.63, 7.35, 0.095, bh["H"][0], "m_wood_h", zp=None, yp=GREY, xm=GREY, xp=GREY)
+m.face([(4.38, 3.625, bh["H"][0]), (XB, 3.625, bh["H"][0]), (XB, 3.625, 2.79), (4.38, 3.625, 2.79)], "o_bed_front", [(0, 0), ((XB - 4.38) / bh["size"][0], 0), ((XB - 4.38) / bh["size"][0], 1), (0, 1)])
+m.face([(4.38, 3.625, 2.79), (XB, 3.625, 2.79), (10.4, 7.4, 2.79), (6.05, 7.4, 2.79)], "o_bed_top")
+m.done("bed", "Room", "Bed", "3.77 deep, 2.69 above the floor", PLAN, "medium", "Both ends are hidden. The front of its cover is taken from the painting; the gilt sprays on top are drawn after the painted ones.")
+Mesh().box(4.38, 9.6, 3.64, 7.35, bh["H"][0], 2.78, GREY).box(XB, 9.6, 3.64, 7.35, 0.095, bh["H"][0], GREY).done("bed_rest", "Room", "Bed, hidden parts", source="assumed", assumed=True)
 lv = lambda x, y, h: ((x - VX) * D * (EYE_H - h) / (y - VY) / D + LEAN * h, D * (EYE_H - h) / (y - VY) - Z0, h)      # noqa: E731    a pixel on the level h
 p, q = lv(2010, 2528, 2.796), lv(2472, 2625, 2.796)
-Mesh().face([(p[0], 7.38, 2.796), (9.6, 7.38, 2.796), (9.6, 3.62, 2.796), (q[0], 3.62, 2.796)], "m_linen").face([(q[0], 3.615, 1.94), (9.6, 3.615, 1.94), (9.6, 3.615, 2.796), (q[0], 3.615, 2.796)], "m_linen").done("sheet", "Room", "White sheet on the bed", "", READ, "medium")
+Mesh().face([(p[0], 7.38, 2.796), (10.4, 7.38, 2.796), (XB, 3.62, 2.796), (q[0], 3.62, 2.796)], "o_linen").face([(q[0], 3.615, 1.94), (XB, 3.615, 1.94), (XB, 3.615, 2.796), (q[0], 3.615, 2.796)], "o_linen").done("sheet", "Room", "White sheet on the bed", "", READ, "medium")
 m = Mesh().box(5.73, 10.3, 6.56, 7.4, 4.32, 4.38, "m_wood")
 for x in (6.36, 8.42):
     m.prism([(6.62, 4.32), (6.66, 4.20), (6.9, 4.12), (7.0, 3.95), (7.38, 3.93), (7.38, 4.32)], "x", x - 0.07, x + 0.07, "m_wood")
 m.done("shelf", "Room", "Wall shelf", "4.38 up, 0.84 deep", PLAN, "medium")
-Mesh().tube([(3.0, 3.3, 6.17), (10.6, 3.3, 6.17)], 0.035, "m_iron", 8).done("curtain_rod", "Room", "Curtain rod", "", READ, "medium")
+Mesh().tube([(3.9, 3.3, 6.17), (7.4, 3.3, 6.17)], 0.013, "m_iron", 8).done("curtain_rod", "Room", "Curtain rod", "", READ, "medium")
 
 # ================================================================ LEFT BUILDING
 BX, SX, FAR = -2.84, -4.2, 15.46
@@ -514,19 +561,21 @@ for h in (5.27, 7.21):
     m.box(BX - 0.235, BX + 0.002, 5.128, 7.102, h - 0.006, h + 0.006, "m_stone_dark")
 m.done("parapet_box", "Left building", "Parapet with a sunk marble panel", "1.97 long, 2.53 high, 0.23 thick", LB, "high")
 COP = [(p, h) for p, h in [(0, 7.507), (0.014, 7.511), (0.014, 7.528), (0.026, 7.536), (0.044, 7.565), (0.057, 7.596), (0.069, 7.62), (0.112, 7.627), (0.112, 7.693)]] + [(-0.233, 7.693)]
-Mesh().sweep(COP, [(BX, 5.13), (BX, 7.10)], lambda p, h: "m_stone_white", caps=True, cap_back=-0.233).box(BX - 0.05, BX + 0.112, 7.10, 7.43, 7.627, 7.693, "m_stone_white").done(
+Mesh().sweep(COP, [(BX, 5.13), (BX, 7.10)], by_dir(COP, "m_stone_white", "m_stone_shade", "m_stone_beige"), caps=True, cap_back=-0.233).box(BX - 0.05, BX + 0.112, 7.10, 7.43, 7.627, 7.693, "m_stone_white").done(
     "parapet_coping", "Left building", "Coping of the parapet", "0.19 high, 0.11 out; its top member overruns the end by 0.33", LB, "high")
 m = Mesh().prism(R(5.42, 2.87, 6.58, 3.57), "x", BX, BX + 0.008, "m_stone_beige", holes=[winL]).box(SX + 0.6, SX + 0.62, 5.6, 6.5, 2.9, 3.6, "m_dark")
 for i in (1, 2, 3):
     p, q = EL[f"win_spike{i}"]["zh"]
     m.tube([(BX - 0.05, p[0], p[1]), (BX - 0.05, q[0], q[1])], 0.018, "m_iron", 6, r1=0.004)
 m.done("stair_window", "Left building", "Small window with three iron spikes", "frame 1.16 x 0.70", LB, "high")
-Mesh().prism(R(-0.59, 0, FAR, 11.44), "x", SX - 0.45, SX, "m_ashlar_left", side="m_ashlar_left").done("stone_front", "Left building", "Stone front, lower storey", "far corner at 15.46, 11.44 to the red band", LB, "medium",
-                                                                                                   "Its plane, X -4.2, is a choice: the painting allows -3.9 to -4.57, and all sizes on this wall move with it.")
+EDGE = 6.58                                                     # the picture's left edge on this wall
+Mesh().prism(R(-0.59, 0, EDGE, 11.44), "x", SX - 0.45, SX, GREY).done("stone_front_on", "Left building", "Stone front, outside the picture", source="assumed", assumed=True)
+Mesh().prism(R(EDGE, 0, FAR, 11.44), "x", SX - 0.45, SX, "m_ashlar_left", side=GREY, cap_a=GREY).done("stone_front", "Left building", "Stone front, lower storey", "far corner at 15.46, 11.44 to the red band", LB, "medium",
+                                                                                                   "The upright joints were measured between 13.35 and the far corner; nearer they are carried on by rule. Its plane, X -4.2, is a choice: the painting allows -3.9 to -4.57, and all sizes on this wall move with it.")
 SEC1, SEC2 = [tuple(p) for p in LEFT["sections"][1]["profile"]], [tuple(p) for p in LEFT["sections"][2]["profile"]]
-lm1 = lambda p, h: "m_red_field" if h < 11.566 and p < 0.05 else "m_stone_beige"      # noqa: E731
-lm2 = lambda p, h: "m_red_field" if h < 16.471 and p < 0.02 else "m_stone_beige"      # noqa: E731
-for nm, sec, lm, hz, lab, sz in (("lower_cornice", SEC1, lm1, 5.4, "Lower cornice with a red band", "0.33 high, 0.40 out"), ("main_cornice", SEC2, lm2, 6.5, "Main cornice over a red frieze", "0.42 high, 0.59 out; top at 16.89")):
+lm1 = by_dir(SEC1 + [(0.0, SEC1[-1][1])], "m_stone_white", "m_stone_beige", "m_stone_white", lambda p, h: "m_red_field" if h < 11.566 and p < 0.05 else None)
+lm2 = by_dir(SEC2 + [(0.0, SEC2[-1][1])], "m_stone_white", "m_stone_beige", "m_stone_light", lambda p, h: "m_red_field" if h < 16.471 and p < 0.02 else None)
+for nm, sec, lm, hz, lab, sz in (("lower_cornice", SEC1, lm1, 5.4, "Lower cornice with a red band", "0.33 high, 0.40 out"), ("main_cornice", SEC2, lm2, 6.2, "Main cornice over a red frieze", "0.42 high, 0.59 out; top at 16.89")):
     top = sec[-1][1]
     prof = [q for q in sec if q != (0.0, 15.93) or True] + [(0.0, top)]
     Mesh().sweep(prof, [(SX, hz), (SX, FAR)], lm, caps=(1,)).done(nm, "Left building", lab, sz, LB, "high")
@@ -536,6 +585,8 @@ m.done("upper_piers", "Left building", "Upper storey: stone piers", "far pier 1.
 m = Mesh()
 for (a, b), o in (((6.89, 9.325), R(7.81, 11.77, 8.74, 15.23)), ((10.90, 13.58), R(11.67, 11.77, 12.85, 15.20))):
     m.prism([(a, 11.77), (o[0][0], 11.77), (o[0][0], o[2][1]), (o[1][0], o[2][1]), (o[1][0], 11.77), (b, 11.77), (b, 15.93), (a, 15.93)], "x", SX - 0.45, SX - 0.10, "m_red_field", side="m_red_reveal")
+    m.face([(SX - 0.12, a, 15.928), (SX, a, 15.928), (SX, b, 15.928), (SX - 0.12, b, 15.928)], "m_red_dark")
+m.face([(SX - 0.12, 9.325, 15.928), (SX, 9.325, 15.928), (SX, 10.90, 15.928), (SX - 0.12, 10.90, 15.928)], "m_red_dark")
 m.done("upper_bays", "Left building", "Upper storey: red bays with tall openings", "2.44 and 2.68 wide, sunk 0.10", LB, "medium", "Whether the openings are windows or niches is not shown.")
 Mesh().box(SX - 0.5, SX - 0.46, 6.9, 13.6, 11.77, 15.9, "m_dark").done("upper_bays_dark", "Left building", "Back of the openings", source="assumed", assumed=True)
 Mesh().box(SX - 0.45, SX, -0.59, 6.58, 11.77, 15.93, GREY).box(SX - 5.5, SX - 0.45, -0.59, FAR, 0, 16.89, GREY).box(SX - 0.45, SX, -0.59, FAR, 15.93, 16.885, GREY, xp=None).box(SX - 0.45, SX, -0.59, FAR, 11.44, 11.77, GREY, xp=None).done(
@@ -566,20 +617,39 @@ G0, G1 = 31.8, 46.6
 AC, AS, AR = 0.02, 11.55, 4.04
 arch = [(AC - AR, 1.5), (AC - AR, AS)] + arc(AC, AS, AR, 180, 0, 40)[1:-1] + [(AC + AR, AS), (AC + AR, 1.5)]
 side = [(-10.3, 1.5), (-10.3, 7.17)] + arc(-8.585, 7.17, 1.715, 180, 0, 20)[1:-1] + [(-6.87, 7.17), (-6.87, 1.5)]
-XR = 4.30                                   # the house hides everything to the right of this
-Mesh().prism([(-11.3, 1.5)] + side + [(-6.52, 1.5)] + arch + [(XR, 1.5), (XR, 17.75), (-11.3, 17.75)], "y", G0, G1, "m_marble_brown", hole_side="m_marble_brown").done(
+XR, XP = 4.75, 4.32                         # the house hides everything to the right of this: XR above, XP low down at the pier
+XL = -7.40                                  # and the left building everything to the left of this
+hl = 7.17 + math.sqrt(1.715 ** 2 - (XL + 8.585) ** 2)
+seen_, hid_ = [p for p in side if p[0] > XL], [p for p in side if p[0] < XL]
+Mesh().prism([(XL, 17.75), (XL, hl)] + seen_ + [(-6.52, 1.5)] + arch + [(XR, 1.5), (XR, 17.75)], "y", G0, G1, "m_marble_brown", cap_b=GREY,
+             side=lambda p, q: GREY if (p[0] == q[0] and p[0] in (XL, XR)) or p[1] == q[1] == 17.75 else "m_marble_brown").done(
     "gate", "Gate", "Gate over the street", "arch 8.08 wide, crown at 15.58, passage 14.8 long", PLAN, "medium", "The side arch at the left is of low confidence: only a sliver of it is painted.")
+Mesh().prism([(-11.3, 1.5)] + hid_ + [(XL, hl), (XL, 17.75), (-11.3, 17.75)], "y", G0, G1, GREY).done("gate_left", "Gate", "Gate: left part, behind the left building", source="assumed", assumed=True)
+m, rr = Mesh(), Mesh()
+for t in range(0, 180, 3):                                     # white band round the side arch
+    c = [(-8.585 + r * math.cos(math.radians(u)), 7.17 + r * math.sin(math.radians(u))) for r, u in ((1.715, t), (2.35, t), (2.35, t + 3), (1.715, t + 3))]
+    (m if min(p[0] for p in c) > XL - 0.06 else rr).face([(x, G0 - 0.05, h) for x, h in c], "m_stone_white" if min(p[0] for p in c) > XL - 0.06 else GREY)
+for t in range(0, 180, 6):                                     # its underside: one looks up into it through the opening
+    p, q = [(-8.585 + 1.705 * math.cos(math.radians(u)), 7.17 + 1.705 * math.sin(math.radians(u))) for u in (t, t + 6)]
+    m.face([(p[0], G0 + 0.01, p[1]), (p[0], G1, p[1]), (q[0], G1, q[1]), (q[0], G0 + 0.01, q[1])], "m_reveal_dark")
+m.box(-6.87, -6.52, G0 - 0.06, G0, 1.5, 6.88, "m_stone_light").box(-6.93, -6.50, G0 - 0.12, G0, 6.88, 7.08, "m_stone_light").box(-7.0, -6.48, G0 - 0.18, G0, 7.08, 7.17, "m_stone_white")
+for i in range(4):
+    m.box(-6.84 + i * 0.085, -6.80 + i * 0.085, G0 - 0.062, G0 - 0.06, 2.3, 6.8, "m_reveal")
+m.done("gate_side_arch", "Gate", "Side arch: white band and fluted pilaster", "band 0.63 wide", READ, "low")
+rr.done("gate_side_arch_left", "Gate", "Side arch, behind the left building", source="assumed", assumed=True)
 mside = [(11.3 - (p[0] + 11.3), p[1]) for p in side][::-1]
 Mesh().prism([(XR, 1.5)] + [(6.56, 1.5)] + mside + [(11.3, 1.5), (11.3, 17.75), (XR, 17.75)], "y", G0, G1, GREY).done("gate_right", "Gate", "Gate: right part, behind the house", source="assumed: the mirror image of the left", assumed=True)
 m = Mesh()
 n = 0
-ribs = [(0, 16), (26, 40), (56, 68), (82, 98), (112, 124), (140, 154), (164, 180)]
+ribs = [(0, 6), (33, 46), (84, 97), (132, 146), (174, 180)]             # read on the painting
 for zone, (a, b) in enumerate(((G0, G0 + 1.6), (G0 + 1.6, G1 - 1.6), (G1 - 1.6, G1))):      # inside of the vault: stone ribs and marble fields
-    for t in range(0, 180, 4):
+    for t in range(0, 180, 3):
         rib = zone != 1 or any(u <= t < v for u, v in ribs)
         r = AR - (0.05 if rib else 0.02)
-        p, q = (AC + r * math.cos(math.radians(t)), AS + r * math.sin(math.radians(t))), (AC + r * math.cos(math.radians(t + 4)), AS + r * math.sin(math.radians(t + 4)))
-        m.face([(p[0], a, p[1]), (p[0], b, p[1]), (q[0], b, q[1]), (q[0], a, q[1])], "m_stone_beige" if rib else "m_marble_brown", smooth=True)
+        p, q = (AC + r * math.cos(math.radians(t)), AS + r * math.sin(math.radians(t))), (AC + r * math.cos(math.radians(t + 3)), AS + r * math.sin(math.radians(t + 3)))
+        mm = "m_stone_beige" if rib else "m_marble_brown"
+        k0, k1, sz = AR * math.radians(t), AR * math.radians(t + 3), scene_d["materials"][mm]["size"]
+        m.face([(p[0], a, p[1]), (p[0], b, p[1]), (q[0], b, q[1]), (q[0], a, q[1])], mm, [(k0 / sz[0], a / sz[1]), (k0 / sz[0], b / sz[1]), (k1 / sz[0], b / sz[1]), (k1 / sz[0], a / sz[1])], smooth=True)
 m.done("gate_vault", "Gate", "Vault of the passage", "ribs and marble fields", READ, "medium")
 seen, unseen = Mesh(), Mesh()
 for r0, r1, p, mt in ((4.03, 4.36, 0.10, "m_stone_white"), (4.36, 5.36, 0.05, "o_gate_arch"), (5.36, 5.62, 0.12, "m_stone_beige"), (5.62, 6.02, 0.20, "m_stone_white")):
@@ -599,34 +669,34 @@ unseen.done("gate_archivolt_right", "Gate", "Carved band, behind the house", sou
 m, rr = Mesh(), Mesh()
 CORN = [(0.0, 10.11), (0.05, 10.12), (0.07, 10.36), (0.19, 10.5), (0.21, 10.7), (0.36, 10.86), (0.42, 10.95), (0.42, 11.13), (0.0, 11.15)]
 PLIN = [(0.5, 1.5), (0.5, 1.74), (0.44, 1.8), (0.26, 1.92), (0.1, 2.12), (0.06, 2.16), (0.05, 2.24), (0.0, 2.26)]
-for tgt, s, mk in ((m, 1, None), (rr, -1, GREY)):
-    X = lambda v: (v if s == 1 else 0.04 - v)      # noqa: E731
-    path = [(X(-6.52), G0 + 0.0), (X(-4.03), G0), (X(-4.03), G1)]
-    path = [(X(-7.4), G0)] + path[1:]
-    tgt.sweep(CORN, path, lambda p, h: mk or "m_stone_beige", caps=(0, 2), out=s)
-    tgt.sweep(PLIN, [(X(-6.52), G0 + 0.9), (X(-6.52), G0), (X(-4.03), G0), (X(-4.03), G1)], lambda p, h: mk or "m_pink_plinth", caps=False, out=s)
-    fx = sorted((X(-6.46), X(-4.08)))
-    ix = sorted((X(-6.04), X(-4.43)))
-    tgt.prism(R(fx[0], 2.26, fx[1], 9.26), "y", G0 - 0.07, G0, mk or "m_stone_white", holes=[R(ix[0], 2.75, ix[1], 8.83)])
-    sx_ = X(-4.03)
-    tgt.prism(R(G0 + 0.5, 2.26, G1 - 0.5, 9.26), "x", *sorted((sx_, sx_ + 0.06 * s)), mk or "m_stone_white", holes=[R(G0 + 1.2, 2.75, G1 - 1.2, 8.83)])
-    fr = sorted((X(-7.4), X(-4.0)))
-    if mk is None:
-        w = scene_d["materials"]["o_gate_pier_frieze"]["size"][0]
-        tgt.face([(-6.52 - 0.88, G0 - 0.03, 9.28), (-4.0, G0 - 0.03, 9.28), (-4.0, G0 - 0.03, 10.11), (-7.4, G0 - 0.03, 10.11)], "o_gate_pier_frieze", [(-0.88 / w, 0), (1.01, 0), (1.01, 1), (-0.88 / w, 1)])
-        tgt.face([(-4.0, G0 - 0.03, 9.28), (-4.0, G1, 9.28), (-4.0, G1, 10.11), (-4.0, G0 - 0.03, 10.11)], "o_gate_pier_frieze", [(0, 0), (14.83 / w, 0), (14.83 / w, 1), (0, 1)])
-    else:
-        tgt.box(fr[0], fr[1], G0 - 0.03, G0, 9.28, 10.11, GREY)
+FW = scene_d["materials"]["o_gate_pier_frieze"]["size"][0]
+cm, pm = by_dir(CORN, "m_stone_white", "m_stone_shade", "m_stone_beige"), lambda p, h: "m_pink_plinth"
+grey = lambda p, h: GREY      # noqa: E731
+m.sweep(CORN, [(XL, G0), (-4.03, G0), (-4.03, G1)], cm, caps=(0, 2)).sweep(PLIN, [(-6.52, G0 + 0.9), (-6.52, G0), (-4.03, G0), (-4.03, G1)], pm, caps=False)
+m.prism(R(-6.46, 2.26, -4.08, 9.26), "y", G0 - 0.07, G0, "m_stone_white", holes=[R(-6.04, 2.75, -4.43, 8.83)])
+m.prism(R(G0 + 0.5, 2.26, G1 - 0.5, 9.26), "x", -4.03, -3.97, "m_stone_white", holes=[R(G0 + 1.2, 2.75, G1 - 1.2, 8.83)])
+m.face([(XL, G0 - 0.03, 9.28), (-4.0, G0 - 0.03, 9.28), (-4.0, G0 - 0.03, 10.11), (XL, G0 - 0.03, 10.11)], "o_gate_pier_frieze", [((XL + 6.52) / FW, 0), (1.01, 0), (1.01, 1), ((XL + 6.52) / FW, 1)])
+m.face([(-4.0, G0 - 0.03, 9.28), (-4.0, G1, 9.28), (-4.0, G1, 10.11), (-4.0, G0 - 0.03, 10.11)], "o_gate_pier_frieze", [(0, 0), (14.83 / FW, 0), (14.83 / FW, 1), (0, 1)])
+g = Mesh()                                                     # the right pier: its passage side and the first 0.23 of its front show past the corner of the house
+g.sweep(CORN, [(XP, G0), (4.07, G0), (4.07, G1)], cm, caps=(2,), out=-1).sweep(PLIN, [(XP, G0), (4.07, G0), (4.07, G1)], pm, caps=False, out=-1)
+g.box(4.12, XP, G0 - 0.07, G0, 2.26, 9.26, "m_stone_white", xp=GREY).prism(R(G0 + 0.5, 2.26, G1 - 0.5, 9.26), "x", 4.01, 4.07, "m_stone_white", holes=[R(G0 + 1.2, 2.75, G1 - 1.2, 8.83)])
+g.face([(4.04, G0 - 0.03, 9.28), (XP, G0 - 0.03, 9.28), (XP, G0 - 0.03, 10.11), (4.04, G0 - 0.03, 10.11)], "o_gate_pier_frieze", [(0, 0), (0.26 / FW, 0), (0.26 / FW, 1), (0, 1)])
+g.face([(4.04, G0 - 0.03, 9.28), (4.04, G1, 9.28), (4.04, G1, 10.11), (4.04, G0 - 0.03, 10.11)], "o_gate_pier_frieze", [(0, 0), (14.83 / FW, 0), (14.83 / FW, 1), (0, 1)])
+g.done("gate_pier_right", "Gate", "Right pier: passage side", "0.23 of its front seen", PLAN, "medium", "The mirror image of the left pier; the painting shows it at a low angle past the corner of the house.")
+rr.sweep(CORN, [(7.44, G0), (XP, G0)], grey, caps=(0,), out=-1).sweep(PLIN, [(6.56, G0 + 0.9), (6.56, G0), (XP, G0)], grey, caps=False, out=-1)
+rr.prism(R(XP, 2.26, 6.5, 9.26), "y", G0 - 0.07, G0, GREY, holes=[R(4.47, 2.75, 6.08, 8.83)]).box(XP, 7.44, G0 - 0.03, G0, 9.28, 10.11, GREY)
 m.done("gate_pier", "Gate", "Left pier: plinth, panel, frieze, cornice", "2.49 wide", PLAN, "medium")
-rr.done("gate_pier_right", "Gate", "Right pier", source="assumed: the mirror image; only a sliver of its passage side is painted", assumed=True)
+rr.done("gate_pier_right_on", "Gate", "Right pier, behind the house", source="assumed: the mirror image of the left", assumed=True)
 m, rr = Mesh(), Mesh()
 for r, mm in ((0.95, "o_gate_medallion"),):
     c = arc(-4.90, 16.47, r, 0, 360, 40)[:-1]
     m.prism(c, "y", G0 - 0.08, G0, "m_terracotta", cap_a="m_terracotta")
     m.face([(x, G0 - 0.083, h) for x, h in c], mm, [(0.5 + (x + 4.90) / 1.9, 0.5 + (h - 16.47) / 1.9) for x, h in c])
-    rr.prism([(0.04 - x, h) for x, h in c], "y", G0 - 0.08, G0, GREY)
+    c2 = [(0.04 - x, h) for x, h in c]
+    m.prism([p for p in c2 if p[0] <= XR], "y", G0 - 0.08, G0, "m_terracotta")
+    rr.prism([p for p in c2 if p[0] >= XR - 0.1], "y", G0 - 0.08, G0, GREY)
 m.done("gate_medallion", "Gate", "Roundel with a head", "1.90 across", READ, "medium")
-rr.done("gate_medallion_right", "Gate", "Second roundel", source="assumed: only its rim is painted", assumed=True)
+rr.done("gate_medallion_right", "Gate", "Second roundel, behind the house", source="assumed: only its rim is painted", assumed=True)
 m = Mesh()
 for a, b, c, d_ in ((-6.76, -6.72, 11.2, 17.6), (-5.86, -5.82, 11.2, 14.3), (-5.82, -5.78, 14.3, 17.4), (-7.4, -5.8, 14.28, 14.33)):
     m.box(a, b, G0 - 0.006, G0, c, d_, "m_dark")
@@ -644,33 +714,33 @@ def top_mat(p, h):
     return "m_terracotta" if h < 17.71 and p < 0.04 else "m_stone_beige"
 
 
-Mesh().sweep(TP, [(-11.3, G0), (XR, G0)], top_mat, TB, caps=True, cap_back=-0.55).box(-11.3, XR, G0, G0 + 0.55, 17.7, 20.6, "m_stone_beige", ym=None).done("gate_top", "Gate", "Terrace parapet with its friezes", "coping at 20.6", PLAN, "medium")
-Mesh().sweep(TP, [(XR, G0), (11.3, G0)], lambda p, h: GREY, caps=True, cap_back=-0.55).box(-11.3, 11.3, G0 + 0.55, G1, 17.75, 18.2, GREY).box(-11.3, 11.3, G1 - 0.5, G1, 18.2, 20.6, GREY).done("gate_top_right", "Gate", "Terrace: deck and far parts", "deck at 18.2", source="assumed", assumed=True)
+Mesh().sweep(TP, [(XL, G0), (XR, G0)], top_mat, TB, caps=True, cap_back=-0.55).box(XL, XR, G0, G0 + 0.55, 17.7, 20.6, "m_stone_beige", ym=None, yp=GREY, xm=GREY, xp=GREY).done("gate_top", "Gate", "Terrace parapet with its friezes", "coping at 20.6", PLAN, "medium")
+Mesh().sweep(TP, [(XR, G0), (11.3, G0)], grey, caps=True, cap_back=-0.55).sweep(TP, [(-11.3, G0), (XL, G0)], grey, caps=True, cap_back=-0.55).box(-11.3, 11.3, G0 + 0.55, G1, 17.75, 18.2, GREY).box(-11.3, 11.3, G1 - 0.5, G1, 18.2, 20.6, GREY).done("gate_top_right", "Gate", "Terrace: deck and far parts", "deck at 18.2", source="assumed", assumed=True)
 m = Mesh()
-cage(m, 0.95, 1.80, 31.95, 32.7, 20.66, 21.45, (20.66, 21.05, 21.45), 7, 5, 0.02, 0.08)
+cage(m, 0.95, 1.80, 31.95, 32.7, 20.66, 21.45, (20.66, 21.05, 21.45), 7, 5, 0.02, 0.08, "m_cane")
 m.done("terrace_cage", "Gate", "Cage on the terrace", "0.9 x 0.8", READ, "medium")
 Mesh().lathe([(0.0, 20.61), (0.42, 20.61), (0.62, 21.0), (0.70, 21.28), (0.72, 21.3), (0.62, 21.3), (0.5, 21.1), (0.0, 21.05)], (2.98, 31.8), "m_jug", 28).done("terrace_pot", "Gate", "Clay pot on the terrace", "1.4 across", READ, "medium")
 TX, T0, T1, TE = -5.73, 32.3, 46.46, 32.3
 side_w = [R(34.9, 29.9, 38.8, 33.9), R(41.2, 29.9, 45.2, 33.9), R(34.9, 23.8, 38.8, 27.9), R(41.2, 23.8, 45.2, 27.9)]
 op = [R(a + 1.25, b + 0.75, c - 1.25, d_ - 0.75) for (a, b), (c, _), (_, d_), _ in side_w]
-Mesh().prism([(T0, 18.2), (T1, 18.2), (T1, TE), (40.94, 39.43), (T0, TE)], "x", TX - 0.6, TX, "m_reed", holes=op, hole_side="m_stone_beige").done("tower_side", "Gate", "Tower: street side", "eaves at 32.3, gable to 39.4", PLAN, "low", "No tie to a floor: placed as standing on the gate.")
+Mesh().prism([(T0, 18.2), (T1, 18.2), (T1, TE), (40.94, 39.43), (T0, TE)], "x", TX - 0.6, TX, "m_reed", holes=op, hole_side="m_reveal", cap_a=GREY).done("tower_side", "Gate", "Tower: street side", "eaves at 32.3, gable to 39.4", PLAN, "low", "No tie to a floor: placed as standing on the gate.")
 m = Mesh()
 for w_, o_ in zip(side_w, op):
     m.prism(w_, "x", TX, TX + 0.05, "m_stone_beige", holes=[o_])
 m.prism(arc(40.6, 36.9, 0.75, 0, 360, 24)[:-1], "x", TX, TX + 0.05, "m_stone_beige", holes=[arc(40.6, 36.9, 0.5, 360, 0, 24)[:-1]]).prism(arc(40.6, 36.9, 0.5, 0, 360, 24)[:-1], "x", TX, TX + 0.01, "m_dark")
 m.done("tower_windows", "Gate", "Tower: windows", "", READ, "low")
 door = [(-7.9, 20.0), (-7.9, 22.9)] + arc(-7.25, 22.9, 0.65, 180, 0, 14)[1:-1] + [(-6.6, 22.9), (-6.6, 20.0)]
-Mesh().prism([(-7.45, 18.2)] + [(TX - 0.6 + 0.6, 18.2), (TX, TE), (-7.45, TE)], "y", T0, T0 + 0.6, "m_brick_tower", holes=[R(-7.3, 30.3, -6.7, 31.6)]).done("tower_front", "Gate", "Tower: brick front", "", PLAN, "low")
-m = Mesh().prism(R(-7.45, 30.1, -6.5, 31.85), "y", T0 - 0.05, T0, "m_stone_white", holes=[R(-7.3, 30.3, -6.7, 31.6)])
-for i in range(9):
-    h = 20.65 + i * 1.3
-    m.box(TX - (0.85 if i % 2 else 0.55), TX + 0.02, T0 - 0.03, T0 + 0.02, h, h + 1.24, "m_stone_white")
-m.prism([p for p in arc(-7.45, 22.9, 1.05, 90, 0, 12)] + [(-6.4, 20.6), (-6.85, 20.6)] + arc(-7.45, 22.9, 0.6, 0, 90, 12), "y", T0 - 0.05, T0, "m_stone_white").prism([(-7.45, 20.6), (-6.85, 20.6)] + arc(-7.45, 22.9, 0.6, 0, 90, 12), "y", T0 - 0.02, T0, "m_dark")
+Mesh().prism([(-7.45, 18.2)] + [(TX - 0.6 + 0.6, 18.2), (TX, TE), (-7.45, TE)], "y", T0, T0 + 0.6, "m_brick_tower", holes=[R(-7.40, 30.88, -6.81, 31.94)]).done("tower_front", "Gate", "Tower: brick front", "", PLAN, "low")
+m = Mesh().prism(R(-7.45, 30.67, -6.56, 32.2), "y", T0 - 0.05, T0, "m_stone_white", holes=[R(-7.40, 30.88, -6.81, 31.94)])
+for i in range(18):
+    h = 20.65 + i * 0.665
+    m.box(TX - (0.37 if i % 2 else 0.16), TX + 0.02, T0 - 0.03, T0 + 0.02, h, min(h + 0.655, TE), "m_stone_white")
+m.prism(arc(-7.45, 23.53, 0.86, 90, 0, 12) + [(-6.59, 20.6), (-6.98, 20.6)] + arc(-7.45, 23.53, 0.47, 0, 90, 12), "y", T0 - 0.05, T0, "m_stone_white").prism([(-7.45, 20.6), (-6.98, 20.6)] + arc(-7.45, 23.53, 0.47, 0, 90, 12), "y", T0 - 0.02, T0, "m_dark")
 m.done("tower_quoins", "Gate", "Tower: quoins, window and door", "", READ, "low")
 s1, s2 = (39.43 - TE) / (40.94 - T0), (39.43 - TE) / (T1 - 40.94)
-Mesh().prism([(T0 - 0.5, TE - 0.5 * s1), (40.94, 39.43), (40.94, 39.93), (T0 - 0.5, TE - 0.5 * s1 + 0.5)], "x", -7.45, TX + 0.9, "m_roof_tiles").prism([(40.94, 39.43), (T1 + 0.2, TE - 0.2 * s2), (T1 + 0.2, TE - 0.2 * s2 + 0.5), (40.94, 39.93)], "x", -7.45, TX + 0.9, "m_roof_tiles", side="m_wood", cap_b="m_jug").done(
+Mesh().prism([(T0 - 0.5, TE - 0.5 * s1), (40.94, 39.43), (40.94, 39.93), (T0 - 0.5, TE - 0.5 * s1 + 0.5)], "x", -9.4, TX + 0.43, "m_roof_tan").prism([(40.94, 39.43), (T1 + 0.2, TE - 0.2 * s2), (T1 + 0.2, TE - 0.2 * s2 + 0.5), (40.94, 39.93)], "x", -9.4, TX + 0.43, "m_roof_tan", side="m_wood", cap_b="m_wood").done(
     "tower_roof", "Gate", "Tower: tiled roof", "apex at 62 per cent of its length, as at the dovecote", LB, "low")
-Mesh().prism([(T0, 18.2), (T1, 18.2), (T1, TE), (40.94, 39.43), (T0, TE)], "x", -11.0, -7.45, GREY).prism([(T0 - 0.5, TE - 0.5 * s1), (40.94, 39.43), (T1 + 0.2, TE - 0.2 * s2), (T1 + 0.2, TE - 0.2 * s2 + 0.5), (40.94, 39.93), (T0 - 0.5, TE - 0.5 * s1 + 0.5)], "x", -11.3, -7.45, GREY).box(
+Mesh().prism([(T0, 18.2), (T1, 18.2), (T1, TE), (40.94, 39.43), (T0, TE)], "x", -11.0, -7.45, GREY).prism([(T0 - 0.5, TE - 0.5 * s1), (40.94, 39.43), (T1 + 0.2, TE - 0.2 * s2), (T1 + 0.2, TE - 0.2 * s2 + 0.5), (40.94, 39.93), (T0 - 0.5, TE - 0.5 * s1 + 0.5)], "x", -11.3, -9.4, GREY).box(
     -7.45, TX - 0.6, T1 - 0.5, T1, 18.2, TE, GREY).box(-7.45, TX - 0.65, T0 + 0.61, T0 + 0.7, 18.2, TE, "m_dark").prism([(T0 + 0.7, 18.2), (T1 - 0.5, 18.2), (T1 - 0.5, TE), (40.94, 38.4), (T0 + 0.7, TE)], "x", TX - 0.68, TX - 0.62, "m_dark").done("tower_rest", "Gate", "Tower: the rest of it", source="assumed", assumed=True)
 
 # ================================================================ BEYOND THE GATE
@@ -681,6 +751,7 @@ wo = R(hx(735), hy(2235), hx(818), hy(2148))
 split = hy(2106)
 m = Mesh().prism([(-13, 1.5), (13, 1.5), (13, split), (-13, split)], "y", WZ, WZ + 1.6, "m_brick_far", holes=[wo], hole_side="m_stone_beige").box(-13, 13, WZ, WZ + 1.6, split, hy(2076), "m_brick_far_top").box(-13, 13, WZ - 0.12, WZ, 1.5, hy(2295), "m_stone_grey")
 m.prism(R(hx(718), hy(2248), hx(833), hy(2132)), "y", WZ - 0.25, WZ, "m_stone_beige", holes=[wo])
+m.box(-31.0, -27.4, WZ, WZ + 1.6, 1.5, hy(2076), "m_brick_far_top")
 m.done("far_wall", "Beyond", "Wall with merlons", "17 high at 149 deep on level ground", PLAN, "low", "85 to 110 deep if judged by the size of the figures in front of it.")
 m = Mesh()
 for i in range(-1, 6):
@@ -696,8 +767,9 @@ for i in range(6):
 for i in range(7):
     h = wo[0][1] + (wo[2][1] - wo[0][1]) * i / 6
     m.tube([(wo[0][0], WZ + 0.2, h), (wo[1][0], WZ + 0.2, h)], 0.11, "m_iron", 6)
-m.done("far_grille", "Beyond", "Barred window in the far wall", "", READ, "low")
-Mesh().box(-34, -13, WZ, WZ + 1.6, 1.5, hy(2076), GREY).box(13, 26, WZ, WZ + 1.6, 1.5, hy(2076), GREY).done("far_wall_on", "Beyond", "Far wall beyond what is seen", source="assumed", assumed=True)
+m.box(wo[0][0] - 1, wo[1][0] + 1, WZ + 1.7, WZ + 1.8, wo[0][1] - 1, wo[2][1] + 1, "m_greenery")
+m.done("far_grille", "Beyond", "Barred window in the far wall, with green behind it", "", READ, "low")
+Mesh().box(-34, -31, WZ, WZ + 1.6, 1.5, hy(2076), GREY).box(-27.4, -13, WZ, WZ + 1.6, 1.5, hy(2076), GREY).box(13, 26, WZ, WZ + 1.6, 1.5, hy(2076), GREY).done("far_wall_on", "Beyond", "Far wall beyond what is seen", source="assumed", assumed=True)
 
 # ================================================================ CUT-OUTS
 CX = {}
@@ -781,7 +853,7 @@ def trim(poly, f):
 
 
 # the grey bodies fill only what something else hides from the observer: [left px, right px, highest H]
-HIDE = dict(monk_front=(-60, 118, 9.4), man_red=(140, 300, 7.62), monk_back=(96, 150, 8.35), man_terrace_black=(560, 700, 20.55), man_terrace_brown=(690, 820, 20.55), figure_red_hood=(585, 630, 8.4))
+HIDE = dict(monk_front=(-60, 96, 8.9), man_red=(150, 222, 7.62), monk_back=(100, 146, 8.3), man_terrace_black=(560, 700, 20.55), man_terrace_brown=(690, 820, 20.55), figure_red_hood=(585, 630, 8.4))
 for c in scene_d["cards"]:
     card(c)
     if c.get("hidden_body"):
@@ -794,7 +866,7 @@ for c in scene_d["cards"]:
 b = [c for c in scene_d["cards"] if c["id"] == "bush"][0]
 for k in range(3):                                              # the plant in the window: leaves of the potted bush, crossed
     an = math.pi * k / 3 + 0.3
-    dx, dy = 0.29 * math.cos(an), 0.29 * math.sin(an)
+    dx, dy = 0.34 * math.cos(an), 0.34 * math.sin(an)
     Mesh().face([(1.93 - dx, 1.78 - dy, 3.08), (1.93 + dx, 1.78 + dy, 3.08), (1.93 + dx, 1.78 + dy, 3.70), (1.93 - dx, 1.78 - dy, 3.70)], "card_bush", [(0, 0.0), (1, 0.0), (1, 0.86), (0, 0.86)]).done(f"window_plant_{k}", "House", "Plant in the street window", "0.56 across", SIDE, "medium", cutout=1)
 
 # things on the ledge
@@ -803,14 +875,15 @@ a, b_ = Vector((0.57, -0.50, 0.12)), Vector((1.10, 0.13, 0.12))
 ax = (b_ - a).normalized()
 nrm, up = Vector((-ax.y, ax.x, 0)), Vector((0, 0, 1))
 rings = []
-for i in range(15):
-    t = i / 14
-    r = 0.125 * math.sqrt(max(0, 1 - (2 * t - 1) ** 2 * 0.98)) ** 0.8 * (1.0 + 0.1 * t)
+for i in range(29):
+    t = i / 28
+    r = 0.097 * max(0.02, 1 - abs(2 * t - 1) ** 2.6) ** 0.55 * (1.0 + 0.1 * t)
     c = a.lerp(b_, t) + up * (0.02 * math.sin(math.pi * t))
-    rings.append([c + (nrm * math.cos(q) + up * math.sin(q)) * r * (1 + 0.05 * math.cos(q * 6 + 2 * math.sin(i))) for q in [2 * math.pi * j / 18 for j in range(18)]])
+    rings.append([c + (nrm * math.cos(q) + up * math.sin(q)) * r * (1 + 0.035 * math.cos(q * 6 + 2 * math.sin(i / 2))) for q in [2 * math.pi * j / 30 for j in range(30)]])
 for r0, r1 in zip(rings[:-1], rings[1:]):
-    for j in range(18):
-        m.face([r0[j], r0[(j + 1) % 18], r1[(j + 1) % 18], r1[j]], "m_gourd", smooth=True)
+    for j in range(30):
+        m.face([r0[j], r0[(j + 1) % 30], r1[(j + 1) % 30], r1[j]], "m_gourd", smooth=True)
+m.face(rings[0], "m_gourd").face(rings[-1], "m_gourd")
 m.done("gourd", "Ground", "Gourd on the ledge", "0.82 long", PLAN, "medium", "Overhangs the front edge of the ledge.")
 Mesh().ball((1.54, -0.06, 0.155), 0.16, "m_apple", 24, 0.97, 0.22).tube([(1.54, -0.06, 0.27), (1.55, -0.06, 0.36)], 0.008, "m_wood", 5).done("apple", "Ground", "Apple on the ledge", "0.32 across", PLAN, "high")
 
@@ -819,9 +892,16 @@ ring = [c for c in scene_d["cards"] if c["id"] == "ring"][0]
 zr = ring["zr"]
 src_p = ((797 - VX) * (zr + Z0) / D, zr - 0.02, EYE_H + (VY - 768) * (zr + Z0) / D)
 hole_p, brow = (1.955, 1.818, 6.605), (3.95, 1.1, 3.22)
-Mesh().tube([src_p, hole_p], 0.045, "m_gold", 8, r1=0.03).done("ray_outside", "Light", "Golden ray, from the ring of cloud to the hole", "13.4 long at the least", PLAN, "medium",
+Mesh().tube([src_p, hole_p], 0.034, "m_gold", 8, r1=0.016).done("ray_outside", "Light", "Golden ray, from the ring of cloud to the hole", "13.4 long at the least", PLAN, "medium",
                                                             "Straight in the painting, but not in space: it turns by 37 degrees at the hole. On its way it would have to pass through the cornice slab of the house.")
-Mesh().tube([hole_p, brow], 0.018, "m_gold", 8).done("ray_inside", "Light", "Golden ray, from the hole to the Virgin's brow", "3.98 long", PLAN, "medium")
+u_ = (Vector(hole_p) - Vector(src_p)).normalized()
+s_ = u_.cross(Vector((0, 1, 0))).normalized()
+m = Mesh()
+for i, (off, a, b) in enumerate(((-0.42, 0.55, 1.35), (-0.34, 0.5, 1.75), (-0.26, 0.5, 1.5), (-0.18, 0.45, 2.1), (-0.10, 0.5, 1.8), (0.10, 0.5, 2.0), (0.18, 0.45, 1.7), (0.26, 0.5, 2.2), (0.34, 0.5, 1.6), (0.42, 0.55, 1.4))):
+    p = Vector(src_p) + s_ * off
+    m.tube([p + u_ * a, p + (u_ + s_ * off * 0.12) * b], 0.008, "m_gold", 5)
+m.done("rays_small", "Light", "Fine rays beside the golden ray", "", READ, "low", "Ten stand for the many fine gold strokes round the ring.")
+Mesh().tube([hole_p, brow], 0.007, "m_gold", 8).done("ray_inside", "Light", "Golden ray, from the hole to the Virgin's brow", "3.98 long", PLAN, "medium")
 
 # ================================================================ OBSERVER
 ob = scene_d["observer"]
@@ -856,12 +936,12 @@ bg = nt.nodes["Background"]
 en = nt.nodes.new("ShaderNodeTexEnvironment")
 en.image = bpy.data.images.load(str(HERE / "textures" / "sky.jpg"))
 nt.links.new(en.outputs[0], bg.inputs[0])
-bg.inputs[1].default_value = 1.0
+bg.inputs[1].default_value = 1.0      # the sky shows in its own colours
 fill = bpy.data.lights.new("Fill light", "SUN")                    # no such light is painted: it stands for the even light in which the painter shows the rooms
-fill.energy, fill.use_shadow, fill.color = 1.1, False, (1.0, 0.97, 0.92)
+fill.energy, fill.use_shadow, fill.color = 1.45, False, (1.0, 0.97, 0.92)
 fo = bpy.data.objects.new("Fill light", fill)
 sc.collection.objects.link(fo)
-fo.rotation_euler = Vector((0.25, 1.0, 0.12)).to_track_quat("-Z", "Y").to_euler()
+fo.rotation_euler = Vector((0.3, 1.0, 0.5)).to_track_quat("-Z", "Y").to_euler()
 fo.location = (-6, -18, 6)
 sc.view_settings.view_transform = "Standard"
 sc.render.resolution_x, sc.render.resolution_y = PW, PH
@@ -872,7 +952,7 @@ print("objects", n, "faces", sum(len(o.data.polygons) for o in bpy.data.objects 
 args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 bpy.ops.export_scene.gltf(filepath=str(HERE / "model.glb"), export_format="GLB", export_image_format="WEBP", export_image_quality=86, export_yup=True, export_extras=True, export_apply=True, export_cameras=False, export_lights=False)
 for m in bpy.data.materials:                                         # cut-outs and ornament bring their painted light and shade with them: half of their colour shines by itself
-    if m.name.startswith("card_") or m.name.startswith("o_"):
+    if m.name.startswith(("card_", "o_", "m_coffer")):
         nt = m.node_tree
         b, t = nt.nodes["Principled BSDF"], next(n for n in nt.nodes if n.type == "TEX_IMAGE")
         h = nt.nodes.new("ShaderNodeHueSaturation")
@@ -882,6 +962,16 @@ for m in bpy.data.materials:                                         # cut-outs 
         nt.links.new(t.outputs["Color"], b.inputs["Emission Color"])
         b.inputs["Emission Strength"].default_value = 0.42
 bpy.ops.file.pack_all()
+for im in bpy.data.images:                                          # the pictures are inside the file: keep only their names, not the folders of this computer
+    rel = "//textures/" + Path(im.filepath.replace("\\", "/")).name
+    im.filepath_raw = rel
+    for pf in im.packed_files:
+        pf.filepath = rel
 bpy.context.preferences.filepaths.save_version = 0
-bpy.ops.wm.save_as_mainfile(filepath=str(HERE / "crivelli_model.blend"), compress=True)
+out = HERE / "crivelli_model.blend"
+bpy.ops.wm.save_as_mainfile(filepath=str(out), compress=False)
+raw, home = out.read_bytes(), str(Path.home())
+for h in {home, home.replace("\\", "/")}:                             # Blender notes the folders of the computer in the file; they are blotted out, at equal length
+    raw = raw.replace(h.encode(), b"C:" + b"_" * (len(h.encode()) - 2))
+out.write_bytes(zstandard.ZstdCompressor(level=12).compress(raw))
 print("glb MB", round((HERE / "model.glb").stat().st_size / 1e6, 2), "blend MB", round((HERE / "crivelli_model.blend").stat().st_size / 1e6, 2))
