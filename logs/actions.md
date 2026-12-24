@@ -400,3 +400,26 @@ Commits carry a `Prompt: N` trailer, so `git log --grep "^Prompt: N$"` lists the
   - Updated the plan's README (tables, choices, observations, a table of what moved), the notes in both side views' READMEs, `TODO.md` and `AGENTS.md`.
 - **Files:** `analysis/floorplan/update_from_side_views.py` (new); `analysis/floorplan/` `README.md`, `plan.py`, `survey.json`, `plan_data.json`, `floor_plan.jpg`, `survey_overlay.jpg` (changed); `analysis/leftbuilding/` `README.md`, `build_elevation.py`, `elevation.json`, `side_view.jpg`, `side_view_overlay.jpg`, `verification/fixes.json` (changed); `analysis/sideview/README.md`, `TODO.md`, `AGENTS.md` (changed).
 - **Result:** The plan and both side views agree. The largest moves are the people on the landing (up to 0.46 tile) and the hole of the ray (0.3 tile nearer the front), so the ray turns by 37 to 51 degrees instead of 33 to 47. None of the listed distances changed. Checked by me on the overlay and on enlarged crops; no independent check was made of this update.
+
+## Prompt 25 — Heights of the figures and of the observer (Task VI)
+
+- **When / who:** 2026-12-23 20:26 -06:00 · Claude Opus 5.6 (Claude Code desktop) · session `acd72183`
+- **Took:** 9 min (prompt arrived 20:16:49, entry written 20:26).
+- **Asked:** Compare the heights of the figures in the painting, say how tall the observer is in units, and show them on one line in proportion with unit measures.
+- **Did:**
+  - Read the top of the head, eye, chin and feet of all sixteen figures on enlargements, and computed their heights in tiles with the camera of Task I and the depths of the floor plan.
+  - Gave the observer's eye as measured (4.19). Derived the top of his head (about 4.55) from the proportions of the standing figures in the painting, because the picture does not show it.
+  - Traced each figure's outline by hand (no image segmentation library was installed, and none was added), cut the figures from the painting, and drew them on one line at one scale with a rule in tiles, nearest to farthest, the observer first as a plain shape. Hidden parts and the standing height of the kneeling figures are dashed.
+  - Had one subagent read the same points blind. Its tops agree within 3 px. It was right about the foot of the figure in the red hood, which I had 10 px too low; I corrected that and moved the feet of two others by 1 and 3 px.
+  - Assumptions, all named in the README: the observer stands on the pavement; the friars and the man in red are the observer's size because the plan placed them so; the deck of the terrace and the ground behind the gate are assumed; a kneeling body is 0.74 of its standing height (a general proportion, not read in the picture).
+- **Files:** `analysis/heights/` (new): `README.md`, `readings.py`, `heights.py`, `heights.json`, `height_comparison.jpg`, `verification/blind_readings.md`; `AGENTS.md`, `TODO.md` (changed).
+- **Result:** Observer: eye 4.19, about 4.55 tall. The man in brown on the far pavement is the same size (4.58 with cap). Angel, bishop and Virgin are 3.28, 3.27 and 3.17 on their knees. Sizes grow with distance: 5.45 on the platform, 6.65 to 7.5 behind the gate on level ground. Not done: the floor plan still has the earlier feet of three figures behind the gate (in `TODO.md`).
+
+## Prompt 26 — Not an owner prompt: the blind reading by the subagent
+
+- **When / who:** 2026-12-23 20:26 -06:00 · Claude Opus 5.6 (Claude Code desktop) · session `acd72183`
+- **Took:** 1 min (arrived 20:25:09; overlaps with Prompt 25).
+- **Asked:** Nothing. The hook logged the subagent's report as a prompt, as it did with Prompt 23.
+- **Did:** Handled with Prompt 25.
+- **Files:** none of its own.
+- **Result:** The report is saved as `analysis/heights/verification/blind_readings.md`.

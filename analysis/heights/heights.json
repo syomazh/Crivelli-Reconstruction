@@ -1,0 +1,590 @@
+{
+ "unit": "one pavement tile",
+ "camera": {
+  "V_y": 2291.0,
+  "focal_px": 2269.0,
+  "eye_height": 4.19,
+  "eye_to_row0": 5.953
+ },
+ "observer": {
+  "eye": 4.19,
+  "eye_range": [
+   4.15,
+   4.23
+  ],
+  "height": 4.5497,
+  "height_range": [
+   4.47697,
+   4.62958
+  ]
+ },
+ "proportions": {
+  "eye_height_in_face_lengths": {
+   "man_far_pavement": 13.80769,
+   "woman_blue": 14.92308,
+   "man_green": 13.4,
+   "woman_vessel": 15.0
+  },
+  "mean": 14.28269,
+  "head_over_eye_in_face_lengths": {
+   "angel": 1.26582,
+   "woman_blue": 1.23077,
+   "woman_vessel": 1.18182
+  },
+  "mean_over": 1.22614,
+  "face_length": "eye to chin"
+ },
+ "figures": [
+  {
+   "no": 1,
+   "id": "angel",
+   "name": "Angel",
+   "group": "kneeling",
+   "distance": 7.4,
+   "depth_Zr": 1.45,
+   "floor_H": 0.0,
+   "height": 3.27645,
+   "note": "kneeling; without halo and plume",
+   "eye": 2.95019,
+   "face": 0.25775,
+   "range": [
+    3.26081,
+    3.29324
+   ],
+   "crown": 3.27645,
+   "standing": {
+    "estimate": 4.21253,
+    "range": [
+     3.7699,
+     4.55063
+    ],
+    "ways": {
+     "on their knees at 0.74 of their height (0.72-0.76)": [
+      4.43,
+      4.55,
+      4.31
+     ],
+     "from the length of the face": [
+      4.0,
+      3.77,
+      4.18
+     ]
+    }
+   },
+   "times_observer": 0.72015
+  },
+  {
+   "no": 2,
+   "id": "bishop",
+   "name": "Bishop saint",
+   "group": "kneeling",
+   "distance": 8.15,
+   "depth_Zr": 2.2,
+   "floor_H": 0.0,
+   "height": 3.27014,
+   "note": "kneeling; to the tip of the mitre",
+   "eye": 2.75631,
+   "face": 0.24793,
+   "range": [
+    3.25522,
+    3.30183
+   ],
+   "crown": 3.06031,
+   "standing": {
+    "estimate": 3.99034,
+    "range": [
+     3.62628,
+     4.25043
+    ],
+    "ways": {
+     "on their knees at 0.74 of their height (0.72-0.76)": [
+      4.14,
+      4.25,
+      4.03
+     ],
+     "from the length of the face": [
+      3.85,
+      3.63,
+      4.02
+     ]
+    }
+   },
+   "times_observer": 0.71876
+  },
+  {
+   "no": 3,
+   "id": "virgin",
+   "name": "The Virgin",
+   "group": "kneeling",
+   "distance": 7.05,
+   "depth_Zr": 1.1,
+   "floor_H": 0.095,
+   "height": 3.16558,
+   "note": "kneeling, head bowed; without halo",
+   "eye": 2.75527,
+   "face": 0.21448,
+   "range": [
+    3.10959,
+    3.22123
+   ],
+   "crown": 3.16558,
+   "standing": {
+    "estimate": 4.27781,
+    "range": [
+     4.16524,
+     4.39664
+    ],
+    "ways": {
+     "on their knees at 0.74 of their height (0.72-0.76)": [
+      4.28,
+      4.4,
+      4.17
+     ]
+    }
+   },
+   "times_observer": 0.69578
+  },
+  {
+   "no": 4,
+   "id": "child",
+   "name": "Child",
+   "group": "landing",
+   "distance": 11.04,
+   "depth_Zr": 5.09,
+   "floor_H": 4.98,
+   "height": 1.77486,
+   "note": "stands on the landing",
+   "eye": 1.51204,
+   "face": 0.11194,
+   "range": [
+    1.74913,
+    1.80532
+   ],
+   "times_observer": 0.3901
+  },
+  {
+   "no": 5,
+   "id": "monk_front",
+   "name": "First friar",
+   "group": "landing",
+   "distance": 11.96,
+   "depth_Zr": 6.01,
+   "floor_H": 4.98,
+   "height": 4.572,
+   "note": "feet hidden, depth assumed; cut by the picture's edge",
+   "eye": 4.2003,
+   "face": 0.28734,
+   "range": [
+    4.17268,
+    5.0663
+   ],
+   "times_observer": 1.0049
+  },
+  {
+   "no": 6,
+   "id": "man_red",
+   "name": "Man in red",
+   "group": "landing",
+   "distance": 12.44,
+   "depth_Zr": 6.49,
+   "floor_H": 4.98,
+   "height": 4.57327,
+   "note": "feet hidden, depth assumed; with cap",
+   "eye": 4.21681,
+   "face": 0.24678,
+   "range": [
+    3.98219,
+    4.84195
+   ],
+   "times_observer": 1.00518
+  },
+  {
+   "no": 7,
+   "id": "monk_back",
+   "name": "Second friar",
+   "group": "landing",
+   "distance": 12.65,
+   "depth_Zr": 6.7,
+   "floor_H": 4.98,
+   "height": 4.65263,
+   "note": "feet hidden, depth assumed",
+   "eye": 4.36823,
+   "face": 0.25652,
+   "range": [
+    3.97242,
+    4.83044
+   ],
+   "times_observer": 1.02262
+  },
+  {
+   "no": 8,
+   "id": "man_far_pavement",
+   "name": "Man in brown",
+   "group": "pavement",
+   "distance": 26.34,
+   "depth_Zr": 20.38,
+   "floor_H": 0.0,
+   "height": 4.58463,
+   "note": "with cap",
+   "eye": 4.16679,
+   "face": 0.30177,
+   "range": [
+    4.56882,
+    4.60078
+   ],
+   "times_observer": 1.00768
+  },
+  {
+   "no": 9,
+   "id": "man_platform",
+   "name": "Man in gold",
+   "group": "platform",
+   "distance": 36.99,
+   "depth_Zr": 31.04,
+   "floor_H": 1.5,
+   "height": 5.44521,
+   "note": "with cap, face turned up",
+   "eye": 5.05394,
+   "face": 0.35867,
+   "range": [
+    5.30225,
+    5.62141
+   ],
+   "times_observer": 1.19683
+  },
+  {
+   "no": 10,
+   "id": "man_terrace_black",
+   "name": "Man in black",
+   "group": "terrace",
+   "distance": 38.75,
+   "depth_Zr": 32.8,
+   "floor_H": 18.2,
+   "height": 5.22133,
+   "note": "feet hidden, deck assumed; with hat",
+   "eye": 4.76018,
+   "face": 0.27327,
+   "range": [
+    4.85718,
+    5.83444
+   ],
+   "times_observer": 1.14762
+  },
+  {
+   "no": 11,
+   "id": "man_terrace_brown",
+   "name": "Bare-headed man",
+   "group": "terrace",
+   "distance": 38.75,
+   "depth_Zr": 32.8,
+   "floor_H": 18.2,
+   "height": 4.40152,
+   "note": "leans; feet hidden, deck assumed",
+   "eye": 4.05993,
+   "face": 0.27327,
+   "range": [
+    4.05218,
+    4.98925
+   ],
+   "times_observer": 0.96743
+  },
+  {
+   "no": 12,
+   "id": "woman_blue",
+   "name": "Woman in blue",
+   "group": "behind",
+   "distance": 71.81,
+   "depth_Zr": 65.85,
+   "floor_H": 1.5,
+   "height": 6.64588,
+   "note": "with veil",
+   "eye": 6.13953,
+   "face": 0.41141,
+   "least": 5.16004,
+   "range": [
+    5.16004,
+    6.98038
+   ],
+   "times_observer": 1.46073
+  },
+  {
+   "no": 13,
+   "id": "figure_red_hood",
+   "name": "Figure in red hood",
+   "group": "behind",
+   "distance": 88.46,
+   "depth_Zr": 82.51,
+   "floor_H": 1.5,
+   "height": 7.17333,
+   "note": "feet hidden, hem seen",
+   "eye": 6.74449,
+   "face": 0.5458,
+   "least": 4.52118,
+   "range": [
+    4.52118,
+    7.41788
+   ],
+   "times_observer": 1.57666
+  },
+  {
+   "no": 14,
+   "id": "man_green",
+   "name": "Man in green",
+   "group": "behind",
+   "distance": 115.16,
+   "depth_Zr": 109.21,
+   "floor_H": 1.5,
+   "height": 7.5117,
+   "note": "with cap",
+   "eye": 6.80113,
+   "face": 0.50755,
+   "least": 3.6366,
+   "range": [
+    3.6366,
+    7.8548
+   ],
+   "times_observer": 1.65103
+  },
+  {
+   "no": 15,
+   "id": "man_cloak",
+   "name": "Man in cloak",
+   "group": "behind",
+   "distance": 107.08,
+   "depth_Zr": 101.13,
+   "floor_H": 1.5,
+   "height": 7.45649,
+   "note": "from behind; with cap",
+   "eye": null,
+   "face": null,
+   "least": 3.88232,
+   "range": [
+    3.88232,
+    7.86698
+   ],
+   "times_observer": 1.6389
+  },
+  {
+   "no": 16,
+   "id": "woman_vessel",
+   "name": "Woman with vessel",
+   "group": "behind",
+   "distance": 88.46,
+   "depth_Zr": 82.51,
+   "floor_H": 1.5,
+   "height": 6.93942,
+   "note": "without the vessel",
+   "eye": 6.43261,
+   "face": 0.42884,
+   "least": 4.37375,
+   "range": [
+    4.37375,
+    7.24231
+   ],
+   "times_observer": 1.52525
+  }
+ ],
+ "readings_px": [
+  {
+   "no": 1,
+   "id": "angel",
+   "top": 2571,
+   "eye": 2671,
+   "chin": 2750,
+   "foot": 3575,
+   "zr": [
+    1.45,
+    1.34,
+    1.55
+   ]
+  },
+  {
+   "no": 2,
+   "id": "bishop",
+   "top": 2547,
+   "eye": 2690,
+   "chin": 2759,
+   "foot": 3457,
+   "zr": [
+    2.2,
+    1.95,
+    2.3
+   ]
+  },
+  {
+   "no": 3,
+   "id": "virgin",
+   "top": 2590,
+   "eye": 2722,
+   "chin": 2791,
+   "foot": null,
+   "zr": [
+    1.1,
+    0.7,
+    1.5
+   ]
+  },
+  {
+   "no": 4,
+   "id": "child",
+   "top": 1764,
+   "eye": 1818,
+   "chin": 1841,
+   "foot": 2130,
+   "zr": [
+    5.09,
+    5.0,
+    5.2
+   ]
+  },
+  {
+   "no": 5,
+   "id": "monk_front",
+   "top": 1274,
+   "eye": 1344.5,
+   "chin": 1399,
+   "foot": null,
+   "zr": [
+    6.01,
+    5.13,
+    7.1
+   ]
+  },
+  {
+   "no": 6,
+   "id": "man_red",
+   "top": 1313,
+   "eye": 1378,
+   "chin": 1423,
+   "foot": null,
+   "zr": [
+    6.49,
+    5.13,
+    7.1
+   ]
+  },
+  {
+   "no": 7,
+   "id": "monk_back",
+   "top": 1315,
+   "eye": 1366,
+   "chin": 1412,
+   "foot": null,
+   "zr": [
+    6.7,
+    5.13,
+    7.1
+   ]
+  },
+  {
+   "no": 8,
+   "id": "man_far_pavement",
+   "top": 2257,
+   "eye": 2293,
+   "chin": 2319,
+   "foot": 2652,
+   "foot_range": [
+    2648,
+    2656
+   ]
+  },
+  {
+   "no": 9,
+   "id": "man_platform",
+   "top": 2122,
+   "eye": 2146,
+   "chin": 2168,
+   "foot": 2456,
+   "foot_range": [
+    2447,
+    2464
+   ]
+  },
+  {
+   "no": 10,
+   "id": "man_terrace_black",
+   "top": 1165,
+   "eye": 1192,
+   "chin": 1208,
+   "foot": null,
+   "zr": [
+    32.8,
+    32.1,
+    34.0
+   ]
+  },
+  {
+   "no": 11,
+   "id": "man_terrace_brown",
+   "top": 1213,
+   "eye": 1233,
+   "chin": 1249,
+   "foot": null,
+   "zr": [
+    32.8,
+    32.1,
+    34.0
+   ]
+  },
+  {
+   "no": 12,
+   "id": "woman_blue",
+   "top": 2166,
+   "eye": 2182,
+   "chin": 2195,
+   "foot": 2376,
+   "foot_range": [
+    2370,
+    2383
+   ]
+  },
+  {
+   "no": 13,
+   "id": "figure_red_hood",
+   "top": 2176,
+   "eye": 2187,
+   "chin": 2201,
+   "foot": 2360,
+   "foot_range": [
+    2357,
+    2366
+   ]
+  },
+  {
+   "no": 14,
+   "id": "man_green",
+   "top": 2196,
+   "eye": 2210,
+   "chin": 2220,
+   "foot": 2344,
+   "foot_range": [
+    2341,
+    2347
+   ]
+  },
+  {
+   "no": 15,
+   "id": "man_cloak",
+   "top": 2190,
+   "eye": null,
+   "chin": null,
+   "foot": 2348,
+   "foot_range": [
+    2344,
+    2351
+   ]
+  },
+  {
+   "no": 16,
+   "id": "woman_vessel",
+   "top": 2182,
+   "eye": 2195,
+   "chin": 2206,
+   "foot": 2360,
+   "foot_range": [
+    2356,
+    2364
+   ]
+  }
+ ]
+}
