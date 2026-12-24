@@ -344,3 +344,44 @@ Commits carry a `Prompt: N` trailer, so `git log --grep "^Prompt: N$"` lists the
     - Second fixer: re-measured each difference; the far upper window's opening was wrong (now 1.19 and 0.95 wide, were 1.14 and 0.92); the blind readings of the hole (0.54), the roof top ("not seen") and the pole's thickness were refuted. It corrected the README statements and drafted the README's "Independent check" section.
     - Final check: rebuilt everything byte-identical from the scripts and confirmed the main corrections on the painting; found ten small problems left.
   - I fixed those ten myself, in `analysis/sideview/build_elevation.py`, `draw.py` and `README.md`: measures are now rounded once (the hole's height printed 6.61 in the table but 6.60 on the drawing; it is 6.60); ratios are printed from the unrounded quotient (door frame 0.46, not 0.47); the hole's ranges narrowed to 1.78-1.86 and 6.59-6.62 to match the frieze's 0.02-0.04; the parapet's corner strip moved to the plane 0.03 out (Zr -0.03 to 0.25), where it no longer sticks out beyond the house; the pole's strap now comes down from the trefoil plate on the corner pier at H 9.74; the pole's height range is 9.44-9.25; three labels and two chains were moved clear of outlines (checked on crops of the sheet). Only the hole's height and that one ratio changed among the printed figures. I added a paragraph on this last check to the README.
+
+## Prompt 19 — Note: how the work on the left building ended
+
+- **When / who:** 2026-12-23 19:52 -06:00 · Claude Opus 5.6 (Claude Code desktop) · session `acd72183`
+- **Took:** not known; the session stopped before the entries of Prompts 19 and 20 were completed.
+- The workflow for the left building got through the survey (three reports), the full drawing and README, and three checks (completeness, blind re-measurement, code and data). The step that was to fold the checks in was cut off on 2026-12-13 at 22:05 with about half of `build_elevation.py` changed and nothing redrawn. The owner saved that state in commit `c189753`. This note also closes Prompt 20. The rest was done in Prompt 22.
+
+## Prompt 21 — Continue after an error (nothing was done)
+
+- **When / who:** 2026-12-23 19:52 -06:00 · Claude Opus 5.6 (Claude Code desktop) · session `acd72183`, written later
+- **Took:** under 1 min (prompt arrived 2026-12-13 22:05:41; the session answered with an account error at once).
+- **Asked:** Continue from where the work stopped.
+- **Did:** Nothing. The session could not run.
+- **Files:** none.
+- **Result:** The work was taken up again in Prompt 22.
+
+## Prompt 22 — Side view of the left building finished and checked (Task V)
+
+- **When / who:** 2026-12-23 19:52 -06:00 · Claude Opus 5.6 (Claude Code desktop) · session `acd72183`
+- **Took:** 23 min (prompt arrived 19:28:58, entry written 19:52).
+- **Asked:** Take up Task V where it was cut off, finish it with a verified result, and ask if anything is unclear.
+- **Did:**
+  - Found the state of the work from the repository and from the transcript of the cut-off step. Asked the owner nothing: the purpose was clear from Prompts 15 to 20.
+  - Looked at the painting for the disputed parts and applied the 37 findings of the three checks that called for a decision; `analysis/leftbuilding/verification/fixes.json` says what was done about each (a few were not taken, with the reason).
+  - Found an error that the survey, the first drawing and all three checks had shared: the brown band over the dovecote is the tiled near slope of its roof. The gable is painted whole, with its apex at depth 14.13, height 24.20; the old drawing had a ridge at 25.09 "by symmetry". Measured it (the near rake is straight to 0.2 px) and compared it with the same roof on the brick tower behind.
+  - Found that the README was wrong to call the shading of the pigeon holes inconsistent, and corrected it.
+  - Wrote `check_edges.py`, which measures how far every drawn line lies from the painted edge, with a control in which the lines are moved. Its first form proved little (a limit of 3 px passes more than half of the moved lines), so the shares within 1 and 2 px are given next to the control's.
+  - Extended `analysis/sideview/draw.py` (shared with the house) with options switched on by the data file, and made it draw its three sheets at the same time. The house's sheets came out byte-identical.
+  - Gave the corrected version to one subagent for a read-only check. It confirmed the geometry and the figures and listed eleven faults. I corrected all of them and looked at the result on enlarged crops; no further checker saw that last round.
+  - Rewrote `TODO.md` (both lists are worked off) and brought `AGENTS.md` up to date.
+- **Files:** in `analysis/leftbuilding/`: `build_elevation.py`, `elevation.json`, `README.md`, `side_view.jpg`, `side_view_painting.jpg`, `side_view_overlay.jpg`, `side_view_data.json` (changed), `check_edges.py`, `edge_check.json`, `verification/fixes.json`, `verification/final-check.md` (new); `analysis/sideview/draw.py`, `TODO.md`, `AGENTS.md` (changed).
+- **Result:** The side view of the left building is finished to the standard of the house's: brick block seen for 4.58 tiles with the landing at 4.98 and the parapet at 7.69; stone front to depth 15.46 with cornices at 11.77 and 16.89; dovecote with eaves at 21.78 and the gable's apex at 24.20. Of 172 lines checked, 65 per cent lie within 1 px and 92 per cent within 2 px of a painted edge (control: 25 and 45). Still a choice: the plane of the stone front (X -4.2), with which its depths and heights scale. Not done: the floor plan of Task II was not redrawn with the newer numbers (listed in `TODO.md`).
+
+## Prompt 23 — Not an owner prompt: the report of the checking subagent
+
+- **When / who:** 2026-12-23 19:52 -06:00 · Claude Opus 5.6 (Claude Code desktop) · session `acd72183`
+- **Took:** 3 min (arrived 19:48:20; overlaps with Prompt 22).
+- **Asked:** Nothing. The hook logged the subagent's report as a prompt, because it arrived in a form (`<agent-message>`) that the hook's filter for automated messages does not know.
+- **Did:** Handled with Prompt 22. Left the entry in the prompt log, as the rules say, and left the hook unchanged.
+- **Files:** none of its own.
+- **Result:** The report is also saved as `analysis/leftbuilding/verification/final-check.md`.

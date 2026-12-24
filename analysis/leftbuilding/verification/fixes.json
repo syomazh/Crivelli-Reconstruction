@@ -1,0 +1,394 @@
+[
+ {
+  "source": "completeness",
+  "id": "F01",
+  "subject": "Doves on the poles missing",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "doves1-3: one schematic outline for each pole at the painted heights, dashed"
+ },
+ {
+  "source": "completeness",
+  "id": "F02",
+  "subject": "Brown band along the top edge over the dovecote",
+  "recheck": "confirmed, and goes further",
+  "action": "fixed",
+  "change": "Not an eaves band only: it is the tiled near slope of the roof. Near rake (11.82, 21.84) to the apex (14.13, 24.20) drawn as painted; the ridge at 25.09 by symmetry is gone"
+ },
+ {
+  "source": "completeness",
+  "id": "F03",
+  "subject": "Studs and pits on the stone front",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "wall_marks: the nine clearest as points; the README says that the wall is marked all over"
+ },
+ {
+  "source": "completeness",
+  "id": "F04",
+  "subject": "People drawn as certain",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "Dashed and called schematic. The suggested depth of 0.45 is not taken: the friars face the street, so the side view shows their breadth"
+ },
+ {
+  "source": "completeness",
+  "id": "F05",
+  "subject": "Child stands in front of the landing",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "Outline redrawn: shoes and body behind Zr 5.13, head and hand in front of it, as the box cuts the apron but not the face and hand"
+ },
+ {
+  "source": "completeness",
+  "id": "F06",
+  "subject": "Lit reveal of the panel drawn 0.13 wide",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "panel_reveal removed, its traced line blanked"
+ },
+ {
+  "source": "completeness",
+  "id": "F07",
+  "subject": "Cornices closed at the picture edge",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "member(): the near ends are open, the cut dashed, the edges carried on 1 tile by rule"
+ },
+ {
+  "source": "completeness",
+  "id": "F08",
+  "subject": "Dashed outline of the hidden wall reads as a ledge",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "hid_block is no longer drawn; courses continued by rule"
+ },
+ {
+  "source": "completeness",
+  "id": "F09",
+  "subject": "Section F too thick",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "Closed at 0.233 (new key \"back\" in draw.section)"
+ },
+ {
+  "source": "completeness",
+  "id": "F10",
+  "subject": "Section I solid back to the wall",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "The part further in than the 0.87 that is seen is hatched (new key \"unknown\")"
+ },
+ {
+  "source": "completeness",
+  "id": "F11",
+  "subject": "Label over the coping figure",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "Label and chain moved"
+ },
+ {
+  "source": "completeness",
+  "id": "F12",
+  "subject": "Far pier label hidden",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "Label moved"
+ },
+ {
+  "source": "completeness",
+  "id": "F13",
+  "subject": "Bay labels in the openings",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "Labels in the red fields, chain moved to H 12.25"
+ },
+ {
+  "source": "completeness",
+  "id": "F14",
+  "subject": "4.89 and 4.92 for one height; count with decimals",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "Height to the far eaves (4.89) everywhere; the count prints as 13"
+ },
+ {
+  "source": "completeness",
+  "id": "F15",
+  "subject": "Section marks part-way along the curves",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "Marks at the outer edges of the members (0.21, 0.50, 0.59; 0.34, 0.40)"
+ },
+ {
+  "source": "completeness",
+  "id": "F16",
+  "subject": "Gaps of 0.03 and 0.01 in the parapet chain",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "Chain by joints: 0.29, 1.94, 0.30, 0.19"
+ },
+ {
+  "source": "completeness",
+  "id": "F17",
+  "subject": "Dovecote detail schematic",
+  "recheck": "partly",
+  "action": "fixed in part",
+  "change": "Block ends as small rectangles, grey plaster, roof redrawn. The light and dark halves of the holes are not drawn: they are the far reveal and the underside of the head, both edge-on in a square view. Hole widths stay as measured"
+ },
+ {
+  "source": "completeness",
+  "id": "F18",
+  "subject": "Stair block shown twice on the painting sheet",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "Masked and labelled; brick face and dovecote added enlarged"
+ },
+ {
+  "source": "completeness",
+  "id": "F19",
+  "subject": "Overlay too coarse, people left out",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "Three enlarged crops (2.5 and 3.7 times); boxes for the people; check_edges.py gives numbers"
+ },
+ {
+  "source": "code-data",
+  "id": "F1",
+  "subject": "Hatch over a part that the painting shows",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "Region ends at the sight line over the cornice (H 19.0)"
+ },
+ {
+  "source": "code-data",
+  "id": "F2",
+  "subject": "Plane ranges 13.52 and 17.34",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "Computed by zr_range(): 13.39 and 17.35"
+ },
+ {
+  "source": "code-data",
+  "id": "F3",
+  "subject": "\"(plane)\" on a few figures only",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "Added to every figure of the stone front and the dovecote; README explains the two kinds of range"
+ },
+ {
+  "source": "code-data",
+  "id": "F4",
+  "subject": "Slab length 0.61 typed in",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "Computed: 0.64"
+ },
+ {
+  "source": "code-data",
+  "id": "F5",
+  "subject": "Slab overlap 0.14 to 0.21",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "README: G 0.33"
+ },
+ {
+  "source": "code-data",
+  "id": "F6",
+  "subject": "Friars 0.05 too deep",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "Computed from the painted eyes: 6.01, 6.30, 6.49"
+ },
+ {
+  "source": "code-data",
+  "id": "F7",
+  "subject": "hid_block too broad",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "Outline of the stone report"
+ },
+ {
+  "source": "code-data",
+  "id": "F8",
+  "subject": "Flags and planes of some parts",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "seen = part; people at their own X; reveals on X -4.30; cuts of each cornice member computed"
+ },
+ {
+  "source": "code-data",
+  "id": "F9",
+  "subject": "No stone courses below H 0.875",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "Two courses added by rule"
+ },
+ {
+  "source": "code-data",
+  "id": "F10",
+  "subject": "Near rake \"wholly\" above the edge",
+  "recheck": "superseded",
+  "action": "fixed",
+  "change": "The near rake is painted (see F02)"
+ },
+ {
+  "source": "code-data",
+  "id": "F11",
+  "subject": "Stale comments, stray camera text, 13.00",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "Comments corrected; camera_as_is is written only for a building that has it"
+ },
+ {
+  "source": "code-data",
+  "id": "F12",
+  "subject": "Claims in the README too strong",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "Far corner, tread joints and ashlar reworded"
+ },
+ {
+  "source": "code-data",
+  "id": "F13",
+  "subject": "Coping overrun",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "README: 0.22 beyond a coping that turns the corner"
+ },
+ {
+  "source": "blind-measure",
+  "id": "coping_far_Zr",
+  "subject": "7.38 against 7.47",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "7.43 (7.38-7.47), the middle of four readings"
+ },
+ {
+  "source": "blind-measure",
+  "id": "lower_cornice",
+  "subject": "11.86 against 11.77",
+  "recheck": "not taken",
+  "action": "none",
+  "change": "Same painted lines; the reading of the drawing needs no overrun at the end, as the checker says"
+ },
+ {
+  "source": "blind-measure",
+  "id": "man_in_red",
+  "subject": "7.4 against 6.5",
+  "recheck": "not taken",
+  "action": "noted",
+  "change": "Both rest on assumptions; the README gives the alternatives"
+ },
+ {
+  "source": "blind-measure",
+  "id": "under_open_head",
+  "subject": "Flat head at 1.93 as likely as an arch",
+  "recheck": "partly",
+  "action": "noted",
+  "change": "The near jamb turns into a rising curve for 0.2, so an arch is drawn; the range is given as 1.90 (flat) to 2.73 (round)"
+ },
+ {
+  "source": "blind-measure",
+  "id": "first_riser_Zr",
+  "subject": "-1.0 (14 rises) against -0.59 (13)",
+  "recheck": "not taken",
+  "action": "noted",
+  "change": "13 or 14 is given as the range"
+ },
+ {
+  "source": "main session",
+  "id": "P22-1",
+  "subject": "README: \"holes shaded the wrong way round\"",
+  "recheck": "refuted",
+  "action": "fixed",
+  "change": "The shading is right for an eye below and nearer; moved to \"Consistent\""
+ },
+ {
+  "source": "final-check",
+  "id": "1",
+  "subject": "Joints of the wall behind drawn over the parapet box",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "Regions of the people clipped to the stone front"
+ },
+ {
+  "source": "final-check",
+  "id": "2",
+  "subject": "Strip of the near pier inside bay 1",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "Blanked to Zr 7.30; README says that the pier hides the field to 7.20"
+ },
+ {
+  "source": "final-check",
+  "id": "3",
+  "subject": "Traces of people and coping in the ashlar",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "Regions enlarged; courses there by rule"
+ },
+ {
+  "source": "final-check",
+  "id": "4",
+  "subject": "Thickness of the far slope drawn as seen",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "Same 0.14 as the near slope, dashed; choice 15 covers both"
+ },
+ {
+  "source": "final-check",
+  "id": "5",
+  "subject": "Wing label in the wrong place",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "Moved"
+ },
+ {
+  "source": "final-check",
+  "id": "6",
+  "subject": "His right shoulder is his left",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "Corrected in the README and the data"
+ },
+ {
+  "source": "final-check",
+  "id": "7",
+  "subject": "Near pier's joints do not run to V",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "Added to \"Inconsistent\""
+ },
+ {
+  "source": "final-check",
+  "id": "8",
+  "subject": "Child's bonnet 6.79",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "6.75 (1.77 above the landing)"
+ },
+ {
+  "source": "final-check",
+  "id": "9",
+  "subject": "Small text points",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "Corrected"
+ },
+ {
+  "source": "final-check",
+  "id": "10",
+  "subject": "Label placement",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "Labels moved clear of outlines"
+ },
+ {
+  "source": "final-check",
+  "id": "11",
+  "subject": "Crack off its painted line",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "Traced again; no line is \"off\" in edge_check.json now"
+ }
+]

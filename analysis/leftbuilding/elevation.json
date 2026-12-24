@@ -677,35 +677,47 @@
    "shape": "line",
    "zh": [
     [
-     13.72,
-     3.47
+     14.809,
+     3.921
     ],
     [
-     13.95,
-     3.55
+     14.697,
+     3.861
     ],
     [
-     14.05,
-     3.62
+     14.599,
+     3.785
     ],
     [
-     14.15,
-     3.7
+     14.554,
+     3.753
     ],
     [
-     14.4,
-     3.85
+     14.379,
+     3.716
     ],
     [
-     14.55,
-     3.92
+     14.122,
+     3.69
+    ],
+    [
+     14.076,
+     3.637
+    ],
+    [
+     13.971,
+     3.584
+    ],
+    [
+     13.822,
+     3.508
     ]
    ],
    "plane_X": -4.2,
    "seen": "all",
    "confidence": "medium",
    "note": "Jagged dark line with a lit broken lip at Zr 14.0-14.1, H 3.5-3.65 (a chipped piece), read on the rectified view; it runs from the joint at 3.50 to the joint at 3.925.",
-   "source": "stone report crack_lower",
+   "source": "Prompt 22 (traced at 14 times; stone report crack_lower)",
    "layers": [
     "main"
    ]
@@ -1527,7 +1539,7 @@
    "plane_X": -4.3,
    "seen": "part",
    "confidence": "medium",
-   "note": "1.58 wide. Its painted courses lie on the same lines to V as the outer piers' courses, so on the sunk plane they come out 0.25 higher (an inconsistency).",
+   "note": "1.58 wide. Its painted courses lie on the same lines to V as the outer piers' courses, so on the sunk plane they come out 0.25 higher (an inconsistency). The near pier's courses do not quite run to V.",
    "source": "stone report pier_1",
    "layers": [
     "main",
@@ -2360,15 +2372,15 @@
     ],
     [
      14.13,
-     24.449
+     24.34
     ],
     [
      15.46,
-     22.029
+     21.92
     ]
    ],
    "plane_X": -3.9,
-   "seen": "all",
+   "seen": "part",
    "confidence": "low",
    "note": "Ochre underside and a reddish edge about 0.1 thick, standing out 0.26 at the eaves, 0.37 at the top. Its height above the rake is not seen.",
    "source": "dovecote report dv_verge",
@@ -2377,6 +2389,7 @@
     "dovecote",
     "small"
    ],
+   "dash": 1,
    "no_overlay": 1
   },
   {
@@ -5017,15 +5030,15 @@
     ],
     [
      4.95,
-     6.72
+     6.7
     ],
     [
      5.09,
-     6.78
+     6.755
     ],
     [
      5.23,
-     6.72
+     6.7
     ],
     [
      5.29,
@@ -5127,21 +5140,21 @@
     ],
     [
      4.95,
-     6.72
+     6.7
     ],
     [
      5.09,
-     6.78
+     6.755
     ],
     [
      5.13,
-     6.763
+     6.739
     ]
    ],
    "plane_X": -3.05,
    "seen": "part",
    "confidence": "low",
-   "note": "Peeps round the box: the shoes meet the landing's edge from behind (Zr 5.13 or more) and the box cuts off the apron, but head and hand are painted over the box's near face, so they are nearer than 5.13. Top of the bonnet H 6.79, 1.81 above the landing. The outline is schematic.",
+   "note": "Peeps round the box: the shoes meet the landing's edge from behind (Zr 5.13 or more) and the box cuts off the apron, but head and hand are painted over the box's near face, so they are nearer than 5.13. Top of the bonnet H 6.75 (y 1764 px at Zr 5.09), 1.77 above the landing. The outline is schematic.",
    "source": "stair report child",
    "layers": [
     "main",
@@ -5633,7 +5646,7 @@
    "plane_X": -3.13,
    "seen": "part",
    "confidence": "low",
-   "note": "Depth 6.49 from the same assumption; there his right shoulder is at X -2.71, 0.13 out over the street face. Outline schematic.",
+   "note": "Depth 6.49 from the same assumption; there his left shoulder is at X -2.71, 0.13 out over the street face. Outline schematic.",
    "source": "stair report man_red",
    "layers": [
     "main",
@@ -5930,19 +5943,19 @@
     ],
     [
      13.3507323943662,
-     9.3
+     9.05
     ],
     [
-     14.6,
-     9.3
+     14.75,
+     9.05
     ],
     [
-     14.6,
-     9.6
+     14.75,
+     9.7
     ],
     [
      6.584560847256941,
-     9.6
+     9.7
     ],
     [
      6.584560847256941,
@@ -5959,40 +5972,36 @@
   {
    "poly": [
     [
-     6.58,
-     5.0
+     6.584560847256941,
+     7.693
     ],
     [
-     6.58,
-     10.05
+     6.584560847256941,
+     10.208183584511769
     ],
     [
-     7.0,
-     10.3
+     6.890659127033376,
+     10.490904618851658
     ],
     [
-     7.6,
-     10.38
+     7.555651711197156,
+     10.59548371001136
     ],
     [
-     8.2,
-     10.25
+     8.231756598014567,
+     10.467695931249395
     ],
     [
-     8.6,
-     10.0
+     8.692294752848625,
+     10.199703977418105
     ],
     [
-     9.4,
-     9.6
+     9.58178784663583,
+     9.723907944924884
     ],
     [
-     9.4,
-     7.0
-    ],
-    [
-     8.3,
-     5.0
+     9.556648778331379,
+     7.693
     ]
    ],
    "why": "a person is in front of the stone front",
@@ -6001,24 +6010,24 @@
   {
    "poly": [
     [
-     8.5,
-     9.5
+     9.556648778331379,
+     7.693
     ],
     [
-     8.6,
-     10.1
+     9.546033915688584,
+     6.835457921890297
     ],
     [
-     9.0,
-     10.35
+     8.320439147073403,
+     4.780951509325191
     ],
     [
-     9.5,
-     10.2
+     7.1,
+     4.790457829090725
     ],
     [
-     9.6,
-     9.6
+     7.1,
+     7.693
     ]
    ],
    "why": "a person is in front of the stone front",
@@ -6027,90 +6036,193 @@
   {
    "poly": [
     [
-     9.3,
-     9.55
+     8.330991318488577,
+     9.359159432073815
     ],
     [
-     9.3,
-     10.1
+     8.39176775860072,
+     10.17098826411339
     ],
     [
-     9.7,
+     8.97810918181538,
+     10.568908181846197
+    ],
+    [
+     9.693297392105961,
+     10.30505293049237
+    ],
+    [
+     9.786559626881118,
+     9.4834002331993
+    ]
+   ],
+   "why": "a person is in front of the stone front",
+   "fill": "lower"
+  },
+  {
+   "poly": [
+    [
+     9.105369755039984,
+     9.447437493464697
+    ],
+    [
+     9.086942354832567,
+     10.045168988376028
+    ],
+    [
+     9.480025556967728,
+     10.596646731051337
+    ],
+    [
+     10.107467490094171,
+     11.306448262688319
+    ],
+    [
+     10.9161730445487,
+     11.44
+    ],
+    [
+     11.917863812629289,
+     11.44
+    ],
+    [
+     12.604198376908371,
+     11.131871990741566
+    ],
+    [
+     13.217041896997808,
+     10.935955735948433
+    ],
+    [
+     13.51955395546551,
+     10.485997834472863
+    ],
+    [
+     13.492892037348955,
+     9.444204622372386
+    ]
+   ],
+   "why": "a person is in front of the stone front",
+   "fill": "lower"
+  },
+  {
+   "poly": [
+    [
+     8.269795242088573,
+     7.693
+    ],
+    [
+     8.364014594039174,
+     7.917036979701235
+    ],
+    [
+     9.419059231111925,
+     7.934999728343144
+    ],
+    [
+     9.69219332230778,
+     7.693
+    ]
+   ],
+   "why": "a person is in front of the stone front",
+   "fill": "lower"
+  },
+  {
+   "poly": [
+    [
+     7.1,
+     6.480560597416054
+    ],
+    [
+     8.043288485273735,
+     7.154406933627347
+    ],
+    [
+     8.269795242088573,
+     7.693
+    ],
+    [
+     9.69219332230778,
+     7.693
+    ],
+    [
+     10.153052592934001,
+     7.284673753328754
+    ],
+    [
+     10.165794691775725,
+     6.94280947326725
+    ],
+    [
+     9.406592507056477,
+     6.324372385809682
+    ],
+    [
+     8.143726383057627,
+     4.987318830085447
+    ],
+    [
+     7.1,
+     5.039283655131222
+    ]
+   ],
+   "why": "a person is in front of the stone front",
+   "fill": "lower"
+  },
+  {
+   "poly": [
+    [
+     6.584560847256941,
+     9.6
+    ],
+    [
+     6.584560847256941,
      10.6
     ],
     [
-     10.3,
+     9.7,
+     10.62
+    ],
+    [
+     10.0,
+     11.44
+    ],
+    [
+     12.8,
+     11.44
+    ],
+    [
+     13.85,
      11.2
     ],
     [
-     11.0,
-     11.45
-    ],
-    [
-     11.8,
-     11.35
-    ],
-    [
-     12.4,
-     11.05
-    ],
-    [
-     13.0,
-     10.9
-    ],
-    [
-     13.3,
-     10.5
-    ],
-    [
-     13.3,
-     9.55
+     13.85,
+     9.6
     ]
    ],
-   "why": "a person is in front of the stone front",
+   "why": "hoods, hat and shoulders are in front of the stone front (their painted outlines, with a margin)",
    "fill": "lower"
   },
   {
    "poly": [
     [
-     7.0,
-     5.2
+     6.89,
+     12.57
     ],
     [
-     7.0,
-     6.3
+     7.295785714285713,
+     12.57
     ],
     [
-     8.2,
-     7.0
+     7.295785714285713,
+     15.93
     ],
     [
-     8.4,
-     7.7
-    ],
-    [
-     9.3,
-     7.75
-    ],
-    [
-     9.95,
-     7.2
-    ],
-    [
-     9.95,
-     6.9
-    ],
-    [
-     9.2,
-     6.4
-    ],
-    [
-     8.2,
-     5.2
+     6.89,
+     15.93
     ]
    ],
-   "why": "a person is in front of the stone front",
-   "fill": "lower"
+   "why": "the near pier hides the first part of the sunk field"
   },
   {
    "poly": [
@@ -6373,7 +6485,7 @@
      24.2
     ],
     "at_z": 15.46,
-    "off": 92,
+    "off": 136,
     "text": "24.20 to the apex\nof the gable"
    },
    {
@@ -6482,7 +6594,8 @@
      2.87,
      3.57
     ],
-    "at_z": 6.85
+    "at_z": 7.02,
+    "left": true
    }
   ],
   "window": [
@@ -6679,7 +6792,7 @@
     ],
     "text": "small window,\nthree iron spikes",
     "leader": [
-     60,
+     84,
      40
     ],
     "anchor": "lm"
@@ -6831,7 +6944,7 @@
    },
    {
     "at": [
-     5.25,
+     5.0,
      6.6
     ],
     "text": "child",
@@ -6905,8 +7018,8 @@
    },
    {
     "at": [
-     5.95,
-     0.32
+     5.92,
+     1.62
     ],
     "text": "angel's wing in front:\nbrick by rule",
     "anchor": "mm",
@@ -6927,8 +7040,8 @@
    },
    {
     "at": [
-     5.25,
-     6.4
+     5.0,
+     6.6
     ],
     "text": "child",
     "leader": [
@@ -7097,7 +7210,7 @@
     ],
     "text": "side face of the\nfar pier: field\nsunk 0.10",
     "leader": [
-     46,
+     14,
      -60
     ],
     "anchor": "ld"
@@ -7204,8 +7317,8 @@
     ],
     "text": "framed\nopening",
     "leader": [
-     64,
-     30
+     20,
+     44
     ],
     "anchor": "lm"
    },
@@ -7282,7 +7395,7 @@
    "title": "A. Stair block: stair, landing, parapet, people",
    "z": [
     1.3,
-    8.0
+    8.4
    ],
    "h": [
     -0.6,
@@ -7605,6 +7718,7 @@
    ],
    "s": 33,
    "tick": 1.0,
+   "zero": "wall",
    "profile": [
     [
      1.3600000000000003,
@@ -7848,7 +7962,7 @@
   "margin": [
    60,
    16,
-   150,
+   240,
    44
   ]
  },
@@ -8575,8 +8689,8 @@
   {
    "key": "people_child",
    "what": "Child: top of the bonnet above the landing",
-   "value": 1.81,
-   "sure": "+-0.03",
+   "value": 1.775,
+   "sure": "+-0.04",
    "group": "people"
   },
   {
@@ -8810,7 +8924,7 @@
    "what": "The man in red",
    "options": "on the landing at 6.5 (eye height), 7.9 (head size), 8.2 or more (if his whole body stays inside the parapet)",
    "chosen": "6.49, with the remark that he fits on the landing only by leaning over the parapet",
-   "why": "At 6.5 his right shoulder is at X -2.71, 0.13 beyond the parapet's street face; at 8.2 he would stand past the landing's end (7.10)."
+   "why": "At 6.49 his left shoulder is at X -2.71, 0.13 beyond the parapet's street face; at 8.2 he would stand past the landing's end (7.10)."
   },
   {
    "what": "Tops of the cornices, the coping, the foot of the dovecote",
