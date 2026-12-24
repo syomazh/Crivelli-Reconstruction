@@ -201,6 +201,8 @@ A simple ratio is listed in the last column only where the measured ratio is wit
 
 ## Differences from Tasks I and II
 
+(The floor plan took these numbers over in Prompt 24; "Task II" below means its earlier state.)
+
 - The length (11.2), the wall top (5.70) and the top of the entablature (7.15) are the same as in the floor plan.
 - **The hole of the ray** is now at depth 1.82 and height 6.60. Task II had 2.1 and 6.7, read in the wall plane without the lean. The frieze stands 0.03 out and the lean moves the point as well. The ray's geometry in Task II changes little: the hole is about 0.3 tile nearer the front.
 - **The roof cornice** ends at 16.78; Task II had 16.9, on the wall plane.

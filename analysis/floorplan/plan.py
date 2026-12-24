@@ -1,6 +1,6 @@
 """Task II: floor plan (top view) of the scene, in units of one pavement tile.
 
-Reads survey.json: surfaces (floors, receding walls, frontal planes) and features, each feature a
+Reads survey.json (the survey, with the parts measured again in the side views put in by update_from_side_views.py): surfaces (floors, receding walls, frontal planes) and features, each feature a
 list of points read on the painting together with the surface the point lies on. Every point is
 placed in space with the camera found in Task I (analysis/perspective), and the plan is drawn
 from those positions.
@@ -120,6 +120,8 @@ def load(folder):
     surfaces = s["surfaces"]
     for f in s["features"]:
         f["world"] = []
+        for label, X, Zr, H, x, y in f.get("side", []):         # taken over from a side view (update_from_side_views.py)
+            f["world"].append({"label": label, "x": x, "y": y, "on": "side view", "seen": True, "X": X, "Zr": Zr, "H": H})
         for label, x, y, surf, seen in f.get("pts", []):
             X, Zr, H = place(x, y, surfaces[surf])
             f["world"].append({"label": label, "x": x, "y": y, "on": surf, "seen": bool(seen),
@@ -315,10 +317,10 @@ def overlay(folder, s, scale=0.75):
             p = pt(f, top[0])
             seg3((p["X"], p["Zr"], p["H"]), (p["X"], p["Zr"], top[1]), (255, 235, 0, 235), 2, dash=(4, 4))
 
-    colours = {"floor": (20, 90, 255), "receding_wall": (255, 120, 0), "frontal_plane": (0, 170, 70), "derived": (190, 60, 255)}
+    colours = {"floor": (20, 90, 255), "receding_wall": (255, 120, 0), "frontal_plane": (0, 170, 70), "derived": (190, 60, 255), "side view": (0, 170, 190)}
     for f in s["features"]:
         for p in f["world"]:
-            kind = "derived" if p["on"] == "derived" else s["surfaces"][p["on"]]["kind"]
+            kind = p["on"] if p["on"] in ("derived", "side view") else s["surfaces"][p["on"]]["kind"]
             c = colours[kind]
             x, y = p["x"] * scale, p["y"] * scale
             if not (0 <= x < im.size[0] and 0 <= y < im.size[1]):
@@ -356,7 +358,7 @@ def overlay(folder, s, scale=0.75):
              "yellow: walls and blocks of the plan, projected back at floor level (dashed: the chosen stone front on the left, its foot hidden);",
              "at the gate the yellow lines follow the faces of the piers, the painted plinths stand about half a tile inside them",
              "violet dashes: things above head height. gold: the ring of cloud and the golden ray (ring, hole in the wall, the Virgin's brow)",
-             "dots: surveyed points. blue = on a floor, orange = on a receding wall, green = on a frontal plane;",
+             "dots: surveyed points. blue = on a floor, orange = on a receding wall, green = on a frontal plane, cyan = taken from the side views;",
              "hollow = hidden or derived position. red numbers: people as in floor_plan.jpg"]
     box_h = 30 + 22 * (len(lines) - 1) + 2 * pad
     out = Image.new("RGB", (im.size[0], im.size[1] + box_h), (255, 255, 255))

@@ -390,5 +390,13 @@
   "recheck": "confirmed",
   "action": "fixed",
   "change": "Traced again; no line is \"off\" in edge_check.json now"
+ },
+ {
+  "source": "main session",
+  "id": "P24-1",
+  "subject": "Friar 2 stood in front of the man in red (6.30 against 6.49)",
+  "recheck": "confirmed",
+  "action": "fixed",
+  "change": "6.70: the man in red's shoulder is painted over him. Found while the floor plan was updated; replaces the 6.30 of finding F6"
  }
 ]

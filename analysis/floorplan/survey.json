@@ -34,8 +34,8 @@
   },
   "landing": {
    "kind": "floor",
-   "value": 4.99,
-   "how": "landing at the head of the outside stair, read on the brick face"
+   "value": 4.98,
+   "how": "landing at the head of the outside stair, from the side view of Task V"
   },
   "bed_top": {
    "kind": "floor",
@@ -119,8 +119,8 @@
   },
   "landing_front": {
    "kind": "frontal_plane",
-   "value": 5.14,
-   "how": "top riser of the outside stair"
+   "value": 5.13,
+   "how": "top riser of the outside stair and near face of the parapet box, from the side view of Task V"
   },
   "gate_front": {
    "kind": "frontal_plane",
@@ -164,8 +164,8 @@
   },
   "anta_front": {
    "kind": "frontal_plane",
-   "value": 1.15,
-   "how": "second pier on the street side of the loggia (1.08 ... 1.26)"
+   "value": 1.27,
+   "how": "second pier on the street side of the loggia, from the side view of Task III"
   },
   "loggia_ceiling": {
    "kind": "floor",
@@ -179,17 +179,17 @@
   },
   "pole1": {
    "kind": "frontal_plane",
-   "value": 14.02,
+   "value": 13.98,
    "how": "plane of the upper dovecote pole (square to the left facade)"
   },
   "pole2": {
    "kind": "frontal_plane",
-   "value": 12.66,
+   "value": 12.61,
    "how": "plane of the middle dovecote pole"
   },
   "pole3": {
    "kind": "frontal_plane",
-   "value": 14.9,
+   "value": 14.86,
    "how": "plane of the lower dovecote pole"
   },
   "sill_top": {
@@ -294,7 +294,7 @@
     -2.84,
     8.3
    ],
-   "text": "{:.2f} (1.1 ... 1.8)",
+   "text": "{:.2f} (1.1 ... 1.7)",
    "panels": [
     "near"
    ]
@@ -362,9 +362,9 @@
    ],
    "to": [
     -5.0,
-    15.48
+    15.46
    ],
-   "text": "{:.1f}\n(13.9 ...\n17.5)",
+   "text": "{:.1f}\n(13.9 ...\n17.3)",
    "panels": [
     "all"
    ]
@@ -410,19 +410,19 @@
     [
      "f",
      -4.2,
-     15.48,
+     15.46,
      0
     ],
     [
      "g",
      -4.2,
-     7.15,
+     7.1,
      0
     ],
     [
      "h",
      -2.84,
-     7.15,
+     7.1,
      0
     ]
    ],
@@ -1468,40 +1468,8 @@
   },
   {
    "id": "window_sill",
-   "name": "Street window: sill and iron grille, potted plant",
    "kind": "architecture",
    "confidence": "high",
-   "pts": [
-    [
-     "near inner",
-     1454,
-     2919,
-     "house_wall",
-     1
-    ],
-    [
-     "far outer",
-     1201,
-     2772,
-     "sill_top",
-     1
-    ]
-   ],
-   "given": [
-    [
-     "near outer",
-     1.61,
-     0.89,
-     2.3
-    ],
-    [
-     "far inner",
-     2.0,
-     2.96,
-     2.3
-    ]
-   ],
-   "note": "Sill 2.07 long (Zr 0.89 to 2.96) projecting 0.39 into the street at H 2.3; the grille stands on it at X 1.71.",
    "draw": {
     "type": "upper",
     "panels": [
@@ -1531,30 +1499,81 @@
       170
      ]
     }
-   }
+   },
+   "earlier": {
+    "pts": [
+     [
+      "near inner",
+      1454,
+      2919,
+      "house_wall",
+      1
+     ],
+     [
+      "far outer",
+      1201,
+      2772,
+      "sill_top",
+      1
+     ]
+    ],
+    "given": [
+     [
+      "near outer",
+      1.61,
+      0.89,
+      2.3
+     ],
+     [
+      "far inner",
+      2.0,
+      2.96,
+      2.3
+     ]
+    ],
+    "note": "Sill 2.07 long (Zr 0.89 to 2.96) projecting 0.39 into the street at H 2.3; the grille stands on it at X 1.71.",
+    "name": "Street window: sill and iron grille, potted plant"
+   },
+   "name": "Street window: sill and iron grille, potted plant",
+   "side": [
+    [
+     "near inner",
+     2.0,
+     0.856,
+     2.31,
+     1453.0,
+     2917.5
+    ],
+    [
+     "far outer",
+     1.613,
+     2.95,
+     2.31,
+     1198.7,
+     2770.1
+    ]
+   ],
+   "given": [
+    [
+     "near outer",
+     1.613,
+     0.856,
+     2.31
+    ],
+    [
+     "far inner",
+     2.0,
+     2.95,
+     2.31
+    ]
+   ],
+   "source": "side view of the house (Task III)",
+   "note": "Sill 2.09 long (Zr 0.86 to 2.95) projecting 0.39 into the street at H 2.31; the grille stands on it at X 1.70."
   },
   {
    "id": "street_window",
-   "name": "Street window: opening behind the grille",
    "kind": "architecture",
    "confidence": "high",
-   "pts": [
-    [
-     "near jamb",
-     1394,
-     2260,
-     "house_wall",
-     1
-    ],
-    [
-     "far jamb",
-     1332,
-     2260,
-     "house_wall",
-     1
-    ]
-   ],
-   "note": "Opening Zr 1.57 to 2.44 read at mid-height (1.46 to 2.44 in the survey report, which removes the lean of the verticals), H 2.32 to 5.24, in a stone frame Zr 1.00 to 2.97. An earlier far-jamb point lay on a bar of the grille; a checker found it.",
    "draw": {
     "type": "stroke",
     "colour": [
@@ -1566,30 +1585,53 @@
     "panels": [
      "near"
     ]
-   }
-  },
-  {
-   "id": "street_door",
-   "name": "Doorway in the street wall",
-   "kind": "architecture",
-   "confidence": "medium",
-   "pts": [
+   },
+   "earlier": {
+    "pts": [
+     [
+      "near jamb",
+      1394,
+      2260,
+      "house_wall",
+      1
+     ],
+     [
+      "far jamb",
+      1332,
+      2260,
+      "house_wall",
+      1
+     ]
+    ],
+    "note": "Opening Zr 1.57 to 2.44 read at mid-height (1.46 to 2.44 in the survey report, which removes the lean of the verticals), H 2.32 to 5.24, in a stone frame Zr 1.00 to 2.97. An earlier far-jamb point lay on a bar of the grille; a checker found it.",
+    "name": "Street window: opening behind the grille"
+   },
+   "name": "Street window: opening behind the grille",
+   "side": [
     [
      "near jamb",
-     1137,
-     2900,
-     "house_wall",
-     1
+     2.0,
+     1.49,
+     3.5,
+     1394.4,
+     2501.3
     ],
     [
      "far jamb",
-     1110,
-     2940,
-     "house_wall",
-     1
+     2.0,
+     2.33,
+     3.5,
+     1333.2,
+     2480.0
     ]
    ],
-   "note": "Opening about 1.1 wide (Zr 7.17 to 8.28 at its foot) and 5.1 high over a low threshold, in a frame Zr 6.33 to 8.86. Seen very obliquely: door or narrow passage.",
+   "source": "side view of the house (Task III)",
+   "note": "Opening Zr 1.49 to 2.33, H 2.31 to 5.24, in a stone frame Zr 0.99 to 2.83."
+  },
+  {
+   "id": "street_door",
+   "kind": "architecture",
+   "confidence": "medium",
    "draw": {
     "type": "stroke",
     "colour": [
@@ -1602,7 +1644,7 @@
      "near"
     ],
     "label": {
-     "text": "doorway\n(Zr 7.2 ... 8.3)",
+     "text": "doorway\n(Zr 7.2 ... 8.2)",
      "at": [
       1.85,
       7.7
@@ -1610,40 +1652,53 @@
      "small": 1,
      "anchor": "rm"
     }
-   }
+   },
+   "earlier": {
+    "pts": [
+     [
+      "near jamb",
+      1137,
+      2900,
+      "house_wall",
+      1
+     ],
+     [
+      "far jamb",
+      1110,
+      2940,
+      "house_wall",
+      1
+     ]
+    ],
+    "note": "Opening about 1.1 wide (Zr 7.17 to 8.28 at its foot) and 5.1 high over a low threshold, in a frame Zr 6.33 to 8.86. Seen very obliquely: door or narrow passage.",
+    "name": "Doorway in the street wall"
+   },
+   "name": "Doorway in the street wall",
+   "side": [
+    [
+     "near jamb",
+     2.0,
+     7.15,
+     1.0,
+     1136.4,
+     2843.4
+    ],
+    [
+     "far jamb",
+     2.0,
+     8.24,
+     1.0,
+     1109.9,
+     2801.0
+    ]
+   ],
+   "source": "side view of the house (Task III)",
+   "note": "Opening 1.09 wide (Zr 7.15 to 8.24) and 5.17 high over a low threshold, in a frame Zr 6.29 to 8.87. Seen very obliquely: door or narrow passage."
   },
   {
    "id": "left_building",
-   "name": "Left building (stone front)",
    "kind": "building",
    "confidence": "medium",
-   "given": [
-    [
-     "a",
-     -4.2,
-     -0.4,
-     0
-    ],
-    [
-     "b",
-     -4.2,
-     15.48,
-     0
-    ],
-    [
-     "c",
-     -14.0,
-     15.48,
-     0
-    ],
-    [
-     "d",
-     -14.0,
-     -0.4,
-     0
-    ]
-   ],
-   "note": "Only its street front is seen. Extent to the left unknown.",
    "draw": {
     "type": "mass",
     "no_overlay": 1,
@@ -1666,30 +1721,72 @@
      ],
      "small": 1
     }
-   }
+   },
+   "earlier": {
+    "given": [
+     [
+      "a",
+      -4.2,
+      -0.4,
+      0
+     ],
+     [
+      "b",
+      -4.2,
+      15.48,
+      0
+     ],
+     [
+      "c",
+      -14.0,
+      15.48,
+      0
+     ],
+     [
+      "d",
+      -14.0,
+      -0.4,
+      0
+     ]
+    ],
+    "note": "Only its street front is seen. Extent to the left unknown.",
+    "name": "Left building (stone front)"
+   },
+   "name": "Left building (stone front)",
+   "side": [],
+   "given": [
+    [
+     "a",
+     -4.2,
+     -0.59,
+     0
+    ],
+    [
+     "b",
+     -4.2,
+     15.46,
+     0
+    ],
+    [
+     "c",
+     -14.0,
+     15.46,
+     0
+    ],
+    [
+     "d",
+     -14.0,
+     -0.59,
+     0
+    ]
+   ],
+   "source": "side view of the left building (Task V)",
+   "note": "Only its street front is seen. Extent to the left unknown."
   },
   {
    "id": "left_facade",
-   "name": "Left building: stone front along the street",
    "kind": "building",
    "confidence": "medium",
-   "pts": [
-    [
-     "at the picture's edge",
-     28,
-     1200,
-     "left_facade",
-     1
-    ],
-    [
-     "far corner",
-     346,
-     2697,
-     "left_facade",
-     1
-    ]
-   ],
-   "note": "Foot hidden by the angel's wing, so X is bounded, not measured: -3.9 to -4.6, taken -4.2. The far corner moves with it: Zr 13.9 to 17.5.",
    "draw": {
     "type": "wall",
     "panels": [
@@ -1699,7 +1796,7 @@
     "verticals": [
      [
       "far corner",
-      11.5
+      11.44
      ]
     ],
     "level": 0.0,
@@ -1728,34 +1825,94 @@
      ],
      "small": 1
     }
-   }
+   },
+   "earlier": {
+    "pts": [
+     [
+      "at the picture's edge",
+      28,
+      1200,
+      "left_facade",
+      1
+     ],
+     [
+      "far corner",
+      346,
+      2697,
+      "left_facade",
+      1
+     ]
+    ],
+    "note": "Foot hidden by the angel's wing, so X is bounded, not measured: -3.9 to -4.6, taken -4.2. The far corner moves with it: Zr 13.9 to 17.5.",
+    "name": "Left building: stone front along the street"
+   },
+   "name": "Left building: stone front along the street",
+   "side": [
+    [
+     "at the picture's edge",
+     -4.2,
+     6.58,
+     9.0,
+     30.7,
+     1420.2
+    ],
+    [
+     "far corner",
+     -4.2,
+     15.46,
+     0.36,
+     346.1,
+     2696.8
+    ]
+   ],
+   "source": "side view of the left building (Task V)",
+   "note": "Foot hidden by the angel's wing, so X is bounded, not measured: -3.9 to -4.57, taken -4.2. The far corner moves with it: Zr 13.93 to 17.35."
   },
   {
    "id": "left_facade_near",
-   "name": "Left building: stone front beside the stair (outside the picture)",
    "kind": "building",
    "confidence": "low",
-   "given": [
-    [
-     "a",
-     -4.2,
-     -0.4,
-     0
-    ],
-    [
-     "b",
-     -4.2,
-     6.54,
-     0
-    ]
-   ],
    "draw": {
     "type": "assumed",
     "panels": [
      "all",
      "near"
     ]
-   }
+   },
+   "earlier": {
+    "given": [
+     [
+      "a",
+      -4.2,
+      -0.4,
+      0
+     ],
+     [
+      "b",
+      -4.2,
+      6.54,
+      0
+     ]
+    ],
+    "name": "Left building: stone front beside the stair (outside the picture)"
+   },
+   "name": "Left building: stone front beside the stair (outside the picture)",
+   "side": [],
+   "given": [
+    [
+     "a",
+     -4.2,
+     -0.59,
+     0
+    ],
+    [
+     "b",
+     -4.2,
+     6.58,
+     0
+    ]
+   ],
+   "source": "side view of the left building (Task V)"
   },
   {
    "id": "left_far_end",
@@ -1766,13 +1923,13 @@
     [
      "a",
      -4.2,
-     15.48,
+     15.46,
      0
     ],
     [
      "b",
      -14.0,
-     15.48,
+     15.46,
      0
     ]
    ],
@@ -1786,36 +1943,8 @@
   },
   {
    "id": "stair_block",
-   "name": "Brick stair block in front of the left building",
    "kind": "building",
    "confidence": "high",
-   "given": [
-    [
-     "a",
-     -2.84,
-     -0.4,
-     0
-    ],
-    [
-     "b",
-     -2.84,
-     7.15,
-     0
-    ],
-    [
-     "c",
-     -4.2,
-     7.15,
-     0
-    ],
-    [
-     "d",
-     -4.2,
-     -0.4,
-     0
-    ]
-   ],
-   "note": "Outside stair climbing into depth behind a brick face at X = -2.84; landing at its head.",
    "draw": {
     "type": "mass",
     "no_overlay": 1,
@@ -1828,72 +1957,130 @@
      190,
      170
     ]
-   }
+   },
+   "earlier": {
+    "given": [
+     [
+      "a",
+      -2.84,
+      -0.4,
+      0
+     ],
+     [
+      "b",
+      -2.84,
+      7.15,
+      0
+     ],
+     [
+      "c",
+      -4.2,
+      7.15,
+      0
+     ],
+     [
+      "d",
+      -4.2,
+      -0.4,
+      0
+     ]
+    ],
+    "note": "Outside stair climbing into depth behind a brick face at X = -2.84; landing at its head.",
+    "name": "Brick stair block in front of the left building"
+   },
+   "name": "Brick stair block in front of the left building",
+   "side": [],
+   "given": [
+    [
+     "a",
+     -2.84,
+     -0.59,
+     0
+    ],
+    [
+     "b",
+     -2.84,
+     7.1,
+     0
+    ],
+    [
+     "c",
+     -4.2,
+     7.1,
+     0
+    ],
+    [
+     "d",
+     -4.2,
+     -0.59,
+     0
+    ]
+   ],
+   "source": "side view of the left building (Task V)",
+   "note": "Outside stair climbing into depth behind a brick face at X = -2.84; landing at its head."
   },
   {
    "id": "stair_face_a",
-   "name": "Stair block: brick face, near stretch",
    "kind": "building",
    "confidence": "high",
-   "pts": [
-    [
-     "foot at the picture's edge",
-     32,
-     3410,
-     "pavement",
-     1
-    ],
-    [
-     "foot at row 3",
-     72,
-     3356,
-     "pavement",
-     1
-    ],
-    [
-     "near jamb of the opening",
-     117,
-     3289,
-     "pavement",
-     1
-    ]
-   ],
    "draw": {
     "type": "wall",
     "panels": [
      "all",
      "near"
     ]
-   }
+   },
+   "earlier": {
+    "pts": [
+     [
+      "foot at the picture's edge",
+      32,
+      3410,
+      "pavement",
+      1
+     ],
+     [
+      "foot at row 3",
+      72,
+      3356,
+      "pavement",
+      1
+     ],
+     [
+      "near jamb of the opening",
+      117,
+      3289,
+      "pavement",
+      1
+     ]
+    ],
+    "name": "Stair block: brick face, near stretch"
+   },
+   "name": "Stair block: brick face, near stretch",
+   "side": [
+    [
+     "foot at the picture's edge",
+     -2.84,
+     2.52,
+     0,
+     30.6,
+     3413.0
+    ],
+    [
+     "near jamb of the opening",
+     -2.84,
+     3.54,
+     0,
+     112.3,
+     3292.5
+    ]
+   ],
+   "source": "side view of the left building (Task V)"
   },
   {
    "id": "stair_face_b",
-   "name": "Stair block: brick face beyond the opening",
    "kind": "building",
    "confidence": "high",
-   "pts": [
-    [
-     "far jamb of the opening",
-     213,
-     3141,
-     "pavement",
-     1
-    ],
-    [
-     "foot mid",
-     239.5,
-     3105.5,
-     "pavement",
-     1
-    ],
-    [
-     "far end",
-     300,
-     3018,
-     "pavement",
-     1
-    ]
-   ],
    "draw": {
     "type": "wall",
     "panels": [
@@ -1903,75 +2090,107 @@
     "verticals": [
      [
       "far end",
-      4.99
+      7.507
      ]
     ]
-   }
+   },
+   "earlier": {
+    "pts": [
+     [
+      "far jamb of the opening",
+      213,
+      3141,
+      "pavement",
+      1
+     ],
+     [
+      "foot mid",
+      239.5,
+      3105.5,
+      "pavement",
+      1
+     ],
+     [
+      "far end",
+      300,
+      3018,
+      "pavement",
+      1
+     ]
+    ],
+    "name": "Stair block: brick face beyond the opening"
+   },
+   "name": "Stair block: brick face beyond the opening",
+   "side": [
+    [
+     "far jamb of the opening",
+     -2.84,
+     5.19,
+     0,
+     212.8,
+     3144.2
+    ],
+    [
+     "far end",
+     -2.84,
+     7.1,
+     0,
+     297.4,
+     3019.3
+    ]
+   ],
+   "source": "side view of the left building (Task V)"
   },
   {
    "id": "stair_face_out",
-   "name": "Stair block: brick face outside the picture (assumed)",
    "kind": "building",
    "confidence": "low",
-   "given": [
-    [
-     "a",
-     -2.84,
-     -0.4,
-     0
-    ],
-    [
-     "b",
-     -2.84,
-     2.54,
-     0
-    ]
-   ],
    "draw": {
     "type": "assumed",
     "panels": [
      "all",
      "near"
     ]
-   }
-  },
-  {
-   "id": "stair_opening",
-   "name": "Opening under the stair",
-   "kind": "architecture",
-   "confidence": "medium",
-   "pts": [
-    [
-     "near jamb",
-     117,
-     3289,
-     "pavement",
-     1
+   },
+   "earlier": {
+    "given": [
+     [
+      "a",
+      -2.84,
+      -0.4,
+      0
+     ],
+     [
+      "b",
+      -2.84,
+      2.54,
+      0
+     ]
     ],
-    [
-     "far jamb",
-     213,
-     3141,
-     "pavement",
-     1
-    ],
-    [
-     "far reveal, leftmost seen",
-     113,
-     3146,
-     "pavement",
-     1
-    ]
-   ],
+    "name": "Stair block: brick face outside the picture (assumed)"
+   },
+   "name": "Stair block: brick face outside the picture (assumed)",
+   "side": [],
    "given": [
     [
-     "near side (hidden)",
-     -3.32,
-     3.58,
+     "a",
+     -2.84,
+     -0.59,
+     0
+    ],
+    [
+     "b",
+     -2.84,
+     2.52,
      0
     ]
    ],
-   "note": "1.66 wide (Zr 3.57 to 5.23), about 2.1 high, at least 0.5 deep. The pavement runs into it. Passage or recess: not shown.",
+   "source": "side view of the left building (Task V)"
+  },
+  {
+   "id": "stair_opening",
+   "kind": "architecture",
+   "confidence": "medium",
    "draw": {
     "type": "floor",
     "no_overlay": 1,
@@ -1990,58 +2209,84 @@
      ],
      "small": 1
     }
-   }
+   },
+   "earlier": {
+    "pts": [
+     [
+      "near jamb",
+      117,
+      3289,
+      "pavement",
+      1
+     ],
+     [
+      "far jamb",
+      213,
+      3141,
+      "pavement",
+      1
+     ],
+     [
+      "far reveal, leftmost seen",
+      113,
+      3146,
+      "pavement",
+      1
+     ]
+    ],
+    "given": [
+     [
+      "near side (hidden)",
+      -3.32,
+      3.58,
+      0
+     ]
+    ],
+    "note": "1.66 wide (Zr 3.57 to 5.23), about 2.1 high, at least 0.5 deep. The pavement runs into it. Passage or recess: not shown.",
+    "name": "Opening under the stair"
+   },
+   "name": "Opening under the stair",
+   "side": [
+    [
+     "near jamb",
+     -2.84,
+     3.54,
+     0,
+     112.3,
+     3292.5
+    ],
+    [
+     "far jamb",
+     -2.84,
+     5.19,
+     0,
+     212.8,
+     3144.2
+    ],
+    [
+     "far reveal, leftmost seen",
+     -3.32,
+     5.19,
+     0,
+     115.1,
+     3144.2
+    ]
+   ],
+   "given": [
+    [
+     "near side (hidden)",
+     -3.32,
+     3.54,
+     0
+    ]
+   ],
+   "source": "side view of the left building (Task V)",
+   "note": "1.65 wide (Zr 3.54 to 5.19), at least 0.48 deep. An arch springs at H 1.90; its crown is hidden by the angel's wing. The pavement runs into it. Passage or recess: not shown."
   },
   {
    "id": "stair_risers",
-   "name": "Outside stair: risers seen (it climbs into depth)",
    "kind": "architecture",
    "confidence": "high",
-   "pts": [
-    [
-     "step A",
-     51,
-     2572,
-     "left_wall",
-     1
-    ],
-    [
-     "step B",
-     91,
-     2550,
-     "left_wall",
-     1
-    ],
-    [
-     "step C",
-     126,
-     2445,
-     "left_wall",
-     1
-    ],
-    [
-     "step D",
-     156,
-     2357,
-     "left_wall",
-     1
-    ],
-    [
-     "step E",
-     183,
-     2276,
-     "left_wall",
-     1
-    ],
-    [
-     "top riser",
-     210,
-     2200,
-     "left_wall",
-     1
-    ]
-   ],
-   "note": "Rise 0.37, going 0.48, about 38 degrees. Thirteen risers if uniform; the first would stand near Zr -0.4, outside the picture. Step A is cut by the picture's edge and its height is not reliable.",
    "draw": {
     "type": "rungs",
     "x_from": -2.84,
@@ -2055,57 +2300,113 @@
     "panels": [
      "near"
     ]
-   }
+   },
+   "earlier": {
+    "pts": [
+     [
+      "step A",
+      51,
+      2572,
+      "left_wall",
+      1
+     ],
+     [
+      "step B",
+      91,
+      2550,
+      "left_wall",
+      1
+     ],
+     [
+      "step C",
+      126,
+      2445,
+      "left_wall",
+      1
+     ],
+     [
+      "step D",
+      156,
+      2357,
+      "left_wall",
+      1
+     ],
+     [
+      "step E",
+      183,
+      2276,
+      "left_wall",
+      1
+     ],
+     [
+      "top riser",
+      210,
+      2200,
+      "left_wall",
+      1
+     ]
+    ],
+    "note": "Rise 0.37, going 0.48, about 38 degrees. Thirteen risers if uniform; the first would stand near Zr -0.4, outside the picture. Step A is cut by the picture's edge and its height is not reliable.",
+    "name": "Outside stair: risers seen (it climbs into depth)"
+   },
+   "name": "Outside stair: risers seen (it climbs into depth)",
+   "side": [
+    [
+     "riser 1",
+     -2.84,
+     2.75,
+     2.95,
+     50.7,
+     2614.3
+    ],
+    [
+     "riser 2",
+     -2.84,
+     3.25,
+     3.35,
+     90.9,
+     2498.1
+    ],
+    [
+     "riser 3",
+     -2.84,
+     3.73,
+     3.72,
+     125.6,
+     2401.1
+    ],
+    [
+     "riser 4",
+     -2.84,
+     4.19,
+     4.07,
+     155.8,
+     2317.8
+    ],
+    [
+     "riser 5",
+     -2.84,
+     4.63,
+     4.43,
+     182.2,
+     2239.5
+    ],
+    [
+     "riser 6",
+     -2.84,
+     5.13,
+     4.8,
+     209.7,
+     2166.1
+    ]
+   ],
+   "source": "side view of the left building (Task V)",
+   "note": "Rise 0.37, going 0.48. Thirteen risers if uniform; the first would stand at Zr -0.59 (-0.4 to -0.9), outside the picture."
   },
   {
    "id": "stair_risers_out",
-   "name": "Outside stair: lower risers (extrapolated)",
    "kind": "architecture",
    "confidence": "low",
-   "given": [
-    [
-     "r7",
-     -2.84,
-     2.3,
-     2.7
-    ],
-    [
-     "r6",
-     -2.84,
-     1.85,
-     2.3
-    ],
-    [
-     "r5",
-     -2.84,
-     1.39,
-     1.9
-    ],
-    [
-     "r4",
-     -2.84,
-     0.94,
-     1.5
-    ],
-    [
-     "r3",
-     -2.84,
-     0.49,
-     1.15
-    ],
-    [
-     "r2",
-     -2.84,
-     0.03,
-     0.77
-    ],
-    [
-     "r1",
-     -2.84,
-     -0.42,
-     0.38
-    ]
-   ],
    "draw": {
     "type": "rungs",
     "x_from": -2.84,
@@ -2128,44 +2429,106 @@
      ],
      "small": 1
     }
-   }
+   },
+   "earlier": {
+    "given": [
+     [
+      "r7",
+      -2.84,
+      2.3,
+      2.7
+     ],
+     [
+      "r6",
+      -2.84,
+      1.85,
+      2.3
+     ],
+     [
+      "r5",
+      -2.84,
+      1.39,
+      1.9
+     ],
+     [
+      "r4",
+      -2.84,
+      0.94,
+      1.5
+     ],
+     [
+      "r3",
+      -2.84,
+      0.49,
+      1.15
+     ],
+     [
+      "r2",
+      -2.84,
+      0.03,
+      0.77
+     ],
+     [
+      "r1",
+      -2.84,
+      -0.42,
+      0.38
+     ]
+    ],
+    "name": "Outside stair: lower risers (extrapolated)"
+   },
+   "name": "Outside stair: lower risers (extrapolated)",
+   "side": [],
+   "given": [
+    [
+     "riser at 2.27",
+     -2.84,
+     2.27,
+     2.75
+    ],
+    [
+     "riser at 1.79",
+     -2.84,
+     1.79,
+     2.31
+    ],
+    [
+     "riser at 1.31",
+     -2.84,
+     1.314,
+     1.92
+    ],
+    [
+     "riser at 0.84",
+     -2.84,
+     0.838,
+     1.536
+    ],
+    [
+     "riser at 0.36",
+     -2.84,
+     0.362,
+     1.152
+    ],
+    [
+     "riser at -0.11",
+     -2.84,
+     -0.114,
+     0.768
+    ],
+    [
+     "riser at -0.59",
+     -2.84,
+     -0.59,
+     0.384
+    ]
+   ],
+   "source": "side view of the left building (Task V)"
   },
   {
    "id": "landing",
-   "name": "Landing at the head of the stair (H 4.99)",
    "kind": "architecture",
    "confidence": "medium",
-   "pts": [
-    [
-     "front right",
-     210,
-     2128,
-     "left_wall",
-     1
-    ],
-    [
-     "far right",
-     298,
-     2151,
-     "left_wall",
-     1
-    ]
-   ],
-   "given": [
-    [
-     "far left",
-     -4.2,
-     7.15,
-     4.99
-    ],
-    [
-     "front left",
-     -4.2,
-     5.14,
-     4.99
-    ]
-   ],
-   "note": "2.0 deep; 1.36 wide if the stone front is at X -4.2. Parapet 2.7 high along the street side.",
    "draw": {
     "type": "raised",
     "panels": [
@@ -2184,44 +2547,81 @@
      ],
      "small": 1
     }
-   }
-  },
-  {
-   "id": "parapet",
-   "name": "Parapet of the landing",
-   "kind": "architecture",
-   "confidence": "high",
-   "pts": [
+   },
+   "earlier": {
+    "pts": [
+     [
+      "front right",
+      210,
+      2128,
+      "left_wall",
+      1
+     ],
+     [
+      "far right",
+      298,
+      2151,
+      "left_wall",
+      1
+     ]
+    ],
+    "given": [
+     [
+      "far left",
+      -4.2,
+      7.15,
+      4.99
+     ],
+     [
+      "front left",
+      -4.2,
+      5.14,
+      4.99
+     ]
+    ],
+    "note": "2.0 deep; 1.36 wide if the stone front is at X -4.2. Parapet 2.7 high along the street side.",
+    "name": "Landing at the head of the stair (H 4.99)"
+   },
+   "name": "Landing at the head of the stair (H 4.98)",
+   "side": [
     [
-     "pier front left",
-     162,
-     2128,
-     "landing_front",
-     1
+     "front right",
+     -2.84,
+     5.13,
+     4.98,
+     209.7,
+     2129.3
     ],
     [
-     "pier front right",
-     208,
-     2128,
-     "landing_front",
-     1
-    ],
-    [
-     "far end",
-     298,
-     2151,
-     "left_wall",
-     1
+     "far right",
+     -2.84,
+     7.1,
+     4.98,
+     297.4,
+     2153.7
     ]
    ],
    "given": [
     [
-     "far end inner",
-     -3.07,
-     7.12,
-     4.99
+     "far left",
+     -4.2,
+     7.1,
+     4.98
+    ],
+    [
+     "front left",
+     -4.2,
+     5.13,
+     4.98
     ]
    ],
+   "source": "side view of the left building (Task V)",
+   "note": "1.97 deep; 1.36 wide if the stone front is at X -4.2 and the landing reaches it (at least 0.87 is seen). Parapet with coping 2.71 high along the street side."
+  },
+  {
+   "id": "parapet",
+   "kind": "architecture",
+   "confidence": "high",
    "draw": {
     "type": "mass",
     "panels": [
@@ -2238,30 +2638,82 @@
      "far end inner",
      "pier front left"
     ]
-   }
+   },
+   "earlier": {
+    "pts": [
+     [
+      "pier front left",
+      162,
+      2128,
+      "landing_front",
+      1
+     ],
+     [
+      "pier front right",
+      208,
+      2128,
+      "landing_front",
+      1
+     ],
+     [
+      "far end",
+      298,
+      2151,
+      "left_wall",
+      1
+     ]
+    ],
+    "given": [
+     [
+      "far end inner",
+      -3.07,
+      7.12,
+      4.99
+     ]
+    ],
+    "name": "Parapet of the landing"
+   },
+   "name": "Parapet of the landing",
+   "side": [
+    [
+     "pier front left",
+     -3.073,
+     5.13,
+     4.98,
+     162.0,
+     2129.3
+    ],
+    [
+     "pier front right",
+     -2.84,
+     5.13,
+     4.98,
+     209.7,
+     2129.3
+    ],
+    [
+     "far end",
+     -2.84,
+     7.1,
+     4.98,
+     297.4,
+     2153.7
+    ]
+   ],
+   "given": [
+    [
+     "far end inner",
+     -3.073,
+     7.1,
+     4.98
+    ]
+   ],
+   "source": "side view of the left building (Task V)"
   },
   {
    "id": "stair_window",
-   "name": "Small barred window in the brick face under the landing",
    "kind": "architecture",
    "confidence": "medium",
-   "pts": [
-    [
-     "frame bottom near",
-     225,
-     2548,
-     "left_wall",
-     1
-    ],
-    [
-     "frame bottom far",
-     277,
-     2520,
-     "left_wall",
-     1
-    ]
-   ],
-   "note": "Zr 5.4 to 6.6, H 2.9 to 3.6: there is a space under the landing.",
    "draw": {
     "type": "stroke",
     "colour": [
@@ -2285,7 +2737,48 @@
      ],
      "small": 1
     }
-   }
+   },
+   "earlier": {
+    "pts": [
+     [
+      "frame bottom near",
+      225,
+      2548,
+      "left_wall",
+      1
+     ],
+     [
+      "frame bottom far",
+      277,
+      2520,
+      "left_wall",
+      1
+     ]
+    ],
+    "note": "Zr 5.4 to 6.6, H 2.9 to 3.6: there is a space under the landing.",
+    "name": "Small barred window in the brick face under the landing"
+   },
+   "name": "Small barred window in the brick face under the landing",
+   "side": [
+    [
+     "frame bottom near",
+     -2.84,
+     5.42,
+     2.87,
+     224.5,
+     2554.4
+    ],
+    [
+     "frame bottom far",
+     -2.84,
+     6.58,
+     2.87,
+     276.9,
+     2530.0
+    ]
+   ],
+   "source": "side view of the left building (Task V)",
+   "note": "Stone frame Zr 5.42 to 6.58, H 2.87 to 3.57, with three iron spikes: there is a space under the landing."
   },
   {
    "id": "recess",
@@ -2327,54 +2820,59 @@
   },
   {
    "id": "dovecote_poles",
-   "name": "Three poles with doves on the left building (H 20 to 24)",
    "kind": "object",
    "confidence": "medium",
-   "pts": [
-    [
-     "pole 1 fixing",
-     314,
-     78,
-     "left_facade",
-     1
-    ],
-    [
-     "pole 1 tip",
-     548,
-     76,
-     "pole1",
-     1
-    ]
-   ],
    "draw": {
     "type": "upper",
     "panels": [
      "all",
      "near"
     ]
-   }
-  },
-  {
-   "id": "dovecote_pole2",
-   "name": "Dovecote pole 2",
-   "kind": "object",
-   "confidence": "medium",
-   "pts": [
+   },
+   "earlier": {
+    "pts": [
+     [
+      "pole 1 fixing",
+      314,
+      78,
+      "left_facade",
+      1
+     ],
+     [
+      "pole 1 tip",
+      548,
+      76,
+      "pole1",
+      1
+     ]
+    ],
+    "name": "Three poles with doves on the left building (H 20 to 24)"
+   },
+   "name": "Three poles with doves on the left building (H 20 to 24)",
+   "side": [
     [
      "fixing",
-     279,
-     311,
-     "left_facade",
-     1
+     -4.2,
+     13.98,
+     23.62,
+     313.0,
+     79.3
     ],
     [
      "tip",
-     626,
-     315,
-     "pole2",
-     1
+     -2.12,
+     13.98,
+     23.62,
+     549.8,
+     79.3
     ]
    ],
+   "source": "side view of the left building (Task V)"
+  },
+  {
+   "id": "dovecote_pole2",
+   "kind": "object",
+   "confidence": "medium",
    "draw": {
     "type": "upper",
     "panels": [
@@ -2409,75 +2907,111 @@
      ],
      "anchor": "lm"
     }
-   }
-  },
-  {
-   "id": "dovecote_pole3",
-   "name": "Dovecote pole 3",
-   "kind": "object",
-   "confidence": "medium",
-   "pts": [
+   },
+   "earlier": {
+    "pts": [
+     [
+      "fixing",
+      279,
+      311,
+      "left_facade",
+      1
+     ],
+     [
+      "tip",
+      626,
+      315,
+      "pole2",
+      1
+     ]
+    ],
+    "name": "Dovecote pole 2"
+   },
+   "name": "Dovecote pole 2",
+   "side": [
     [
      "fixing",
-     334,
-     533,
-     "left_facade",
-     1
+     -4.2,
+     12.61,
+     20.38,
+     277.7,
+     312.1
     ],
     [
      "tip",
-     641,
-     538,
-     "pole3",
-     1
+     -1.35,
+     12.61,
+     20.38,
+     626.1,
+     312.1
     ]
    ],
+   "source": "side view of the left building (Task V)"
+  },
+  {
+   "id": "dovecote_pole3",
+   "kind": "object",
+   "confidence": "medium",
    "draw": {
     "type": "upper",
     "panels": [
      "all",
      "near"
     ]
-   }
+   },
+   "earlier": {
+    "pts": [
+     [
+      "fixing",
+      334,
+      533,
+      "left_facade",
+      1
+     ],
+     [
+      "tip",
+      641,
+      538,
+      "pole3",
+      1
+     ]
+    ],
+    "name": "Dovecote pole 3"
+   },
+   "name": "Dovecote pole 3",
+   "side": [
+    [
+     "fixing",
+     -4.2,
+     14.86,
+     20.31,
+     333.2,
+     533.6
+    ],
+    [
+     "tip",
+     -1.37,
+     14.86,
+     20.31,
+     641.7,
+     533.6
+    ]
+   ],
+   "source": "side view of the left building (Task V)"
   },
   {
    "id": "dovecote",
-   "name": "Dovecote storey on top of the left building",
    "kind": "building",
    "confidence": "medium",
-   "pts": [
-    [
-     "white front, leftmost seen",
-     150,
-     40,
-     "attic_front",
-     1
-    ],
-    [
-     "front corner",
-     255,
-     470,
-     "left_facade",
-     1
-    ],
-    [
-     "far corner",
-     345,
-     430,
-     "left_facade",
-     1
-    ]
-   ],
-   "note": "Top storey set back from the street end of the building: a white front facing the viewer at Zr 11.8 with a pigeon hole, and a side along the stone front to its far corner. It rises from H 18.5 to above H 24 (cut by the frame). Its depth hangs on the chosen X -4.2.",
    "draw": {
     "type": "upper",
     "panels": [
      "all",
      "near"
     ],
-    "level": 18.46,
+    "level": 19.0,
     "label_near": {
-     "text": "dovecote\nstorey above,\nH 18.5 to 24+",
+     "text": "dovecote\nstorey above,\nup to H 24.2",
      "at": [
       -4.85,
       12.42
@@ -2490,7 +3024,7 @@
      ]
     },
     "label_all": {
-     "text": "dovecote storey\n(above H 18.5)",
+     "text": "dovecote storey\n(above, to H 24.2)",
      "at": [
       -7.6,
       14.2
@@ -2502,7 +3036,96 @@
       170
      ]
     }
-   }
+   },
+   "earlier": {
+    "pts": [
+     [
+      "white front, leftmost seen",
+      150,
+      40,
+      "attic_front",
+      1
+     ],
+     [
+      "front corner",
+      255,
+      470,
+      "left_facade",
+      1
+     ],
+     [
+      "far corner",
+      345,
+      430,
+      "left_facade",
+      1
+     ]
+    ],
+    "note": "Top storey set back from the street end of the building: a white front facing the viewer at Zr 11.8 with a pigeon hole, and a side along the stone front to its far corner. It rises from H 18.5 to above H 24 (cut by the frame). Its depth hangs on the chosen X -4.2.",
+    "name": "Dovecote storey on top of the left building"
+   },
+   "name": "Dovecote storey on top of the left building",
+   "side": [
+    [
+     "white front, leftmost seen",
+     -5.01,
+     11.82,
+     21.8,
+     151.5,
+     42.8
+    ],
+    [
+     "front corner",
+     -4.2,
+     11.82,
+     19.0,
+     254.9,
+     400.3
+    ],
+    [
+     "far corner",
+     -4.2,
+     15.46,
+     19.0,
+     346.1,
+     721.7
+    ]
+   ],
+   "source": "side view of the left building (Task V)",
+   "note": "Top storey set back from the street end of the building: a white front facing the viewer at Zr 11.82 with a pigeon hole, and a side along the stone front to its far corner. Its foot is hidden behind the main cornice (seen from H 19.0). A gable across it, its ridge at Zr 14.13, H 24.2, running away from the street. Its depth hangs on the chosen X -4.2."
+  },
+  {
+   "id": "dovecote_ridge",
+   "name": "Dovecote storey: ridge of its roof",
+   "kind": "building",
+   "confidence": "medium",
+   "draw": {
+    "type": "upper",
+    "panels": [
+     "all",
+     "near"
+    ]
+   },
+   "side": [
+    [
+     "apex on the side wall",
+     -4.2,
+     14.13,
+     24.2,
+     316.6,
+     30.2
+    ]
+   ],
+   "given": [
+    [
+     "ridge, inward (not seen)",
+     -5.5,
+     14.13,
+     24.2
+    ]
+   ],
+   "source": "side view of the left building (Task V)",
+   "note": "Runs away from the street; its length is not seen."
   },
   {
    "id": "ribbon",
@@ -3015,24 +3638,8 @@
   },
   {
    "id": "child",
-   "name": "Child looking round the parapet pier",
    "kind": "person",
    "confidence": "medium",
-   "given": [
-    [
-     "standing point",
-     -3.25,
-     5.25,
-     4.99
-    ],
-    [
-     "_top of head",
-     -3.25,
-     5.25,
-     6.78
-    ]
-   ],
-   "note": "On the landing at the edge of the top step, 1.75 to 1.8 tall. The landing is above eye level, so the soles are hidden: he is at or just behind its front edge (Zr 5.14), probably 5.2 to 5.5. An earlier version read the soles on the landing surface and got 5.05, in front of the edge; a checker found that.",
    "draw": {
     "type": "person",
     "number": 4,
@@ -3045,28 +3652,48 @@
     "panels": [
      "near"
     ]
-   }
-  },
-  {
-   "id": "monk_front",
-   "name": "Monk in a light habit, hands on the pier",
-   "kind": "person",
-   "confidence": "low",
+   },
+   "earlier": {
+    "given": [
+     [
+      "standing point",
+      -3.25,
+      5.25,
+      4.99
+     ],
+     [
+      "_top of head",
+      -3.25,
+      5.25,
+      6.78
+     ]
+    ],
+    "note": "On the landing at the edge of the top step, 1.75 to 1.8 tall. The landing is above eye level, so the soles are hidden: he is at or just behind its front edge (Zr 5.14), probably 5.2 to 5.5. An earlier version read the soles on the landing surface and got 5.05, in front of the edge; a checker found that.",
+    "name": "Child looking round the parapet pier"
+   },
+   "name": "Child looking round the parapet pier",
+   "side": [],
    "given": [
     [
      "standing point",
-     -3.63,
-     5.55,
-     4.99
+     -3.292,
+     5.31,
+     4.98
     ],
     [
-     "_top of cowl",
-     -3.63,
-     5.55,
-     9.3
+     "_top of head",
+     -3.292,
+     5.31,
+     6.755
     ]
    ],
-   "note": "Feet hidden (the landing is above eye level). Placed by his contact with the pier; eye 4.0 above the landing. His back is cut by the picture's edge.",
+   "source": "side view of the left building (Task V)",
+   "note": "On the landing at the edge of the top step, 1.77 tall. Shoes and body are behind the front plane of the parapet box (Zr 5.13), head and hand in front of it: the child peeps round the box."
+  },
+  {
+   "id": "monk_front",
+   "kind": "person",
+   "confidence": "low",
    "draw": {
     "type": "person",
     "number": 5,
@@ -3079,28 +3706,48 @@
     "panels": [
      "near"
     ]
-   }
-  },
-  {
-   "id": "man_red",
-   "name": "Man in a red gown behind the parapet",
-   "kind": "person",
-   "confidence": "low",
+   },
+   "earlier": {
+    "given": [
+     [
+      "standing point",
+      -3.63,
+      5.55,
+      4.99
+     ],
+     [
+      "_top of cowl",
+      -3.63,
+      5.55,
+      9.3
+     ]
+    ],
+    "note": "Feet hidden (the landing is above eye level). Placed by his contact with the pier; eye 4.0 above the landing. His back is cut by the picture's edge.",
+    "name": "Monk in a light habit, hands on the pier"
+   },
+   "name": "Monk in a light habit",
+   "side": [],
    "given": [
     [
      "standing point",
-     -3.2,
-     6.8,
-     4.99
+     -3.654,
+     6.009,
+     4.98
     ],
     [
-     "_top of cap",
-     -3.2,
-     6.8,
-     9.66
+     "_top of head",
+     -3.654,
+     6.009,
+     9.551
     ]
    ],
-   "note": "Feet hidden. He stands upright behind the parapet. Placed on the line of sight of the middle of his body (x 220) near the far end of the landing; his eye is then 4.3 above the landing. He does not fit the space: his right shoulder (x 299) is painted over the parapet, and to stand clear behind it he would have to be at Zr 8.2, beyond the landing's end (7.15).",
+   "source": "side view of the left building (Task V)",
+   "note": "Feet hidden (the landing is above eye level). Depth from the assumption that his eyes are 4.2 above the landing. His back is cut by the picture's edge."
+  },
+  {
+   "id": "man_red",
+   "kind": "person",
+   "confidence": "low",
    "draw": {
     "type": "person",
     "number": 6,
@@ -3113,41 +3760,97 @@
     "panels": [
      "near"
     ]
-   }
-  },
-  {
-   "id": "monk_back",
-   "name": "Second monk, behind the other two",
-   "kind": "person",
-   "confidence": "low",
+   },
+   "earlier": {
+    "given": [
+     [
+      "standing point",
+      -3.2,
+      6.8,
+      4.99
+     ],
+     [
+      "_top of cap",
+      -3.2,
+      6.8,
+      9.66
+     ]
+    ],
+    "note": "Feet hidden. He stands upright behind the parapet. Placed on the line of sight of the middle of his body (x 220) near the far end of the landing; his eye is then 4.3 above the landing. He does not fit the space: his right shoulder (x 299) is painted over the parapet, and to stand clear behind it he would have to be at Zr 8.2, beyond the landing's end (7.15).",
+    "name": "Man in a red gown behind the parapet"
+   },
+   "name": "Man in a red gown behind the parapet",
+   "side": [],
    "given": [
     [
      "standing point",
-     -3.87,
-     7.1,
-     4.99
+     -3.132,
+     6.489,
+     4.98
     ],
     [
      "_top of head",
-     -3.87,
-     7.1,
-     9.66
+     -3.132,
+     6.489,
+     9.542
     ]
    ],
-   "note": "Only a face (x 83 to 133) and a cowl are seen, overlapped by the first monk and by the man in red, so he is placed behind both, on the line of sight of his face.",
+   "source": "side view of the left building (Task V)",
+   "note": "Feet hidden. Depth from the assumption that his eyes are 4.2 above the landing. He does not fit the space: his left shoulder (x 298) is painted over the parapet, and to stand clear behind it he would have to be at Zr 8.2, beyond the landing's end (7.10)."
+  },
+  {
+   "id": "monk_back",
+   "kind": "person",
+   "confidence": "low",
    "draw": {
     "type": "person",
     "number": 7,
     "ring": 1,
     "facing": [
-     1,
-     -0.3
+     0,
+     -1
     ],
     "r": 0.24,
     "panels": [
      "near"
     ]
-   }
+   },
+   "earlier": {
+    "given": [
+     [
+      "standing point",
+      -3.87,
+      7.1,
+      4.99
+     ],
+     [
+      "_top of head",
+      -3.87,
+      7.1,
+      9.66
+     ]
+    ],
+    "note": "Only a face (x 83 to 133) and a cowl are seen, overlapped by the first monk and by the man in red, so he is placed behind both, on the line of sight of his face.",
+    "name": "Second monk, behind the other two"
+   },
+   "name": "Second monk, behind the other two",
+   "side": [],
+   "given": [
+    [
+     "standing point",
+     -3.714,
+     6.7,
+     4.98
+    ],
+    [
+     "_top of head",
+     -3.714,
+     6.7,
+     9.633
+    ]
+   ],
+   "source": "side view of the left building (Task V)",
+   "note": "Only a face (x 102 to 148) and a cowl are seen, overlapped by the first monk and by the shoulder of the man in red, so he is placed behind both, before the landing's end."
   },
   {
    "id": "step1",
@@ -4287,25 +4990,8 @@
   },
   {
    "id": "up_anta",
-   "name": "Second pier on the street side of the loggia",
    "kind": "architecture",
    "confidence": "medium",
-   "pts": [
-    [
-     "front left",
-     1393,
-     600,
-     "anta_front",
-     1
-    ],
-    [
-     "right limit seen",
-     1487,
-     600,
-     "anta_front",
-     1
-    ]
-   ],
    "draw": {
     "type": "wall",
     "panels": [
@@ -4315,7 +5001,7 @@
      "text": "second pier",
      "at": [
       2.1,
-      1.15
+      1.27
      ],
      "leader": [
       70,
@@ -4323,7 +5009,46 @@
      ],
      "small": 1
     }
-   }
+   },
+   "earlier": {
+    "pts": [
+     [
+      "front left",
+      1393,
+      600,
+      "anta_front",
+      1
+     ],
+     [
+      "right limit seen",
+      1487,
+      600,
+      "anta_front",
+      1
+     ]
+    ],
+    "name": "Second pier on the street side of the loggia"
+   },
+   "name": "Second pier on the street side of the loggia",
+   "side": [
+    [
+     "front left",
+     1.973,
+     1.27,
+     9.573,
+     1393.0,
+     600.0
+    ],
+    [
+     "right limit seen",
+     2.273,
+     1.27,
+     9.573,
+     1487.0,
+     600.0
+    ]
+   ],
+   "source": "side view of the house (Task III)"
   },
   {
    "id": "up_pole",
@@ -4373,24 +5098,8 @@
   },
   {
    "id": "up_street_pole",
-   "name": "Long pole along the street wall on three brackets (H 10)",
    "kind": "object",
    "confidence": "high",
-   "given": [
-    [
-     "near end",
-     1.69,
-     1.8,
-     10.05
-    ],
-    [
-     "far end",
-     1.69,
-     11.1,
-     10.05
-    ]
-   ],
-   "note": "Cut end at pixel (1288, 567), then to the far corner. One level pole 0.31 out from the wall, 9.3 long.",
    "draw": {
     "type": "stroke",
     "colour": [
@@ -4403,7 +5112,7 @@
      "upper"
     ],
     "label": {
-     "text": "long pole along the street wall\n(H 10, from Zr 1.8 to 11.1)",
+     "text": "long pole along the street wall\n(H 9.9, from Zr 1.7 to 11.2)",
      "at": [
       1.69,
       5.3
@@ -4414,7 +5123,46 @@
      ],
      "small": 1
     }
-   }
+   },
+   "earlier": {
+    "given": [
+     [
+      "near end",
+      1.69,
+      1.8,
+      10.05
+     ],
+     [
+      "far end",
+      1.69,
+      11.1,
+      10.05
+     ]
+    ],
+    "note": "Cut end at pixel (1288, 567), then to the far corner. One level pole 0.31 out from the wall, 9.3 long.",
+    "name": "Long pole along the street wall on three brackets (H 10)"
+   },
+   "name": "Long pole along the street wall on three brackets (H 9.9)",
+   "side": [
+    [
+     "near end",
+     1.72,
+     1.71,
+     9.89,
+     1282.8,
+     603.2
+    ],
+    [
+     "far end",
+     1.72,
+     11.18,
+     9.97,
+     1011.0,
+     1525.5
+    ]
+   ],
+   "source": "side view of the house (Task III)",
+   "note": "One level pole 0.28 out from the wall, 9.5 long, on three iron brackets."
   },
   {
    "id": "up_dove",
@@ -4754,47 +5502,43 @@
   },
   {
    "id": "up_hole",
-   "name": "Hole in the entablature where the golden ray enters (H 6.7)",
    "kind": "light",
    "confidence": "medium",
-   "pts": [
-    [
-     "hole",
-     1355,
-     1578,
-     "house_wall",
-     1
-    ]
-   ],
    "draw": {
     "type": "none",
     "panels": [
      "upper"
     ]
-   }
+   },
+   "earlier": {
+    "pts": [
+     [
+      "hole",
+      1355,
+      1578,
+      "house_wall",
+      1
+     ]
+    ],
+    "name": "Hole in the entablature where the golden ray enters (H 6.7)"
+   },
+   "name": "Hole in the entablature where the golden ray enters (H 6.6)",
+   "side": [
+    [
+     "hole",
+     1.97,
+     1.818,
+     6.605,
+     1354.7,
+     1585.9
+    ]
+   ],
+   "source": "side view of the house (Task III)"
   },
   {
    "id": "golden_ray",
-   "name": "Golden ray",
    "kind": "light",
    "confidence": "medium",
-   "pts": [
-    [
-     "hole in the wall",
-     1355,
-     1578,
-     "house_wall",
-     1
-    ],
-    [
-     "end at the Virgin's brow",
-     2062,
-     2603,
-     "figure_plane",
-     1
-    ]
-   ],
-   "note": "One straight line in the picture from the ring of cloud to the Virgin's brow (fit rms 2.7 px outside, 6.5 px inside). The ring of cloud is the light source in the sky. Its right rim and its halo are cut along the edge of the far end of the house's roof cornice (x 917 to 921, y 650 to 760) and the cloud shows again under the cornice end, so the cornice is in front of it: the ring is beyond the far end of the house (Zr 11.2) on its line of sight. The hole is taken in the plane of the wall (X 2.0); it is in the frieze of the entablature, and 0.1 tile out from that plane would move the straight-ray position of the ring 0.9 tile nearer.",
    "draw": {
     "type": "ray",
     "ring_px": [
@@ -4811,7 +5555,49 @@
      "all",
      "near"
     ]
-   }
+   },
+   "earlier": {
+    "pts": [
+     [
+      "hole in the wall",
+      1355,
+      1578,
+      "house_wall",
+      1
+     ],
+     [
+      "end at the Virgin's brow",
+      2062,
+      2603,
+      "figure_plane",
+      1
+     ]
+    ],
+    "note": "One straight line in the picture from the ring of cloud to the Virgin's brow (fit rms 2.7 px outside, 6.5 px inside). The ring of cloud is the light source in the sky. Its right rim and its halo are cut along the edge of the far end of the house's roof cornice (x 917 to 921, y 650 to 760) and the cloud shows again under the cornice end, so the cornice is in front of it: the ring is beyond the far end of the house (Zr 11.2) on its line of sight. The hole is taken in the plane of the wall (X 2.0); it is in the frieze of the entablature, and 0.1 tile out from that plane would move the straight-ray position of the ring 0.9 tile nearer.",
+    "name": "Golden ray"
+   },
+   "name": "Golden ray",
+   "side": [
+    [
+     "hole in the wall",
+     1.97,
+     1.818,
+     6.605,
+     1354.7,
+     1585.9
+    ]
+   ],
+   "source": "side view of the house (Task III)",
+   "note": "One straight line in the picture from the ring of cloud to the Virgin's brow (fit rms 2.7 px outside, 6.5 px inside). The ring of cloud is the light source in the sky. Its right rim and its halo are cut along the edge of the far end of the house's roof cornice (x 917 to 921, y 650 to 760) and the cloud shows again under the cornice end, so the cornice is in front of it: the ring is beyond the far end of the house (Zr 11.2) on its line of sight. The hole is in the frieze of the entablature, 0.03 out from the wall (X 1.97, Zr 1.82, H 6.61, with the lean of the house taken out).",
+   "pts": [
+    [
+     "end at the Virgin's brow",
+     2062,
+     2603,
+     "figure_plane",
+     1
+    ]
+   ]
   },
   {
    "id": "shadow_sill",
@@ -4957,5 +5743,6 @@
     ]
    }
   }
- ]
+ ],
+ "updated": "Prompt 24: features with \"side\" points were taken over from the side views (Tasks III and V) by update_from_side_views.py; \"earlier\" keeps the survey's own readings."
 }

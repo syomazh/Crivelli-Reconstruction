@@ -5341,71 +5341,71 @@
    "shape": "polygon",
    "zh": [
     [
-     5.901,
+     6.424,
      4.98
     ],
     [
-     5.721,
-     5.246
+     6.3,
+     5.28
     ],
     [
-     5.769,
-     7.41
+     6.333,
+     7.515
     ],
     [
-     5.741,
-     8.585
+     6.314,
+     8.729
     ],
     [
-     5.797,
-     8.705
+     6.352,
+     8.852
     ],
     [
-     6.091,
-     8.909
+     6.555,
+     9.063
     ],
     [
-     6.001,
-     9.21
+     6.493,
+     9.373
     ],
     [
-     6.076,
-     9.381
+     6.545,
+     9.55
     ],
     [
-     6.301,
-     9.461
+     6.7,
+     9.633
     ],
     [
-     6.526,
-     9.381
+     6.855,
+     9.55
     ],
     [
-     6.601,
-     9.21
+     6.907,
+     9.373
     ],
     [
-     6.511,
-     8.909
+     6.845,
+     9.063
     ],
     [
-     6.805,
-     8.705
+     7.048,
+     8.852
     ],
     [
-     6.861,
-     8.585
+     7.086,
+     8.729
     ],
     [
-     6.833,
-     7.41
+     7.067,
+     7.515
     ],
     [
-     6.881,
-     5.246
+     7.1,
+     5.28
     ],
     [
-     6.701,
+     6.976,
      4.98
     ]
    ],
@@ -5427,62 +5427,62 @@
    "shape": "polygon",
    "zh": [
     [
-     5.762,
+     6.33,
      7.693
     ],
     [
-     5.741,
-     8.585
+     6.314,
+     8.729
     ],
     [
-     5.797,
-     8.705
+     6.352,
+     8.852
     ],
     [
-     6.091,
-     8.909
+     6.555,
+     9.063
     ],
     [
-     6.001,
-     9.21
+     6.493,
+     9.373
     ],
     [
-     6.076,
-     9.381
+     6.545,
+     9.55
     ],
     [
-     6.301,
-     9.461
+     6.7,
+     9.633
     ],
     [
-     6.526,
-     9.381
+     6.855,
+     9.55
     ],
     [
-     6.601,
-     9.21
+     6.907,
+     9.373
     ],
     [
-     6.511,
-     8.909
+     6.845,
+     9.063
     ],
     [
-     6.805,
-     8.705
+     7.048,
+     8.852
     ],
     [
-     6.861,
-     8.585
+     7.086,
+     8.729
     ],
     [
-     6.839,
+     7.07,
      7.693
     ]
    ],
    "plane_X": -3.55,
    "seen": "part",
    "confidence": "low",
-   "note": "Depth 6.30 from the same assumption. Only his hooded face is painted; the rest of the outline is schematic.",
+   "note": "Depth 6.70, chosen: the man in red's shoulder is painted over him, so he stands behind the man in red (6.49) and before the landing's end (7.10). The eye-height rule gives 6.30, which the overlap excludes. Only his hooded face is painted, turned toward the viewer; the outline is schematic, a side view.",
    "source": "stair report friar2",
    "layers": [
     "main",
@@ -7074,13 +7074,13 @@
    },
    {
     "at": [
-     6.3,
-     9.3
+     6.62,
+     9.58
     ],
     "text": "friar 2",
     "leader": [
-     -60,
-     -34
+     -80,
+     -12
     ],
     "anchor": "rm",
     "colour": [
@@ -8187,6 +8187,18 @@
    ]
   },
   {
+   "name": "friar 2",
+   "Zr": 6.7,
+   "X": [
+    -3.8427423093873956,
+    -3.5862249008373737
+   ],
+   "H": [
+    4.98,
+    9.632548646671543
+   ]
+  },
+  {
    "name": "man in red",
    "Zr": 6.489,
    "X": [
@@ -8917,7 +8929,7 @@
   {
    "what": "Where the people stand",
    "options": "their feet are hidden by the landing's edge (the eye is 0.8 below the landing)",
-   "chosen": "child: feet at 5.16 or more, head and hand in front of 5.13; friar 1 6.01, friar 2 6.30, man in red 6.49, from the assumption that adult eyes are 4.2 above the landing; schematic outlines at the measured heights, dashed",
+   "chosen": "child: feet at 5.16 or more, head and hand in front of 5.13; friar 1 6.01, man in red 6.49, from the assumption that adult eyes are 4.2 above the landing; friar 2 6.70, behind both because both are painted over him; schematic outlines at the measured heights, dashed",
    "why": "Head sizes would give 6.06 for friar 1 and 7.9 for the man in red instead (stair report). The parapet hides them below 7.69 in the side view."
   },
   {

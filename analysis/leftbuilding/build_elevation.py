@@ -447,18 +447,21 @@ def z_from_eye(y_eye, eye=4.2):
     return elev.D * (LANDING + eye - elev.EYE_H) / (elev.VY - y_eye) - elev.Z0
 
 
-F1_Z, F2_Z, MAN_Z = z_from_eye(1344.5), z_from_eye(1367), z_from_eye(1381)     # 6.01, 6.30, 6.49
+F1_Z, MAN_Z = z_from_eye(1344.5), z_from_eye(1381)     # 6.01, 6.49
+# friar 2: the same rule gives 6.30, but the shoulder of the man in red (and friar 1) is painted over him, so he stands behind both; 6.7 is chosen
+# between the man in red (6.49) and the end of the landing (7.10) (Prompt 24). His eyes are then 4.36 above the landing.
+F2_Z = 6.70
 # the child: shoes behind the landing's edge, body behind the box's inner edge (the box cuts the apron at x 163 px), head and hand in front of the box's near face
 CHILD = [(5.16, 4.98), (5.2, 5.41), (5.13, 5.42), (5.17, 5.85), (5.06, 6.0), (4.98, 6.04), (4.98, 6.12), (5.08, 6.15), (5.1, 6.27), (5.02, 6.37), (4.93, 6.42), (4.89, 6.58), (4.95, 6.70),
          (5.09, 6.755), (5.23, 6.70), (5.29, 6.58), (5.25, 6.42), (5.3, 6.33), (5.5, 6.26), (5.55, 5.85), (5.66, 5.41), (5.48, 5.41), (5.46, 4.98)]
 PEOPLE = [("child", "Child", [215, 160, 140, 110], CHILD, lambda z, h: BOX[0] - z, -3.05),
           ("friar1", "Friar 1", [190, 185, 170, 130], moved(ST["friar1"]["zh"], 6.06, F1_Z), lambda z, h: h - COP_TOP, -3.65),
-          ("friar2", "Friar 2", [170, 165, 150, 130], moved(ST["friar2"]["zh"], 6.35, F2_Z), lambda z, h: h - COP_TOP, -3.55),
+          ("friar2", "Friar 2", [170, 165, 150, 130], [(F2_Z + (z - F2_Z) * 0.69, h) for z, h in moved(ST["friar2"]["zh"], 6.35, F2_Z)], lambda z, h: h - COP_TOP, -3.55),
           ("man_red", "Man in red", [215, 80, 60, 120], moved(ST["man_red"]["zh"], 6.50, MAN_Z), lambda z, h: h - COP_TOP, -3.13)]
 NOTE = {"child": "Peeps round the box: the shoes meet the landing's edge from behind (Zr 5.13 or more) and the box cuts off the apron, but head and hand are painted over the box's near face, "
                  "so they are nearer than 5.13. Top of the bonnet H 6.75 (y 1764 px at Zr 5.09), 1.77 above the landing. The outline is schematic.",
         "friar1": f"Depth {F1_Z:.2f} from the assumption that his eyes are 4.2 above the landing. Heights as painted; he faces the street, so the outline is a front view with the painted breadth, schematic.",
-        "friar2": f"Depth {F2_Z:.2f} from the same assumption. Only his hooded face is painted; the rest of the outline is schematic.",
+        "friar2": f"Depth {F2_Z:.2f}, chosen: the man in red's shoulder is painted over him, so he stands behind the man in red (6.49) and before the landing's end (7.10). The eye-height rule gives 6.30, which the overlap excludes. Only his hooded face is painted, turned toward the viewer; the outline is schematic, a side view.",
         "man_red": f"Depth {MAN_Z:.2f} from the same assumption; there his left shoulder is at X -2.71, 0.13 out over the street face. Outline schematic."}
 for pid, pname, tint, poly, seen_f, px_ in PEOPLE:
     part(pid + "_hidden", pname + ": hidden in the side view by the parapet", "person", "polygon", poly, px_, seen="none", conf="low", nofill=1, no_overlay=1,
@@ -628,7 +631,7 @@ labels = {
         dict(at=[6.0, 6.25], text="marble\npanel", anchor="mm", bare=1),
         dict(at=[5.0, 6.6], text="child", leader=[-50, -30], anchor="rm", colour=[150, 70, 60]),
         dict(at=[6.01, 9.0], text="friar 1", leader=[-70, -10], anchor="rm", colour=[150, 70, 60]),
-        dict(at=[6.30, 9.3], text="friar 2", leader=[-60, -34], anchor="rm", colour=[150, 70, 60]),
+        dict(at=[6.62, 9.58], text="friar 2", leader=[-80, -12], anchor="rm", colour=[150, 70, 60]),
         dict(at=[6.8, 8.9], text="man in red", leader=[50, -50], anchor="lm", colour=[150, 70, 60]),
     ],
     "window": [
@@ -808,7 +811,7 @@ decide("Hidden parts continued by rule", "leave blank; continue the masonry", "c
        "upright joints fitted to the top three courses); the stair below the picture's edge; the head of the opening under the stair; the cornices beyond the picture's edge",
        "So the side view shows a whole wall; the lighter line and the dashes mark what is not painted.")
 decide("Where the people stand", "their feet are hidden by the landing's edge (the eye is 0.8 below the landing)", f"child: feet at 5.16 or more, head and hand in front of 5.13; "
-       f"friar 1 {F1_Z:.2f}, friar 2 {F2_Z:.2f}, man in red {MAN_Z:.2f}, from the assumption that adult eyes are 4.2 above the landing; schematic outlines at the measured heights, dashed",
+       f"friar 1 {F1_Z:.2f}, man in red {MAN_Z:.2f}, from the assumption that adult eyes are 4.2 above the landing; friar 2 {F2_Z:.2f}, behind both because both are painted over him; schematic outlines at the measured heights, dashed",
        "Head sizes would give 6.06 for friar 1 and 7.9 for the man in red instead (stair report). The parapet hides them below 7.69 in the side view.")
 decide("The man in red", "on the landing at 6.5 (eye height), 7.9 (head size), 8.2 or more (if his whole body stays inside the parapet)", "6.49, with the remark that he fits "
        "on the landing only by leaning over the parapet", "At 6.49 his left shoulder is at X -2.71, 0.13 beyond the parapet's street face; at 8.2 he would stand past the "
@@ -840,6 +843,7 @@ out = dict(
     plane_views=plane_views, plane_rows=plane_rows, painting_masks=painting_masks, overlay_rows=overlay_rows, overlay_people=[
         dict(name=n_, Zr=round(z_, 3), X=x_, H=h_) for n_, z_, x_, h_ in (
             ("child", 5.13, [-3.42, -2.90], [LANDING, 6.77]), ("friar 1", F1_Z, [-4.02, -3.31], [LANDING, max(h for z, h in PEOPLE[1][3])]),
+            ("friar 2", F2_Z, [(102 - elev.VX) * (F2_Z + elev.Z0) / elev.D, (148 - elev.VX) * (F2_Z + elev.Z0) / elev.D], [LANDING, max(h for z, h in PEOPLE[2][3])]),
             ("man in red", MAN_Z, [-3.55, -2.71], [LANDING, max(h for z, h in PEOPLE[3][3])]))], overlay_crops=overlay_crops, front_crop=front_crop, measures=M, proportions=proportions, decisions=DECISIONS,
     overlay_legend="red: walls, frames, piers · yellow: openings · green: cornice members, bands, steps · cyan: spikes, pole roots · magenta: panel, crack · brown: roof · orange boxes: people, from the height and depth given to them",
 )

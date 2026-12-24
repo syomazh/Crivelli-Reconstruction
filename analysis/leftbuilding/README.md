@@ -183,7 +183,7 @@ A simple ratio is listed in the last column only where the measured ratio is wit
 
 ## The people on the landing
 
-Four figures stand on the landing: a child at its front edge, two friars and a man in red. The feet of the adults are hidden, because the eye is 0.8 below the landing, so their depths cannot be read directly. They are placed by the assumption that their eyes are about 4.2 above the landing, as the viewer's eye is above the pavement: friar 1 at 6.01, friar 2 at 6.30, the man in red at 6.49. Their heights are measured at those depths (friar 1's head 9.55, friar 2's 9.46, the man in red's 9.54). The outlines are schematic, and dashed for that reason: the painting shows the figures from the front of the picture, not from the street. The friars face the street, so the side view would show them from the front, about as broad as drawn.
+Four figures stand on the landing: a child at its front edge, two friars and a man in red. The feet of the adults are hidden, because the eye is 0.8 below the landing, so their depths cannot be read directly. They are placed by the assumption that their eyes are about 4.2 above the landing, as the viewer's eye is above the pavement: friar 1 at 6.01, the man in red at 6.49. For friar 2 the same rule gives 6.30, but the shoulder of the man in red is painted over him, so he must stand behind both others; he is put at 6.70, between the man in red and the end of the landing (a correction of Prompt 24). Their heights are measured at those depths (friar 1's head 9.55, friar 2's 9.63, the man in red's 9.54). The outlines are schematic, and dashed for that reason: the painting shows the figures from the front of the picture, not from the street. Friar 1 faces the street, so the side view would show him from the front, about as broad as drawn; friar 2 is turned to the viewer and is drawn narrower.
 
 The child can be placed more closely. Its shoes meet the landing's edge, and the box's near face cuts off its apron, so its body is behind the front plane of the box (Zr 5.13); but its face and hand are painted over the box's near face and cast a shadow on it, so they are in front of 5.13. The child is peeping round the box. Its bonnet reaches H 6.75, 1.77 above the landing.
 
@@ -240,7 +240,7 @@ In the side view the parapet (top 7.69) stands between the street and the people
 
 ## Differences from Task II
 
-Task II (`analysis/floorplan/README.md`) placed this building in plan. This task measured it more closely; where the numbers differ, the side view's are the better reading.
+Task II (`analysis/floorplan/README.md`) placed this building in plan. This task measured it more closely; where the numbers differ, the side view's are the better reading. The plan took them over in Prompt 24, so the column "Task II" gives its earlier numbers.
 
 | Item | Task II | Here |
 | --- | --- | --- |
@@ -254,7 +254,7 @@ Task II (`analysis/floorplan/README.md`) placed this building in plan. This task
 | Far corner of the stone front | 15.5 | 15.46 |
 | Cornices | at H 11.5 and 16.5 | lower: red band 11.44, corona top 11.77; main: frieze 15.93 to 16.47, corona top 16.89 |
 | Dovecote storey | Zr 11.8 to 15.4, from H 18.5 to above 24 | 11.82 to 15.46; foot about 16.9 (seen from 19.0), eaves 21.78, apex 24.20 |
-| People on the landing (Zr) | child 5.25, monk 5.55, man in red 6.8, second monk 7.1 | child about 5.1 to 5.5, friar 1 6.01, friar 2 6.30, man in red 6.49 (from an assumed eye height) |
+| People on the landing (Zr) | child 5.25, monk 5.55, man in red 6.8, second monk 7.1 | child about 5.1 to 5.5, friar 1 6.01, man in red 6.49 (from an assumed eye height), friar 2 6.70 (behind both) |
 | Poles of the dovecote | reaching to X −1.4 | poles 2 and 3 to −1.35 and −1.37; pole 1 only to −2.12 |
 
 The plane of the stone front (X −4.2) and of the brick face (−2.84) are as in Task II.

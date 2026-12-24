@@ -385,3 +385,18 @@ Commits carry a `Prompt: N` trailer, so `git log --grep "^Prompt: N$"` lists the
 - **Did:** Handled with Prompt 22. Left the entry in the prompt log, as the rules say, and left the hook unchanged.
 - **Files:** none of its own.
 - **Result:** The report is also saved as `analysis/leftbuilding/verification/final-check.md`.
+
+## Prompt 24 — Floor plan brought up to date with the two side views
+
+- **When / who:** 2026-12-23 20:08 -06:00 · Claude Opus 5.6 (Claude Code desktop) · session `acd72183`
+- **Took:** 5 min (prompt arrived 20:02:42, entry written 20:08).
+- **Asked:** Update the floor plan with the newer measurements (the answer to the question at the end of Prompt 22).
+- **Did:**
+  - Wrote `analysis/floorplan/update_from_side_views.py`, which takes the parts measured again in the side views of the house and of the left building from their data files into `survey.json`. The survey's own readings are kept there under `earlier`. Running it twice gives the same file.
+  - Took the house's newer numbers over as well as the left building's (window, street door, long pole, second pier of the loggia, hole of the golden ray), so that the plan agrees with both drawings.
+  - Before moving the people, looked at them on an enlargement and found an error in the side view finished in Prompt 22: friar 2 stood at 6.30, in front of the man in red (6.49), but the man's shoulder is painted over him. He is now at 6.70, behind both (a choice between 6.49 and the landing's end). Corrected in the side view, its README and `fixes.json`, and redrawn.
+  - Dropped the plan's reading that the first monk rests his hands on the pier: his sleeve passes behind it.
+  - Taught `plan.py` to read and mark the new points, redrew both figures and compared the new data with the old.
+  - Updated the plan's README (tables, choices, observations, a table of what moved), the notes in both side views' READMEs, `TODO.md` and `AGENTS.md`.
+- **Files:** `analysis/floorplan/update_from_side_views.py` (new); `analysis/floorplan/` `README.md`, `plan.py`, `survey.json`, `plan_data.json`, `floor_plan.jpg`, `survey_overlay.jpg` (changed); `analysis/leftbuilding/` `README.md`, `build_elevation.py`, `elevation.json`, `side_view.jpg`, `side_view_overlay.jpg`, `verification/fixes.json` (changed); `analysis/sideview/README.md`, `TODO.md`, `AGENTS.md` (changed).
+- **Result:** The plan and both side views agree. The largest moves are the people on the landing (up to 0.46 tile) and the hole of the ray (0.3 tile nearer the front), so the ray turns by 37 to 51 degrees instead of 33 to 47. None of the listed distances changed. Checked by me on the overlay and on enlarged crops; no independent check was made of this update.
